@@ -1,0 +1,403 @@
+{
+  "source": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\madi_gpu\\Custom_MADI\\analysis\\outputs\\edema_refit_rhoV2x\\madi_edema_d20_D50_rhoV2x.npz",
+  "source_sha256": "7a5e9a265d6df73f127cb2115fd4dd212414484ec4f977e6e30764d2d319a76b",
+  "source_entries": 74665,
+  "output_entries": 74602,
+  "removed_interpolated_entries": 63,
+  "removed_simulated_entries": 0,
+  "original_b_values": [
+    0.0,
+    500.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0
+  ],
+  "criteria": "Drop interpolated rows with S/S0 greater than 1 at any retained positive protocol b-value.",
+  "weights": "Remaining per-atom physical quadrature weights retained; Bayesian weights are normalized per voxel.",
+  "removed_nominal_triplets": [
+    [
+      0.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      0.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      0.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      1.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      1.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      1.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      2.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      2.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      2.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      3.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      3.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      3.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      4.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      4.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      4.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      5.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      5.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      5.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      6.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      6.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      6.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      7.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      7.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      7.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      8.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      8.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      8.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      9.0,
+      3937658.9235643838,
+      0.2509235981477723
+    ],
+    [
+      9.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      9.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      10.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      10.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      11.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      11.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      12.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      12.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      13.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      13.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      14.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      14.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      15.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      15.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      16.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      16.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      17.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      17.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      18.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      18.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      19.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      19.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      20.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      20.0,
+      10000000.0,
+      0.097705632878043
+    ],
+    [
+      21.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      22.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      23.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      24.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      25.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      26.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      27.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      28.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      29.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      30.0,
+      6812920.690579608,
+      0.14474227541602736
+    ],
+    [
+      35.0,
+      6812920.690579608,
+      0.14474227541602736
+    ]
+  ],
+  "library_sha256": "6a22d9e5cda0cc6ba463f711ed5c910a8244485d5927d29b49a16461932bdde9",
+  "unfiltered_fit_audit": {
+    "n_positive_s0": 1052700,
+    "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 3379,
+    "max_posterior_mass_on_atoms_above_one": 1.0,
+    "per_subject": {
+      "sub-001": {
+        "n_positive_s0": 91846,
+        "interpolated_atoms_above_one": 55,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 507
+      },
+      "sub-002": {
+        "n_positive_s0": 105501,
+        "interpolated_atoms_above_one": 55,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 477
+      },
+      "sub-003": {
+        "n_positive_s0": 90486,
+        "interpolated_atoms_above_one": 55,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 638
+      },
+      "sub-011": {
+        "n_positive_s0": 105376,
+        "interpolated_atoms_above_one": 55,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 590
+      },
+      "sub-132": {
+        "n_positive_s0": 90925,
+        "interpolated_atoms_above_one": 63,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 1
+      },
+      "sub-150": {
+        "n_positive_s0": 169275,
+        "interpolated_atoms_above_one": 63,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 49
+      },
+      "sub-175": {
+        "n_positive_s0": 100061,
+        "interpolated_atoms_above_one": 63,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 3
+      },
+      "sub-187": {
+        "n_positive_s0": 95365,
+        "interpolated_atoms_above_one": 55,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 1009
+      },
+      "sub-196": {
+        "n_positive_s0": 100076,
+        "interpolated_atoms_above_one": 63,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 10
+      },
+      "sub-260": {
+        "n_positive_s0": 103789,
+        "interpolated_atoms_above_one": 63,
+        "max_posterior_mass_on_atoms_above_one": 1.0,
+        "n_voxels_with_more_than_one_percent_mass_on_atoms_above_one": 95
+      }
+    }
+  }
+}

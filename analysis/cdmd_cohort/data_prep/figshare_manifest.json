@@ -1,0 +1,1574 @@
+{
+  "collection_id": 5315474,
+  "collection_url": "https://figshare.com/collections/_/5315474",
+  "generated_utc": "2026-10-17T03:52:32Z",
+  "n_articles": 34,
+  "articles": [
+    {
+      "id": 16624771,
+      "title": "MGH CDMD Derivatives",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_Derivatives/16624771",
+      "published_date": "2022-01-10T16:46:03Z",
+      "files": [
+        {
+          "figshare_file_id": 30790213,
+          "name": "derivatives.zip",
+          "size": 7040671806,
+          "md5": "997802db124cda65d69dade6c1bdc59a",
+          "supplied_md5": "997802db124cda65d69dade6c1bdc59a",
+          "download_url": "https://ndownloader.figshare.com/files/30790213"
+        }
+      ],
+      "kind": "derivatives",
+      "bids_sub": null,
+      "bids_ses": null
+    },
+    {
+      "id": 16624678,
+      "title": "MGH CDMD sub_001",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_001/16624678",
+      "published_date": "2022-01-10T16:45:56Z",
+      "files": [
+        {
+          "figshare_file_id": 30789970,
+          "name": "sub_001.zip",
+          "size": 2220545869,
+          "md5": "13849a192bbedde6d535b9d6d7365537",
+          "supplied_md5": "13849a192bbedde6d535b9d6d7365537",
+          "download_url": "https://ndownloader.figshare.com/files/30789970"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-001",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_001/anat/sub_001_t1w.nii.gz",
+        "sub_001/anat/sub_001_t1w_biascorr.nii.gz",
+        "sub_001/anat/sub_001_t1w_biasfield.nii.gz",
+        "sub_001/anat/sub_001_t1w_brainmask.nii.gz",
+        "sub_001/anat/sub_001_t1w_aparc+aseg.nii.gz",
+        "sub_001/dwi/sub_001_dwi.bval",
+        "sub_001/dwi/sub_001_dwi.bvec",
+        "sub_001/dwi/sub_001_dwi.delta",
+        "sub_001/dwi/sub_001_dwi_brainmask.nii.gz",
+        "sub_001/dwi/sub_001_dwi.nii.gz",
+        "sub_001/dwi/sub_001_dwi_aparc+aseg.nii.gz",
+        "sub_001/dwi_real/sub_001_dwi_real.nii.gz",
+        "sub_001/dwi_real/sub_001_dwi_real.bval",
+        "sub_001/dwi_real/sub_001_dwi_real.bvec",
+        "sub_001/dwi_real/sub_001_dwi_real.delta",
+        "sub_001/dwi_real/sub_001_dwi_real_brainmask.nii.gz",
+        "sub_001/dwi_real/sub_001_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624744,
+      "title": "MGH CDMD sub_001_rescan",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_001_rescan/16624744",
+      "published_date": "2022-01-10T16:46:01Z",
+      "files": [
+        {
+          "figshare_file_id": 30790189,
+          "name": "sub_001_rescan.zip",
+          "size": 2245437881,
+          "md5": "e93d66a22c4b59a3874cab2a16ba1e3c",
+          "supplied_md5": "e93d66a22c4b59a3874cab2a16ba1e3c",
+          "download_url": "https://ndownloader.figshare.com/files/30790189"
+        }
+      ],
+      "kind": "rescan",
+      "bids_sub": "sub-001",
+      "bids_ses": "ses-02",
+      "zip_members": [
+        "sub_001_rescan/anat/sub_001_rescan_t1w.nii.gz",
+        "sub_001_rescan/anat/sub_001_rescan_t1w_biascorr.nii.gz",
+        "sub_001_rescan/anat/sub_001_rescan_t1w_biasfield.nii.gz",
+        "sub_001_rescan/anat/sub_001_rescan_t1w_brainmask.nii.gz",
+        "sub_001_rescan/anat/sub_001_rescan_t1w_aparc+aseg.nii.gz",
+        "sub_001_rescan/dwi/sub_001_rescan_dwi.nii.gz",
+        "sub_001_rescan/dwi/sub_001_rescan_dwi.bval",
+        "sub_001_rescan/dwi/sub_001_rescan_dwi.bvec",
+        "sub_001_rescan/dwi/sub_001_rescan_dwi.delta",
+        "sub_001_rescan/dwi/sub_001_rescan_dwi_brainmask.nii.gz",
+        "sub_001_rescan/dwi/sub_001_rescan_dwi_aparc+aseg.nii.gz",
+        "sub_001_rescan/dwi_real/sub_001_rescan_dwi_real.nii.gz",
+        "sub_001_rescan/dwi_real/sub_001_rescan_dwi_real.bval",
+        "sub_001_rescan/dwi_real/sub_001_rescan_dwi_real.bvec",
+        "sub_001_rescan/dwi_real/sub_001_rescan_dwi_real.delta",
+        "sub_001_rescan/dwi_real/sub_001_rescan_dwi_real_brainmask.nii.gz",
+        "sub_001_rescan/dwi_real/sub_001_rescan_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624726,
+      "title": "MGH CDMD sub_002",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_002/16624726",
+      "published_date": "2022-01-10T16:46:00Z",
+      "files": [
+        {
+          "figshare_file_id": 30790081,
+          "name": "sub_002.zip",
+          "size": 2400698546,
+          "md5": "3ee593705f1573cb563ac548c0ac2e8f",
+          "supplied_md5": "3ee593705f1573cb563ac548c0ac2e8f",
+          "download_url": "https://ndownloader.figshare.com/files/30790081"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-002",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_002/anat/sub_002_t1w.nii.gz",
+        "sub_002/anat/sub_002_t1w_biascorr.nii.gz",
+        "sub_002/anat/sub_002_t1w_biasfield.nii.gz",
+        "sub_002/anat/sub_002_t1w_brainmask.nii.gz",
+        "sub_002/anat/sub_002_t1w_aparc+aseg.nii.gz",
+        "sub_002/dwi/sub_002_dwi.bval",
+        "sub_002/dwi/sub_002_dwi.bvec",
+        "sub_002/dwi/sub_002_dwi.delta",
+        "sub_002/dwi/sub_002_dwi_brainmask.nii.gz",
+        "sub_002/dwi/sub_002_dwi.nii.gz",
+        "sub_002/dwi/sub_002_dwi_aparc+aseg.nii.gz",
+        "sub_002/dwi_real/sub_002_dwi_real.nii.gz",
+        "sub_002/dwi_real/sub_002_dwi_real.bval",
+        "sub_002/dwi_real/sub_002_dwi_real.bvec",
+        "sub_002/dwi_real/sub_002_dwi_real.delta",
+        "sub_002/dwi_real/sub_002_dwi_real_brainmask.nii.gz",
+        "sub_002/dwi_real/sub_002_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624720,
+      "title": "MGH CDMD sub_002_rescan",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_002_rescan/16624720",
+      "published_date": "2022-01-10T16:45:59Z",
+      "files": [
+        {
+          "figshare_file_id": 30790072,
+          "name": "sub_002_rescan.zip",
+          "size": 2431290714,
+          "md5": "d8b19e36e537becdc7177f30ab69cc28",
+          "supplied_md5": "d8b19e36e537becdc7177f30ab69cc28",
+          "download_url": "https://ndownloader.figshare.com/files/30790072"
+        }
+      ],
+      "kind": "rescan",
+      "bids_sub": "sub-002",
+      "bids_ses": "ses-02",
+      "zip_members": [
+        "sub_002_rescan/anat/sub_002_rescan_t1w.nii.gz",
+        "sub_002_rescan/anat/sub_002_rescan_t1w_biascorr.nii.gz",
+        "sub_002_rescan/anat/sub_002_rescan_t1w_biasfield.nii.gz",
+        "sub_002_rescan/anat/sub_002_rescan_t1w_brainmask.nii.gz",
+        "sub_002_rescan/anat/sub_002_rescan_t1w_aparc+aseg.nii.gz",
+        "sub_002_rescan/dwi/sub_002_rescan_dwi.nii.gz",
+        "sub_002_rescan/dwi/sub_002_rescan_dwi.bval",
+        "sub_002_rescan/dwi/sub_002_rescan_dwi.bvec",
+        "sub_002_rescan/dwi/sub_002_rescan_dwi.delta",
+        "sub_002_rescan/dwi/sub_002_rescan_dwi_brainmask.nii.gz",
+        "sub_002_rescan/dwi/sub_002_rescan_dwi_aparc+aseg.nii.gz",
+        "sub_002_rescan/dwi_real/sub_002_rescan_dwi_real.nii.gz",
+        "sub_002_rescan/dwi_real/sub_002_rescan_dwi_real.bval",
+        "sub_002_rescan/dwi_real/sub_002_rescan_dwi_real.bvec",
+        "sub_002_rescan/dwi_real/sub_002_rescan_dwi_real.delta",
+        "sub_002_rescan/dwi_real/sub_002_rescan_dwi_real_brainmask.nii.gz",
+        "sub_002_rescan/dwi_real/sub_002_rescan_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624705,
+      "title": "MGH CDMD sub_003",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_003/16624705",
+      "published_date": "2022-01-10T16:45:58Z",
+      "files": [
+        {
+          "figshare_file_id": 30790051,
+          "name": "sub_003.zip",
+          "size": 2454063743,
+          "md5": "ba3b63e9bcca969d83e96ede81f4c07e",
+          "supplied_md5": "ba3b63e9bcca969d83e96ede81f4c07e",
+          "download_url": "https://ndownloader.figshare.com/files/30790051"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-003",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_003/anat/sub_003_t1w.nii.gz",
+        "sub_003/anat/sub_003_t1w_biascorr.nii.gz",
+        "sub_003/anat/sub_003_t1w_biasfield.nii.gz",
+        "sub_003/anat/sub_003_t1w_brainmask.nii.gz",
+        "sub_003/anat/sub_003_t1w_aparc+aseg.nii.gz",
+        "sub_003/dwi/sub_003_dwi.bval",
+        "sub_003/dwi/sub_003_dwi.bvec",
+        "sub_003/dwi/sub_003_dwi.delta",
+        "sub_003/dwi/sub_003_dwi_brainmask.nii.gz",
+        "sub_003/dwi/sub_003_dwi.nii.gz",
+        "sub_003/dwi/sub_003_dwi_aparc+aseg.nii.gz",
+        "sub_003/dwi_real/sub_003_dwi_real_brainmask.nii.gz",
+        "sub_003/dwi_real/sub_003_dwi_real.nii.gz",
+        "sub_003/dwi_real/sub_003_dwi_real.bval",
+        "sub_003/dwi_real/sub_003_dwi_real.bvec",
+        "sub_003/dwi_real/sub_003_dwi_real.delta",
+        "sub_003/dwi_real/sub_003_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624762,
+      "title": "MGH CDMD sub_003_rescan",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_003_rescan/16624762",
+      "published_date": "2022-01-10T16:46:02Z",
+      "files": [
+        {
+          "figshare_file_id": 30790198,
+          "name": "sub_003_rescan.zip",
+          "size": 2459820536,
+          "md5": "f7f9466793dcbf2e1764546c39372def",
+          "supplied_md5": "f7f9466793dcbf2e1764546c39372def",
+          "download_url": "https://ndownloader.figshare.com/files/30790198"
+        }
+      ],
+      "kind": "rescan",
+      "bids_sub": "sub-003",
+      "bids_ses": "ses-02",
+      "zip_members": [
+        "sub_003_rescan/anat/sub_003_rescan_t1w.nii.gz",
+        "sub_003_rescan/anat/sub_003_rescan_t1w_biascorr.nii.gz",
+        "sub_003_rescan/anat/sub_003_rescan_t1w_biasfield.nii.gz",
+        "sub_003_rescan/anat/sub_003_rescan_t1w_brainmask.nii.gz",
+        "sub_003_rescan/anat/sub_003_rescan_t1w_aparc+aseg.nii.gz",
+        "sub_003_rescan/dwi/sub_003_rescan_dwi.nii.gz",
+        "sub_003_rescan/dwi/sub_003_rescan_dwi.bval",
+        "sub_003_rescan/dwi/sub_003_rescan_dwi.bvec",
+        "sub_003_rescan/dwi/sub_003_rescan_dwi.delta",
+        "sub_003_rescan/dwi/sub_003_rescan_dwi_brainmask.nii.gz",
+        "sub_003_rescan/dwi/sub_003_rescan_dwi_aparc+aseg.nii.gz",
+        "sub_003_rescan/dwi_real/sub_003_rescan_dwi_real.nii.gz",
+        "sub_003_rescan/dwi_real/sub_003_rescan_dwi_real.bval",
+        "sub_003_rescan/dwi_real/sub_003_rescan_dwi_real.bvec",
+        "sub_003_rescan/dwi_real/sub_003_rescan_dwi_real.delta",
+        "sub_003_rescan/dwi_real/sub_003_rescan_dwi_real_brainmask.nii.gz",
+        "sub_003_rescan/dwi_real/sub_003_rescan_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624753,
+      "title": "MGH CDMD sub_004",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_004/16624753",
+      "published_date": "2022-01-10T16:46:02Z",
+      "files": [
+        {
+          "figshare_file_id": 30790201,
+          "name": "sub_004.zip",
+          "size": 2498795667,
+          "md5": "b0853cfbe68461b28099ed33daaf18b3",
+          "supplied_md5": "b0853cfbe68461b28099ed33daaf18b3",
+          "download_url": "https://ndownloader.figshare.com/files/30790201"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-004",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_004/anat/sub_004_t1w.nii.gz",
+        "sub_004/anat/sub_004_t1w_biascorr.nii.gz",
+        "sub_004/anat/sub_004_t1w_biasfield.nii.gz",
+        "sub_004/anat/sub_004_t1w_brainmask.nii.gz",
+        "sub_004/anat/sub_004_t1w_aparc+aseg.nii.gz",
+        "sub_004/dwi/sub_004_dwi.bval",
+        "sub_004/dwi/sub_004_dwi.bvec",
+        "sub_004/dwi/sub_004_dwi.delta",
+        "sub_004/dwi/sub_004_dwi_brainmask.nii.gz",
+        "sub_004/dwi/sub_004_dwi.nii.gz",
+        "sub_004/dwi/sub_004_dwi_aparc+aseg.nii.gz",
+        "sub_004/dwi_real/sub_004_dwi_real.nii.gz",
+        "sub_004/dwi_real/sub_004_dwi_real.bval",
+        "sub_004/dwi_real/sub_004_dwi_real.bvec",
+        "sub_004/dwi_real/sub_004_dwi_real.delta",
+        "sub_004/dwi_real/sub_004_dwi_real_brainmask.nii.gz",
+        "sub_004/dwi_real/sub_004_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624717,
+      "title": "MGH CDMD sub_004_rescan",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_004_rescan/16624717",
+      "published_date": "2022-01-10T16:45:59Z",
+      "files": [
+        {
+          "figshare_file_id": 30790075,
+          "name": "sub_004_rescan.zip",
+          "size": 2485154059,
+          "md5": "ec8466f44d085c53a6cb5b138a9a112e",
+          "supplied_md5": "ec8466f44d085c53a6cb5b138a9a112e",
+          "download_url": "https://ndownloader.figshare.com/files/30790075"
+        }
+      ],
+      "kind": "rescan",
+      "bids_sub": "sub-004",
+      "bids_ses": "ses-02",
+      "zip_members": [
+        "sub_004_rescan/anat/sub_004_rescan_t1w.nii.gz",
+        "sub_004_rescan/anat/sub_004_rescan_t1w_biascorr.nii.gz",
+        "sub_004_rescan/anat/sub_004_rescan_t1w_biasfield.nii.gz",
+        "sub_004_rescan/anat/sub_004_rescan_t1w_brainmask.nii.gz",
+        "sub_004_rescan/anat/sub_004_rescan_t1w_aparc+aseg.nii.gz",
+        "sub_004_rescan/dwi/sub_004_rescan_dwi.bval",
+        "sub_004_rescan/dwi/sub_004_rescan_dwi.bvec",
+        "sub_004_rescan/dwi/sub_004_rescan_dwi.delta",
+        "sub_004_rescan/dwi/sub_004_rescan_dwi_brainmask.nii.gz",
+        "sub_004_rescan/dwi/sub_004_rescan_dwi.nii.gz",
+        "sub_004_rescan/dwi/sub_004_rescan_dwi_aparc+aseg.nii.gz",
+        "sub_004_rescan/dwi_real/sub_004_rescan_dwi_real.nii.gz",
+        "sub_004_rescan/dwi_real/sub_004_rescan_dwi_real.bval",
+        "sub_004_rescan/dwi_real/sub_004_rescan_dwi_real.bvec",
+        "sub_004_rescan/dwi_real/sub_004_rescan_dwi_real.delta",
+        "sub_004_rescan/dwi_real/sub_004_rescan_dwi_real_brainmask.nii.gz",
+        "sub_004_rescan/dwi_real/sub_004_rescan_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624702,
+      "title": "MGH CDMD sub_005",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_005/16624702",
+      "published_date": "2022-01-10T16:45:58Z",
+      "files": [
+        {
+          "figshare_file_id": 30790042,
+          "name": "sub_005.zip",
+          "size": 2200934778,
+          "md5": "6c2dd36802a85dbc6c587f97e570d1c6",
+          "supplied_md5": "6c2dd36802a85dbc6c587f97e570d1c6",
+          "download_url": "https://ndownloader.figshare.com/files/30790042"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-005",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_005/anat/sub_005_t1w.nii.gz",
+        "sub_005/anat/sub_005_t1w_biascorr.nii.gz",
+        "sub_005/anat/sub_005_t1w_biasfield.nii.gz",
+        "sub_005/anat/sub_005_t1w_brainmask.nii.gz",
+        "sub_005/anat/sub_005_t1w_aparc+aseg.nii.gz",
+        "sub_005/dwi/sub_005_dwi.bval",
+        "sub_005/dwi/sub_005_dwi.bvec",
+        "sub_005/dwi/sub_005_dwi.delta",
+        "sub_005/dwi/sub_005_dwi_brainmask.nii.gz",
+        "sub_005/dwi/sub_005_dwi.nii.gz",
+        "sub_005/dwi/sub_005_dwi_aparc+aseg.nii.gz",
+        "sub_005/dwi_real/sub_005_dwi_real.bval",
+        "sub_005/dwi_real/sub_005_dwi_real.bvec",
+        "sub_005/dwi_real/sub_005_dwi_real.delta",
+        "sub_005/dwi_real/sub_005_dwi_real_brainmask.nii.gz",
+        "sub_005/dwi_real/sub_005_dwi_real.nii.gz",
+        "sub_005/dwi_real/sub_005_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624723,
+      "title": "MGH CDMD sub_005_rescan",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_005_rescan/16624723",
+      "published_date": "2022-01-10T16:45:59Z",
+      "files": [
+        {
+          "figshare_file_id": 30790078,
+          "name": "sub_005_rescan.zip",
+          "size": 2240139332,
+          "md5": "bed294cfe02f24f03631e0fa469becf9",
+          "supplied_md5": "bed294cfe02f24f03631e0fa469becf9",
+          "download_url": "https://ndownloader.figshare.com/files/30790078"
+        }
+      ],
+      "kind": "rescan",
+      "bids_sub": "sub-005",
+      "bids_ses": "ses-02",
+      "zip_members": [
+        "sub_005_rescan/anat/sub_005_rescan_t1w.nii.gz",
+        "sub_005_rescan/anat/sub_005_rescan_t1w_biascorr.nii.gz",
+        "sub_005_rescan/anat/sub_005_rescan_t1w_biasfield.nii.gz",
+        "sub_005_rescan/anat/sub_005_rescan_t1w_brainmask.nii.gz",
+        "sub_005_rescan/anat/sub_005_rescan_t1w_aparc+aseg.nii.gz",
+        "sub_005_rescan/dwi/sub_005_rescan_dwi.nii.gz",
+        "sub_005_rescan/dwi/sub_005_rescan_dwi.bval",
+        "sub_005_rescan/dwi/sub_005_rescan_dwi.bvec",
+        "sub_005_rescan/dwi/sub_005_rescan_dwi.delta",
+        "sub_005_rescan/dwi/sub_005_rescan_dwi_brainmask.nii.gz",
+        "sub_005_rescan/dwi/sub_005_rescan_dwi_aparc+aseg.nii.gz",
+        "sub_005_rescan/dwi_real/sub_005_rescan_dwi_real.nii.gz",
+        "sub_005_rescan/dwi_real/sub_005_rescan_dwi_real.bval",
+        "sub_005_rescan/dwi_real/sub_005_rescan_dwi_real.bvec",
+        "sub_005_rescan/dwi_real/sub_005_rescan_dwi_real.delta",
+        "sub_005_rescan/dwi_real/sub_005_rescan_dwi_real_brainmask.nii.gz",
+        "sub_005_rescan/dwi_real/sub_005_rescan_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624741,
+      "title": "MGH CDMD sub_006",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_006/16624741",
+      "published_date": "2022-01-10T16:46:01Z",
+      "files": [
+        {
+          "figshare_file_id": 30790096,
+          "name": "sub_006.zip",
+          "size": 2307119031,
+          "md5": "428a8e5f8bca8216d1ee4902e7a975ec",
+          "supplied_md5": "428a8e5f8bca8216d1ee4902e7a975ec",
+          "download_url": "https://ndownloader.figshare.com/files/30790096"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-006",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_006/anat/sub_006_t1w.nii.gz",
+        "sub_006/anat/sub_006_t1w_biascorr.nii.gz",
+        "sub_006/anat/sub_006_t1w_biasfield.nii.gz",
+        "sub_006/anat/sub_006_t1w_brainmask.nii.gz",
+        "sub_006/anat/sub_006_t1w_aparc+aseg.nii.gz",
+        "sub_006/dwi/sub_006_dwi.bval",
+        "sub_006/dwi/sub_006_dwi.bvec",
+        "sub_006/dwi/sub_006_dwi.delta",
+        "sub_006/dwi/sub_006_dwi_brainmask.nii.gz",
+        "sub_006/dwi/sub_006_dwi.nii.gz",
+        "sub_006/dwi/sub_006_dwi_aparc+aseg.nii.gz",
+        "sub_006/dwi_real/sub_006_dwi_real.nii.gz",
+        "sub_006/dwi_real/sub_006_dwi_real.bval",
+        "sub_006/dwi_real/sub_006_dwi_real.bvec",
+        "sub_006/dwi_real/sub_006_dwi_real.delta",
+        "sub_006/dwi_real/sub_006_dwi_real_brainmask.nii.gz",
+        "sub_006/dwi_real/sub_006_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624759,
+      "title": "MGH CDMD sub_006_rescan",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_006_rescan/16624759",
+      "published_date": "2022-01-10T16:46:02Z",
+      "files": [
+        {
+          "figshare_file_id": 30790207,
+          "name": "sub_006_rescan.zip",
+          "size": 2345904568,
+          "md5": "a6b4f5f966eacb77576f0032a0f4797c",
+          "supplied_md5": "a6b4f5f966eacb77576f0032a0f4797c",
+          "download_url": "https://ndownloader.figshare.com/files/30790207"
+        }
+      ],
+      "kind": "rescan",
+      "bids_sub": "sub-006",
+      "bids_ses": "ses-02",
+      "zip_members": [
+        "sub_006_rescan/anat/sub_006_rescan_t1w.nii.gz",
+        "sub_006_rescan/anat/sub_006_rescan_t1w_biascorr.nii.gz",
+        "sub_006_rescan/anat/sub_006_rescan_t1w_biasfield.nii.gz",
+        "sub_006_rescan/anat/sub_006_rescan_t1w_brainmask.nii.gz",
+        "sub_006_rescan/anat/sub_006_rescan_t1w_aparc+aseg.nii.gz",
+        "sub_006_rescan/dwi/sub_006_rescan_dwi.nii.gz",
+        "sub_006_rescan/dwi/sub_006_rescan_dwi.bval",
+        "sub_006_rescan/dwi/sub_006_rescan_dwi.bvec",
+        "sub_006_rescan/dwi/sub_006_rescan_dwi.delta",
+        "sub_006_rescan/dwi/sub_006_rescan_dwi_brainmask.nii.gz",
+        "sub_006_rescan/dwi/sub_006_rescan_dwi_aparc+aseg.nii.gz",
+        "sub_006_rescan/dwi_real/sub_006_rescan_dwi_real_brainmask.nii.gz",
+        "sub_006_rescan/dwi_real/sub_006_rescan_dwi_real.nii.gz",
+        "sub_006_rescan/dwi_real/sub_006_rescan_dwi_real.bval",
+        "sub_006_rescan/dwi_real/sub_006_rescan_dwi_real.bvec",
+        "sub_006_rescan/dwi_real/sub_006_rescan_dwi_real.delta",
+        "sub_006_rescan/dwi_real/sub_006_rescan_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624708,
+      "title": "MGH CDMD sub_007",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_007/16624708",
+      "published_date": "2022-01-10T16:45:58Z",
+      "files": [
+        {
+          "figshare_file_id": 30790063,
+          "name": "sub_007.zip",
+          "size": 2289796860,
+          "md5": "4a96d0535a79df876d4cf63fc50bf9de",
+          "supplied_md5": "4a96d0535a79df876d4cf63fc50bf9de",
+          "download_url": "https://ndownloader.figshare.com/files/30790063"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-007",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_007/anat/sub_007_t1w.nii.gz",
+        "sub_007/anat/sub_007_t1w_biascorr.nii.gz",
+        "sub_007/anat/sub_007_t1w_biasfield.nii.gz",
+        "sub_007/anat/sub_007_t1w_brainmask.nii.gz",
+        "sub_007/anat/sub_007_t1w_aparc+aseg.nii.gz",
+        "sub_007/dwi/sub_007_dwi.bval",
+        "sub_007/dwi/sub_007_dwi.bvec",
+        "sub_007/dwi/sub_007_dwi.delta",
+        "sub_007/dwi/sub_007_dwi_brainmask.nii.gz",
+        "sub_007/dwi/sub_007_dwi.nii.gz",
+        "sub_007/dwi/sub_007_dwi_aparc+aseg.nii.gz",
+        "sub_007/dwi_real/sub_007_dwi_real.nii.gz",
+        "sub_007/dwi_real/sub_007_dwi_real.bval",
+        "sub_007/dwi_real/sub_007_dwi_real.bvec",
+        "sub_007/dwi_real/sub_007_dwi_real.delta",
+        "sub_007/dwi_real/sub_007_dwi_real_brainmask.nii.gz",
+        "sub_007/dwi_real/sub_007_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624690,
+      "title": "MGH CDMD sub_007_rescan",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_007_rescan/16624690",
+      "published_date": "2022-01-10T16:45:57Z",
+      "files": [
+        {
+          "figshare_file_id": 30789991,
+          "name": "sub_007_rescan.zip",
+          "size": 2303510734,
+          "md5": "93311351f198d96997bdc39bc7e3af28",
+          "supplied_md5": "93311351f198d96997bdc39bc7e3af28",
+          "download_url": "https://ndownloader.figshare.com/files/30789991"
+        }
+      ],
+      "kind": "rescan",
+      "bids_sub": "sub-007",
+      "bids_ses": "ses-02",
+      "zip_members": [
+        "sub_007_rescan/anat/sub_007_rescan_t1w.nii.gz",
+        "sub_007_rescan/anat/sub_007_rescan_t1w_biascorr.nii.gz",
+        "sub_007_rescan/anat/sub_007_rescan_t1w_biasfield.nii.gz",
+        "sub_007_rescan/anat/sub_007_rescan_t1w_brainmask.nii.gz",
+        "sub_007_rescan/anat/sub_007_rescan_t1w_aparc+aseg.nii.gz",
+        "sub_007_rescan/dwi/sub_007_rescan_dwi.nii.gz",
+        "sub_007_rescan/dwi/sub_007_rescan_dwi.bval",
+        "sub_007_rescan/dwi/sub_007_rescan_dwi.bvec",
+        "sub_007_rescan/dwi/sub_007_rescan_dwi.delta",
+        "sub_007_rescan/dwi/sub_007_rescan_dwi_brainmask.nii.gz",
+        "sub_007_rescan/dwi/sub_007_rescan_dwi_aparc+aseg.nii.gz",
+        "sub_007_rescan/dwi_real/sub_007_rescan_dwi_real.nii.gz",
+        "sub_007_rescan/dwi_real/sub_007_rescan_dwi_real.bval",
+        "sub_007_rescan/dwi_real/sub_007_rescan_dwi_real.bvec",
+        "sub_007_rescan/dwi_real/sub_007_rescan_dwi_real.delta",
+        "sub_007_rescan/dwi_real/sub_007_rescan_dwi_real_brainmask.nii.gz",
+        "sub_007_rescan/dwi_real/sub_007_rescan_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624693,
+      "title": "MGH CDMD sub_008",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_008/16624693",
+      "published_date": "2022-01-10T16:45:57Z",
+      "files": [
+        {
+          "figshare_file_id": 30790036,
+          "name": "sub_008.zip",
+          "size": 2083537481,
+          "md5": "7a88fe22e557a9ef80d05056e0a1abc3",
+          "supplied_md5": "7a88fe22e557a9ef80d05056e0a1abc3",
+          "download_url": "https://ndownloader.figshare.com/files/30790036"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-008",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_008/anat/sub_008_t1w.nii.gz",
+        "sub_008/anat/sub_008_t1w_biascorr.nii.gz",
+        "sub_008/anat/sub_008_t1w_biasfield.nii.gz",
+        "sub_008/anat/sub_008_t1w_brainmask.nii.gz",
+        "sub_008/anat/sub_008_t1w_aparc+aseg.nii.gz",
+        "sub_008/dwi/sub_008_dwi.bval",
+        "sub_008/dwi/sub_008_dwi.bvec",
+        "sub_008/dwi/sub_008_dwi.delta",
+        "sub_008/dwi/sub_008_dwi_brainmask.nii.gz",
+        "sub_008/dwi/sub_008_dwi.nii.gz",
+        "sub_008/dwi/sub_008_dwi_aparc+aseg.nii.gz",
+        "sub_008/dwi_real/sub_008_dwi_real.nii.gz",
+        "sub_008/dwi_real/sub_008_dwi_real.bval",
+        "sub_008/dwi_real/sub_008_dwi_real.bvec",
+        "sub_008/dwi_real/sub_008_dwi_real.delta",
+        "sub_008/dwi_real/sub_008_dwi_real_brainmask.nii.gz",
+        "sub_008/dwi_real/sub_008_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624696,
+      "title": "MGH CDMD sub_009",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_009/16624696",
+      "published_date": "2022-01-10T16:45:58Z",
+      "files": [
+        {
+          "figshare_file_id": 30789982,
+          "name": "sub_009.zip",
+          "size": 2533192499,
+          "md5": "a937e52cdb8175deb8b03766500c4064",
+          "supplied_md5": "a937e52cdb8175deb8b03766500c4064",
+          "download_url": "https://ndownloader.figshare.com/files/30789982"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-009",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_009/anat/sub_009_t1w.nii.gz",
+        "sub_009/anat/sub_009_t1w_biascorr.nii.gz",
+        "sub_009/anat/sub_009_t1w_biasfield.nii.gz",
+        "sub_009/anat/sub_009_t1w_brainmask.nii.gz",
+        "sub_009/anat/sub_009_t1w_aparc+aseg.nii.gz",
+        "sub_009/dwi/sub_009_dwi.nii.gz",
+        "sub_009/dwi/sub_009_dwi.bval",
+        "sub_009/dwi/sub_009_dwi.bvec",
+        "sub_009/dwi/sub_009_dwi.delta",
+        "sub_009/dwi/sub_009_dwi_brainmask.nii.gz",
+        "sub_009/dwi/sub_009_dwi_aparc+aseg.nii.gz",
+        "sub_009/dwi_real/sub_009_dwi_real.nii.gz",
+        "sub_009/dwi_real/sub_009_dwi_real.bval",
+        "sub_009/dwi_real/sub_009_dwi_real.bvec",
+        "sub_009/dwi_real/sub_009_dwi_real.delta",
+        "sub_009/dwi_real/sub_009_dwi_real_brainmask.nii.gz",
+        "sub_009/dwi_real/sub_009_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624729,
+      "title": "MGH CDMD sub_010",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_010/16624729",
+      "published_date": "2022-01-10T16:46:00Z",
+      "files": [
+        {
+          "figshare_file_id": 30790087,
+          "name": "sub_010.zip",
+          "size": 2531135829,
+          "md5": "e3db9b430b22fd4e32e0c4b9bac8e8bd",
+          "supplied_md5": "e3db9b430b22fd4e32e0c4b9bac8e8bd",
+          "download_url": "https://ndownloader.figshare.com/files/30790087"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-010",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_010/anat/sub_010_t1w.nii.gz",
+        "sub_010/anat/sub_010_t1w_biascorr.nii.gz",
+        "sub_010/anat/sub_010_t1w_biasfield.nii.gz",
+        "sub_010/anat/sub_010_t1w_brainmask.nii.gz",
+        "sub_010/anat/sub_010_t1w_aparc+aseg.nii.gz",
+        "sub_010/dwi/sub_010_dwi.nii.gz",
+        "sub_010/dwi/sub_010_dwi.bval",
+        "sub_010/dwi/sub_010_dwi.bvec",
+        "sub_010/dwi/sub_010_dwi.delta",
+        "sub_010/dwi/sub_010_dwi_brainmask.nii.gz",
+        "sub_010/dwi/sub_010_dwi_aparc+aseg.nii.gz",
+        "sub_010/dwi_real/sub_010_dwi_real.nii.gz",
+        "sub_010/dwi_real/sub_010_dwi_real.bval",
+        "sub_010/dwi_real/sub_010_dwi_real.bvec",
+        "sub_010/dwi_real/sub_010_dwi_real.delta",
+        "sub_010/dwi_real/sub_010_dwi_real_brainmask.nii.gz",
+        "sub_010/dwi_real/sub_010_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624756,
+      "title": "MGH CDMD sub_011",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_011/16624756",
+      "published_date": "2022-01-10T16:46:02Z",
+      "files": [
+        {
+          "figshare_file_id": 30790195,
+          "name": "sub_011.zip",
+          "size": 2593416378,
+          "md5": "3185aeecbc2be1efcd71cde0bd5ac003",
+          "supplied_md5": "3185aeecbc2be1efcd71cde0bd5ac003",
+          "download_url": "https://ndownloader.figshare.com/files/30790195"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-011",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_011/anat/sub_011_t1w.nii.gz",
+        "sub_011/anat/sub_011_t1w_biascorr.nii.gz",
+        "sub_011/anat/sub_011_t1w_biasfield.nii.gz",
+        "sub_011/anat/sub_011_t1w_brainmask.nii.gz",
+        "sub_011/anat/sub_011_t1w_aparc+aseg.nii.gz",
+        "sub_011/dwi/sub_011_dwi.nii.gz",
+        "sub_011/dwi/sub_011_dwi.bval",
+        "sub_011/dwi/sub_011_dwi.bvec",
+        "sub_011/dwi/sub_011_dwi.delta",
+        "sub_011/dwi/sub_011_dwi_brainmask.nii.gz",
+        "sub_011/dwi/sub_011_dwi_aparc+aseg.nii.gz",
+        "sub_011/dwi_real/sub_011_dwi_real.nii.gz",
+        "sub_011/dwi_real/sub_011_dwi_real.bval",
+        "sub_011/dwi_real/sub_011_dwi_real.bvec",
+        "sub_011/dwi_real/sub_011_dwi_real.delta",
+        "sub_011/dwi_real/sub_011_dwi_real_brainmask.nii.gz",
+        "sub_011/dwi_real/sub_011_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624765,
+      "title": "MGH CDMD sub_012",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_012/16624765",
+      "published_date": "2022-01-10T16:46:03Z",
+      "files": [
+        {
+          "figshare_file_id": 30790210,
+          "name": "sub_012.zip",
+          "size": 2209250481,
+          "md5": "6b386f474e68003d46efcef3c4da3c2d",
+          "supplied_md5": "6b386f474e68003d46efcef3c4da3c2d",
+          "download_url": "https://ndownloader.figshare.com/files/30790210"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-012",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_012/anat/sub_012_t1w.nii.gz",
+        "sub_012/anat/sub_012_t1w_biascorr.nii.gz",
+        "sub_012/anat/sub_012_t1w_biasfield.nii.gz",
+        "sub_012/anat/sub_012_t1w_brainmask.nii.gz",
+        "sub_012/anat/sub_012_t1w_aparc+aseg.nii.gz",
+        "sub_012/dwi/sub_012_dwi.bval",
+        "sub_012/dwi/sub_012_dwi.bvec",
+        "sub_012/dwi/sub_012_dwi.delta",
+        "sub_012/dwi/sub_012_dwi_brainmask.nii.gz",
+        "sub_012/dwi/sub_012_dwi_aparc+aseg.nii.gz",
+        "sub_012/dwi/sub_012_dwi.nii.gz",
+        "sub_012/dwi_real/sub_012_dwi_real.bval",
+        "sub_012/dwi_real/sub_012_dwi_real.bvec",
+        "sub_012/dwi_real/sub_012_dwi_real.delta",
+        "sub_012/dwi_real/sub_012_dwi_real_brainmask.nii.gz",
+        "sub_012/dwi_real/sub_012_dwi_real.nii.gz",
+        "sub_012/dwi_real/sub_012_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624738,
+      "title": "MGH CDMD sub_013",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_013/16624738",
+      "published_date": "2022-01-10T16:46:00Z",
+      "files": [
+        {
+          "figshare_file_id": 30790102,
+          "name": "sub_013.zip",
+          "size": 2030435480,
+          "md5": "effbd869979e92c16a5ce94cf4f515a3",
+          "supplied_md5": "effbd869979e92c16a5ce94cf4f515a3",
+          "download_url": "https://ndownloader.figshare.com/files/30790102"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-013",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_013/anat/sub_013_t1w.nii.gz",
+        "sub_013/anat/sub_013_t1w_biascorr.nii.gz",
+        "sub_013/anat/sub_013_t1w_biasfield.nii.gz",
+        "sub_013/anat/sub_013_t1w_brainmask.nii.gz",
+        "sub_013/anat/sub_013_t1w_aparc+aseg.nii.gz",
+        "sub_013/dwi/sub_013_dwi.nii.gz",
+        "sub_013/dwi/sub_013_dwi.bval",
+        "sub_013/dwi/sub_013_dwi.bvec",
+        "sub_013/dwi/sub_013_dwi.delta",
+        "sub_013/dwi/sub_013_dwi_brainmask.nii.gz",
+        "sub_013/dwi/sub_013_dwi_aparc+aseg.nii.gz",
+        "sub_013/dwi_real/sub_013_dwi_real.nii.gz",
+        "sub_013/dwi_real/sub_013_dwi_real.bval",
+        "sub_013/dwi_real/sub_013_dwi_real.bvec",
+        "sub_013/dwi_real/sub_013_dwi_real.delta",
+        "sub_013/dwi_real/sub_013_dwi_real_brainmask.nii.gz",
+        "sub_013/dwi_real/sub_013_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624687,
+      "title": "MGH CDMD sub_014",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_014/16624687",
+      "published_date": "2022-01-10T16:45:57Z",
+      "files": [
+        {
+          "figshare_file_id": 30789976,
+          "name": "sub_014.zip",
+          "size": 2325239717,
+          "md5": "8e532deeeca0c0febaf90e644052b47b",
+          "supplied_md5": "8e532deeeca0c0febaf90e644052b47b",
+          "download_url": "https://ndownloader.figshare.com/files/30789976"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-014",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_014/anat/sub_014_t1w.nii.gz",
+        "sub_014/anat/sub_014_t1w_biascorr.nii.gz",
+        "sub_014/anat/sub_014_t1w_biasfield.nii.gz",
+        "sub_014/anat/sub_014_t1w_brainmask.nii.gz",
+        "sub_014/anat/sub_014_t1w_aparc+aseg.nii.gz",
+        "sub_014/dwi/sub_014_dwi.bval",
+        "sub_014/dwi/sub_014_dwi.bvec",
+        "sub_014/dwi/sub_014_dwi.delta",
+        "sub_014/dwi/sub_014_dwi_brainmask.nii.gz",
+        "sub_014/dwi/sub_014_dwi.nii.gz",
+        "sub_014/dwi/sub_014_dwi_aparc+aseg.nii.gz",
+        "sub_014/dwi_real/sub_014_dwi_real.nii.gz",
+        "sub_014/dwi_real/sub_014_dwi_real.bval",
+        "sub_014/dwi_real/sub_014_dwi_real.bvec",
+        "sub_014/dwi_real/sub_014_dwi_real.delta",
+        "sub_014/dwi_real/sub_014_dwi_real_brainmask.nii.gz",
+        "sub_014/dwi_real/sub_014_dwi_real_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": true
+    },
+    {
+      "id": 16624711,
+      "title": "MGH CDMD sub_015",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_015/16624711",
+      "published_date": "2022-01-10T16:45:59Z",
+      "files": [
+        {
+          "figshare_file_id": 30790060,
+          "name": "sub_015.zip",
+          "size": 1336717173,
+          "md5": "2e79642e81e9665e3524523bce35275b",
+          "supplied_md5": "2e79642e81e9665e3524523bce35275b",
+          "download_url": "https://ndownloader.figshare.com/files/30790060"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-015",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_015/anat/sub_015_t1w.nii.gz",
+        "sub_015/anat/sub_015_t1w_biascorr.nii.gz",
+        "sub_015/anat/sub_015_t1w_biasfield.nii.gz",
+        "sub_015/anat/sub_015_t1w_brainmask.nii.gz",
+        "sub_015/anat/sub_015_t1w_aparc+aseg.nii.gz",
+        "sub_015/dwi/sub_015_dwi.nii.gz",
+        "sub_015/dwi/sub_015_dwi.bval",
+        "sub_015/dwi/sub_015_dwi.bvec",
+        "sub_015/dwi/sub_015_dwi.delta",
+        "sub_015/dwi/sub_015_dwi_brainmask.nii.gz",
+        "sub_015/dwi/sub_015_dwi_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624747,
+      "title": "MGH CDMD sub_016",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_016/16624747",
+      "published_date": "2022-01-10T16:46:01Z",
+      "files": [
+        {
+          "figshare_file_id": 30790168,
+          "name": "sub_016.zip",
+          "size": 1313819775,
+          "md5": "78ccdad1cde9364c741bacc67f2c2682",
+          "supplied_md5": "78ccdad1cde9364c741bacc67f2c2682",
+          "download_url": "https://ndownloader.figshare.com/files/30790168"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-016",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_016/dwi/sub_016_dwi.bval",
+        "sub_016/dwi/sub_016_dwi.bvec",
+        "sub_016/dwi/sub_016_dwi.delta",
+        "sub_016/dwi/sub_016_dwi_brainmask.nii.gz",
+        "sub_016/dwi/sub_016_dwi.nii.gz",
+        "sub_016/dwi/sub_016_dwi_aparc+aseg.nii.gz",
+        "sub_016/anat/sub_016_t1w.nii.gz",
+        "sub_016/anat/sub_016_t1w_biascorr.nii.gz",
+        "sub_016/anat/sub_016_t1w_biasfield.nii.gz",
+        "sub_016/anat/sub_016_t1w_brainmask.nii.gz",
+        "sub_016/anat/sub_016_t1w_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624675,
+      "title": "MGH CDMD sub_017",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_017/16624675",
+      "published_date": "2022-01-10T16:45:56Z",
+      "files": [
+        {
+          "figshare_file_id": 30789964,
+          "name": "sub_017.zip",
+          "size": 1105649808,
+          "md5": "31777a4a9403a28f34171b0dc51e401f",
+          "supplied_md5": "31777a4a9403a28f34171b0dc51e401f",
+          "download_url": "https://ndownloader.figshare.com/files/30789964"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-017",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_017/dwi/sub_017_dwi.nii.gz",
+        "sub_017/dwi/sub_017_dwi.bval",
+        "sub_017/dwi/sub_017_dwi.bvec",
+        "sub_017/dwi/sub_017_dwi.delta",
+        "sub_017/dwi/sub_017_dwi_brainmask.nii.gz",
+        "sub_017/dwi/sub_017_dwi_aparc+aseg.nii.gz",
+        "sub_017/anat/sub_017_t1w.nii.gz",
+        "sub_017/anat/sub_017_t1w_biascorr.nii.gz",
+        "sub_017/anat/sub_017_t1w_biasfield.nii.gz",
+        "sub_017/anat/sub_017_t1w_brainmask.nii.gz",
+        "sub_017/anat/sub_017_t1w_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624750,
+      "title": "MGH CDMD sub_018",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_018/16624750",
+      "published_date": "2022-01-10T16:46:01Z",
+      "files": [
+        {
+          "figshare_file_id": 30790192,
+          "name": "sub_018.zip",
+          "size": 1244937299,
+          "md5": "e887dafe4e9cfffcaccf623661a76ca4",
+          "supplied_md5": "e887dafe4e9cfffcaccf623661a76ca4",
+          "download_url": "https://ndownloader.figshare.com/files/30790192"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-018",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_018/dwi/sub_018_dwi.nii.gz",
+        "sub_018/dwi/sub_018_dwi.bval",
+        "sub_018/dwi/sub_018_dwi.bvec",
+        "sub_018/dwi/sub_018_dwi.delta",
+        "sub_018/dwi/sub_018_dwi_brainmask.nii.gz",
+        "sub_018/dwi/sub_018_dwi_aparc+aseg.nii.gz",
+        "sub_018/anat/sub_018_t1w.nii.gz",
+        "sub_018/anat/sub_018_t1w_biascorr.nii.gz",
+        "sub_018/anat/sub_018_t1w_biasfield.nii.gz",
+        "sub_018/anat/sub_018_t1w_brainmask.nii.gz",
+        "sub_018/anat/sub_018_t1w_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624684,
+      "title": "MGH CDMD sub_019",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_019/16624684",
+      "published_date": "2022-01-10T16:45:57Z",
+      "files": [
+        {
+          "figshare_file_id": 30789979,
+          "name": "sub_019.zip",
+          "size": 1079181254,
+          "md5": "967546830cc6d0f6737644e4588df164",
+          "supplied_md5": "967546830cc6d0f6737644e4588df164",
+          "download_url": "https://ndownloader.figshare.com/files/30789979"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-019",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_019/dwi/sub_019_dwi.nii.gz",
+        "sub_019/dwi/sub_019_dwi.bval",
+        "sub_019/dwi/sub_019_dwi.bvec",
+        "sub_019/dwi/sub_019_dwi.delta",
+        "sub_019/dwi/sub_019_dwi_brainmask.nii.gz",
+        "sub_019/dwi/sub_019_dwi_aparc+aseg.nii.gz",
+        "sub_019/anat/sub_019_t1w.nii.gz",
+        "sub_019/anat/sub_019_t1w_biascorr.nii.gz",
+        "sub_019/anat/sub_019_t1w_biasfield.nii.gz",
+        "sub_019/anat/sub_019_t1w_brainmask.nii.gz",
+        "sub_019/anat/sub_019_t1w_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624714,
+      "title": "MGH CDMD sub_020",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_020/16624714",
+      "published_date": "2022-01-10T16:45:59Z",
+      "files": [
+        {
+          "figshare_file_id": 30790054,
+          "name": "sub_020.zip",
+          "size": 1275341828,
+          "md5": "736b7eb3714faa0da452f1be3fdbb1ac",
+          "supplied_md5": "736b7eb3714faa0da452f1be3fdbb1ac",
+          "download_url": "https://ndownloader.figshare.com/files/30790054"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-020",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_020/anat/sub_020_t1w.nii.gz",
+        "sub_020/anat/sub_020_t1w_biascorr.nii.gz",
+        "sub_020/anat/sub_020_t1w_biasfield.nii.gz",
+        "sub_020/anat/sub_020_t1w_brainmask.nii.gz",
+        "sub_020/anat/sub_020_t1w_aparc+aseg.nii.gz",
+        "sub_020/dwi/sub_020_dwi.nii.gz",
+        "sub_020/dwi/sub_020_dwi.bval",
+        "sub_020/dwi/sub_020_dwi.bvec",
+        "sub_020/dwi/sub_020_dwi.delta",
+        "sub_020/dwi/sub_020_dwi_brainmask.nii.gz",
+        "sub_020/dwi/sub_020_dwi_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624735,
+      "title": "MGH CDMD sub_021",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_021/16624735",
+      "published_date": "2022-01-10T16:46:00Z",
+      "files": [
+        {
+          "figshare_file_id": 30790144,
+          "name": "sub_021.zip",
+          "size": 1266766545,
+          "md5": "1b0163212563c85d6b55901ab43cf744",
+          "supplied_md5": "1b0163212563c85d6b55901ab43cf744",
+          "download_url": "https://ndownloader.figshare.com/files/30790144"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-021",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_021/anat/sub_021_t1w.nii.gz",
+        "sub_021/anat/sub_021_t1w_biascorr.nii.gz",
+        "sub_021/anat/sub_021_t1w_biasfield.nii.gz",
+        "sub_021/anat/sub_021_t1w_brainmask.nii.gz",
+        "sub_021/anat/sub_021_t1w_aparc+aseg.nii.gz",
+        "sub_021/dwi/sub_021_dwi.nii.gz",
+        "sub_021/dwi/sub_021_dwi.bval",
+        "sub_021/dwi/sub_021_dwi.bvec",
+        "sub_021/dwi/sub_021_dwi.delta",
+        "sub_021/dwi/sub_021_dwi_brainmask.nii.gz",
+        "sub_021/dwi/sub_021_dwi_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624699,
+      "title": "MGH CDMD sub_022",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_022/16624699",
+      "published_date": "2022-01-10T16:45:58Z",
+      "files": [
+        {
+          "figshare_file_id": 30790039,
+          "name": "sub_022.zip",
+          "size": 1252686584,
+          "md5": "2dd861c57390e4eed46137794cf177c4",
+          "supplied_md5": "2dd861c57390e4eed46137794cf177c4",
+          "download_url": "https://ndownloader.figshare.com/files/30790039"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-022",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_022/anat/sub_022_t1w.nii.gz",
+        "sub_022/anat/sub_022_t1w_biascorr.nii.gz",
+        "sub_022/anat/sub_022_t1w_biasfield.nii.gz",
+        "sub_022/anat/sub_022_t1w_brainmask.nii.gz",
+        "sub_022/anat/sub_022_t1w_aparc+aseg.nii.gz",
+        "sub_022/dwi/sub_022_dwi.nii.gz",
+        "sub_022/dwi/sub_022_dwi.bval",
+        "sub_022/dwi/sub_022_dwi.bvec",
+        "sub_022/dwi/sub_022_dwi.delta",
+        "sub_022/dwi/sub_022_dwi_brainmask.nii.gz",
+        "sub_022/dwi/sub_022_dwi_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624768,
+      "title": "MGH CDMD sub_023",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_023/16624768",
+      "published_date": "2022-01-10T16:46:03Z",
+      "files": [
+        {
+          "figshare_file_id": 30790204,
+          "name": "sub_023.zip",
+          "size": 1111890360,
+          "md5": "9f294760ad63f8249a7ec5391ea34476",
+          "supplied_md5": "9f294760ad63f8249a7ec5391ea34476",
+          "download_url": "https://ndownloader.figshare.com/files/30790204"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-023",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_023/anat/sub_023_t1w.nii.gz",
+        "sub_023/anat/sub_023_t1w_biascorr.nii.gz",
+        "sub_023/anat/sub_023_t1w_biasfield.nii.gz",
+        "sub_023/anat/sub_023_t1w_brainmask.nii.gz",
+        "sub_023/anat/sub_023_t1w_aparc+aseg.nii.gz",
+        "sub_023/dwi/sub_023_dwi.bval",
+        "sub_023/dwi/sub_023_dwi.bvec",
+        "sub_023/dwi/sub_023_dwi.delta",
+        "sub_023/dwi/sub_023_dwi_brainmask.nii.gz",
+        "sub_023/dwi/sub_023_dwi_aparc+aseg.nii.gz",
+        "sub_023/dwi/sub_023_dwi.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624732,
+      "title": "MGH CDMD sub_024",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_024/16624732",
+      "published_date": "2022-01-10T16:46:00Z",
+      "files": [
+        {
+          "figshare_file_id": 30790090,
+          "name": "sub_024.zip",
+          "size": 1193065279,
+          "md5": "145df005924638579702f775029faa47",
+          "supplied_md5": "145df005924638579702f775029faa47",
+          "download_url": "https://ndownloader.figshare.com/files/30790090"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-024",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_024/anat/sub_024_t1w.nii.gz",
+        "sub_024/anat/sub_024_t1w_biascorr.nii.gz",
+        "sub_024/anat/sub_024_t1w_biasfield.nii.gz",
+        "sub_024/anat/sub_024_t1w_brainmask.nii.gz",
+        "sub_024/anat/sub_024_t1w_aparc+aseg.nii.gz",
+        "sub_024/dwi/sub_024_dwi.nii.gz",
+        "sub_024/dwi/sub_024_dwi.bval",
+        "sub_024/dwi/sub_024_dwi.bvec",
+        "sub_024/dwi/sub_024_dwi.delta",
+        "sub_024/dwi/sub_024_dwi_brainmask.nii.gz",
+        "sub_024/dwi/sub_024_dwi_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624774,
+      "title": "MGH CDMD sub_025",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_025/16624774",
+      "published_date": "2022-01-10T16:46:03Z",
+      "files": [
+        {
+          "figshare_file_id": 30790216,
+          "name": "sub_025.zip",
+          "size": 1441331475,
+          "md5": "96b40c5bb26a11571ddb27b600cef494",
+          "supplied_md5": "96b40c5bb26a11571ddb27b600cef494",
+          "download_url": "https://ndownloader.figshare.com/files/30790216"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-025",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_025/anat/sub_025_t1w.nii.gz",
+        "sub_025/anat/sub_025_t1w_biascorr.nii.gz",
+        "sub_025/anat/sub_025_t1w_biasfield.nii.gz",
+        "sub_025/anat/sub_025_t1w_brainmask.nii.gz",
+        "sub_025/anat/sub_025_t1w_aparc+aseg.nii.gz",
+        "sub_025/dwi/sub_025_dwi.nii.gz",
+        "sub_025/dwi/sub_025_dwi.bval",
+        "sub_025/dwi/sub_025_dwi.bvec",
+        "sub_025/dwi/sub_025_dwi.delta",
+        "sub_025/dwi/sub_025_dwi_brainmask.nii.gz",
+        "sub_025/dwi/sub_025_dwi_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    },
+    {
+      "id": 16624681,
+      "title": "MGH CDMD sub_026",
+      "url": "https://springernature.figshare.com/articles/dataset/MGH_CDMD_sub_026/16624681",
+      "published_date": "2022-01-10T16:45:57Z",
+      "files": [
+        {
+          "figshare_file_id": 30789967,
+          "name": "sub_026.zip",
+          "size": 1328684583,
+          "md5": "d1a5fc1443864723b279db67d709b086",
+          "supplied_md5": "d1a5fc1443864723b279db67d709b086",
+          "download_url": "https://ndownloader.figshare.com/files/30789967"
+        }
+      ],
+      "kind": "subject",
+      "bids_sub": "sub-026",
+      "bids_ses": "ses-01",
+      "zip_members": [
+        "sub_026/anat/sub_026_t1w.nii.gz",
+        "sub_026/anat/sub_026_t1w_biascorr.nii.gz",
+        "sub_026/anat/sub_026_t1w_biasfield.nii.gz",
+        "sub_026/anat/sub_026_t1w_brainmask.nii.gz",
+        "sub_026/anat/sub_026_t1w_aparc+aseg.nii.gz",
+        "sub_026/dwi/sub_026_dwi.nii.gz",
+        "sub_026/dwi/sub_026_dwi.bval",
+        "sub_026/dwi/sub_026_dwi.bvec",
+        "sub_026/dwi/sub_026_dwi.delta",
+        "sub_026/dwi/sub_026_dwi_brainmask.nii.gz",
+        "sub_026/dwi/sub_026_dwi_aparc+aseg.nii.gz"
+      ],
+      "has_part_real": false
+    }
+  ],
+  "sessions": {
+    "sub_001": {
+      "article_id": 16624678,
+      "zip": "sub_001.zip",
+      "size": 2220545869,
+      "md5": "13849a192bbedde6d535b9d6d7365537",
+      "download_url": "https://ndownloader.figshare.com/files/30789970",
+      "bids_sub": "sub-001",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_001_rescan": {
+      "article_id": 16624744,
+      "zip": "sub_001_rescan.zip",
+      "size": 2245437881,
+      "md5": "e93d66a22c4b59a3874cab2a16ba1e3c",
+      "download_url": "https://ndownloader.figshare.com/files/30790189",
+      "bids_sub": "sub-001",
+      "bids_ses": "ses-02",
+      "has_part_real": true
+    },
+    "sub_002": {
+      "article_id": 16624726,
+      "zip": "sub_002.zip",
+      "size": 2400698546,
+      "md5": "3ee593705f1573cb563ac548c0ac2e8f",
+      "download_url": "https://ndownloader.figshare.com/files/30790081",
+      "bids_sub": "sub-002",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_002_rescan": {
+      "article_id": 16624720,
+      "zip": "sub_002_rescan.zip",
+      "size": 2431290714,
+      "md5": "d8b19e36e537becdc7177f30ab69cc28",
+      "download_url": "https://ndownloader.figshare.com/files/30790072",
+      "bids_sub": "sub-002",
+      "bids_ses": "ses-02",
+      "has_part_real": true
+    },
+    "sub_003": {
+      "article_id": 16624705,
+      "zip": "sub_003.zip",
+      "size": 2454063743,
+      "md5": "ba3b63e9bcca969d83e96ede81f4c07e",
+      "download_url": "https://ndownloader.figshare.com/files/30790051",
+      "bids_sub": "sub-003",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_003_rescan": {
+      "article_id": 16624762,
+      "zip": "sub_003_rescan.zip",
+      "size": 2459820536,
+      "md5": "f7f9466793dcbf2e1764546c39372def",
+      "download_url": "https://ndownloader.figshare.com/files/30790198",
+      "bids_sub": "sub-003",
+      "bids_ses": "ses-02",
+      "has_part_real": true
+    },
+    "sub_004": {
+      "article_id": 16624753,
+      "zip": "sub_004.zip",
+      "size": 2498795667,
+      "md5": "b0853cfbe68461b28099ed33daaf18b3",
+      "download_url": "https://ndownloader.figshare.com/files/30790201",
+      "bids_sub": "sub-004",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_004_rescan": {
+      "article_id": 16624717,
+      "zip": "sub_004_rescan.zip",
+      "size": 2485154059,
+      "md5": "ec8466f44d085c53a6cb5b138a9a112e",
+      "download_url": "https://ndownloader.figshare.com/files/30790075",
+      "bids_sub": "sub-004",
+      "bids_ses": "ses-02",
+      "has_part_real": true
+    },
+    "sub_005": {
+      "article_id": 16624702,
+      "zip": "sub_005.zip",
+      "size": 2200934778,
+      "md5": "6c2dd36802a85dbc6c587f97e570d1c6",
+      "download_url": "https://ndownloader.figshare.com/files/30790042",
+      "bids_sub": "sub-005",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_005_rescan": {
+      "article_id": 16624723,
+      "zip": "sub_005_rescan.zip",
+      "size": 2240139332,
+      "md5": "bed294cfe02f24f03631e0fa469becf9",
+      "download_url": "https://ndownloader.figshare.com/files/30790078",
+      "bids_sub": "sub-005",
+      "bids_ses": "ses-02",
+      "has_part_real": true
+    },
+    "sub_006": {
+      "article_id": 16624741,
+      "zip": "sub_006.zip",
+      "size": 2307119031,
+      "md5": "428a8e5f8bca8216d1ee4902e7a975ec",
+      "download_url": "https://ndownloader.figshare.com/files/30790096",
+      "bids_sub": "sub-006",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_006_rescan": {
+      "article_id": 16624759,
+      "zip": "sub_006_rescan.zip",
+      "size": 2345904568,
+      "md5": "a6b4f5f966eacb77576f0032a0f4797c",
+      "download_url": "https://ndownloader.figshare.com/files/30790207",
+      "bids_sub": "sub-006",
+      "bids_ses": "ses-02",
+      "has_part_real": true
+    },
+    "sub_007": {
+      "article_id": 16624708,
+      "zip": "sub_007.zip",
+      "size": 2289796860,
+      "md5": "4a96d0535a79df876d4cf63fc50bf9de",
+      "download_url": "https://ndownloader.figshare.com/files/30790063",
+      "bids_sub": "sub-007",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_007_rescan": {
+      "article_id": 16624690,
+      "zip": "sub_007_rescan.zip",
+      "size": 2303510734,
+      "md5": "93311351f198d96997bdc39bc7e3af28",
+      "download_url": "https://ndownloader.figshare.com/files/30789991",
+      "bids_sub": "sub-007",
+      "bids_ses": "ses-02",
+      "has_part_real": true
+    },
+    "sub_008": {
+      "article_id": 16624693,
+      "zip": "sub_008.zip",
+      "size": 2083537481,
+      "md5": "7a88fe22e557a9ef80d05056e0a1abc3",
+      "download_url": "https://ndownloader.figshare.com/files/30790036",
+      "bids_sub": "sub-008",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_009": {
+      "article_id": 16624696,
+      "zip": "sub_009.zip",
+      "size": 2533192499,
+      "md5": "a937e52cdb8175deb8b03766500c4064",
+      "download_url": "https://ndownloader.figshare.com/files/30789982",
+      "bids_sub": "sub-009",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_010": {
+      "article_id": 16624729,
+      "zip": "sub_010.zip",
+      "size": 2531135829,
+      "md5": "e3db9b430b22fd4e32e0c4b9bac8e8bd",
+      "download_url": "https://ndownloader.figshare.com/files/30790087",
+      "bids_sub": "sub-010",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_011": {
+      "article_id": 16624756,
+      "zip": "sub_011.zip",
+      "size": 2593416378,
+      "md5": "3185aeecbc2be1efcd71cde0bd5ac003",
+      "download_url": "https://ndownloader.figshare.com/files/30790195",
+      "bids_sub": "sub-011",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_012": {
+      "article_id": 16624765,
+      "zip": "sub_012.zip",
+      "size": 2209250481,
+      "md5": "6b386f474e68003d46efcef3c4da3c2d",
+      "download_url": "https://ndownloader.figshare.com/files/30790210",
+      "bids_sub": "sub-012",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_013": {
+      "article_id": 16624738,
+      "zip": "sub_013.zip",
+      "size": 2030435480,
+      "md5": "effbd869979e92c16a5ce94cf4f515a3",
+      "download_url": "https://ndownloader.figshare.com/files/30790102",
+      "bids_sub": "sub-013",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_014": {
+      "article_id": 16624687,
+      "zip": "sub_014.zip",
+      "size": 2325239717,
+      "md5": "8e532deeeca0c0febaf90e644052b47b",
+      "download_url": "https://ndownloader.figshare.com/files/30789976",
+      "bids_sub": "sub-014",
+      "bids_ses": "ses-01",
+      "has_part_real": true
+    },
+    "sub_015": {
+      "article_id": 16624711,
+      "zip": "sub_015.zip",
+      "size": 1336717173,
+      "md5": "2e79642e81e9665e3524523bce35275b",
+      "download_url": "https://ndownloader.figshare.com/files/30790060",
+      "bids_sub": "sub-015",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_016": {
+      "article_id": 16624747,
+      "zip": "sub_016.zip",
+      "size": 1313819775,
+      "md5": "78ccdad1cde9364c741bacc67f2c2682",
+      "download_url": "https://ndownloader.figshare.com/files/30790168",
+      "bids_sub": "sub-016",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_017": {
+      "article_id": 16624675,
+      "zip": "sub_017.zip",
+      "size": 1105649808,
+      "md5": "31777a4a9403a28f34171b0dc51e401f",
+      "download_url": "https://ndownloader.figshare.com/files/30789964",
+      "bids_sub": "sub-017",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_018": {
+      "article_id": 16624750,
+      "zip": "sub_018.zip",
+      "size": 1244937299,
+      "md5": "e887dafe4e9cfffcaccf623661a76ca4",
+      "download_url": "https://ndownloader.figshare.com/files/30790192",
+      "bids_sub": "sub-018",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_019": {
+      "article_id": 16624684,
+      "zip": "sub_019.zip",
+      "size": 1079181254,
+      "md5": "967546830cc6d0f6737644e4588df164",
+      "download_url": "https://ndownloader.figshare.com/files/30789979",
+      "bids_sub": "sub-019",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_020": {
+      "article_id": 16624714,
+      "zip": "sub_020.zip",
+      "size": 1275341828,
+      "md5": "736b7eb3714faa0da452f1be3fdbb1ac",
+      "download_url": "https://ndownloader.figshare.com/files/30790054",
+      "bids_sub": "sub-020",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_021": {
+      "article_id": 16624735,
+      "zip": "sub_021.zip",
+      "size": 1266766545,
+      "md5": "1b0163212563c85d6b55901ab43cf744",
+      "download_url": "https://ndownloader.figshare.com/files/30790144",
+      "bids_sub": "sub-021",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_022": {
+      "article_id": 16624699,
+      "zip": "sub_022.zip",
+      "size": 1252686584,
+      "md5": "2dd861c57390e4eed46137794cf177c4",
+      "download_url": "https://ndownloader.figshare.com/files/30790039",
+      "bids_sub": "sub-022",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_023": {
+      "article_id": 16624768,
+      "zip": "sub_023.zip",
+      "size": 1111890360,
+      "md5": "9f294760ad63f8249a7ec5391ea34476",
+      "download_url": "https://ndownloader.figshare.com/files/30790204",
+      "bids_sub": "sub-023",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_024": {
+      "article_id": 16624732,
+      "zip": "sub_024.zip",
+      "size": 1193065279,
+      "md5": "145df005924638579702f775029faa47",
+      "download_url": "https://ndownloader.figshare.com/files/30790090",
+      "bids_sub": "sub-024",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_025": {
+      "article_id": 16624774,
+      "zip": "sub_025.zip",
+      "size": 1441331475,
+      "md5": "96b40c5bb26a11571ddb27b600cef494",
+      "download_url": "https://ndownloader.figshare.com/files/30790216",
+      "bids_sub": "sub-025",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    },
+    "sub_026": {
+      "article_id": 16624681,
+      "zip": "sub_026.zip",
+      "size": 1328684583,
+      "md5": "d1a5fc1443864723b279db67d709b086",
+      "download_url": "https://ndownloader.figshare.com/files/30789967",
+      "bids_sub": "sub-026",
+      "bids_ses": "ses-01",
+      "has_part_real": false
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "_comment": "Alternative-substrate comparison (2026-11-18). Declared before any fit was run. b in s/mm^2 here; divided by 1000 for SMEX (ms/um^2).",
+  "protocols": {
+    "CDMD": {
+      "delta_ms": 8.0,
+      "Delta_short_ms": 19.0,
+      "Delta_long_ms": 49.0,
+      "library": "analysis/post_abstract_strategy/work/lib_d8_D19-49_allb_rhoV2x.npz"
+    },
+    "C2": {
+      "delta_ms": 6.0,
+      "Delta_short_ms": 13.0,
+      "Delta_long_ms": 30.0,
+      "library": "analysis/post_abstract_strategy/work/lib_d6_D13-30_allb_rhoV2x.npz"
+    }
+  },
+  "b_short_s_mm2": [
+    1500,
+    2400,
+    3450,
+    4750,
+    6000
+  ],
+  "b_long_s_mm2": [
+    2300,
+    4250,
+    6750,
+    9850
+  ],
+  "tissue_grid": {
+    "f": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "Di_um2_ms": [
+      1.5,
+      2.0,
+      2.5
+    ],
+    "De_um2_ms": [
+      0.6,
+      1.0
+    ],
+    "tex_ms": [
+      10,
+      30,
+      70,
+      1000000
+    ]
+  },
+  "smex_quadrature": {
+    "n_xi": 64,
+    "n_ramp": 16
+  },
+  "madi": {
+    "vi_min": 0.4,
+    "vi_max": 0.99,
+    "exclude_free_water": true,
+    "diffusivity_scale_alpha": 1.0,
+    "amplitude_interval": [
+      0.8,
+      1.25
+    ],
+    "sigma_m": 0.010934
+  },
+  "declared_thresholds": {
+    "_comment": "Fixed before results were inspected; used only for counting outcomes over the grid.",
+    "human_V_ratio_range": [
+      0.42,
+      0.58
+    ],
+    "V_ratio_gate": 0.65,
+    "kio_ratio_gate": 1.3,
+    "substantial_kio_s": 20.0,
+    "unstable_kio_denominator_s": 10.0,
+    "poor_transfer_excess_chi2": 9.0,
+    "tie_tolerance_chi2": 1e-06,
+    "near_set_delta_chi2": 1.0
+  },
+  "noise_followup": {
+    "n_realizations": 100,
+    "base_seed": 20261118,
+    "tissues_f_Di_De_tex": [
+      [
+        0.4,
+        2.0,
+        1.0,
+        10
+      ],
+      [
+        0.4,
+        2.0,
+        1.0,
+        30
+      ],
+      [
+        0.4,
+        2.0,
+        1.0,
+        70
+      ],
+      [
+        0.4,
+        2.0,
+        1.0,
+        1000000
+      ],
+      [
+        0.3,
+        1.5,
+        0.6,
+        30
+      ],
+      [
+        0.5,
+        2.5,
+        1.0,
+        30
+      ]
+    ],
+    "noise_levels": {
+      "thermal": {
+        "_comment": "Per-shell SD of the direction-averaged normalised signal. CDMD: measured (b0 temporal SD / S0 / sqrt(n_dir), sub-001 ses-01, analysis/cdmd_delta_comparison/outputs/sigma_m_decision.json). C2: same estimator, b0 temporal SD relative to S0, median 0.04293 (b0sd_rel_median in analysis/post_abstract_strategy/work/c2_sub01_noise_diag.json, ds006181 sub-01 raw; NOT the ds007739 subjects), divided by sqrt(n_dir) with the ds007739 direction counts (32 at b 1500 and 2300, else 64). The C2 value is an approximate, borrowed estimate; that file's noise map gives about half this value (median 0.02204).",
+        "CDMD": [
+          0.008382,
+          0.0059269,
+          0.0059269,
+          0.0059269,
+          0.0059269,
+          0.008382,
+          0.0059269,
+          0.0059269,
+          0.0059269
+        ],
+        "C2": [
+          0.0075897,
+          0.0053667,
+          0.0053667,
+          0.0053667,
+          0.0053667,
+          0.0075897,
+          0.0053667,
+          0.0053667,
+          0.0053667
+        ]
+      },
+      "illustrative_sigma_m": {
+        "_comment": "ILLUSTRATIVE, not measured noise: sigma = 0.010934 on every shell of both protocols (the archived misfit tolerance, about 2x CDMD thermal noise).",
+        "CDMD": [
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934
+        ],
+        "C2": [
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934,
+          0.010934
+        ]
+      }
+    }
+  },
+  "positive_controls": {
+    "_comment": "Library entries (rho in 1e6 cells/uL, V in pL, kio in s^-1); nearest admissible (rho,V) node, then nearest kio. Same truths as probes/window_null_sims.py::TRUTHS.",
+    "entries": [
+      [
+        1.14,
+        0.76,
+        70
+      ],
+      [
+        1.17,
+        0.69,
+        45
+      ],
+      [
+        0.37,
+        2.1,
+        20
+      ]
+    ]
+  },
+  "human_reference": {
+    "signals_csv": "analysis/post_abstract_strategy/work/window_test_signals.csv",
+    "columns": {
+      "CDMD": "CDMD mag 2nd-moment",
+      "C2 sub-02": "C2 sub-02 mag 2nd-moment",
+      "C2 sub-03": "C2 sub-03 mag 2nd-moment"
+    },
+    "archived_ratios_csv": "analysis/post_abstract_strategy/work/window_test_ratios.csv"
+  },
+  "te_arm": {
+    "_comment": "Echo-time / T2 arm, declared 2026-11-18 before running. Tests whether compartment T2 or CSF partial volume, combined with the TE difference, produces the human amplitude asymmetry (profiled a_C2 - a_CDMD = -0.14 to -0.18 in tables/human_reference.csv). Signals are normalised by b=0 at the same TE, as in the human data.",
+    "TE_ms": {
+      "CDMD": 77.0,
+      "C2": 53.0
+    },
+    "TE_source": "analysis/post_abstract_strategy/agent_reports/L10_public_datasets.md (CDMD TE 77 ms; ds007739 TE 53 ms)",
+    "D_csf_um2_ms": 3.0,
+    "settings": {
+      "control_equal_T2": {
+        "T2_i": 70.0,
+        "T2_e": 70.0,
+        "phi_csf": 0.0,
+        "T2_csf": 1500.0
+      },
+      "T2_neurite_longer": {
+        "T2_i": 90.0,
+        "T2_e": 60.0,
+        "phi_csf": 0.0,
+        "T2_csf": 1500.0
+      },
+      "T2_neurite_shorter": {
+        "T2_i": 60.0,
+        "T2_e": 90.0,
+        "phi_csf": 0.0,
+        "T2_csf": 1500.0
+      },
+      "CSF_5pct": {
+        "T2_i": 70.0,
+        "T2_e": 70.0,
+        "phi_csf": 0.05,
+        "T2_csf": 1500.0
+      },
+      "CSF_15pct": {
+        "T2_i": 70.0,
+        "T2_e": 70.0,
+        "phi_csf": 0.15,
+        "T2_csf": 1500.0
+      }
+    },
+    "model": "Weights W_i=(1-phi) f exp(-TE/T2_i), W_e=(1-phi)(1-f) exp(-TE/T2_e), W_c=phi exp(-TE/T2_csf); f_eff=W_i/(W_i+W_e); w=W_c/(W_i+W_e+W_c); y = (1-w) SMEX(tex, Di, De, f_eff) + w exp(-b D_csf). Exact without exchange; for finite tex an approximation (relaxation is applied before encoding, not coupled to exchange; detailed balance uses f_eff), so tex = 1e6 tissues are the primary readout.",
+    "predictions_before_running": {
+      "control_equal_T2": "identical to the primary experiment (T2 cancels on b0 normalisation).",
+      "CSF": "wrong sign: CSF keeps more relative weight at the LONGER TE (CDMD), lowering CDMD normalised tissue signal, so profiled a_CDMD < a_C2 (difference > 0), opposite to the human -0.15.",
+      "T2_arms": "no sign predicted; T2_i > T2_e raises the stick fraction at the longer TE."
+    },
+    "amplitude_asymmetry_threshold": -0.1,
+    "exploratory_post_hoc_T2_pairs": [
+      [
+        40,
+        120
+      ],
+      [
+        30,
+        150
+      ],
+      [
+        120,
+        40
+      ]
+    ],
+    "_exploratory_comment": "POST HOC, added after the declared settings' results were seen: extreme compartment T2 contrasts, to bound what T2 alone can do."
+  }
+}

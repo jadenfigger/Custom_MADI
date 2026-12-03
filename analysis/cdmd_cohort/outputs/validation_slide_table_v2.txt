@@ -1,0 +1,1 @@
+validation vs slide_table_v2.csv: 180 arm x region x parameter cells, max relative error of medians 4.40e-06, max |N voxel difference| 0, max |relSD difference| 4.70e-06

@@ -1,0 +1,170 @@
+
+=== a=1: fitted V relative to the CDMD-protocol fit of the same truth ===  (pure tracking predicts C2/CDMD: V 0.51, k_io 1.57)
+protocol                                                                   C2 13/30  WAND 18+30  WAND 42+55  WAND 18+42  WAND 30+55  WAND all 7
+truth                                 contaminant                                                                                              
+cortex-like (rho 1.14, V 0.76, k 70)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             0.73        0.79        0.67        0.85        0.85        0.85
+                                      stick f=0.20                             0.79        0.79        0.68        0.79        0.79        0.79
+                                      amplitude 1.13                           1.08        1.08        1.08        1.08        1.00        1.08
+                                      amplitude 0.90                           0.85        0.85        0.79        0.85        0.85        0.85
+                                      D0 scale 0.6 (truth has D0=1.8)          1.00        1.00        0.62        1.00        1.17        1.00
+                                      dot f=0.02                               0.92        0.79        0.62        1.00        0.73        0.85
+                                      size mix (lognormal sd 0.7, same k)      0.85        0.79        0.92        0.79        1.08        0.79
+deep-GM-like (rho 1.17, V 0.69, k 45) none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             0.85        0.92        0.85        1.00        1.00        1.00
+                                      stick f=0.20                             0.79        0.73        0.79        0.85        0.85        0.85
+                                      amplitude 1.13                           1.17        1.17        1.00        1.17        1.08        1.08
+                                      amplitude 0.90                           1.00        1.00        0.92        1.00        0.92        1.00
+                                      D0 scale 0.6 (truth has D0=1.8)          1.00        1.00        1.27        1.00        1.00        1.00
+                                      dot f=0.02                               0.92        1.00        0.67        1.00        0.79        0.79
+                                      size mix (lognormal sd 0.7, same k)      0.92        1.00        0.92        1.00        0.92        1.00
+larger cells (rho 0.37, V 2.1, k 20)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             0.67        0.73        0.62        0.73        0.68        0.73
+                                      stick f=0.20                             0.58        0.67        0.58        0.67        0.67        0.67
+                                      amplitude 1.13                           0.92        1.00        0.93        1.00        1.00        1.00
+                                      amplitude 0.90                           1.08        1.08        1.08        1.08        1.08        1.08
+                                      D0 scale 0.6 (truth has D0=1.8)          0.79        0.92        1.27        0.92        1.08        1.00
+                                      dot f=0.02                               0.79        0.73        0.49        0.73        0.62        0.73
+                                      size mix (lognormal sd 0.7, same k)      0.92        0.79        0.73        0.85        0.79        0.85
+
+=== a=1: fitted k_io relative to the CDMD-protocol fit ===  (pure tracking predicts C2/CDMD: V 0.51, k_io 1.57)
+protocol                                                                   C2 13/30  WAND 18+30  WAND 42+55  WAND 18+42  WAND 30+55  WAND all 7
+truth                                 contaminant                                                                                              
+cortex-like (rho 1.14, V 0.76, k 70)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             1.11        1.11        0.78        1.00        0.78        1.00
+                                      stick f=0.20                             1.14        1.14        0.74        1.00        0.77        1.00
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      amplitude 0.90                           1.18        1.18        1.64        1.18        1.27        1.18
+                                      D0 scale 0.6 (truth has D0=1.8)          1.00        1.05        0.95        1.00        0.81        1.00
+                                      dot f=0.02                               1.11        1.11        0.78        1.00        0.78        1.00
+                                      size mix (lognormal sd 0.7, same k)      1.00        1.08        1.33        1.08        1.00        1.08
+deep-GM-like (rho 1.17, V 0.69, k 45) none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             1.14        1.14        0.83        1.00        0.86        1.00
+                                      stick f=0.20                             1.17        1.17        0.83        0.97        0.87        0.97
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        0.90        1.00
+                                      amplitude 0.90                           1.00        1.00        1.12        1.12        1.12        1.12
+                                      D0 scale 0.6 (truth has D0=1.8)          1.00        1.00        1.33        1.00        1.00        1.00
+                                      dot f=0.02                               1.00        1.00        0.86        1.00        0.86        1.00
+                                      size mix (lognormal sd 0.7, same k)      0.89        1.00        0.89        1.00        1.00        1.00
+larger cells (rho 0.37, V 2.1, k 20)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             1.21        1.26        0.84        1.11        0.95        1.11
+                                      stick f=0.20                             1.39        1.44        0.94        1.22        0.94        1.11
+                                      amplitude 1.13                           1.08        1.00        0.92        1.00        1.00        1.00
+                                      amplitude 0.90                           0.79        0.89        1.00        0.89        1.00        0.89
+                                      D0 scale 0.6 (truth has D0=1.8)          2.76        1.72        0.86        1.03        0.83        1.03
+                                      dot f=0.02                               0.94        1.18        1.12        1.00        1.00        1.00
+                                      size mix (lognormal sd 0.7, same k)      0.95        1.15        0.95        1.05        1.05        1.05
+
+--- a=1: absolute fitted V (pL), k_io, and chi2 (sigma_m units) under the CDMD and C2 protocols ---
+                                                                                   V                 kio                chi2         
+protocol                                                                  CDMD 19/49 C2 13/30 CDMD 19/49 C2 13/30 CDMD 19/49 C2 13/30
+truth                                 contaminant                                                                                    
+cortex-like (rho 1.14, V 0.76, k 70)  none                                      0.75     0.75       70.0     70.0       0.00     0.00
+                                      stick f=0.10                              0.70     0.51       45.0     50.0       0.79     1.15
+                                      stick f=0.20                              0.60     0.47       35.0     40.0       1.49     2.13
+                                      amplitude 1.13                            0.64     0.70       80.0     80.0       0.68     0.49
+                                      amplitude 0.90                            0.88     0.75       55.0     65.0       0.55     0.25
+                                      D0 scale 0.6 (truth has D0=1.8)           0.40     0.40      105.0    105.0       4.81     4.52
+                                      dot f=0.02                                0.64     0.60       45.0     50.0       1.66     1.43
+                                      size mix (lognormal sd 0.7, same k)       0.70     0.60       60.0     60.0       0.48     0.95
+deep-GM-like (rho 1.17, V 0.69, k 45) none                                      0.70     0.70       45.0     45.0       0.00     0.00
+                                      stick f=0.10                              0.64     0.55       35.0     40.0       0.47     0.96
+                                      stick f=0.20                              0.60     0.47       30.0     35.0       1.07     2.47
+                                      amplitude 1.13                            0.60     0.70       50.0     50.0       1.92     0.94
+                                      amplitude 0.90                            0.75     0.75       40.0     40.0       0.50     0.40
+                                      D0 scale 0.6 (truth has D0=1.8)           0.40     0.40       75.0     75.0       1.74     1.12
+                                      dot f=0.02                                0.64     0.60       35.0     35.0       0.55     1.20
+                                      size mix (lognormal sd 0.7, same k)       0.60     0.55       45.0     40.0       1.25     1.23
+larger cells (rho 0.37, V 2.1, k 20)  none                                      2.09     2.09       20.0     20.0       0.00     0.00
+                                      stick f=0.10                              1.42     0.95       19.0     23.0       1.56     2.64
+                                      stick f=0.20                              1.03     0.60       18.0     25.0       3.85     6.16
+                                      amplitude 1.13                            2.10     1.94       25.0     27.0       0.28     0.08
+                                      amplitude 0.90                            2.10     2.27       19.0     15.0       0.09     0.04
+                                      D0 scale 0.6 (truth has D0=1.8)           1.12     0.88       29.0     80.0       1.22     2.34
+                                      dot f=0.02                                1.53     1.21       17.0     16.0       1.64     2.73
+                                      size mix (lognormal sd 0.7, same k)       1.42     1.31       20.0     19.0       0.73     0.35
+
+=== a free: fitted V relative to the CDMD-protocol fit of the same truth ===  (pure tracking predicts C2/CDMD: V 0.51, k_io 1.57)
+protocol                                                                   C2 13/30  WAND 18+30  WAND 42+55  WAND 18+42  WAND 30+55  WAND all 7
+truth                                 contaminant                                                                                              
+cortex-like (rho 1.14, V 0.76, k 70)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             0.79        0.85        0.68        0.85        0.79        0.85
+                                      stick f=0.20                             0.73        0.79        0.67        0.85        0.79        0.85
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      amplitude 0.90                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      D0 scale 0.6 (truth has D0=1.8)          0.85        1.00        0.36        0.92        1.00        0.92
+                                      dot f=0.02                               0.85        0.85        0.42        0.85        0.73        0.79
+                                      size mix (lognormal sd 0.7, same k)      0.92        1.00        1.17        1.00        1.08        1.00
+deep-GM-like (rho 1.17, V 0.69, k 45) none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             0.85        0.92        0.85        0.92        0.92        0.92
+                                      stick f=0.20                             0.79        0.85        0.79        0.85        0.85        0.85
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      amplitude 0.90                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      D0 scale 0.6 (truth has D0=1.8)          0.92        1.00        1.08        1.00        1.00        1.00
+                                      dot f=0.02                               0.85        0.85        0.67        0.92        0.85        0.85
+                                      size mix (lognormal sd 0.7, same k)      0.85        0.92        0.92        0.92        0.92        0.92
+larger cells (rho 0.37, V 2.1, k 20)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             0.73        0.73        0.62        0.73        0.67        0.73
+                                      stick f=0.20                             0.62        0.67        0.62        0.73        0.67        0.73
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      amplitude 0.90                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      D0 scale 0.6 (truth has D0=1.8)          0.85        1.00        1.17        1.00        1.08        1.08
+                                      dot f=0.02                               0.85        0.73        0.49        0.73        0.62        0.67
+                                      size mix (lognormal sd 0.7, same k)      1.00        0.85        0.73        0.85        0.79        0.85
+
+=== a free: fitted k_io relative to the CDMD-protocol fit ===  (pure tracking predicts C2/CDMD: V 0.51, k_io 1.57)
+protocol                                                                   C2 13/30  WAND 18+30  WAND 42+55  WAND 18+42  WAND 30+55  WAND all 7
+truth                                 contaminant                                                                                              
+cortex-like (rho 1.14, V 0.76, k 70)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             1.11        1.00        0.78        1.00        0.78        1.00
+                                      stick f=0.20                             1.14        1.14        0.66        1.00        0.77        1.00
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      amplitude 0.90                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      D0 scale 0.6 (truth has D0=1.8)          0.75        1.05        1.05        0.80        1.10        0.80
+                                      dot f=0.02                               1.00        1.00        0.78        1.00        0.78        1.00
+                                      size mix (lognormal sd 0.7, same k)      1.00        0.87        0.93        0.87        0.87        0.87
+deep-GM-like (rho 1.17, V 0.69, k 45) none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             1.14        1.00        0.86        1.00        1.00        1.00
+                                      stick f=0.20                             1.17        1.17        0.80        1.00        0.87        1.00
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      amplitude 0.90                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      D0 scale 0.6 (truth has D0=1.8)          0.92        1.00        1.75        1.00        1.00        1.00
+                                      dot f=0.02                               1.14        1.00        0.86        1.00        0.86        1.00
+                                      size mix (lognormal sd 0.7, same k)      1.11        1.00        1.00        1.00        1.00        1.00
+larger cells (rho 0.37, V 2.1, k 20)  none                                     1.00        1.00        1.00        1.00        1.00        1.00
+                                      stick f=0.10                             0.87        1.00        0.74        1.00        0.78        0.87
+                                      stick f=0.20                             1.10        1.30        0.70        1.05        0.80        0.95
+                                      amplitude 1.13                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      amplitude 0.90                           1.00        1.00        1.00        1.00        1.00        1.00
+                                      D0 scale 0.6 (truth has D0=1.8)          2.04        1.48        0.81        1.07        0.96        0.96
+                                      dot f=0.02                               1.00        1.36        1.07        1.21        1.14        1.21
+                                      size mix (lognormal sd 0.7, same k)      0.70        0.87        0.87        1.00        0.91        0.87
+
+--- a free: absolute fitted V (pL), k_io, and chi2 (sigma_m units) under the CDMD and C2 protocols ---
+                                                                                   V                 kio                chi2         
+protocol                                                                  CDMD 19/49 C2 13/30 CDMD 19/49 C2 13/30 CDMD 19/49 C2 13/30
+truth                                 contaminant                                                                                    
+cortex-like (rho 1.14, V 0.76, k 70)  none                                      0.75     0.75       70.0     70.0       0.00     0.00
+                                      stick f=0.10                              0.70     0.55       45.0     50.0       0.54     0.70
+                                      stick f=0.20                              0.60     0.43       35.0     40.0       1.40     1.63
+                                      amplitude 1.13                            0.75     0.75       70.0     70.0       0.00     0.00
+                                      amplitude 0.90                            0.75     0.75       70.0     70.0       0.00     0.00
+                                      D0 scale 0.6 (truth has D0=1.8)           0.60     0.51      100.0     75.0       0.68     0.75
+                                      dot f=0.02                                0.70     0.60       45.0     45.0       1.06     1.30
+                                      size mix (lognormal sd 0.7, same k)       0.60     0.55       75.0     75.0       0.12     0.23
+deep-GM-like (rho 1.17, V 0.69, k 45) none                                      0.70     0.70       45.0     45.0       0.00     0.00
+                                      stick f=0.10                              0.64     0.55       35.0     40.0       0.31     0.42
+                                      stick f=0.20                              0.60     0.47       30.0     35.0       0.84     1.21
+                                      amplitude 1.13                            0.70     0.70       45.0     45.0       0.00     0.00
+                                      amplitude 0.90                            0.70     0.70       45.0     45.0       0.00     0.00
+                                      D0 scale 0.6 (truth has D0=1.8)           0.47     0.43       60.0     55.0       0.37     0.30
+                                      dot f=0.02                                0.64     0.55       35.0     40.0       0.55     0.88
+                                      size mix (lognormal sd 0.7, same k)       0.60     0.51       45.0     50.0       0.25     0.50
+larger cells (rho 0.37, V 2.1, k 20)  none                                      2.09     2.09       20.0     20.0       0.00     0.00
+                                      stick f=0.10                              1.41     1.03       23.0     20.0       1.25     2.43
+                                      stick f=0.20                              1.03     0.64       20.0     22.0       3.13     5.60
+                                      amplitude 1.13                            2.09     2.09       20.0     20.0       0.00     0.00
+                                      amplitude 0.90                            2.09     2.09       20.0     20.0       0.00     0.00
+                                      D0 scale 0.6 (truth has D0=1.8)           1.21     1.03       27.0     55.0       0.30     0.57
+                                      dot f=0.02                                1.53     1.31       14.0     14.0       1.27     2.13
+                                      size mix (lognormal sd 0.7, same k)       1.41     1.41       23.0     16.0       0.44     0.08

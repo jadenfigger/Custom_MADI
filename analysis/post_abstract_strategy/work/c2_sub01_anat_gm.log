@@ -1,0 +1,52 @@
+[0s] diffusion grid (110, 110, 66), b0 thr 169.88, brain voxels 130700, mask voxels 89792
+T1 shape (192, 224, 224), zooms (1.0, 1.0, 1.0), T1 range 0..922
+registration attempt A_b0
+  [A_b0] rigid: translation norm 1.06 mm, rotation 1.59 deg  (17s)
+  [A_b0] MI(T1_res, b0) in mask = 0.1248 nats ; corr(T1_res, S1500) in mask = 0.457
+registration attempt B_b0xS800
+  [B_b0xS800] rigid: translation norm 1.13 mm, rotation 2.05 deg  (12s)
+  [B_b0xS800] MI(T1_res, b0) in mask = 0.1255 nats ; corr(T1_res, S1500) in mask = 0.502
+registration attempt C_brainmasked_S1500
+  [C_brainmasked_S1500] rigid: translation norm 1.18 mm, rotation 1.92 deg  (13s)
+  [C_brainmasked_S1500] MI(T1_res, b0) in mask = 0.1283 nats ; corr(T1_res, S1500) in mask = 0.554
+chosen registration: C_brainmasked_S1500
+
+segmentation
+  bias correction: NOT applied. A Gaussian of sigma 15 voxels (30 mm) of the T1 is itself dominated by the tissue contrast, so dividing by it would remove the signal the classes need.
+  HMRF attempt 1: outside-brain voxels = 0
+    voxel counts in brain (CSF, GM, WM): [93, 48083, 48716]
+    class means in brain (raw labels): [0.0, 169.3, 285.6]; fraction of lowest class inside brain 0.00; accepted False
+  HMRF attempt 2: outside-brain voxels = nearest in-brain T1 value
+    voxel counts in brain (CSF, GM, WM): [7550, 22572, 38860]
+    class means in brain (raw labels): [88.1, 161.0, 236.5]; accepted True
+  segmentation used: HMRF (outside=nearest)
+  class table (inside filled brain mask, hard labels):
+    CSF: mean T1 144.8, median 152.8, voxels 29546
+    GM: mean T1 236.5, median 237.0, voxels 38863
+    WM: mean T1 355.4, median 343.0, voxels 62291
+  brain voxels 130700, mask voxels 89792
+
+alignment QC
+  MI(T1_res, b0) in mask: 0.1283 nats
+  corr(T1_res, S1500) in mask: 0.554
+  T1 15th percentile inside brain: 165.5; T1-dark brain voxels 19605 (valid diffusion 19605)
+  fraction of T1-dark voxels that are CSF-like (-ln(S800/S350)/0.45 > 2.0): 0.279 (5472/19605)
+  NOTE gm_strict has only 2188 voxels (< 3000); kept anyway
+
+cross-check table (counts within mask)
+  gm            19435
+  gm_strict      2188
+  cortex         5622
+  deep           3828
+  wm            49382
+  csf            7917
+  rule          34026
+  rule voxels: gm 0.319, wm 0.482, csf 0.064, unassigned 0.135
+  fraction of gm voxels passing rule: 0.558
+  rule & gm voxels: 10838; gm voxels: 19435; rule voxels: 34026
+  median S1500 in gm: 0.3214; median S4750 in gm: 0.0912
+  median S1500 in gm_strict: 0.3549; median S4750 in gm_strict: 0.1185
+  median S1500 in wm: 0.3489; median S4750 in wm: 0.1305
+
+wrote c2pre_sub-01_anat_gm.npz
+wrote c2_sub01_anat_gm_qc.png; BG-level axial index 36 (brain z-index range 0..65); total 77s

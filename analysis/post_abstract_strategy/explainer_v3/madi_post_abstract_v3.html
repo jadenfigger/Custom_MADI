@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MADI after the abstract — illustrated explainer v3</title>
+<style>
+@page { size: letter; margin: .58in .65in .54in;
+  @bottom-left { content: "MADI  /  POST-ABSTRACT EXPLAINER V3"; color: #587080; font: 8pt Arial; }
+  @bottom-right { content: counter(page); color: #587080; font: 8pt Arial; }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 8.6in; padding: .25in .4in; color: #182d3b; font: 11pt/1.40 'Segoe UI', Arial, sans-serif; }
+h1,h2,h3,p,ul,ol,figure { margin: 0 0 .10in; }
+h1,h2,h3 { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.15; }
+h1 { font-size: 36pt; letter-spacing: -.035em; max-width: 6.3in; margin: .26in 0 .15in; }
+h2 { font-size: 24pt; letter-spacing: -.025em; margin: 0 0 .17in; }
+h3 { font-size: 13pt; margin: .14in 0 .06in; }
+strong { font-weight: 680; }
+a { color: #165482; text-decoration-color: #8bafc5; text-underline-offset: .09em; }
+.sheet { break-after: page; padding-bottom: .12in; }
+.sheet:last-of-type { break-after: auto; }
+.kicker { color: #137b70; font-weight: 700; font-size: 9pt; letter-spacing: .075em; text-transform: uppercase; margin-bottom: .08in; }
+.lead { font-size: 13.5pt; line-height: 1.36; color: #244b60; }
+.deck { border-bottom: 1px solid #97b6c6; padding-bottom: .19in; margin-bottom: .19in; }
+figure { break-inside: avoid; margin: .12in 0 .12in; }
+figure img { display: block; width: 100%; max-height: var(--h, 3.9in); object-fit: contain; margin: auto; }
+figcaption, .source { color: #405663; font-size: 9.1pt; line-height: 1.36; margin: .055in 0 .10in; }
+.source { margin-top: .12in; }
+table { border-collapse: collapse; width: 100%; margin: .09in 0 .13in; font-size: 10pt; line-height: 1.33; }
+thead { background: #e8f0f3; }
+th, td { text-align: left; padding: .065in .085in; border-bottom: 1px solid #d4e2e8; vertical-align: top; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { border-left: 3px solid #137b70; background: #edf6f4; padding: .09in .13in; margin: .12in 0; }
+.formula { font: 14pt/1.4 'Cambria Math', Georgia, serif; text-align: center; margin: .12in 0; }
+li { padding-left: .025in; margin-bottom: .04in; }
+ul,ol { padding-left: .24in; }
+.compact { line-height: 1.33; }
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: .09in; margin: .16in 0; }
+.roadmap a { display: block; border-top: 2px solid #177b72; background: #eef5f6; padding: .09in; text-decoration: none; }
+.roadmap a strong { display: block; }
+.pools { display: grid; grid-template-columns: 1fr .7fr 1fr; align-items: center; gap: .1in; text-align: center; margin: .12in 0; }
+.pool { padding: .11in .06in; background: #e9f2fa; border-radius: 6px; }
+.pool:last-child { background: #f8efe8; }
+.pools .arrow { font-size: 14pt; line-height: 1.25; }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: .16in; }
+@media print { body { max-width: none; padding: 0; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+<body>
+<main>
+<section class="sheet" id="overview">
+<p class="kicker">Project state through 13 November 2026 · Figures through 16 November 2026</p>
+<h1>MADI after the abstract</h1>
+<p class="lead deck">Illustrated explainer, version 3</p>
+<p class="lead">A second diffusion time makes the cell-library fit much more specific about size and density. The size it identifies still changes substantially between the two human acquisitions. Those results answer different questions, and the figures show how the project tested each one.</p>
+<div class="roadmap">
+<a href="#decays"><strong>1 · What was measured</strong>Matched-b signals and fitted curves</a>
+<a href="#profile"><strong>2 · What was identified</strong>Prior, profiles and parameter trade-offs</a>
+<a href="#noise"><strong>3 · Which errors matter</strong>Noise, diffusivity and amplitude</a>
+<a href="#exchange"><strong>4 · What transfers</strong>Exchange, geometry and model comparisons</a>
+<a href="#window"><strong>5 · What changes with timing</strong>Effective volume and supporting experiments</a>
+<a href="#next"><strong>6 · Where the paper stands</strong>Evidence, open tests and the paired dataset</a>
+</div>
+<h3>Three different tests of a model</h3>
+<table><thead><tr><th>Question</th><th>How the project asked it</th></tr></thead><tbody>
+<tr><td>Can this acquisition pin down the model’s parameters?</td><td>Find all plausible library entries, then see which possibilities a second diffusion time rules out.</td></tr>
+<tr><td>Can the fitted parameters predict new signal?</td><td>Freeze them and change only the acquisition settings in the prediction.</td></tr>
+<tr><td>Do the parameters measure tissue properties?</td><td>Check stability across acquisitions and seek comparisons with independently known tissue properties.</td></tr>
+</tbody></table>
+<h3>Notation you’ll see in every figure</h3>
+<p><strong>b</strong> is diffusion weighting, <strong>δ</strong> the width of a diffusion gradient pulse, <strong>Δ</strong> the separation of their starts, <strong>TE</strong> the echo time, and <strong>S/S<sub>0</sub></strong> the signal relative to the unweighted baseline. A <strong>shell</strong> here is a group of images at the same weighting and timing, with different gradient directions. <strong>σ<sub>m</sub> = 0.010934</strong> is the project’s shared fit tolerance, roughly 1.09% of S<sub>0</sub>.</p>
+<p class="note">The report combines the cohort audit, illustrative fits to selected voxel populations, synthetic controls and the transfer experiment. Each caption identifies which kind of evidence it shows. The five v3 plots redraw archived outputs.</p>
+<p class="source"><a href="../../../docs/post_abstract_strategy_2026-11-12.md">Strategy memo</a> · <a href="../../../docs/post_abstract_catchup_2026-11-13.md">Project catch-up</a> · <a href="../../two_delta_hypotheses/FINDINGS.md">Cohort audit</a></p>
+</section>
+
+<section class="sheet" id="decays">
+<p class="kicker">1 · Acquisition and forward model</p>
+<h2>Same b-values, different clocks</h2>
+<p>For ideal rectangular pulses, <strong>b = (γGδ)²(Δ − δ/3)</strong>. You can make Δ longer and reduce gradient amplitude G to keep b fixed. Constant-diffusivity free water would still give S/S<sub>0</sub> = e<sup>−bD</sup>. Water in tissue can encounter membranes or cross between environments during the extra time. The fit uses δ and Δ explicitly. The shorthand effective time <em>t</em> = Δ − δ/3 helps compare protocols.</p>
+<figure style="--h:4.05in"><img src="../cortical_decay_figures_v2/01_matched_decay_v2.png" alt="Matched-b signal and Connectome to CDMD ratios for the short and long time blocks"><figcaption><strong>Figure 1. Read the lower ratio panels first.</strong> Orange-to-blue signal is near one across the short-time shells (0.91–1.01) and falls to 0.55 at the highest long-time b. Matching is short block to short block and long to long. CDMD uses anatomical cortex and phase-corrected real signal. Connectome uses a signal-selected cortex-like subset and floor-corrected magnitude signal. The acquisitions also differ in participant, scanner, δ and TE.</figcaption></figure>
+<h3>What one MADI library entry represents</h3>
+<p>The simulator packs space with contracted Voronoi cells and moves water walkers in small random steps, using the same intrinsic diffusivity inside and outside. The walkers can cross membranes according to a permeability rule. The gradients accumulate phase from walker positions during the pulses. The average of those phases’ signal contributions gives a simulated decay for each acquisition.</p>
+<table><thead><tr><th>Entry label</th><th>Meaning in the simulator</th></tr></thead><tbody>
+<tr><td><strong>V</strong> in pL</td><td>Mean cell volume. V<sup>1/3</sup> is a characteristic length.</td></tr>
+<tr><td><strong>ρ</strong> in cells/µL</td><td>Cell count per tissue volume. Packing is <em>v</em><sub>i</sub> = 10<sup>−6</sup>ρV.</td></tr>
+<tr><td><strong>k<sub>io</sub></strong> in s<sup>−1</sup></td><td>Nominal outward rate derived from permeability and cell surface-to-volume geometry. Production code does not record walker residence times.</td></tr>
+</tbody></table>
+<p class="source"><a href="../../../docs/universal_library.md">Universal library</a> · <a href="../cortical_decay_figures/README.md">Masks, reconstruction and shell definitions</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">1 · Acquisition and forward model</p>
+<h2>What the candidate curve and its band mean</h2>
+<p>The cortical decay is built in stages. Within each shell, average the diffusion directions and form the normalized shell map. Take a median across the selected voxels at each shell. For one dataset this leaves nine measured points: five short-time and four long-time. The primary cortical curves use a fixed signal amplitude of one.</p>
+<figure style="--h:4.35in"><img src="../cortical_decay_figures_v2/02_separate_fits_v2.png" alt="Separate cortical cell-library and SMEX fits, Bayesian bands and residuals"><figcaption><strong>Figure 2. Follow the symbols for timing.</strong> Blue and orange identify datasets, circles and squares distinguish the two times, and the solid traces belong to the cell model. Each subject’s <em>same</em> cell entry predicts both of its timing traces. The dashed SMEX lines connect predictions at the measured shells. Residuals are observed minus predicted, divided by σ<sub>m</sub>. The separate-fit residuals are about 0.7 σ<sub>m</sub> or less in magnitude.</figcaption></figure>
+<h3>From one winning entry to the Bayesian band</h3>
+<ol>
+<li>For each entry, form χ² = Σ[(measured − predicted)/σ<sub>m</sub>]² across the fitted shells. Small χ² means a closer fit.</li>
+<li>The plotted candidate is the entry with the smallest squared residual. Its parameters are <strong>85 s<sup>−1</sup>, 1.179 million/µL, 0.815 pL</strong> for CDMD and <strong>110 s<sup>−1</sup>, 2.154 million/µL, 0.402 pL</strong> for Connectome 2.0, in the order k<sub>io</sub>, ρ, V.</li>
+<li>For the band, weight every entry by its prior weight times exp(−χ²/2). At each plotted shell, sort the entries’ predicted signals and locate the 2.5th and 97.5th weighted percentiles. These are pointwise intervals on the model prediction under the chosen library, prior, amplitude and tolerance.</li>
+</ol>
+<p>Across-voxel spread, across-subject variability and uncertainty from missing model physics require other calculations. This also explains how two models can trace the same observed decay closely yet behave very differently when moved to a new timing.</p>
+<p class="source"><a href="../cortical_decay_figures_v2/README.md">Figure calculations</a> · <a href="../cortical_decay_figures/roi_model_parameters.md">Full model parameter table</a></p>
+</section>
+
+<section class="sheet" id="profile">
+<p class="kicker">2 · Identification</p>
+<h2>How a prior-free range is computed</h2>
+<p>At a proposed density, let V and k<sub>io</sub> take whichever allowed values make the curve fit best. Repeat at each density. This gives a <strong>profile</strong> of the best attainable fit at each density. Subtract the overall minimum χ² and retain values within 3.84 of it. If the minimum is 12.0, the threshold is 15.84. The reported range spans the surviving grid points. An empty stretch between grid points may sit inside the span.</p>
+<p class="note"><strong>Read two kinds of curves in Figure 3.</strong> The profile traces use no prior weights. The shaded/equal-weight curves use a log-uniform prior over ρ and V and a uniform prior over k<sub>io</sub> within the library support. The grey curve is the project’s physical-coordinate prior. Profile heights were rescaled so the shapes can share an axis. The 3.84 cutoff is nominal and uses σ<sub>m</sub>, so the range is conditional on the grid, support and fixed amplitude.</p>
+<figure style="--h:6.19in"><img src="../prior_free_figures/fig1_cortex.png" alt="Four cortical fitting arms showing profile likelihood curves and log-uniform posterior densities"><figcaption><strong>Figure 3. Read down the ρ and V columns.</strong> The two middle protocols use three shells each, as does the short-only row. Compare the amount of horizontal space that still fits, then look at how concentrated the nine-shell row is. These curves use two ROI-level shell medians. The cohort test on the next page is a separate calculation.</figcaption></figure>
+</section>
+
+<section class="sheet">
+<p class="kicker">2 · Identification</p>
+<h2>Does the result depend on cortex?</h2>
+<p>The same display was made for deep-grey-like signals, using each dataset’s striatum-like selection. Interpret it as a second example using a different voxel class and signal treatment. The audit independently repeated the profile calculation over <strong>14 subjects × five regions × 120 voxels = 8,400 voxels</strong>.</p>
+<figure style="--h:5.15in"><img src="../prior_free_figures/fig2_deepgrey.png" alt="Profile likelihood and weighted densities for deep-grey-like voxel selections"><figcaption><strong>Figure 4. Compare the rows within this figure.</strong> The striatum-like signal class is different from the anatomically defined putamen. The CDMD signal here is magnitude, while the CDMD anatomical cortex signal in Figure 3 is real-valued.</figcaption></figure>
+<table><thead><tr><th>Cohort protocol</th><th class="num">ρ span, decades</th><th class="num">V span, decades</th></tr></thead><tbody>
+<tr><td>Three shells at Δ19</td><td class="num">1.21–1.46</td><td class="num">1.19–1.55</td></tr>
+<tr><td>Three shells at Δ49</td><td class="num">1.71–2.00</td><td class="num">1.67–2.22</td></tr>
+<tr><td>Three shells split over two times</td><td class="num">0.26–0.59</td><td class="num">0.24–0.53</td></tr>
+<tr><td>All nine shells</td><td class="num">0.12–0.23</td><td class="num">0.10–0.21</td></tr>
+</tbody></table>
+<p>A decade is log<sub>10</sub>(upper/lower). Two decades is 100-fold and 0.30 decades is twofold. The table spans five regional summaries, using voxel medians within subjects and then medians across subjects. Each three-shell mixed arm was paired with a single-time arm of equal volume count (192 or 160), so acquiring more images cannot explain the improvement in those pairs.</p>
+<p class="source"><a href="../prior_free_figures/README.md">Definitions and source signals for Figures 3–4</a> · <a href="../../two_delta_hypotheses/s1_tier1.py">Audit implementation</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">2 · Identification</p>
+<h2>Packing and size versus count</h2>
+<p>One million cells/µL at 0.8 pL and two million cells/µL at 0.4 pL both occupy 80% of the tissue volume. In log coordinates, increasing ln ρ and decreasing ln V by the same amount keeps <strong>ln(ρV)</strong> fixed. The other coordinate, <strong>ln(ρ/V)</strong>, changes by ln 4 in this example. It tells you how far you moved along the trade-off using fixed units.</p>
+<figure style="--h:5.35in"><img src="../degeneracy_figures/FIG3B_rotated_posterior.png" alt="Rotated joint posterior with horizontal packing lines and marginal densities"><figcaption><strong>Figure 5. Move left to right along a grey packing line.</strong> This changes size and count while keeping packing fixed. The long one-time contours and wide top marginals show how much movement the fit allows. The solid and dashed joint contours contain 68% and 95% of the smoothed posterior. The top and right panels show the two marginal distributions.</figcaption></figure>
+<h3>How the cohort quantified the direction of the gain</h3>
+<p>Compute both log coordinates at each library entry. Take their SDs with prior weights, then again with posterior weights. Divide each posterior SD by its own prior SD. In the cohort, ln(ρ/V) retained about <strong>31–61%</strong> of its prior spread at one time, <strong>9–19%</strong> with three mixed shells, and <strong>4–8%</strong> with all nine. Packing changed little in the three-shell comparison. Figure 5 uses one class median and a refined grid, so its printed ratios differ. In absolute log units, packing is still the narrower coordinate because its prior range is much smaller.</p>
+<p class="source"><a href="../degeneracy_figures/README.md">Rotated-coordinate methods</a> · <a href="../../two_delta_hypotheses/FINDINGS.md">Cohort projection and prior checks</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">2 · Identification</p>
+<h2>Why exchange and volume can trade off</h2>
+<p>Project the fit into the plane of <strong>ln V and k<sub>io</sub></strong> by adding up the posterior weights over all densities. A ridge is a line of plausible combinations. If a slightly larger cell can be compensated by a smaller outward rate at one timing, you can move along that line without greatly changing the fit. The other timing creates a ridge at a different angle.</p>
+<figure style="--h:5.35in"><img src="../exchange_ambiguity_figures/fig1_two_ridges.png" alt="Single-time posterior ridges in volume and exchange, with their intersection at nine shells"><figcaption><strong>Figure 6. Start with the bottom-right overlay.</strong> The two blue regions mark plausible solutions using only the short or only the long time. The compact nine-shell region sits near their overlap. The heatmaps in the other panels show the posterior for one CDMD cortex-like median. They sum over density.</figcaption></figure>
+<h3>What the audit did to check that explanation</h3>
+<p>Fit the nine shells, then fix exchange at the resulting value. Refit each single-time arm and compare its density posterior with the one that allowed exchange to move. That tests whether the loose density comes through exchange or through a remaining density–volume trade-off. Fixing k<sub>io</sub> in this test borrows information from the nine-shell fit. It illustrates the coupling and does not independently validate the borrowed value.</p>
+<p class="source"><a href="../exchange_ambiguity_figures/README.md">Ridge geometry and conditional-fit definitions</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">2 · Identification</p>
+<h2>What fixing exchange reveals</h2>
+<figure style="--h:4.72in"><img src="../exchange_ambiguity_figures/fig2_fixing_exchange.png" alt="Density dependence with exchange fixed and free for each diffusion time"><figcaption><strong>Figure 7. Read the hatched bars against the solid bars.</strong> In the audit cortex, density SD/mean went from 72% to 14% for short Δ with five shells and from 94% to 61% for long Δ with four. The other panels show a single class-median example. In its long-time conditional fit, the density–volume diagonal remains after exchange is fixed.</figcaption></figure>
+<h3>How the library’s independent signal features were counted</h3>
+<p>For each protocol, make a matrix with 34,017 grey-matter-range library entries as rows and shell signals as columns. Center the columns and use singular-value decomposition to find independent ways those curves vary. Compare each component’s SD with the shared tolerance. The best component captures the most variation. A component near or below the tolerance can still matter, but the cutoff gives a consistent way to compare protocols.</p>
+<figure style="--h:2.88in"><img src="../exchange_ambiguity_figures/fig3both_information_count.png" alt="Principal component scales for both protocols relative to the comparison tolerance"><figcaption><strong>Figure 8. Count points above the horizontal line.</strong> Both protocols have two components above σ<sub>m</sub> at either time alone. The nine-shell CDMD library has four, and Connectome has three. This is a property of the selected simulated curves and threshold. The actual fit-width comparison comes from the voxel audit.</figcaption></figure>
+</section>
+
+<section class="sheet" id="noise">
+<p class="kicker">3 · Noise and nuisance parameters</p>
+<h2>Thermal noise, a magnitude floor and repeatable error</h2>
+<p>Thermal noise is random electrical fluctuation from the sample and receiver. It is present <strong>inside brain voxels</strong> and in the background. The team estimated it in tissue, where reconstruction and normalization can affect its apparent level.</p>
+<figure style="--h:3.4in"><img src="v3_01_noise_and_residuals.png" alt="Thermal and recurring discrepancy scales and signed residuals across nine shells in one CDMD subject"><figcaption><strong>Figure 9 · New. The two panels answer different questions.</strong> Top: how large the random and recurring components were in CDMD sub-002. Bottom: where the model overshoots (negative) or undershoots (positive). The lowest and highest fitted shells have prominent positive residuals. The plot is from one subject’s tissue analysis, with a common fit across all nine shells.</figcaption></figure>
+<ol class="compact">
+<li><strong>Random scatter.</strong> Within each shell, average odd and even directions separately. Subtract the averages. Across voxels take 1.4826 times the median absolute deviation of those differences, then divide by two to estimate full-shell noise. If the two independent halves have SD <em>u</em>, the difference has SD √2<em>u</em>, while their average has SD <em>u</em>/√2. The cohort RMS was about 0.0050 in S/S<sub>0</sub>, versus σ<sub>m</sub> = 0.010934.</li>
+<li><strong>Magnitude floor.</strong> At zero true signal, the length of the noisy real/imaginary vector is still positive. Averaging magnitudes preserves that positive offset. The project compared subtracting 2σ² from the mean squared magnitude before taking the square root, inverting the expected Rician magnitude, and applying no correction. Real-valued phase correction largely avoids this magnitude effect, although the CDMD CSF check still found residual bias.</li>
+<li><strong>Repeatable error.</strong> Subtract one full-data fit from each half. Multiply the two residuals voxel by voxel at each shell. A shared residual <em>d</em> contributes about <em>d</em>². Independent noise products tend to average out. The team added the magnitude of that cross-product mean to thermal variance and refit with the resulting shell weights. Direction imbalance, shared normalization and reuse of the full-data fit affect this estimate.</li>
+</ol>
+<p>The nine-shell cohort fits scored about 18–37 in thermal χ² units across regions. The repeatable error could include acquisition effects as well as omitted tissue physics. A stable test–retest mean is also possible when both scans are averaged over essentially the same broad set of plausible entries. The audit’s test–retest and synthetic-noise results therefore answer different questions from the posterior bands.</p>
+<p class="source"><a href="../work/one_subject/run_sub-002.log">Archived values plotted</a> · <a href="../../two_delta_hypotheses/s3_calibration.py">Direction-split calibration</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2254141/">MRI magnitude noise reference</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">3 · Noise and nuisance parameters</p>
+<h2>How diffusivity was changed without new simulations</h2>
+<p>The library starts with one <strong>intrinsic diffusivity D<sub>0</sub> = 3 µm²/ms</strong> on both sides of a membrane. That sets the size of a walker’s short random steps. A tissue ADC, obtained from a signal slope, already reflects geometry and the acquisition. The diffusivity probe changes the walker setting itself.</p>
+<p class="formula">D′<sub>0</sub> = αD<sub>0</sub> &nbsp;·&nbsp; query the library at αb &nbsp;·&nbsp; V′ = α<sup>3/2</sup>V &nbsp;·&nbsp; ρ′ = α<sup>−3/2</sup>ρ</p>
+<p>At a fixed time, scaling all cell lengths by √α preserves D<sub>0</sub>t/L², the amount of wandering relative to cell size. Volume scales as length cubed and density moves inversely to keep packing fixed for each rescaled entry. Querying at αb preserves bD<sub>0</sub>. The protocol timings and the rate label stay fixed for this scaling, with physical permeability changing in proportion to length. For α = 0.6 and measured b = 6000, read the simulated signal at b = 3600 in the same timing block. A stored 1 pL, 1 million/µL entry becomes 0.465 pL, 2.15 million/µL at D′<sub>0</sub> = 1.8 µm²/ms. Interpolate log signal between stored b-values, then refit the entire candidate set at each α. Changing D<sub>i</sub>/D<sub>e</sub> independently would require new simulations.</p>
+<figure style="--h:3.15in"><img src="v3_02_diffusivity_and_amplitude.png" alt="Best diffusivity multipliers and near-best ranges, with nine-shell posterior widths by nuisance tier"><figcaption><strong>Figure 10 · New. Panel A tests whether the same α wins under different choices.</strong> Dots are minima. Lines span grid values within +1 of the best χ², a tolerance-based comparison. Panel B shows one-subject voxel medians over the nine-shell fit. T1 averages the likelihood over amplitude a = 0.80–1.25. T2 also averages over seven α values from 0.5 to 1.1.</figcaption></figure>
+<p>The initial fixed-amplitude cortical fit preferred α ≈ 0.55, with representative volume shifting from 0.76 to 0.46 pL, packing from 0.91 to 0.51, and rate from 65 to 50 s<sup>−1</sup>. The one-subject follow-up shows why the first optimum was fragile. Amplitude a multiplies the whole model decay. Both amplitude and diffusivity can absorb some systematic error. Freeing amplitude made the nine-shell score at α = 1 very close to its best score, and the low/mid- and high-b subsets preferred different α values.</p>
+<p>Under the common error scale, the average matched-three-shell advantage for mixing times dropped from 2.38× to 1.55× in density width and from 3.44× to 2.38× in volume width when both nuisance parameters were freed. The weakest individual density comparison was 1.28×. The nine-shell V width rose from about 12% to 30%. These tests establish sensitivity to how diffusivity and amplitude are handled. The follow-up is based on CDMD sub-002.</p>
+<p class="source"><a href="../probes/d0_probe2.py">Scaling implementation</a> · <a href="../work/one_subject/E_alpha_profile_sub-002.csv">Profile summaries</a> · <a href="../work/one_subject/D_tiers_arms_sub-002.csv">Nuisance-tier output</a></p>
+</section>
+
+<section class="sheet" id="exchange">
+<p class="kicker">4 · Exchange and prediction</p>
+<h2>What Kärger exchange puts into the model</h2>
+<p>Kärger keeps track of the remaining magnetization in two water pools. During diffusion encoding, motion attenuates each pool’s signal. While that is happening, water leaving one pool carries its remaining magnetization into the other. The scanner observes the sum. If both pools have identical diffusivity along the gradient, transferring between them leaves their idealized total decay unchanged.</p>
+<div class="pools" aria-label="Two exchange pools"><div class="pool"><strong>Inside / stick pool</strong><br>Fraction f · diffusion attenuation</div><div class="arrow">r<sub>ie</sub> →<br>← r<sub>ei</sub></div><div class="pool"><strong>Outside pool</strong><br>Fraction 1 − f · diffusion attenuation</div></div>
+<table><thead><tr><th>Forward model</th><th>What the water motion and exchange look like</th></tr></thead><tbody>
+<tr><td>MADI cell library</td><td>Walkers move in three-dimensional, finite cells and extracellular space. Membrane encounters depend on cell geometry, packing, time and diffusivity. The same model also determines how crossing changes the signal.</td></tr>
+<tr><td>Cell + non-exchanging stick</td><td>Mix the cell curve with the signal from a second population of thin, axially diffusing processes. The two signals are added in proportions 1 − f and f. Water in the added population stays there in the model.</td></tr>
+<tr><td>SMEX</td><td>The stick’s diffusion depends on its angle to the gradient. The outside pool is isotropic. Pool signals exchange during the finite-width pulses and the interval between them. Finally, average the predicted signal over stick orientations. This model has no explicit finite cell radius.</td></tr>
+</tbody></table>
+<h3>Convert exchange time before comparing rates</h3>
+<p>At equilibrium <em>f</em>r<sub>ie</sub> = (1 − <em>f</em>)r<sub>ei</sub>. SMEX reports <em>t</em><sub>ex</sub> = 1/(r<sub>ie</sub> + r<sub>ei</sub>), so the outward rate is r<sub>ie</sub> = (1 − <em>f</em>)/<em>t</em><sub>ex</sub>. With <em>f</em> = 0.30 and <em>t</em><sub>ex</sub> = 70 ms, 1/<em>t</em><sub>ex</sub> is 14.3 s<sup>−1</sup>, the outward rate is <strong>10 s<sup>−1</sup></strong>, and the mean stick residence time is 100 ms. This makes the rate conventions comparable. The modeled pools still correspond to different tissue structures.</p>
+<p>Across CDMD regions, MADI and the neurite-exchange outward rate had a similar rank ordering (Spearman 0.87), with very different magnitudes. Representative cortical estimates were about 70 s<sup>−1</sup> for MADI, 10 s<sup>−1</sup> for neurite exchange and 39 s<sup>−1</sup> for a sphere-plus-exchange variant. Adding both sticks and soma with exchange frequently drove the solution to the fast-exchange bound. Signal fractions can also shift with TE when the tissues contributing to them have different T₂.</p>
+<p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/20882537/">Kärger model and simulation checks</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35168088/">SMEX and diffusion-time dependence</a> · <a href="../agent_reports/R3_cdmd_side_analyses.md">CDMD model comparisons</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">4 · Exchange and prediction</p>
+<h2>Why the MADI rate can be large</h2>
+<p>Restriction and exchange can push the same fixed-b ratio in different directions. The team used a counterfactual directly inside the library. It held geometry fixed, swept the membrane rate, queried both timings at b = 4250, and divided the long-time signal by the short-time signal.</p>
+<figure style="--h:3.65in"><img src="v3_03_restriction_offset.png" alt="Fixed-geometry MADI prediction of long-over-short signal versus outward rate, with observed ratio band"><figcaption><strong>Figure 11 · New. Follow the blue curve from left to right.</strong> With closed, impermeable cells the long-time signal at this b is about twice the short-time signal. Around 50 s<sup>−1</sup>, exchange has just canceled that rise. Around 62 s<sup>−1</sup>, the prediction reaches 0.90, within the observed band quoted in the project memo. The orange curve holds a different, lower-packing geometry fixed and crosses one earlier.</figcaption></figure>
+<h3>How the controls distinguish two mechanisms</h3>
+<ol><li>Generate synthetic stick signals with exchange set to zero. Give those signals to the MADI fitter, which has only closed-cell geometry to explain them. It can still return 27–45 s<sup>−1</sup>. This shows that a large fitted value can compensate for structural mismatch.</li>
+<li>Construct mixtures of impermeable cells of different sizes at approximately fixed packing. Fit their signals with a single cell size. The tested mixtures generally returned 0–5 s<sup>−1</sup>, so adding a spread of closed-cell sizes alone did not reproduce the large rate.</li></ol>
+<p>At the blue geometry, most of the assigned rate is needed to cancel the model’s own predicted rise at that shell. This decomposition concerns the signal at a chosen geometry and b. Its magnitude can change at another geometry or shell. It also gives no direct measure of passive versus metabolically coupled water transport.</p>
+<p class="source"><a href="../probes/outputs/d0_probe2_run.log">Sweep and size-mixture control output</a> · <a href="../agent_reports/L3_active_passive_exchange_madi.md">Active and passive exchange literature</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">4 · Exchange and prediction</p>
+<h2>Fit one protocol, then freeze the parameters</h2>
+<p>Each model was fitted separately to nine shells in each source dataset. The cell fit selected the least-error library entry. Cell + stick searched a stick fraction grid from 0 to 0.40 with axial diffusivity fixed at 2 µm²/ms. SMEX optimized four bounded parameters using 30 initializations. The primary transfer used fixed amplitude, so the target gets <strong>no fit of its own</strong>.</p>
+<figure style="--h:4.25in"><img src="../cortical_decay_figures_v2/03_transfer_predictions_v2.png" alt="Cortical transfer curves in both directions and their residuals"><figcaption><strong>Figure 12. Read the panel heading as the target and the entry label as the source.</strong> On the left, the Connectome fit predicts CDMD measurements. On the right, the CDMD fit predicts Connectome measurements. The line is evaluated with the target δ, Δ and b, while the fitted tissue parameters stay at their source values. The bottom panels use the same scale as Figure 2. Residuals reach about 3.2 σ<sub>m</sub> here, compared with about 0.7 σ<sub>m</sub> in separate fits.</figcaption></figure>
+<h3>What was held out</h3>
+<p>For MADI, the same source library entry is read at the target waveform. For SMEX, its source parameter vector is passed through the finite-pulse forward calculation at the target waveform. Then compare each prediction with the nine target medians. Repeat in reverse. The free-amplitude sensitivity analysis allowed a target scale adjustment while keeping the tissue parameters frozen.</p>
+<p>An earlier within-CDMD test withheld one whole diffusion time and predicted it from a single-time posterior. It did poorly, while a geometry fitted with both timings was plausible under each single-time fit. That is what a one-time ridge can do: many source fits behave similarly on the measured block and diverge on the held-out block. The cross-protocol test here starts with a two-time fit on each source, addressing that weakness.</p>
+<p class="source"><a href="../cortical_decay_figures_v2/README.md">Transfer figure and parameters</a> · <a href="../../two_delta_hypotheses/FINDINGS.md">Earlier held-out timing test</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">4 · Exchange and prediction</p>
+<h2>Where SMEX predicted better</h2>
+<figure style="--h:3.95in"><img src="../cortical_decay_figures_v2/04_model_comparison_v2.png" alt="Comparison of three models, with per-shell errors for cortical and whole-brain selections"><figcaption><strong>Figure 13. Compare model bars within one test and panel.</strong> The plotted score is χ² divided by the number of shells: 18 for separate and joint results, nine for each transfer. A value of one corresponds to an RMS residual of one σ<sub>m</sub>. These scores use a shared tolerance, and model complexity and uncertainty differ.</figcaption></figure>
+<table><thead><tr><th>Whole-brain signal class</th><th class="num">Separate</th><th class="num">Joint</th><th class="num">CDMD → C2</th><th class="num">C2 → CDMD</th></tr></thead><tbody>
+<tr><td>Cell library</td><td class="num">1.09</td><td class="num">11.76</td><td class="num">39.24</td><td class="num">17.71</td></tr>
+<tr><td>Cell + non-exchanging stick</td><td class="num">0.95</td><td class="num">7.58</td><td class="num">39.24</td><td class="num">9.93</td></tr>
+<tr><td>SMEX</td><td class="num">1.09</td><td class="num">3.51</td><td class="num">4.60</td><td class="num">5.38</td></tr>
+</tbody></table>
+<p class="compact">The table gives the corresponding <strong>raw χ² sums</strong> for CDMD sub-002 and preprocessed Connectome sub-01. <strong>Separate</strong> adds errors from two independent fits. <strong>Joint</strong> fits one shared parameter set to 18 points. <strong>Transfer</strong> tests nine target points using only the source parameters. For example, 39.24 → 4.60 gives 8.5× lower squared error, or 2.9× lower RMS error. The optional stick contributed zero in the CDMD source fit here, explaining its identical forward-transfer score.</p>
+<p class="compact">In the cortical comparison, the respective cell-to-SMEX transfer scores move only <strong>23.50 → 20.60</strong> and <strong>26.59 → 24.34</strong>. Voxel selection and the CDMD signal treatment both changed between panels. Moreover, the Connectome cortical SMEX fit hit the 1 ms exchange-time floor and the CDMD fit hit the intra-neurite diffusivity ceiling. Better transfer can coexist with unstable parameter estimates.</p>
+<p class="source"><a href="../paper/RESULTS_B_draft.md">Whole-brain model comparisons</a> · <a href="../cortical_decay_figures/model_scores.csv">Cortical and whole-brain scores</a> · <a href="../cortical_decay_figures/roi_model_parameters.md">Bounds and parameters</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">4 · Exchange and prediction</p>
+<h2>Could an analytical model replace the library?</h2>
+<p>The project tested a compact two-pool Kärger formula against <strong>simulated MADI signals with known inputs</strong>. It selected 600 entries and 38 measurement settings per entry. Using constant pool diffusivities and an effective encoding time, it first fixed fraction and outward rate at the library values and fitted the two diffusivities. Then it let fraction and rate move too.</p>
+<figure style="--h:2.75in"><img src="v3_04_analytical_recovery.png" alt="Median and 95th percentile of the maximum per-entry residual for constrained and free Kärger fits"><figcaption><strong>Figure 14 · New. Each entry contributes its worst shell error.</strong> The chart shows the median and 95th percentile of those 600 worst-shell errors. Letting all four parameters move improved agreement, but the median fitted-to-assigned rate ratio among positive-rate entries was only 0.0025, with a wide spread. A better curve fit left a large parameter-recovery problem.</figcaption></figure>
+<h3>What a geometry-preserving equation would need</h3>
+<p>Inside a finite cell, the signal evolves differently before and after walkers encounter the wall. An equation can represent that evolution with several spatial patterns of magnetization, called restricted diffusion modes, with different decay rates. A plausible extension would couple those modes to an extracellular contribution through permeability during the gradient waveform. It should reproduce free diffusion and impermeable-cell limits, preserve the library’s scaling relationships, and predict unseen timings while recovering known simulation parameters. The strategy reports treat this as a hypothesis.</p>
+<h3>What was tried in between</h3>
+<p>A sphere-plus-exchange variant used the simulated restricted signal of a sphere to derive a different effective intracellular diffusivity for each shell. That introduces some restriction sensitivity into the exchange equations, while the sphere still differs geometrically from packed Voronoi cells. An independent numerical approach learned a small collection of basis curves and fitted polynomial weights to emulate the library. A dense random holdout gave median error 0.042 σ<sub>m</sub> and 99th percentile 0.094 σ<sub>m</sub> for the tested nine-column setting. Sparse training was unstable. An emulator can accelerate prediction inside a validated domain. Its coefficients have no established anatomical interpretation.</p>
+<p class="source"><a href="../../../docs/interpolation_to_equation_review.md">Analytical and emulator tests</a> · <a href="../../outputs/interp_to_equation/probe_results.json">Archived test output</a></p>
+</section>
+
+<section class="sheet" id="window">
+<p class="kicker">5 · Diffusion-time window</p>
+<h2>Is cell volume a property of the acquisition?</h2>
+<p>Suppose the fit uses V to keep D<sub>0</sub>t/V<sup>2/3</sup> roughly constant. That implies V ∝ t<sup>3/2</sup>. If it also keeps k<sub>io</sub>t constant, the rate scales as 1/t. The team used geometric means of the two effective times: 17.5 ms in Connectome 2.0 and 27.5 ms in CDMD. Pure window tracking predicted <strong>V ratio 0.51</strong> and <strong>rate ratio 1.57</strong>. Stable tissue values predict one.</p>
+<table><thead><tr><th>Protocol</th><th>δ</th><th>Δ</th><th>Effective times</th><th>TE</th></tr></thead><tbody>
+<tr><td>MGH CDMD</td><td>8 ms</td><td>19 / 49 ms</td><td>16.3 / 46.3 ms</td><td>77 ms</td></tr>
+<tr><td>Connectome 2.0</td><td>6 ms</td><td>13 / 30 ms</td><td>11 / 28 ms</td><td>53 ms</td></tr>
+</tbody></table>
+<figure style="--h:3.25in"><img src="v3_05_window_robustness.png" alt="Connectome to CDMD fitted cell volume and outward-rate ratios across raw and preprocessed data and noise treatments"><figcaption><strong>Figure 15 · New. Compare each dot with one and the left or right gate.</strong> Each row has three floor treatments at each of two amplitude settings. Some dots overlap. The green dashes mark the first rule’s two gates, V ratio below 0.65 and rate ratio above 1.3. Volume crosses its gate throughout. Rate depends on the amplitude and floor choices. Ratios use the CDMD comparators archived for these fits.</figcaption></figure>
+<p>The whole-brain window test selected grey-matter-like voxels using a shared low-b apparent-slope window and short-time b = 4750 signal window. It fitted one curve of shell-wise medians per dataset using matched nominal b-values. CDMD gave about <strong>0.75–0.88 pL</strong> and Connectome about <strong>0.37–0.40 pL</strong>. In selected simulations of fixed cells plus contaminants, the ratio stayed at 0.73–1.17. Those perturbations included sticks, a constant signal, amplitude or diffusivity error, and mixed sizes. They cover specific simulated settings.</p>
+<p>Sub-01’s raw and author-preprocessed scans gave the same or adjacent volume grid nodes. This tests processing on one acquisition. The prespecified later volume comparison passed with a qualifying change: the first CSF sanity check had very few voxels and low ADC, so a replacement mask was picked after fitting. The independent preprocessing rebuild was partial. The first joint volume-and-rate rule was not satisfied consistently.</p>
+<p class="source"><a href="../work/preproc_test_ratios.csv">Plotted variants</a> · <a href="../work/WINDOW_TEST_PREREGISTRATION.md">Original decision rule</a> · <a href="../agent_reports/F4_factcheck_catchup.md">Procedural checks</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">5 · Diffusion-time window</p>
+<h2>The transferred cell can get the direction wrong</h2>
+<p>Matching b between datasets pairs each short-time shell with another short-time shell, and each long-time shell with another long-time shell. To ask how a single acquisition responds to timing <em>at fixed b</em>, the team takes one horizontal b position and compares its short and long signals. At 2300 and 4250, the short-time signal was interpolated in log signal from neighboring measured b-values. The long-time signal was measured at those b-values.</p>
+<figure style="--h:4.10in"><img src="../cortical_decay_figures_v2/05_signal_vs_diffusion_time.png" alt="Each fitted cell shown at both acquisition timings, alongside the observed cortical signals"><figcaption><strong>Figure 16. Read vertically at b = 4250.</strong> The CDMD-fitted cell at Connectome 2.0 timings predicts S(30)/S(13) = 1.31, a rise. The Connectome data give 0.81, a decline. At b = 2300 the corresponding values are 1.19 and 0.91. Evaluate each cell at the CDMD and Connectome pulse widths using the corresponding library and the same entry parameters.</figcaption></figure>
+<h3>Why a decay exponent was estimated</h3>
+<p>A two-point log–log slope summarizes how much normalized signal changes at fixed b: ν = ln(S<sub>1</sub>/S<sub>2</sub>)/ln(t<sub>2</sub>/t<sub>1</sub>). In a whole-brain class comparison of CDMD and Connectome sub-02, the archived matched magnitude series at b = 4250 has signals about <strong>0.106, 0.103, 0.091, 0.090</strong> at t = 11, 16.3, 28 and 46.3 ms. The within-dataset exponents are about 0.17 for Connectome and 0.13 for CDMD. A representative fitted CDMD cell gives an early rise from about 0.074 to 0.106 over the first two times in a separate probe. Alternating datasets mixes timing response with differences in TE, voxel selection, scanner and participant.</p>
+<p>WAND offers four times on one scanner at one TE. The first two-time check in two cases gave slopes of about 0.17–0.20 at b = 4000, with interpolation needed for matching. Sparse b coverage and magnitude-floor sensitivity limited the library fits. The slope summarizes this interval. A universal power law or scale-free tissue structure would require substantially broader evidence.</p>
+<p class="source"><a href="../cortical_decay_figures_v2/derived_timing_ratios.csv">Cortical timing ratios</a> · <a href="../work/time_dependence_modelfree.csv">Whole-brain timing series</a> · <a href="../agent_reports/X1_wand_run.md">WAND probe</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">5 · Diffusion-time window</p>
+<h2>Do the two datasets prefer different volumes?</h2>
+<figure style="--h:3.31in"><img src="../cortical_decay_figures_v2/06_cell_volume_profile.png" alt="Full-grid volume profiles for CDMD anatomical cortex and the Connectome cortex-like subset"><figcaption><strong>Figure 17. Follow each curve down to its minimum.</strong> These are prior-free profiles: for each allowed volume node, find the best fit over k<sub>io</sub> and ρ. CDMD’s best node is 0.815 pL and Connectome’s is 0.402 pL. Below each dataset’s own min + 3.84 line, the nominal-node spans are 0.596–0.955 and 0.271–0.551 pL, respectively. The score and interval are conditional on fixed amplitude and σ<sub>m</sub>.</figcaption></figure>
+<p>The profiles make the statement stronger than a comparison of two winning entries. Moving far from either preferred region has a measurable cost even after letting density and exchange compensate. This example compares anatomical CDMD cortex to the Connectome cortex-like signal selection.</p>
+<figure style="--h:3.60in"><img src="../degeneracy_figures/FIG3D_rotated_CDMD_vs_C2_nine_shell.png" alt="Nine-shell Bayesian packing and size-versus-count posteriors for two cortex-like magnitude selections"><figcaption><strong>Figure 18. Compare the horizontal displacement with the vertical one.</strong> This Bayesian display uses two <em>cortex-like magnitude</em> selections, so its points need not match Figure 17. The larger displacement is along ln(ρ/V), toward smaller, more numerous modeled cells in Connectome at broadly similar packing. The displays are a useful cross-check across analyses, and the data still differ in protocol and voxel treatment.</figcaption></figure>
+<p class="source"><a href="../cortical_decay_figures_v2/derived_v_profile.csv">Volume profile data</a> · <a href="../degeneracy_figures/FIG3D_summary.csv">Rotated posterior summary</a></p>
+</section>
+
+<section class="sheet" id="next">
+<p class="kicker">6 · Supporting work and the paper</p>
+<h2>What the remaining tests contribute</h2>
+<table><thead><tr><th>Test</th><th>What was done</th><th>What the result can support</th></tr></thead><tbody>
+<tr><td><strong>Model-generated data</strong></td><td>Choose 40 known library entries. Generate 150 noisy realizations per entry using measured shell noise. Refit all arms. Separately, fix ρ and V at the nine-shell values in the human data and compare the short- and long-time rates.</td><td>Density posterior SD/mean dropped from 62–94% at one time to 10–12% mixed and 5.7% with nine shells in the simulation. Short-time means overestimated the input outward rate by about 20–24 s<sup>−1</sup>. With geometry held fixed, fitted human rates agreed within about 2%. Ambiguity can bias fitted rates without a true difference between the timing blocks.</td></tr>
+<tr><td><strong>Repeat scans and time cost</strong></td><td>Compare reported estimates across seven same-day pairs. Simulate a hypothetical short-time scan with 25 ms shorter TE and 1.43× SNR, as well as the equal-volume comparisons.</td><td>A posterior mean can repeat well even with a broad posterior. Thin cortical ROIs are affected by registration and partial volume. Under the assumed TE gain, mixed fits still gave about 3.6–4.3× narrower density posteriors.</td></tr>
+<tr><td><strong>Diffusion kurtosis</strong></td><td>Fit low-to-moderate-b curvature using ln S ≈ −bD + (bD)²K/6. Compare K by time. K summarizes how much the early decay departs from a single Gaussian diffusivity.</td><td>The drop from Δ19 to Δ49 motivates sampling earlier. The proposed 14–18 ms peak is an inference from the existing results and model assumptions. No peak was directly sampled.</td></tr>
+<tr><td><strong>Original Springer fit</strong></td><td>Evaluate the original cortical point and nearby entries in the current forward library. Compare their best nine-shell score with the unconstrained optimum, and test alternative baseline, free-water and low-b treatments.</td><td>The original point was near 6.6 s<sup>−1</sup>, 0.11 million/µL and 6 pL. Its neighborhood incurred a score penalty around 389 in the current nine-shell analysis. The long timing alone was much less discriminating. The mismatch’s cause remains open.</td></tr>
+<tr><td><strong>Rat CPMG / FSE</strong></td><td>Fit the 9.4 T rat scan at δ = 5 ms, Δ = 15/40 ms, four shells per time and six directions per shell. Diagnose by echo, including a per-volume phase correction.</td><td>Two-time posterior narrowing was also seen here, but high-b echo artifacts and sparse posterior support limit interpretation. This is acquisition feasibility evidence.</td></tr>
+<tr><td><strong>Fisher protocol design</strong></td><td>Evaluate slopes of the predicted shells as parameters move near one entry. Weight by expected noise. Similar slope patterns make two parameter changes hard to tell apart.</td><td>Fisher quantifies local precision for a chosen model and operating point. A proposed discrimination design scores feasible acquisitions on which rival models make well-separated predictions after fitting the available data.</td></tr>
+</tbody></table>
+<p class="source"><a href="../../two_delta_hypotheses/FINDINGS.md">Cohort and controls</a> · <a href="../agent_reports/R2_postsubmission_fse_rat.md">Rat reconstruction</a> · <a href="../agent_reports/R3_cdmd_side_analyses.md">Human side analyses</a> · <a href="../agent_reports/R4_fisher_protocol_simulator.md">Fisher analysis</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">6 · Supporting work and the paper</p>
+<h2>What would make the tissue interpretation stronger?</h2>
+<h3>What the project can say now</h3>
+<ol><li><strong>Two diffusion times improve identification inside the present library.</strong> Matched-volume profile tests show a genuine gain, mainly in separating size from count. Simulated truth and repeat scans help explain how precision and repeatability can diverge.</li>
+<li><strong>The fitted volume depends on which acquisition is fitted.</strong> The shift is substantially larger than the effect of applying the tested preprocessing to the same acquisition. MRI-visible water in cortical tissue samples a mix of geometry, exchange and relaxation. The fitted density and volume currently describe an effective closed-cell representation of that signal.</li>
+<li><strong>The competing models are distinguishable in transfer.</strong> SMEX transferred the whole-brain class curves much better and the cortical curves only modestly better. Its own exchange-time instability means that parameter interpretation requires separate evidence.</li></ol>
+<h3>The paired human data test</h3>
+<p>The current raw public Connectome 2.0 data are <a href="https://openneuro.org/datasets/ds007739">OpenNeuro ds007739</a> and <a href="https://openneuro.org/datasets/ds006181">OpenNeuro ds006181</a>. The latter also provides author-preprocessed data. The separate study by Kwok-Shing Chan and colleagues scanned the same people on the same Connectome 2.0 scanner using two diffusion protocols. The study describes data sharing by request. Access to the paired images has yet to be verified.</p>
+<p>The useful experiment is to fit each protocol in each participant, measure the within-person change in V, and transfer the parameters across the acquisitions in both directions. This eliminates between-person and between-scanner differences for that comparison. Different pulse widths and TEs still affect the interpretation. If compartment T₂ differs, the longer TE changes their relative weights even after dividing by S<sub>0</sub>. Checking those effects is part of the same-person test.</p>
+<h3>What is still open in the project</h3>
+<ul><li>Repeat the one-subject diffusivity/amplitude and discrepancy analysis over the CDMD cohort, and re-audit the exact abstract numbers after grid refinement.</li><li>Establish the matched whole-brain CDMD comparator across more participants, verify Connectome anatomical grey matter, complete the preprocessing cross-check and estimate uncertainty for the transfer comparison.</li><li>Test unequal intracellular and extracellular intrinsic diffusivities, TE sensitivity and geometry alternatives. Prospective validation ideas start with free water to check b and timing, continue to known restrictive materials, then use packed cells with independently measured size or exchange.</li></ul>
+<p class="note">The central open question is whether a fitted value such as V follows the tissue when the acquisition changes, or follows the time over which the model is asked to explain it. The current results establish why that test is necessary and provide a way to run it.</p>
+<p class="source"><a href="https://doi.org/10.1162/imag_a_00544">Chan et al., paired protocols</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11702555/">Data-availability statement</a> · <a href="../paper/TODO_ANALYSES.md">Paper checklist</a> · <a href="../agent_reports/L6_cell_size_methods_validation.md">Independent size measurements</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">Figure appendix · Coordinate and weighting checks</p>
+<h2>Why the original heatmaps look diagonal</h2>
+<figure style="--h:2.54in"><img src="../degeneracy_figures/FIG3A_posterior_heatmap_prior.png" alt="Unrotated posterior heatmaps using the physical-coordinate prior"><figcaption><strong>A1. With the physical prior.</strong> The diagonal band lies within allowed packing. The color indicates posterior weight per library node after adding over k<sub>io</sub>. The brightest part narrows when more complementary measurements are used.</figcaption></figure>
+<figure style="--h:2.54in"><img src="../degeneracy_figures/FIG3A_posterior_heatmap_prior_free.png" alt="Unrotated heatmaps with equal prior weight per library entry"><figcaption><strong>A2. With equal prior weight per entry.</strong> This sensitivity display replaces the physical quadrature weight with equal entry weights. The file title uses “prior-free,” but these summed weights still embody a choice of measure on the grid, including how the k<sub>io</sub> grid is sampled. The likelihood profiles in Figures 3–4 project by taking a best fit at each value and use no such weights.</figcaption></figure>
+<figure style="--h:2.54in"><img src="../degeneracy_figures/FIG3A_rotated_heatmap.png" alt="Posterior heatmaps after rotation into packing and size-versus-count coordinates"><figcaption><strong>A3. Rotate the prior-weighted plots.</strong> Each constant-packing diagonal becomes horizontal. The short and long time fits can allow wide horizontal motion. This is the same coordinate idea shown by the contours and marginals in Figure 5.</figcaption></figure>
+</section>
+
+<section class="sheet">
+<p class="kicker">Figure appendix · Local sensitivity and profiles</p>
+<h2>Read the Fisher panels as local diagnostics</h2>
+<figure style="--h:5.65in"><img src="../degeneracy_figures/FIG3C_fisher_walk_and_chi2_profiles.png" alt="Fisher sensitivity and constrained likelihood profiles along the two log coordinates"><figcaption><strong>A4. Start with the two lower panels.</strong> For each bin on the size–count axis, restrict packing to a band near the nine-shell best solution, allow k<sub>io</sub> to move and plot the lowest Δχ². For the packing axis, do the reverse. Empty bins make gaps. The dotted line is the nominal Δχ² cutoff. These are constrained slices, so their interpretation differs from a full profile over both geometry coordinates.</figcaption></figure>
+<p>For the top panels, take 13 positions along a constant-packing line at fixed exchange. At each, fit a local quadratic to log signal from 25 nearby library nodes. This supplies the derivatives for a local Fisher matrix. The stronger and weaker directions summarize how responsive the curve would be to small moves near that point. The grid is irregular, and changing the number of neighbors noticeably changes some estimates. The profile and posterior checks are more direct evidence for the broad size–count ambiguity.</p>
+<p class="source"><a href="../degeneracy_figures/README.md">Neighborhoods, bin widths and caveats</a></p>
+</section>
+
+<section class="sheet">
+<p class="kicker">Figure appendix · Library features</p>
+<h2>How the number of features changes as shells are added</h2>
+<figure style="--h:3.60in"><img src="../exchange_ambiguity_figures/fig3_information_count.png" alt="CDMD library component sizes and counts for nested shell subsets"><figcaption><strong>A5. CDMD.</strong> The inset repeats the component count as more shells are added to a single timing. The two strongest directions remain above σ<sub>m</sub>, and the extra single-time directions stay below that guide in these arms. Across both times, four directions cross it.</figcaption></figure>
+<figure style="--h:3.60in"><img src="../exchange_ambiguity_figures/fig3c2_information_count.png" alt="Connectome 2.0 library component sizes and counts for nested shell subsets"><figcaption><strong>A6. Connectome 2.0.</strong> The same calculation and same library parameter subset give three above the guide when both times are used. The fourth is close to the line at 0.864 σ<sub>m</sub>. These counts change with the threshold and the region of parameter space examined.</figcaption></figure>
+<p class="source"><a href="../exchange_ambiguity_figures/README.md">PCA settings and both protocol results</a></p>
+</section>
+</main>
+</body>
+</html>

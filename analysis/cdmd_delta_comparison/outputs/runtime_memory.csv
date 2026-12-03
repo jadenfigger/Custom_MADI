@@ -1,0 +1,17 @@
+arm,method,wall_time_s,peak_rss_gb
+A1_D19,map,30.6,0.988
+A1_D19,bayes,150.0,1.695
+A2_D49,map,30.0,1.068
+A2_D49,bayes,147.4,1.704
+A3_mixA,map,27.2,1.065
+A3_mixA,bayes,143.4,1.7
+A4_mixB,map,27.4,1.061
+A4_mixB,bayes,143.5,1.704
+A5_both_matched,map,27.3,1.078
+A5_both_matched,bayes,158.5,1.707
+A6_D19_all,map,27.3,1.074
+A6_D19_all,bayes,148.7,1.701
+A7_D49_all,map,26.5,1.078
+A7_D49_all,bayes,145.9,1.703
+A8_all,map,31.2,1.089
+A8_all,bayes,165.0,1.713

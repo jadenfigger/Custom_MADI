@@ -1,0 +1,247 @@
+sub-001: loading original DWI, mask and retained shells
+  Mask: 91913 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-001_desc-preproc_dwi.nii.gz)
+    DWI shape: (104, 104, 56, 125)
+    bvals: 5 b=0 vols, 4 shells matched to library (┬▒30 s/mm┬▓) (['b=1000├ù18', 'b=1500├ù24', 'b=2000├ù30', 'b=2500├ù36'])
+    ΓÜá discarded 12 volume(s) whose b-value is more than 30 s/mm┬▓ from every library b-value [0.0, 1000.0, 1500.0, 2000.0, 2500.0] (not used in the fit)
+  ΓåÆ 4 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=154.00
+  ╬ö=50: S0 from 5 b=0 vols, median brain S0 = 4525.5
+sub-001: scan-derived sigma_m=0.00654894 (91,913 voxels)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 32 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 4,096/91,846 voxels (1.19s/block)
+  GPU 45,056/91,846 voxels (0.31s/block)
+  GPU 86,016/91,846 voxels (0.30s/block)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 14 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 91,846/91,846 voxels (0.19s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-001\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-001: saved exact v_i moments and checked against CPU in 8.4s
+sub-002: loading original DWI, mask and retained shells
+  Mask: 105607 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-002_desc-preproc_dwi.nii.gz)
+    DWI shape: (104, 104, 56, 125)
+    bvals: 5 b=0 vols, 4 shells matched to library (┬▒30 s/mm┬▓) (['b=1000├ù18', 'b=1500├ù24', 'b=2000├ù30', 'b=2500├ù36'])
+    ΓÜá discarded 12 volume(s) whose b-value is more than 30 s/mm┬▓ from every library b-value [0.0, 1000.0, 1500.0, 2000.0, 2500.0] (not used in the fit)
+  ΓåÆ 4 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=220.61
+  ╬ö=50: S0 from 5 b=0 vols, median brain S0 = 4129.3
+sub-002: scan-derived sigma_m=0.01028202 (105,607 voxels)
+  GPU 4,096/105,501 voxels (0.61s/block)
+  GPU 45,056/105,501 voxels (0.31s/block)
+  GPU 86,016/105,501 voxels (0.31s/block)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 25 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 105,501/105,501 voxels (0.19s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-002\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-002: saved exact v_i moments and checked against CPU in 8.8s
+sub-003: loading original DWI, mask and retained shells
+  Mask: 90520 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-003_desc-preproc_dwi.nii.gz)
+    DWI shape: (104, 104, 56, 125)
+    bvals: 5 b=0 vols, 4 shells matched to library (┬▒30 s/mm┬▓) (['b=1000├ù18', 'b=1500├ù24', 'b=2000├ù30', 'b=2500├ù36'])
+    ΓÜá discarded 12 volume(s) whose b-value is more than 30 s/mm┬▓ from every library b-value [0.0, 1000.0, 1500.0, 2000.0, 2500.0] (not used in the fit)
+  ΓåÆ 4 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=80.89
+  ╬ö=50: S0 from 5 b=0 vols, median brain S0 = 2176.0
+sub-003: scan-derived sigma_m=0.00715420 (90,520 voxels)
+  GPU 4,096/90,486 voxels (0.59s/block)
+  GPU 45,056/90,486 voxels (0.31s/block)
+  GPU 86,016/90,486 voxels (0.31s/block)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 3 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 90,486/90,486 voxels (0.20s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-003\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-003: saved exact v_i moments and checked against CPU in 7.9s
+sub-011: loading original DWI, mask and retained shells
+  Mask: 105412 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-011_desc-preproc_dwi.nii.gz)
+    DWI shape: (104, 104, 64, 125)
+    bvals: 5 b=0 vols, 4 shells matched to library (┬▒30 s/mm┬▓) (['b=1000├ù18', 'b=1500├ù24', 'b=2000├ù30', 'b=2500├ù36'])
+    ΓÜá discarded 12 volume(s) whose b-value is more than 30 s/mm┬▓ from every library b-value [0.0, 1000.0, 1500.0, 2000.0, 2500.0] (not used in the fit)
+  ΓåÆ 4 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=106.87
+  ╬ö=50: S0 from 5 b=0 vols, median brain S0 = 2472.2
+sub-011: scan-derived sigma_m=0.00831925 (105,412 voxels)
+  GPU 4,096/105,376 voxels (0.58s/block)
+  GPU 45,056/105,376 voxels (0.31s/block)
+  GPU 86,016/105,376 voxels (0.31s/block)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 24 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 105,376/105,376 voxels (0.19s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-011\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-011: saved exact v_i moments and checked against CPU in 8.9s
+sub-132: loading original DWI, mask and retained shells
+  Mask: 90925 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-132_desc-preproc_dwi.nii.gz)
+    DWI shape: (116, 116, 81, 100)
+    bvals: 9 b=0 vols, 3 shells matched to library (┬▒30 s/mm┬▓) (['b=500├ù6', 'b=1000├ù38', 'b=2000├ù47'])
+  ΓåÆ 3 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=34.34
+  ╬ö=50: S0 from 9 b=0 vols, median brain S0 = 851.4
+sub-132: scan-derived sigma_m=0.00732352 (90,925 voxels)
+  GPU 4,096/90,925 voxels (0.58s/block)
+  GPU 45,056/90,925 voxels (0.30s/block)
+  GPU 86,016/90,925 voxels (0.30s/block)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 7 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 90,925/90,925 voxels (0.18s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-132\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-132\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-132: saved exact v_i moments and checked against CPU in 7.5s
+sub-150: loading original DWI, mask and retained shells
+  Mask: 169275 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-150_desc-preproc_dwi.nii.gz)
+    DWI shape: (116, 116, 81, 100)
+    bvals: 9 b=0 vols, 3 shells matched to library (┬▒30 s/mm┬▓) (['b=500├ù6', 'b=1000├ù38', 'b=2000├ù47'])
+  ΓåÆ 3 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=13.27
+  ╬ö=50: S0 from 9 b=0 vols, median brain S0 = 608.7
+sub-150: scan-derived sigma_m=0.00395752 (169,275 voxels)
+  GPU 4,096/169,275 voxels (0.58s/block)
+  GPU 45,056/169,275 voxels (0.30s/block)
+  GPU 86,016/169,275 voxels (0.30s/block)
+  GPU 126,976/169,275 voxels (0.30s/block)
+  GPU 167,936/169,275 voxels (0.30s/block)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 11 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 169,275/169,275 voxels (0.18s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-150\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-150\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-150: saved exact v_i moments and checked against CPU in 13.3s
+sub-175: loading original DWI, mask and retained shells
+  Mask: 100063 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-175_desc-preproc_dwi.nii.gz)
+    DWI shape: (116, 116, 81, 100)
+    bvals: 9 b=0 vols, 3 shells matched to library (┬▒30 s/mm┬▓) (['b=500├ù6', 'b=1000├ù38', 'b=2000├ù47'])
+  ΓåÆ 3 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=52.61
+  ╬ö=50: S0 from 9 b=0 vols, median brain S0 = 867.9
+sub-175: scan-derived sigma_m=0.01100561 (100,063 voxels)
+  GPU 4,096/100,061 voxels (0.60s/block)
+  GPU 45,056/100,061 voxels (0.30s/block)
+  GPU 86,016/100,061 voxels (0.30s/block)
+  GPU 100,061/100,061 voxels (0.18s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-175\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-175: saved exact v_i moments and checked against CPU in 8.5s
+sub-187: loading original DWI, mask and retained shells
+  Mask: 95473 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-187_desc-preproc_dwi.nii.gz)
+    DWI shape: (104, 104, 56, 125)
+    bvals: 5 b=0 vols, 4 shells matched to library (┬▒30 s/mm┬▓) (['b=1000├ù18', 'b=1500├ù24', 'b=2000├ù30', 'b=2500├ù36'])
+    ΓÜá discarded 12 volume(s) whose b-value is more than 30 s/mm┬▓ from every library b-value [0.0, 1000.0, 1500.0, 2000.0, 2500.0] (not used in the fit)
+  ΓåÆ 4 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=190.84
+  ╬ö=50: S0 from 5 b=0 vols, median brain S0 = 3924.1
+sub-187: scan-derived sigma_m=0.00935949 (95,473 voxels)
+  GPU 4,096/95,365 voxels (0.57s/block)
+  GPU 45,056/95,365 voxels (0.31s/block)
+  GPU 86,016/95,365 voxels (0.31s/block)
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba\cuda\dispatcher.py:536: NumbaPerformanceWarning: Grid size 10 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+  GPU 95,365/95,365 voxels (0.19s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-187\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-187: saved exact v_i moments and checked against CPU in 8.3s
+sub-196: loading original DWI, mask and retained shells
+  Mask: 100079 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-196_desc-preproc_dwi.nii.gz)
+    DWI shape: (116, 116, 81, 100)
+    bvals: 9 b=0 vols, 3 shells matched to library (┬▒30 s/mm┬▓) (['b=500├ù6', 'b=1000├ù38', 'b=2000├ù47'])
+  ΓåÆ 3 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=31.92
+  ╬ö=50: S0 from 9 b=0 vols, median brain S0 = 796.2
+sub-196: scan-derived sigma_m=0.00727938 (100,079 voxels)
+  GPU 4,096/100,076 voxels (0.54s/block)
+  GPU 45,056/100,076 voxels (0.30s/block)
+  GPU 86,016/100,076 voxels (0.30s/block)
+  GPU 100,076/100,076 voxels (0.18s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-196\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-196: saved exact v_i moments and checked against CPU in 8.4s
+sub-260: loading original DWI, mask and retained shells
+  Mask: 103790 voxels (from --mask)
+  ╬┤=20.0ms  ╬ö=50.0ms  (sub-260_desc-preproc_dwi.nii.gz)
+    DWI shape: (116, 116, 81, 100)
+    bvals: 9 b=0 vols, 3 shells matched to library (┬▒30 s/mm┬▓) (['b=500├ù6', 'b=1000├ù38', 'b=2000├ù47'])
+  ΓåÆ 3 (╬┤,╬ö,b) features per voxel
+  Rician correction ENABLED, user-provided sigma=34.73
+  ╬ö=50: S0 from 9 b=0 vols, median brain S0 = 924.8
+sub-260: scan-derived sigma_m=0.00681833 (103,790 voxels)
+  GPU 4,096/103,789 voxels (0.59s/block)
+  GPU 45,056/103,789 voxels (0.30s/block)
+  GPU 86,016/103,789 voxels (0.30s/block)
+  GPU 103,789/103,789 voxels (0.18s/block)
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\V_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\V_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\kio_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\kio_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\n_eff.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\residual.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\rho_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\rho_std.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\vi_mean.nii.gz
+  Saved C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\outputs\edema_refit_rhoV2x\sub-260\dwi\method-BAYES-library-rhoV2x\vi_std.nii.gz
+sub-260: saved exact v_i moments and checked against CPU in 8.9s

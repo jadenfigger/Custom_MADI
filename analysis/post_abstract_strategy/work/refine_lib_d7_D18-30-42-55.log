@@ -1,0 +1,4 @@
+WARNING: madi.fitters_gpu — CUDA not available, GPU fitters cannot run (CPU path will be used instead).
+(validation skipped: see analysis/cdmd_cohort/finegrid/validation.txt for the method's LOO error)
+wrote analysis\post_abstract_strategy\work\lib_d7_D18-30-42-55_allb_rhoV2x.npz: 74664 cellular entries (18819 original, 55845 interpolated, of which 1173 by RBF) + 1 free-water atom
+prior weight sum 5.29683e+08 (source 5.29017e+08); realised v_i of new entries 0.4005-0.9901; entries outside the 0.40-0.99 candidate band by realised v_i: 51 (source: 0); b = 0 signal range 0.00e+00

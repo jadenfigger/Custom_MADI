@@ -1,0 +1,40 @@
+bbregister (--dti, 6 dof) final cost 0.0716 (mincost file: 0.071648 349.737 442.459 23.2215)
+lh: Dice FastSurfer ribbon (in DWI space) vs DWI aparc+aseg: cortex 0.952, cerebral WM 0.919
+rh: Dice FastSurfer ribbon (in DWI space) vs DWI aparc+aseg: cortex 0.949, cerebral WM 0.918
+lh cortex vertices sampling a mask_keep voxel: 99.8%
+lh cortex vertices sampling a mask_ctxkeep voxel: 92.3%
+lh cortex vertices inside the DWI field of view (b0 > 0): 100.0%
+
+LTA:
+# transform file /mnt/c/Miscellaneous/Coding_Projects/Python/mri_processing/processing/madi_gpu/Custom_MADI/data/subjects/cdmd/derivatives/fastsurfer/sub-002/dwi_proj/reg/b0_to_T1.lta
+# created by jaden on Mon Oct 26 13:22:57 2026
+
+type      = 0 # LINEAR_VOX_TO_VOX
+nxforms   = 1
+mean      = 0.0000 0.0000 0.0000
+sigma     = 10000.0000
+1 4 4
+1.999701619148254e+00 5.100976675748825e-03 3.481414169073105e-02 5.526004028320312e+01 
+3.412965312600136e-02 2.029934711754322e-02 -2.036639213562012e+00 2.412819824218750e+02 
+-5.347873549908400e-03 2.036929607391357e+00 2.020926959812641e-02 1.590078735351562e+01 
+0.000000000000000e+00 0.000000000000000e+00 0.000000000000000e+00 1.000000000000000e+00 
+src volume info
+valid = 1  # volume info valid
+filename = /mnt/c/Miscellaneous/Coding_Projects/Python/mri_processing/processing/madi_gpu/Custom_MADI/data/subjects/cdmd/derivatives/fastsurfer/sub-002/dwi_proj/maps/b0.nii.gz
+volume = 70 108 108
+voxelsize = 2.000000000000000e+00 2.037037134170532e+00 2.037037134170532e+00
+xras   = -1.000000000000000e+00 4.804075159757404e-18 6.114737188811503e-12
+yras   = 0.000000000000000e+00 1.000000000000000e+00 0.000000000000000e+00
+zras   = 0.000000000000000e+00 0.000000000000000e+00 1.000000000000000e+00
+cras   = -2.582626342773438e-01 8.264030456542969e+00 -1.584439849853516e+01
+dst volume info
+valid = 1  # volume info valid
+filename = /mnt/c/Miscellaneous/Coding_Projects/Python/mri_processing/processing/madi_gpu/Custom_MADI/data/subjects/cdmd/derivatives/fastsurfer/sub-002/mri/orig.mgz
+volume = 256 256 256
+voxelsize = 1.000000000000000e+00 1.000000000000000e+00 1.000000000000000e+00
+xras   = -1.000000000000000e+00 0.000000000000000e+00 0.000000000000000e+00
+yras   = 0.000000000000000e+00 0.000000000000000e+00 -1.000000000000000e+00
+zras   = 0.000000000000000e+00 1.000000000000000e+00 0.000000000000000e+00
+cras   = -8.525161743164062e-01 9.341323852539062e+00 -1.065367126464844e+01
+subject sub-002
+fscale 0.100000

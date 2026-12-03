@@ -1,0 +1,46 @@
+{
+ "method": "cspline_log",
+ "loo": [
+  {
+   "Delta": 19.0,
+   "b": 500.0,
+   "n": 18819,
+   "median_abs": 0.0008354455619645762,
+   "p99_abs": 0.00551630422413863,
+   "max_abs": 0.006942627647326338
+  },
+  {
+   "Delta": 19.0,
+   "b": 1000.0,
+   "n": 18819,
+   "median_abs": 0.0002614732289611399,
+   "p99_abs": 0.0030162294282583308,
+   "max_abs": 0.003931541432534491
+  },
+  {
+   "Delta": 49.0,
+   "b": 500.0,
+   "n": 18819,
+   "median_abs": 0.00046227030774120825,
+   "p99_abs": 0.0054781577891814546,
+   "max_abs": 0.007350251797156093
+  },
+  {
+   "Delta": 49.0,
+   "b": 1000.0,
+   "n": 18819,
+   "median_abs": 0.00014329909515378714,
+   "p99_abs": 0.003016760692833864,
+   "max_abs": 0.004131950642816018
+  }
+ ],
+ "fallback": {
+  "pair0": 0,
+  "pair0_candidates": 0,
+  "pair1": 0,
+  "pair1_candidates": 0
+ },
+ "worst_p99": 0.00551630422413863,
+ "gate": 0.006560399999999999
+}
+wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\cdmd_cohort\springer_discrepancy\libraries\madi_cdmd_d8_D19-49_lowb.npz (6.1 MB), b = [0.0, 50.0, 200.0, 350.0, 800.0, 950.0, 1500.0, 2300.0, 2400.0, 3450.0, 4250.0, 4750.0, 6000.0, 6750.0, 9850.0]

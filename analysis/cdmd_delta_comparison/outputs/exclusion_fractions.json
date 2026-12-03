@@ -1,0 +1,93 @@
+{
+  "Cortical GM": {
+    "n_in_mask": 49162,
+    "n_b0_le_0": 18,
+    "n_adc_gt_1p5e-3_or_undefined": 628,
+    "n_excluded_total": 646,
+    "n_kept": 48516,
+    "fraction_excluded": 0.01314023025914324
+  },
+  "Cerebral WM": {
+    "n_in_mask": 43654,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 235,
+    "n_excluded_total": 235,
+    "n_kept": 43419,
+    "fraction_excluded": 0.005383240940120035
+  },
+  "Ventricles/CSF": {
+    "n_in_mask": 6560,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 6332,
+    "n_excluded_total": 6332,
+    "n_kept": 228,
+    "fraction_excluded": 0.9652439024390244
+  },
+  "Thalamus": {
+    "n_in_mask": 1456,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 28,
+    "n_excluded_total": 28,
+    "n_kept": 1428,
+    "fraction_excluded": 0.019230769230769232
+  },
+  "Caudate": {
+    "n_in_mask": 799,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 23,
+    "n_excluded_total": 23,
+    "n_kept": 776,
+    "fraction_excluded": 0.028785982478097622
+  },
+  "Putamen": {
+    "n_in_mask": 865,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 0,
+    "n_excluded_total": 0,
+    "n_kept": 865,
+    "fraction_excluded": 0.0
+  },
+  "Hippocampus": {
+    "n_in_mask": 924,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 44,
+    "n_excluded_total": 44,
+    "n_kept": 880,
+    "fraction_excluded": 0.047619047619047616
+  },
+  "Cerebellar cortex": {
+    "n_in_mask": 12556,
+    "n_b0_le_0": 16,
+    "n_adc_gt_1p5e-3_or_undefined": 503,
+    "n_excluded_total": 519,
+    "n_kept": 12037,
+    "fraction_excluded": 0.04133482000637145
+  },
+  "Cerebellar WM": {
+    "n_in_mask": 2811,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 24,
+    "n_excluded_total": 24,
+    "n_kept": 2787,
+    "fraction_excluded": 0.008537886872998933
+  },
+  "Brainstem": {
+    "n_in_mask": 2544,
+    "n_b0_le_0": 0,
+    "n_adc_gt_1p5e-3_or_undefined": 92,
+    "n_excluded_total": 92,
+    "n_kept": 2452,
+    "fraction_excluded": 0.036163522012578615
+  },
+  "Unlabelled (in mask)": {
+    "n_in_mask": 62804,
+    "n_excluded_total": 34040,
+    "fraction_excluded": 0.5420036940322273
+  },
+  "Whole mask": {
+    "n_in_mask": 187195,
+    "n_excluded_total": 42446,
+    "fraction_excluded": 0.22674750928176501
+  },
+  "_undefined_adc_with_b0pos": 1385
+}

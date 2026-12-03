@@ -1422,6 +1422,19 @@ def edge_railing_diagnostics(
 # FIXED-S0 matcher (existing behavior, kept)
 # ---------------------------------------------------------------------------
 
+def _voxel_slices(n_vox, voxel_chunk):
+    """Slices that tile ``n_vox`` voxels in chunks of ``voxel_chunk``.
+
+    ``None`` or a non-positive chunk gives one slice covering everything (the
+    original un-chunked behaviour).  An empty input still yields one (empty)
+    slice so callers can concatenate without a special case.
+    """
+    if not voxel_chunk or voxel_chunk <= 0 or n_vox <= voxel_chunk:
+        return [slice(0, n_vox)]
+    return [slice(i, min(i + int(voxel_chunk), n_vox))
+            for i in range(0, n_vox, int(voxel_chunk))]
+
+
 def match_voxels_batch(
     measured_batch,
     library,
@@ -1431,6 +1444,7 @@ def match_voxels_batch(
     vi_min=0.5, vi_max=0.95, rho_max=None,
     include_free_water=False,
     use_gpu=None,
+    voxel_chunk=None, candidates=None,
 ):
     """Log-space nearest-neighbour matching, S0 fixed (data already
     divided by measured b=0).
@@ -1443,17 +1457,23 @@ def match_voxels_batch(
     ``True``/``False`` force a path (``True`` raises if CUDA is
     unavailable). The GPU path (``fitters_gpu.map_match_gpu``) is an exact
     reordering of this function's math — same output to float64 precision.
+
+    ``voxel_chunk`` (CPU only; ``None`` = all voxels at once) bounds the
+    (chunk, n_lib) distance matrix so memory stays flat in the voxel count.
+    Every voxel is matched independently, so chunking does not change the
+    result.  ``candidates`` is an optional precomputed
+    ``_build_candidate_lib_matrix`` return (4-tuple), to skip the rebuild.
     """
 
-    lib_mat, kios_arr, rhos_arr, Vs_arr = _build_candidate_lib_matrix(
-        library, lib_delta_pairs, lib_b_values, n_b, vi_min, vi_max, rho_max,
-        fit_triples, include_free_water=include_free_water)
+    if candidates is None:
+        candidates = _build_candidate_lib_matrix(
+            library, lib_delta_pairs, lib_b_values, n_b, vi_min, vi_max, rho_max,
+            fit_triples, include_free_water=include_free_water)
+    lib_mat, kios_arr, rhos_arr, Vs_arr = candidates[:4]
 
     if log_space:
-        measured = np.log(np.clip(measured_batch, s_floor, 1.0))
         lib_m    = np.log(np.clip(lib_mat,         s_floor, 1.0))
     else:
-        measured = measured_batch
         lib_m    = lib_mat
 
     if use_gpu is None:
@@ -1461,16 +1481,24 @@ def match_voxels_batch(
     if use_gpu:
         if not fitters_gpu.HAS_CUDA:
             raise RuntimeError("use_gpu=True but CUDA is not available.")
+        measured = (np.log(np.clip(measured_batch, s_floor, 1.0))
+                    if log_space else measured_batch)
         return fitters_gpu.map_match_gpu(measured, lib_m, kios_arr, rhos_arr,
                                           Vs_arr)
 
-    m2 = np.sum(measured ** 2, axis=1, keepdims=True)
     l2 = np.sum(lib_m   ** 2, axis=1, keepdims=True).T
-    dists = m2 + l2 - 2.0 * measured @ lib_m.T
+    parts = []
+    for sl in _voxel_slices(len(measured_batch), voxel_chunk):
+        measured = (np.log(np.clip(measured_batch[sl], s_floor, 1.0))
+                    if log_space else measured_batch[sl])
+        m2 = np.sum(measured ** 2, axis=1, keepdims=True)
+        dists = m2 + l2 - 2.0 * measured @ lib_m.T
 
-    best_idx = np.argmin(dists, axis=1)
-    return (kios_arr[best_idx], rhos_arr[best_idx], Vs_arr[best_idx],
-            dists[np.arange(len(best_idx)), best_idx])
+        best_idx = np.argmin(dists, axis=1)
+        parts.append((kios_arr[best_idx], rhos_arr[best_idx], Vs_arr[best_idx],
+                      dists[np.arange(len(best_idx)), best_idx]))
+        del dists
+    return tuple(np.concatenate(col) for col in zip(*parts))
 
 
 # ---------------------------------------------------------------------------
@@ -1485,11 +1513,12 @@ def match_voxels_batch_fits0(
     vi_min=0.5, vi_max=0.95, rho_max=None,
     include_free_water=False,
     use_gpu=None,
+    voxel_chunk=None, candidates=None,
 ):
     """Match un-normalized signals with S0 as a free per-voxel linear param.
 
     See ``match_voxels_batch`` for the ``fit_triples`` semantics and the
-    ``use_gpu`` convention.
+    ``use_gpu`` / ``voxel_chunk`` / ``candidates`` conventions.
 
     For each voxel m and each candidate library ratio vector r,
 
@@ -1500,9 +1529,11 @@ def match_voxels_batch_fits0(
     -------
     kio_map, rho_map, V_map, residual_map, s0_fit_map  (each shape (n_voxels,))
     """
-    lib_mat, kios_arr, rhos_arr, Vs_arr = _build_candidate_lib_matrix(
-        library, lib_delta_pairs, lib_b_values, n_b, vi_min, vi_max, rho_max,
-        fit_triples, include_free_water=include_free_water)
+    if candidates is None:
+        candidates = _build_candidate_lib_matrix(
+            library, lib_delta_pairs, lib_b_values, n_b, vi_min, vi_max, rho_max,
+            fit_triples, include_free_water=include_free_water)
+    lib_mat, kios_arr, rhos_arr, Vs_arr = candidates[:4]
 
     M = raw_signal.astype(np.float64)            # (n_vox, n_feat)
     R = lib_mat.astype(np.float64)               # (n_lib, n_feat)
@@ -1519,27 +1550,33 @@ def match_voxels_batch_fits0(
     rr = np.sum(R * R, axis=1)
     rr = np.maximum(rr, 1e-30)
 
-    # Per-voxel  m.m  shape (n_vox,)
-    mm = np.sum(M * M, axis=1)
+    parts = []
+    for sl in _voxel_slices(M.shape[0], voxel_chunk):
+        Mc = M[sl]
 
-    # Cross  M @ R.T  shape (n_vox, n_lib)
-    MR = M @ R.T
+        # Per-voxel  m.m  shape (n_chunk,)
+        mm = np.sum(Mc * Mc, axis=1)
 
-    # S0 candidates per (voxel, library entry)   shape (n_vox, n_lib)
-    S0_cand = MR / rr[None, :]
+        # Cross  M @ R.T  shape (n_chunk, n_lib)
+        MR = Mc @ R.T
 
-    # Residuals  shape (n_vox, n_lib)
-    #   ||m||^2 - (m.r)^2 / (r.r)
-    resid = mm[:, None] - (MR ** 2) / rr[None, :]
+        # S0 candidates per (voxel, library entry)   shape (n_chunk, n_lib)
+        S0_cand = MR / rr[None, :]
 
-    # Forbid negative S0 (would correspond to flipping the signal)
-    resid_masked = np.where(S0_cand > 0, resid, np.inf)
+        # Residuals  shape (n_chunk, n_lib)
+        #   ||m||^2 - (m.r)^2 / (r.r)
+        resid = mm[:, None] - (MR ** 2) / rr[None, :]
 
-    best_idx = np.argmin(resid_masked, axis=1)
-    rows = np.arange(len(best_idx))
+        # Forbid negative S0 (would correspond to flipping the signal)
+        resid_masked = np.where(S0_cand > 0, resid, np.inf)
 
-    return (kios_arr[best_idx],
-            rhos_arr[best_idx],
-            Vs_arr[best_idx],
-            resid_masked[rows, best_idx],
-            S0_cand[rows, best_idx])
+        best_idx = np.argmin(resid_masked, axis=1)
+        rows = np.arange(len(best_idx))
+
+        parts.append((kios_arr[best_idx],
+                      rhos_arr[best_idx],
+                      Vs_arr[best_idx],
+                      resid_masked[rows, best_idx],
+                      S0_cand[rows, best_idx]))
+        del MR, S0_cand, resid, resid_masked
+    return tuple(np.concatenate(col) for col in zip(*parts))

@@ -1,0 +1,60 @@
+[mag] sub-002_ses-01_dwi: shape (70, 108, 108, 850), volumes 850, b0 volumes 50
+[mag] shells (Delta, b) with n:
+    Delta   19  b      50  n 32
+    Delta   19  b     350  n 32
+    Delta   19  b     800  n 32
+    Delta   19  b    1500  n 32
+    Delta   19  b    2400  n 64
+    Delta   19  b    3450  n 64
+    Delta   19  b    4750  n 64
+    Delta   19  b    6000  n 64
+    Delta   49  b     200  n 32
+    Delta   49  b     950  n 32
+    Delta   49  b    2300  n 32
+    Delta   49  b    4250  n 64
+    Delta   49  b    6750  n 64
+    Delta   49  b    9850  n 64
+    Delta   49  b   13500  n 64
+    Delta   49  b   17800  n 64
+    volume 100  t=2s
+    volume 200  t=4s
+    volume 300  t=6s
+    volume 400  t=9s
+    volume 500  t=11s
+    volume 600  t=13s
+    volume 700  t=16s
+    volume 800  t=18s
+[mag] n per shell (direction count): [32, 32, 32, 32, 64, 64, 64, 64, 32, 32, 32, 64, 64, 64, 64, 64]
+[mag] odd/even counts per shell: [[16, 16], [16, 16], [16, 16], [16, 16], [32, 32], [32, 32], [32, 32], [32, 32], [16, 16], [16, 16], [16, 16], [32, 32], [32, 32], [32, 32], [32, 32], [32, 32]]
+[mag] b0 > 0 in 350562 of 816480 voxels; median b0 (ok voxels) 223.3
+[mag] wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\work\cdmdmag_sub-002_maps.npz  total 22s
+[real] sub-002_ses-01_part-real_dwi: shape (70, 108, 108, 850), volumes 850, b0 volumes 50
+[real] shells (Delta, b) with n:
+    Delta   19  b      50  n 32
+    Delta   19  b     350  n 32
+    Delta   19  b     800  n 32
+    Delta   19  b    1500  n 32
+    Delta   19  b    2400  n 64
+    Delta   19  b    3450  n 64
+    Delta   19  b    4750  n 64
+    Delta   19  b    6000  n 64
+    Delta   49  b     200  n 32
+    Delta   49  b     950  n 32
+    Delta   49  b    2300  n 32
+    Delta   49  b    4250  n 64
+    Delta   49  b    6750  n 64
+    Delta   49  b    9850  n 64
+    Delta   49  b   13500  n 64
+    Delta   49  b   17800  n 64
+    volume 100  t=2s
+    volume 200  t=4s
+    volume 300  t=6s
+    volume 400  t=8s
+    volume 500  t=10s
+    volume 600  t=12s
+    volume 700  t=14s
+    volume 800  t=17s
+[real] n per shell (direction count): [32, 32, 32, 32, 64, 64, 64, 64, 32, 32, 32, 64, 64, 64, 64, 64]
+[real] odd/even counts per shell: [[16, 16], [16, 16], [16, 16], [16, 16], [32, 32], [32, 32], [32, 32], [32, 32], [16, 16], [16, 16], [16, 16], [32, 32], [32, 32], [32, 32], [32, 32], [32, 32]]
+[real] b0 > 0 in 330816 of 816480 voxels; median b0 (ok voxels) 236.4
+[real] wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\work\cdmdreal_sub-002_maps.npz  total 21s

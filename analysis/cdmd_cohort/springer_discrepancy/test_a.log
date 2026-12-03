@@ -1,0 +1,43 @@
+WARNING: madi.fitters_gpu — CUDA not available, GPU fitters cannot run (CPU path will be used instead).
+[A] library 18820 entries; 95884 region voxels (cortical_GM=48516, cerebral_WM=43419, thalamus=1428, caudate=776, putamen=865, hippocampus=880)
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] A8_all: validation {"arm": "A8_all", "n_features": 9, "n_lib": 18819, "n_vox": 95884, "map_resid_max_abs_diff": 2.32e-06, "map_resid_max_rel_diff": 6e-08, "map_rho_frac_equal": 1.0, "bayes_kio_max_rel_diff": 6e-08, "bayes_kio_med_rel_diff": 2e-08, "bayes_rho_max_rel_diff": 6e-08, "bayes_rho_med_rel_diff": 2e-08, "bayes_V_max_rel_diff": 6e-08, "bayes_V_med_rel_diff": 2e-08}
+[A] A8_all done in 221s
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] A1_D19: validation {"arm": "A1_D19", "n_features": 3, "n_lib": 18819, "n_vox": 95884, "map_resid_max_abs_diff": 1.53e-06, "map_resid_max_rel_diff": 6e-08, "map_rho_frac_equal": 1.0, "bayes_kio_max_rel_diff": 6e-08, "bayes_kio_med_rel_diff": 2e-08, "bayes_rho_max_rel_diff": 6e-08, "bayes_rho_med_rel_diff": 2e-08, "bayes_V_max_rel_diff": 6e-08, "bayes_V_med_rel_diff": 2e-08}
+[A] A1_D19 done in 183s
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] A2_D49: validation {"arm": "A2_D49", "n_features": 3, "n_lib": 18819, "n_vox": 95884, "map_resid_max_abs_diff": 3.09e-06, "map_resid_max_rel_diff": 6e-08, "map_rho_frac_equal": 1.0, "bayes_kio_max_rel_diff": 6e-08, "bayes_kio_med_rel_diff": 2e-08, "bayes_rho_max_rel_diff": 6e-08, "bayes_rho_med_rel_diff": 2e-08, "bayes_V_max_rel_diff": 6e-08, "bayes_V_med_rel_diff": 2e-08}
+[A] A2_D49 done in 174s
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A3_mixA_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 3)
+    bvals: 1 b=0 vols, 2 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A3_mixA_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 2)
+    bvals: 1 b=0 vols, 1 shells matched to library (±30 s/mm²) (['b=4250×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] A3_mixA: validation {"arm": "A3_mixA", "n_features": 3, "n_lib": 18819, "n_vox": 95884, "map_resid_max_abs_diff": 3.36e-06, "map_resid_max_rel_diff": 6e-08, "map_rho_frac_equal": 1.0, "bayes_kio_max_rel_diff": 6e-08, "bayes_kio_med_rel_diff": 2e-08, "bayes_rho_max_rel_diff": 6e-08, "bayes_rho_med_rel_diff": 2e-08, "bayes_V_max_rel_diff": 6e-08, "bayes_V_med_rel_diff": 2e-08}
+[A] A3_mixA done in 169s
+[A] all done in 747s

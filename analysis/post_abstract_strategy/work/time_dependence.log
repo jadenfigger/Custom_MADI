@@ -1,0 +1,61 @@
+=== 1. signal versus diffusion time at fixed b (class medians) ===
+                                    set    sub      b  S_t11  S_t16  S_t28  S_t46  nu_all4  nu_within_CDMD  nu_within_C2  max_abs_resid_pct  dataset_offset_pct
+                        all rule voxels sub-02 2400.0 0.2025 0.2016 0.1951 0.1958   0.0276          0.0277        0.0399             1.1733              1.1973
+                        all rule voxels sub-02 4250.0 0.1063 0.1028 0.0909 0.0897   0.1307          0.1308        0.1673             3.4901              3.5621
+                        all rule voxels sub-02 6000.0 0.0717 0.0683 0.0612 0.0631   0.1006          0.0762        0.1687             5.0049              3.6528
+                        all rule voxels sub-03 2400.0 0.2035 0.2016 0.1950 0.1958   0.0306          0.0277        0.0457             1.2609              1.1102
+                        all rule voxels sub-03 4250.0 0.1046 0.1028 0.0889 0.0897   0.1258          0.1308        0.1736             4.8527              5.2422
+                        all rule voxels sub-03 6000.0 0.0693 0.0683 0.0590 0.0631   0.0884          0.0762        0.1716             7.1841              6.5970
+                       cortex-like tail sub-02 2400.0 0.1788 0.1843 0.1708 0.1753   0.0297          0.0481        0.0491             3.0241              4.1212
+                       cortex-like tail sub-02 4250.0 0.0873 0.0851 0.0735 0.0724   0.1472          0.1554        0.1848             4.0837              4.6499
+                       cortex-like tail sub-02 6000.0 0.0551 0.0544 0.0436 0.0486   0.1233          0.1077        0.2496            11.0969             10.3876
+                       cortex-like tail sub-03 2400.0 0.1795 0.1843 0.1716 0.1753   0.0309          0.0481        0.0480             2.7741              3.7477
+                       cortex-like tail sub-03 4250.0 0.0871 0.0851 0.0715 0.0724   0.1517          0.1554        0.2121             5.9783              6.3130
+                       cortex-like tail sub-03 6000.0 0.0541 0.0544 0.0428 0.0486   0.1167          0.1077        0.2504            12.1916             11.8921
+                     striatum-like tail sub-02 2400.0 0.2128 0.2148 0.2063 0.2078   0.0237          0.0318        0.0332             1.3879              1.8937
+                     striatum-like tail sub-02 4250.0 0.1147 0.1140 0.1006 0.0992   0.1168          0.1331        0.1403             3.2186              4.2458
+                     striatum-like tail sub-02 6000.0 0.0793 0.0797 0.0706 0.0735   0.0729          0.0780        0.1244             5.2125              5.6155
+                     striatum-like tail sub-03 2400.0 0.2155 0.2148 0.2079 0.2078   0.0295          0.0318        0.0382             0.9720              1.1275
+                     striatum-like tail sub-03 4250.0 0.1143 0.1140 0.1000 0.0992   0.1162          0.1331        0.1436             3.6297              4.7014
+                     striatum-like tail sub-03 6000.0 0.0780 0.0797 0.0694 0.0735   0.0672          0.0780        0.1259             6.2405              7.0014
+all rule voxels, Rician-mean correction sub-02 2400.0 0.1980 0.1988 0.1917 0.1926   0.0252          0.0302        0.0350             1.2403              1.5593
+all rule voxels, Rician-mean correction sub-02 4250.0 0.1015 0.1013 0.0869 0.0889   0.1149          0.1251        0.1667             5.5484              6.2594
+all rule voxels, Rician-mean correction sub-02 6000.0 0.0671 0.0673 0.0568 0.0636   0.0689          0.0552        0.1777             9.5396              8.9102
+all rule voxels, Rician-mean correction sub-03 2400.0 0.1992 0.1988 0.1912 0.1926   0.0292          0.0302        0.0441             1.4818              1.5703
+all rule voxels, Rician-mean correction sub-03 4250.0 0.1002 0.1013 0.0849 0.0889   0.1119          0.1251        0.1770             6.9988              7.9162
+all rule voxels, Rician-mean correction sub-03 6000.0 0.0649 0.0673 0.0546 0.0636   0.0582          0.0552        0.1862            12.0023             12.0515
+      all rule voxels, CDMD real-valued sub-02 2400.0 0.2025 0.1982 0.1951 0.1916   0.0373          0.0328        0.0399             0.3805             -0.2903
+      all rule voxels, CDMD real-valued sub-02 4250.0 0.1063 0.0994 0.0909 0.0850   0.1565          0.1500        0.1673             0.6400              0.2694
+      all rule voxels, CDMD real-valued sub-02 6000.0 0.0717 0.0636 0.0612 0.0590   0.1248          0.0718        0.1687             3.8429             -2.1566
+      all rule voxels, CDMD real-valued sub-03 2400.0 0.2035 0.1982 0.1950 0.1916   0.0403          0.0328        0.0457             0.5790             -0.3773
+      all rule voxels, CDMD real-valued sub-03 4250.0 0.1046 0.0994 0.0889 0.0850   0.1516          0.1500        0.1736             2.0026              1.9495
+      all rule voxels, CDMD real-valued sub-03 6000.0 0.0693 0.0636 0.0590 0.0590   0.1126          0.0718        0.1716             3.1486              0.7876
+
+=== library prediction of the same quantities at the CDMD-fitted entry (fixed cell) ===
+   entry: k_io 45, rho 1.057, V 0.754, v_i 0.797
+   b 2400: model S at t = 11 / 16.3 / 28 / 46.3 ms: 0.1677 / 0.2043 / 0.2051 / 0.1960
+   b 4250: model S at t = 11 / 16.3 / 28 / 46.3 ms: 0.0736 / 0.1059 / 0.1051 / 0.0942
+   b 6000: model S at t = 11 / 16.3 / 28 / 46.3 ms: 0.0400 / 0.0655 / 0.0693 / 0.0630
+
+=== 2. one library entry for all four diffusion times? (chi2 in sigma_m units; 18 shells) ===
+   sub-02 a=1: residuals/sigma_m at the joint entry  CDMD [-0.19, -1.0, -1.34, -1.32, -0.89, 1.45, 1.07, 1.27, 1.73]  C2 [0.82, 0.95, 0.83, 1.05, 1.35, -0.19, -0.8, -0.55, 0.13]
+   sub-02 one amplitude per dataset: residuals/sigma_m at the joint entry  CDMD [0.47, -0.59, -0.79, -0.8, -0.52, 0.15, 0.79, 1.68, 2.28]  C2 [0.31, 0.3, 0.27, 0.5, 0.8, -1.13, -0.61, 0.01, 0.53]
+   sub-03 a=1: residuals/sigma_m at the joint entry  CDMD [-0.19, -1.0, -1.34, -1.32, -0.89, 1.45, 1.07, 1.27, 1.73]  C2 [1.15, 1.04, 0.77, 0.86, 1.13, -0.18, -0.98, -0.75, -0.08]
+   sub-03 one amplitude per dataset: residuals/sigma_m at the joint entry  CDMD [0.47, -0.59, -0.79, -0.8, -0.52, 0.15, 0.79, 1.68, 2.28]  C2 [0.56, 0.35, 0.17, 0.3, 0.57, -1.17, -0.81, -0.2, 0.33]
+                                    set    sub                      mode  chi2_joint  chi2_separate  joint_kio  joint_rho  joint_V  joint_vi  amp_CDMD  amp_C2  chi2_joint_CDMD_part  chi2_joint_C2_part  V_CDMD_only  V_C2_only  k_CDMD_only  k_C2_only
+                        all rule voxels sub-02                       a=1      19.376          2.557       60.0      1.551    0.509     0.789     1.000   1.000                13.190               6.186        0.754      0.402         45.0       70.0
+                        all rule voxels sub-02 one amplitude per dataset      13.854          1.959       90.0      2.155    0.435     0.937     0.844   0.876                10.759               3.095        0.816      0.372         40.0       80.0
+                        all rule voxels sub-03                       a=1      19.747          2.564       60.0      1.551    0.509     0.789     1.000   1.000                13.190               6.557        0.754      0.372         45.0       90.0
+                        all rule voxels sub-03 one amplitude per dataset      13.806          1.925       90.0      2.155    0.435     0.937     0.844   0.878                10.759               3.047        0.816      0.402         40.0       85.0
+                       cortex-like tail sub-02                       a=1       9.821          2.077       90.0      1.638    0.550     0.902     1.000   1.000                 6.610               3.211        0.816      0.471         60.0       80.0
+                       cortex-like tail sub-02 one amplitude per dataset       7.342          0.605      120.0      2.040    0.470     0.960     0.879   0.884                 5.744               1.598        0.882      0.372         50.0      125.0
+                       cortex-like tail sub-03                       a=1       9.539          1.664       90.0      1.638    0.550     0.902     1.000   1.000                 6.610               2.929        0.816      0.435         60.0      105.0
+                       cortex-like tail sub-03 one amplitude per dataset       7.445          0.558      120.0      2.040    0.470     0.960     0.879   0.889                 5.744               1.701        0.882      0.402         50.0      110.0
+                     striatum-like tail sub-02                       a=1      22.865          5.189       55.0      1.638    0.470     0.771     1.000   1.000                17.933               4.932        0.754      0.372         40.0       65.0
+                     striatum-like tail sub-02 one amplitude per dataset      19.601          3.780       70.0      2.040    0.435     0.887     0.868   0.896                15.857               3.743        0.754      0.372         35.0       70.0
+                     striatum-like tail sub-03                       a=1      23.998          4.883       55.0      1.638    0.470     0.771     1.000   1.000                17.933               6.066        0.754      0.402         40.0       70.0
+                     striatum-like tail sub-03 one amplitude per dataset      19.653          3.649       70.0      2.040    0.435     0.887     0.868   0.905                15.857               3.796        0.754      0.402         35.0       70.0
+all rule voxels, Rician-mean correction sub-02                       a=1      18.695          2.988       60.0      1.468    0.550     0.808     1.000   1.000                11.446               7.250        0.754      0.402         45.0       80.0
+all rule voxels, Rician-mean correction sub-02 one amplitude per dataset      14.889          2.178       90.0      2.155    0.435     0.937     0.834   0.857                12.422               2.467        0.816      0.402         40.0       85.0
+all rule voxels, Rician-mean correction sub-03                       a=1      19.469          2.965       70.0      1.638    0.509     0.834     1.000   1.000                15.309               4.160        0.754      0.402         45.0       80.0
+all rule voxels, Rician-mean correction sub-03 one amplitude per dataset      15.435          2.114       95.0      2.155    0.435     0.937     0.870   0.892                13.523               1.912        0.816      0.402         40.0       90.0

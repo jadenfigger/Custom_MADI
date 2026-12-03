@@ -120,6 +120,39 @@ is a small fraction of `n_lib` — enough to smooth over per-entry MC/grid
 noise without washing out the fit; `fit_metadata.json` records `n_lib` so
 this can be judged after the fact.
 
+### Derived maps are posterior means (CPU)
+
+*Amended 2026-10-16; see the amendment log.*
+
+`vi_map`, `kioV_map`, `kioVrho_map` and `water_efflux_nmol_s_cell_map` are
+derived per library entry, so a posterior fit reports their posterior means,
+
+```
+⟨v_i⟩ = Σ wᵢ ρᵢ Vᵢ · 1e-6        ⟨k_io V⟩ = Σ wᵢ k_io,ᵢ Vᵢ        ⟨k_io V ρ⟩ = Σ wᵢ k_io,ᵢ Vᵢ ρᵢ
+```
+
+and water efflux is `0.042 · ⟨k_io V⟩`. These are *not* `⟨ρ⟩·⟨V⟩·1e-6` and so on:
+a product of posterior means ignores the posterior covariance between the
+parameters (ρ and V are strongly anti-correlated at fixed v_i), so it is biased
+wherever the posterior is wide. The filenames are unchanged, so a `vi_map.nii.gz`
+written before 2026-10-16 by `--method bayes` is a product of means and is not
+comparable to a current one. The CPU fitter also returns the matching standard
+deviations (`vi_std`, `kioV_std`, `kioVrho_std`); they are not written as maps.
+The run sidecar records `results_summary.derived_map_estimator`:
+`voxelwise_from_fitted_triplet` (MAP), `posterior_mean_of_per_atom_product`
+(Bayes, CPU) or `product_of_posterior_marginal_means` (Bayes on GPU, and AMICO
+on either device — both only produce marginal means, and the run prints a
+warning).
+
+**Free water.** `--include-free-water` now applies to Bayes as well as MAP
+(CPU only). The free-water atom (ρ = V = 0, k_io undefined) takes part in the
+posterior with its quadrature weight. ρ, V and v_i moments include it, so a
+partly-free-water voxel is pulled toward zero. The k_io-dependent moments
+(`kio_*`, `kioV`, `kioVrho`) are taken *conditional on the cellular atoms* (the
+weights are renormalised without the free-water atom) and are NaN only when the
+voxel has no cellular mass at all. `free_water_mass.nii.gz` is the atom's
+posterior weight; mask on it before reading k_io in voxels where it is large.
+
 ### σ_m calibration (`--target-n-eff`)
 
 **The same σ_m does not give comparable posterior sharpness in the fixed-S₀
@@ -263,6 +296,35 @@ recorded in `fit_metadata.json` as `"device"`.
 
 ---
 
+## CPU memory and voxel chunking (`--voxel-chunk`)
+
+*Added 2026-10-16; see the amendment log.*
+
+On the CPU, MAP and Bayes form `(voxels × n_library)` float64 matrices: one for
+fixed-S₀ MAP, about three for free-S₀ MAP and Bayes, and up to six for free-S₀
+Bayes. For a 50,000-voxel volume against an 18,820-entry library each matrix is
+7.5 GB. `--voxel-chunk N` (default 2000; `0` = all voxels in one block, the
+previous behaviour) evaluates N voxels at a time. Voxels are independent given
+σ_m and the library, so the block size changes the memory, never the maps: the
+chunked and unchunked outputs agree to float64 rounding. The block loop lives
+inside `match_voxels_batch`, `match_voxels_batch_fits0` and `bayes_fit`, after
+the candidate matrix is built, so each call builds that matrix once. The GPU
+kernels and AMICO ignore the flag.
+
+`--target-n-eff` bisects σ_m on a random subsample of the *whole* volume and
+takes one median n_eff over it, which is a global quantity and is not chunked.
+The candidate matrix does not depend on σ_m, so `fit_data.py` builds it once
+(`madi.fitters.prepare_bayes_candidates`) and hands it to the roughly 27
+`bayes_fit` calls of the calibration and to the final fit.
+
+Measured on a laptop CPU (50,000 synthetic voxels, 18,820 entries × 20
+columns, peak working set): at the default chunk MAP used 1.0 GB, free-S₀ MAP
+1.3 GB, Bayes 1.6 GB and free-S₀ Bayes 2.1 GB. Unchunked at 6,000 voxels the
+same four took 2.7, 3.6, 4.4 and 6.0 GB, which extrapolates to roughly 21, 29,
+35 and 49 GB at 50,000 voxels.
+
+---
+
 ## Which method should I use?
 
 - **`map`** — fast default, reproducible, no uncertainty. Use for quick looks
@@ -335,3 +397,33 @@ This reference is amended in place, per the convention in `INDEX.md`.
   below the floor drive the unrealistic-volume artifact — by switching the floor on
   in a fit. See `fisher_crlb_analysis_plan.md` §7 and its amendment
   `2026-09-10-phase4-trust-floor-fit-forms`. Nothing else in this document changed.
+
+### 2026-10-16-cpu-chunking-input-paths-bayes-derived — chunked CPU fits, drive-letter inputs, posterior-mean derived maps
+
+- **Previously:**
+  - The CPU matchers processed every voxel in one call and rebuilt the candidate
+    matrix in each `bayes_fit` call (about 27 times inside `calibrate_sigma_m`).
+    Peak memory grew with the voxel count into tens of GB.
+  - `--input` was split on every `:`, so a Windows path such as `C:\data\dwi.nii.gz`
+    failed with "Too many ':'-separated fields".
+  - `--method bayes` wrote `vi_map`, `kioV_map`, `kioVrho_map` and the water-efflux
+    map as products of the kio, rho and V posterior means (the defect noted in
+    `fisher_phase4.md`). `--include-free-water` reached MAP but not Bayes.
+- **Now:**
+  - `--voxel-chunk` (default 2000) blocks the CPU MAP, free-S₀ MAP and Bayes loops,
+    and the candidate matrix is built once per fit and reused by the calibration.
+    Results are unchanged (see **CPU memory and voxel chunking**).
+  - A drive-letter prefix (`^[A-Za-z]:[\/]`) inside a path field of `--input` is part
+    of the path; `Δ:dwi[:bvals[:bvecs]]` and `δ,Δ:...` are unchanged. The script also
+    switches stdout and stderr to UTF-8 so the δ, Δ and ⚠ status lines print on a
+    Windows console.
+  - CPU Bayes writes the derived maps as posterior means of the per-entry products
+    under the same filenames, so `vi_map` is now a posterior mean. The sidecar records
+    `results_summary.derived_map_estimator`. Bayes on GPU and AMICO still write products
+    of means and print a warning. `--include-free-water` is passed to CPU Bayes (the
+    GPU kernel refuses it) and adds `free_water_mass.nii.gz`.
+- **Why:** a 100k-voxel CPU fit needed tens of GB; the Windows path failure blocked
+  the end-to-end contract test; and the product-of-means maps misreport the derived
+  endpoints whenever the posterior is wide. Maps from `--method bayes` written before
+  this date have product-of-means derived maps and should not be mixed with new ones.
+  The fitted `kio`, `rho` and `V` posterior means and stds are unchanged.

@@ -1,0 +1,14 @@
+{
+  "wall_time_s": 14.6,
+  "command": [
+    "C:\\Users\\jaden\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "scripts/prepare_cdmd_inputs.py",
+    "--dwi",
+    "data/subjects/cdmd/sub-002/ses-02/dwi/sub-002_ses-02_part-real_dwi.nii.gz",
+    "--out-dir",
+    "analysis/cdmd_cohort/logs/staging/prep_sub-002_ses-02_real",
+    "--derivative-root",
+    "data/subjects/cdmd/derivatives/madi-prep"
+  ],
+  "finished": "2026-10-16T21:49:21-07:00"
+}

@@ -1,0 +1,104 @@
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  posterior A1_D19
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A6_D19_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  → 5 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  posterior A6_D19_all
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+  posterior A2_D49
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A7_D49_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 4 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+  posterior A7_D49_all
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A3_mixA_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 3)
+    bvals: 1 b=0 vols, 2 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A3_mixA_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 2)
+    bvals: 1 b=0 vols, 1 shells matched to library (±30 s/mm²) (['b=4250×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+  posterior A3_mixA
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A4_mixB_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 2)
+    bvals: 1 b=0 vols, 1 shells matched to library (±30 s/mm²) (['b=4750×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A4_mixB_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 3)
+    bvals: 1 b=0 vols, 2 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+  posterior A4_mixB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+  posterior A8_all
+  fig2 cortical_GM kio A1_D19: median 70, 90% [7, 125]
+  fig2 cortical_GM kio A6_D19_all: median 90, 90% [12, 125]
+  fig2 cortical_GM kio A2_D49: median 55, 90% [8, 95]
+  fig2 cortical_GM kio A7_D49_all: median 55, 90% [15, 80]
+  fig2 cortical_GM kio A3_mixA: median 60, 90% [35, 110]
+  fig2 cortical_GM kio A4_mixB: median 50, 90% [29, 110]
+  fig2 cortical_GM kio A8_all: median 50, 90% [40, 90]
+  fig2 cortical_GM rho A1_D19: median 1.39, 90% [0.464, 5.78]
+  fig2 cortical_GM rho A6_D19_all: median 1.55, 90% [0.518, 5.18]
+  fig2 cortical_GM rho A2_D49: median 1.39, 90% [0.193, 8.03]
+  fig2 cortical_GM rho A7_D49_all: median 1.55, 90% [0.268, 8.03]
+  fig2 cortical_GM rho A3_mixA: median 1.12, 90% [0.803, 2.15]
+  fig2 cortical_GM rho A4_mixB: median 1, 90% [0.645, 1.93]
+  fig2 cortical_GM rho A8_all: median 1.12, 90% [0.896, 1.39]
+  fig2 cortical_GM V A1_D19: median 0.596, 90% [0.124, 1.53]
+  fig2 cortical_GM V A6_D19_all: median 0.596, 90% [0.145, 1.31]
+  fig2 cortical_GM V A2_D49: median 0.595, 90% [0.0772, 3.36]
+  fig2 cortical_GM V A7_D49_all: median 0.509, 90% [0.0772, 2.45]
+  fig2 cortical_GM V A3_mixA: median 0.697, 90% [0.435, 0.955]
+  fig2 cortical_GM V A4_mixB: median 0.815, 90% [0.435, 1.12]
+  fig2 cortical_GM V A8_all: median 0.815, 90% [0.697, 0.955]
+  fig2 putamen kio A1_D19: median 80, 90% [11, 125]
+  fig2 putamen kio A6_D19_all: median 95, 90% [25, 125]
+  fig2 putamen kio A2_D49: median 50, 90% [10, 70]
+  fig2 putamen kio A7_D49_all: median 45, 90% [25, 60]
+  fig2 putamen kio A3_mixA: median 45, 90% [30, 90]
+  fig2 putamen kio A4_mixB: median 40, 90% [25, 75]
+  fig2 putamen kio A8_all: median 40, 90% [30, 50]
+  fig2 putamen rho A1_D19: median 2.15, 90% [0.645, 8.03]
+  fig2 putamen rho A6_D19_all: median 2.68, 90% [0.803, 8.03]
+  fig2 putamen rho A2_D49: median 1.55, 90% [0.268, 8.03]
+  fig2 putamen rho A7_D49_all: median 2.68, 90% [0.578, 8.03]
+  fig2 putamen rho A3_mixA: median 1.25, 90% [1, 1.93]
+  fig2 putamen rho A4_mixB: median 1.12, 90% [0.72, 1.55]
+  fig2 putamen rho A8_all: median 1.12, 90% [1, 1.25]
+  fig2 putamen V A1_D19: median 0.372, 90% [0.0859, 0.955]
+  fig2 putamen V A6_D19_all: median 0.318, 90% [0.0783, 0.955]
+  fig2 putamen V A2_D49: median 0.509, 90% [0.0772, 2.45]
+  fig2 putamen V A7_D49_all: median 0.271, 90% [0.0772, 1.31]
+  fig2 putamen V A3_mixA: median 0.595, 90% [0.435, 0.815]
+  fig2 putamen V A4_mixB: median 0.697, 90% [0.509, 0.955]
+  fig2 putamen V A8_all: median 0.697, 90% [0.595, 0.815]
+wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\cdmd_cohort\abstract\figures_v3\fig2_posteriors.png

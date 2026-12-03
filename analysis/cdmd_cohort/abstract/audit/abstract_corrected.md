@@ -1,0 +1,35 @@
+## TITLE
+A second diffusion time narrows cell density and volume posteriors in simulation-library fits of human grey matter
+
+## IMPACT
+Simulation-library diffusion models fitted at one diffusion time can give repeatable but weakly constrained cell estimates. Acquiring two diffusion times at the same shell count substantially narrows cell density and volume posteriors in the tested library.
+
+## SYNOPSIS
+Motivation: Previous applications of this cell simulation library inferred exchange, cell volume and density from a single diffusion time.
+Goal(s): To test whether one diffusion time constrains these parameters, and whether a second helps at a fixed shell count.
+Approach: In 14 healthy adults, we compared Bayesian library fits from single- and two-diffusion-time protocols in grey matter, using posterior widths and test-retest data.
+Results: With one diffusion time, cell density and volume remained weakly constrained even with all retained shells; three shells over two diffusion times substantially narrowed their posteriors.
+
+## BODY
+# Introduction
+Diffusion MRI models of water exchange include analytical approaches^{1–5} and simulation-library methods^{6–8}. Simulation libraries compare the measured signal to precomputed Monte Carlo signals from virtual cell geometries, inferring efflux exchange rate (kio), cell volume (V), and cell density (ρ). Previous applications of this library used a single diffusion time^{6–8}. However, different parameter combinations may explain similar signal decay at one Δ. Using the full Bayesian posterior, we tested in grey matter (GM) whether one Δ constrains these parameters, and whether a second helps more than additional b-values.
+# Methods
+We used the public MGH Connectome Diffusion Microstructure Dataset^{9} (3 T Connectom, Gmax = 300 mT/m, δ = 8 ms, Δ = 19 and 49 ms, TE = 77 ms for both Δs, 2 mm isotropic), including 14 subjects with phase-corrected real-valued data^{10} and seven rescanned the same day. Directions were averaged per retained shell (Δ19: b = 1500–6000 s/mm², five shells; Δ49: b = 2300–9850 s/mm², four shells).
+We compared four three-shell protocols (Fig. 1A): Δ19-only (b = 2400, 4750, 6000), Δ49-only (b = 2300, 4250, 6750), and two mixed-Δ protocols (Mixed A: Δ19 b = 2400, 6000 + Δ49 b = 4250; Mixed B: Δ49 b = 2300, 6750 + Δ19 b = 4750); all retained shells at each Δ (five and four); and all nine shells as an internal reference.
+Signals were fitted with an independent implementation of the contracted-Voronoi Monte Carlo cell library^{6} (18,819 entries; kio 0–130 s⁻¹, ρ 10⁴–10⁷ cells/μL, V 0.04–92 pL, D0 = 3 μm²/ms). The Bayesian posterior used a prior uniform in kio, ρ, and V within 0.40 ≤ ρV ≤ 0.99 and a Gaussian likelihood with fixed σm = 0.011 for normalized, direction-averaged data (b0 = 1; assumed SNRb0 ≈ 91).
+Regional medians were taken in FreeSurfer^{11} cortex, caudate, putamen, hippocampus, and cerebellar cortex. White matter was excluded from library fitting because the isotropic cells cannot represent fibres. We report posterior-to-prior 90% interval-width ratios (log scale for ρ and V, linear for kio), computed for 400 voxels per region and subject; test-retest within-subject coefficients of variation (wCV, seven pairs); and cortical surface projections of posterior means. As a model-free check, we computed S(Δ49)/S(Δ19) at b = 2300 and 4250 s/mm², interpolating Δ19 signals in log space (PCHIP).
+# Results
+GM signal was lower at longer Δ: S(Δ49)/S(Δ19) was 0.96–0.97 at b = 2300 and 0.88–0.92 at b = 4250 s/mm², against 0.99–1.00 in WM (Fig. 1), consistent with previous findings^{12}.
+With one Δ, cell density and volume were poorly constrained. Normalized posterior widths were 0.35–0.61 for ρ and 0.34–0.62 for V (Fig. 2, Table 1). All retained single-Δ shells changed this little (ρ 0.32–0.60, V 0.31–0.60), but three shells over two Δs gave 0.09–0.19 and 0.07–0.17, and nine shells 0.04–0.07 and 0.05–0.07. Single-Δ cohort-median ρ estimates were 1.0–2.9 times the nine-shell value (mixed: 0.93–1.28). Single-Δ cortical maps also differed from the nine-shell maps (Fig. 3).
+For kio, normalized widths were 0.71–0.98 with Δ19, 0.32–0.86 with Δ49, 0.26–0.66 mixed, and 0.08–0.42 with nine shells. Δ19 fits gave 1.6–2.0 times the nine-shell kio in putamen, hippocampus, and cerebellar cortex even with five shells; Δ49 and mixed fits were within 0.86–1.38 times across regions.
+Single-Δ fits could nevertheless be highly repeatable. For three-shell Δ49-only fits, median density wCV across five GM regions was 1.0%, while the median normalized posterior width was 0.58 (Table 1).
+# Discussion
+Our results suggest that one Δ constrains a combination of cell density and volume more than each individually. This is consistent with a density–volume trade-off, since different combinations can preserve intracellular volume fraction^{6}. Additional b-values at one Δ had little effect on ρ and V uncertainty, whereas a second Δ narrowed their posteriors at the same shell count. High repeatability alone does not establish identifiability. Limitations include two diffusion times, a restricted b-value range, one site, and GM-only fitting. Simplified cell geometry and fixed diffusivity limit biological interpretation; posterior widths depend on the assumed prior and noise.
+# Conclusion
+In this library and dataset, single-diffusion-time fits leave cell density and volume weakly constrained, even with additional b-values, while remaining highly repeatable. Two diffusion times at the same shell count substantially narrow their posteriors.
+
+## CAPTIONS
+Fig. 1. (A) Seven protocols; shell counts in brackets. (B) Voxelwise signal ratio S(Δ49)/S(Δ19) at b = 2300 and 4250 s/mm² on a representative subject’s left cortical surface. (C) Ratios of region-mean signals in five GM regions and WM (14 subjects; points: subjects; bars: cohort medians). Δ19 signals were interpolated in log space. Ratios below 1 indicate lower signal at longer Δ.
+Fig. 2. Marginal Bayesian posteriors of kio, ρ, and V fitted to the representative subject’s region-averaged cortex and putamen signals, for each protocol, with the prior (grey). Points and bars show posterior medians and 90% intervals. These regional-signal fits illustrate the posteriors; the main width analysis samples voxels.
+Fig. 3. Posterior means of kio, ρ, and V on the representative subject’s left cortical surface (lateral and medial views), for all retained single-Δ shells, the mixed-Δ protocols, and the nine-shell reference. Values below each protocol give the cohort median (14 subjects) of the regional median cortical posterior mean.
+Table 1. Regional medians of voxelwise posterior means in cortex, putamen, and hippocampus (mean ± SD across 14 subjects); equal-tailed posterior-to-prior 90% interval-width ratios (log scale for ρ and V, linear for kio; 1 = equal interval widths); and test-retest wCV (seven pairs). Width entries are medians over 14 subjects × five GM regions; wCV entries are medians over five GM regions. Columns show protocols and shell counts.

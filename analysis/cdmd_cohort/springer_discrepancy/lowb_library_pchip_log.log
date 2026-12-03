@@ -1,0 +1,46 @@
+{
+ "method": "pchip_log",
+ "loo": [
+  {
+   "Delta": 19.0,
+   "b": 500.0,
+   "n": 18819,
+   "median_abs": 0.0027523905156330297,
+   "p99_abs": 0.016866916911132217,
+   "max_abs": 0.01854992939092104
+  },
+  {
+   "Delta": 19.0,
+   "b": 1000.0,
+   "n": 18819,
+   "median_abs": 0.0018411816357057909,
+   "p99_abs": 0.008160068195244402,
+   "max_abs": 0.00961086226378477
+  },
+  {
+   "Delta": 49.0,
+   "b": 500.0,
+   "n": 18819,
+   "median_abs": 0.0014979076109190026,
+   "p99_abs": 0.01703138880970543,
+   "max_abs": 0.11563362719275674
+  },
+  {
+   "Delta": 49.0,
+   "b": 1000.0,
+   "n": 18819,
+   "median_abs": 0.001475581671688514,
+   "p99_abs": 0.00824608986514649,
+   "max_abs": 0.019979659617142834
+  }
+ ],
+ "fallback": {
+  "pair0": 0,
+  "pair0_candidates": 0,
+  "pair1": 58,
+  "pair1_candidates": 57
+ },
+ "worst_p99": 0.01703138880970543,
+ "gate": null
+}
+wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\cdmd_cohort\springer_discrepancy\libraries\madi_cdmd_d8_D19-49_lowb_pchip.npz (6.1 MB), b = [0.0, 50.0, 200.0, 350.0, 800.0, 950.0, 1500.0, 2300.0, 2400.0, 3450.0, 4250.0, 4750.0, 6000.0, 6750.0, 9850.0]

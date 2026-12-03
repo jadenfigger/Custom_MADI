@@ -1,0 +1,273 @@
+sub-002: 1086 voxels; library entries 74613; shells [(np.float64(19.0), np.float64(50.0)), (np.float64(19.0), np.float64(350.0)), (np.float64(19.0), np.float64(800.0)), (np.float64(19.0), np.float64(1500.0)), (np.float64(19.0), np.float64(2400.0)), (np.float64(19.0), np.float64(3450.0)), (np.float64(19.0), np.float64(4750.0)), (np.float64(19.0), np.float64(6000.0)), (np.float64(49.0), np.float64(200.0)), (np.float64(49.0), np.float64(950.0)), (np.float64(49.0), np.float64(2300.0)), (np.float64(49.0), np.float64(4250.0)), (np.float64(49.0), np.float64(6750.0)), (np.float64(49.0), np.float64(9850.0)), (np.float64(49.0), np.float64(13500.0)), (np.float64(49.0), np.float64(17800.0))]
+
+=== A. CSF (eroded lateral ventricles): ADC from low-b shells (expect ~3.0-3.2 um^2/ms at 37 C if b is right) ===
+  Delta 19: median S [0.8917, 0.3444, 0.082] at b [50.0, 350.0, 800.0]; ADC(fit) 3.18; ADC(first-last) 3.18; -ln(S)/b per shell [2.29, 3.05, 3.13]  (n=186)
+  Delta 49: median S [0.5545, 0.0503] at b [200.0, 950.0]; ADC(fit) 3.20; ADC(first-last) 3.20; -ln(S)/b per shell [2.95, 3.15]  (n=186)
+
+=== B. thermal noise of the full shell average (GM voxels), per shell ===
+   {'D19 b50': 0.0058, 'D19 b350': 0.0062, 'D19 b800': 0.0068, 'D19 b1500': 0.0062, 'D19 b2400': 0.0044, 'D19 b3450': 0.004, 'D19 b4750': 0.0039, 'D19 b6000': 0.0043, 'D49 b200': 0.006, 'D49 b950': 0.0061, 'D49 b2300': 0.0059, 'D49 b4250': 0.004, 'D49 b6750': 0.0042, 'D49 b9850': 0.0038, 'D49 b13500': 0.004, 'D49 b17800': 0.0035}
+
+=== C. nine-shell fit: median chi2 at thermal noise, and replicable (model) residual per shell ===
+   median chi2 30.8; by region: {np.str_('cortical_GM'): 20.0, np.str_('caudate'): 41.1, np.str_('putamen'): 43.7, np.str_('hippocampus'): 35.6, np.str_('cerebellar_cortex'): 19.8}
+   shell             ['D19b1500', 'D19b2400', 'D19b3450', 'D19b4750', 'D19b6000', 'D49b2300', 'D49b4250', 'D49b6750', 'D49b9850']
+   sigma_thermal     [0.0062, 0.0044, 0.004, 0.0039, 0.0043, 0.0059, 0.004, 0.0042, 0.0038]
+   discrepancy SD    [0.0138, 0.0054, 0.0052, 0.0043, 0.0058, 0.0074, 0.0078, 0.0031, 0.0113]
+   mean residual     [0.0087, -0.0004, -0.0041, -0.0019, 0.0025, 0.002, -0.0066, 0.0002, 0.0094]
+   D: sigma_m / D19 x3 done  t=40s
+   D: sigma_m / D49 x3 done  t=77s
+   D: sigma_m / mixA x3 done  t=116s
+   D: sigma_m / mixB x3 done  t=154s
+   D: sigma_m / D19 x5 done  t=191s
+   D: sigma_m / D49 x4 done  t=229s
+   D: sigma_m / mix x4 done  t=269s
+   D: sigma_m / mix x5a done  t=308s
+   D: sigma_m / mix x5b done  t=348s
+   D: sigma_m / all 9 done  t=390s
+   D: thermal+disc / D19 x3 done  t=433s
+   D: thermal+disc / D49 x3 done  t=475s
+   D: thermal+disc / mixA x3 done  t=515s
+   D: thermal+disc / mixB x3 done  t=555s
+   D: thermal+disc / D19 x5 done  t=597s
+   D: thermal+disc / D49 x4 done  t=640s
+   D: thermal+disc / mix x4 done  t=683s
+   D: thermal+disc / mix x5a done  t=727s
+   D: thermal+disc / mix x5b done  t=769s
+   D: thermal+disc / all 9 done  t=811s
+
+=== D. posterior width by protocol and tier (median over 600 GM voxels) ===
+
+--- likelihood sigma_m: rho_cv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            0.804        0.806              0.892
+D49 x3            0.961        0.963              1.164
+mixA x3           0.371        0.507              0.697
+mixB x3           0.372        0.415              0.626
+D19 x5            0.721        0.725              0.844
+D49 x4            0.845        0.849              1.023
+mix x4            0.194        0.245              0.344
+mix x5a           0.193        0.242              0.338
+mix x5b           0.171        0.221              0.284
+all 9             0.126        0.182              0.238
+
+--- likelihood sigma_m: V_cv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            0.628        0.632              0.788
+D49 x3            1.104        1.112              1.235
+mixA x3           0.266        0.297              0.458
+mixB x3           0.236        0.241              0.391
+D19 x5            0.630        0.637              0.786
+D49 x4            1.048        1.057              1.171
+mix x4            0.222        0.236              0.339
+mix x5a           0.190        0.192              0.334
+mix x5b           0.151        0.166              0.313
+all 9             0.122        0.131              0.304
+
+--- likelihood sigma_m: kio_cv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            0.502        0.502              0.472
+D49 x3            0.437        0.441              0.440
+mixA x3           0.363        0.377              0.382
+mixB x3           0.365        0.369              0.373
+D19 x5            0.444        0.451              0.445
+D49 x4            0.309        0.308              0.313
+mix x4            0.300        0.309              0.300
+mix x5a           0.256        0.290              0.295
+mix x5b           0.268        0.279              0.268
+all 9             0.198        0.233              0.226
+
+--- likelihood sigma_m: sd_lnrv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            1.443        1.444              1.665
+D49 x3            2.217        2.233              2.418
+mixA x3           0.547        0.666              0.973
+mixB x3           0.539        0.578              0.844
+D19 x5            1.367        1.381              1.608
+D49 x4            1.903        1.909              2.115
+mix x4            0.385        0.432              0.609
+mix x5a           0.363        0.396              0.597
+mix x5b           0.302        0.362              0.566
+all 9             0.237        0.291              0.508
+
+--- likelihood thermal+disc: rho_cv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            0.698        0.698              0.825
+D49 x3            0.919        0.923              1.112
+mixA x3           0.211        0.321              0.474
+mixB x3           0.124        0.167              0.221
+D19 x5            0.631        0.633              0.776
+D49 x4            0.838        0.840              1.009
+mix x4            0.149        0.209              0.291
+mix x5a           0.154        0.207              0.298
+mix x5b           0.097        0.155              0.204
+all 9             0.081        0.135              0.182
+
+--- likelihood thermal+disc: V_cv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            0.571        0.577              0.731
+D49 x3            0.958        0.963              1.067
+mixA x3           0.185        0.211              0.366
+mixB x3           0.111        0.121              0.283
+D19 x5            0.561        0.563              0.723
+D49 x4            0.964        0.970              1.070
+mix x4            0.163        0.174              0.302
+mix x5a           0.145        0.149              0.313
+mix x5b           0.099        0.113              0.276
+all 9             0.081        0.089              0.279
+
+--- likelihood thermal+disc: kio_cv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            0.488        0.487              0.456
+D49 x3            0.339        0.339              0.345
+mixA x3           0.303        0.333              0.330
+mixB x3           0.184        0.210              0.204
+D19 x5            0.405        0.410              0.406
+D49 x4            0.269        0.269              0.278
+mix x4            0.265        0.287              0.276
+mix x5a           0.260        0.288              0.290
+mix x5b           0.150        0.175              0.168
+all 9             0.131        0.153              0.150
+
+--- likelihood thermal+disc: sd_lnrv ---
+tier     T0 a=1,alpha=1  T1 amp free  T2 amp+alpha free
+arm                                                    
+D19 x3            1.313        1.311              1.571
+D49 x3            2.033        2.038              2.227
+mixA x3           0.354        0.465              0.744
+mixB x3           0.220        0.272              0.475
+D19 x5            1.195        1.208              1.485
+D49 x4            1.865        1.866              2.066
+mix x4            0.284        0.338              0.542
+mix x5a           0.279        0.320              0.541
+mix x5b           0.185        0.252              0.452
+all 9             0.151        0.205              0.431
+
+--- nine-shell posterior means by tier and region ---
+                                                     kio    rho      V     vi  alpha  alpha_sd
+like         tier              region                                                         
+sigma_m      T0 a=1,alpha=1    caudate            62.914  1.274  0.697  0.890  1.000     0.000
+                               cerebellar_cortex  33.993  1.331  0.570  0.762  1.000     0.000
+                               cortical_GM        74.957  1.182  0.766  0.899  1.000     0.000
+                               hippocampus        41.512  0.936  0.771  0.703  1.000     0.000
+                               putamen            44.587  1.138  0.700  0.817  1.000     0.000
+             T1 amp free       caudate            57.621  1.140  0.759  0.842  1.000     0.000
+                               cerebellar_cortex  34.679  1.367  0.562  0.758  1.000     0.000
+                               cortical_GM        68.911  1.055  0.838  0.857  1.000     0.000
+                               hippocampus        41.508  0.923  0.782  0.674  1.000     0.000
+                               putamen            43.667  1.102  0.719  0.788  1.000     0.000
+             T2 amp+alpha free caudate            50.882  1.282  0.571  0.666  0.756     0.190
+                               cerebellar_cortex  33.321  1.625  0.416  0.612  0.761     0.192
+                               cortical_GM        66.072  1.241  0.610  0.700  0.752     0.179
+                               hippocampus        40.251  1.016  0.628  0.571  0.823     0.173
+                               putamen            39.733  1.239  0.554  0.634  0.767     0.193
+thermal+disc T0 a=1,alpha=1    caudate            60.118  1.175  0.722  0.884  1.000     0.000
+                               cerebellar_cortex  34.234  1.329  0.565  0.748  1.000     0.000
+                               cortical_GM        70.041  1.098  0.809  0.894  1.000     0.000
+                               hippocampus        38.093  0.901  0.769  0.668  1.000     0.000
+                               putamen            41.389  1.094  0.716  0.798  1.000     0.000
+             T1 amp free       caudate            53.533  1.077  0.780  0.842  1.000     0.000
+                               cerebellar_cortex  35.020  1.383  0.555  0.763  1.000     0.000
+                               cortical_GM        66.953  1.015  0.859  0.859  1.000     0.000
+                               hippocampus        38.057  0.893  0.775  0.650  1.000     0.000
+                               putamen            41.133  1.071  0.722  0.781  1.000     0.000
+             T2 amp+alpha free caudate            48.877  1.195  0.586  0.659  0.759     0.187
+                               cerebellar_cortex  33.168  1.648  0.401  0.596  0.740     0.184
+                               cortical_GM        59.559  1.159  0.623  0.692  0.758     0.175
+                               hippocampus        37.313  0.977  0.614  0.541  0.816     0.165
+                               putamen            38.625  1.205  0.563  0.625  0.764     0.191
+
+=== E. stratified profile of the diffusivity scale alpha on region-mean signals (chi2 in units of sigma_m; amplitude fixed / free) ===
+
+--- best alpha, a=1 ---
+region               cortical_GM  caudate  putamen  hippocampus  cerebellar_cortex  cerebral_WM  thalamus
+subset                                                                                                   
+nine (b>=1500)              0.55     0.50     0.50         0.65               0.60         0.55      0.60
+nine + low b (12)           0.75     0.50     0.50         0.65               1.10         0.55      0.60
+low/mid b<=3450 (7)         0.75     0.50     0.60         1.30               1.25         0.60      0.70
+high b>=3450 (6)            1.20     1.15     1.10         1.15               0.50         0.75      1.10
+Delta19 only (7)            1.25     0.95     0.65         1.05               1.15         0.55      1.05
+Delta49 only (5)            1.15     0.55     0.50         0.70               1.00         0.70      0.65
+--- alpha range within +1 chi2 (sigma_m units), a=1 ---
+region              cortical_GM    caudate   putamen hippocampus cerebellar_cortex cerebral_WM  thalamus
+subset                                                                                                  
+nine (b>=1500)          0.5-1.2   0.5-0.65   0.5-1.2    0.6-0.85           0.5-0.9   0.55-0.65   0.6-0.7
+nine + low b (12)     0.55-0.95   0.5-0.55   0.5-0.6    0.65-1.0           0.8-1.2    0.55-0.6  0.6-0.65
+low/mid b<=3450 (7)   0.55-1.15  0.45-1.05   0.5-1.1    0.65-1.3          0.85-1.3   0.55-0.85  0.6-1.25
+high b>=3450 (6)       0.45-1.2    0.5-1.2  0.55-1.2    0.75-1.2          0.45-1.2     0.5-1.2   0.7-1.2
+Delta19 only (7)        0.5-1.3   0.45-1.2   0.5-1.3    0.65-1.3          0.65-1.3    0.55-1.3   0.6-1.3
+Delta49 only (5)        0.5-1.2    0.5-1.2   0.5-1.2    0.65-1.2          0.55-1.2    0.55-1.2   0.6-1.0
+
+--- best alpha, a free ---
+region               cortical_GM  caudate  putamen  hippocampus  cerebellar_cortex  cerebral_WM  thalamus
+subset                                                                                                   
+nine (b>=1500)              1.15     0.55     0.55         0.65               0.45         0.50      0.55
+nine + low b (12)           0.50     0.50     0.50         0.60               0.55         0.55      0.60
+low/mid b<=3450 (7)         0.50     0.60     0.55         0.85               1.05         0.60      0.60
+high b>=3450 (6)            1.20     1.05     1.15         1.20               0.50         0.50      1.05
+Delta19 only (7)            1.05     1.05     1.00         1.10               0.90         1.30      1.05
+Delta49 only (5)            1.20     0.60     0.60         0.70               0.50         0.80      0.70
+--- alpha range within +1 chi2 (sigma_m units), a free ---
+region              cortical_GM    caudate    putamen hippocampus cerebellar_cortex cerebral_WM   thalamus
+subset                                                                                                    
+nine (b>=1500)          0.4-1.2   0.45-1.2  0.45-1.15     0.5-0.9           0.4-1.2     0.4-0.7  0.45-0.75
+nine + low b (12)      0.5-1.05   0.5-0.95   0.5-0.65    0.6-0.75          0.45-1.0   0.55-0.65  0.55-0.65
+low/mid b<=3450 (7)    0.5-1.15  0.45-1.25   0.45-1.3    0.55-1.3           0.5-1.3   0.55-1.25   0.55-1.3
+high b>=3450 (6)        0.4-1.2   0.45-1.2   0.45-1.2     0.6-1.2           0.4-1.2     0.4-1.2   0.55-1.2
+Delta19 only (7)       0.45-1.3   0.45-1.3   0.45-1.3    0.55-1.3          0.45-1.3    0.55-1.3   0.55-1.3
+Delta49 only (5)       0.45-1.2    0.5-1.2    0.5-1.2    0.55-1.2           0.4-1.2    0.45-1.2   0.55-1.2
+
+--- detail: nine + low b (12 shells) ---
+           subset   mode            region  alpha_best  alpha_lo  alpha_hi  chi2_best  chi2_alpha1   amp  kio   rho     V    vi  kio_a1  V_a1  vi_a1
+nine + low b (12)    a=1       cortical_GM        0.75      0.55      0.95      0.779        2.290 1.000 50.0 1.108 0.620 0.687    50.0 0.815  0.816
+nine + low b (12)    a=1           caudate        0.50      0.50      0.55      2.874        8.184 1.000 40.0 1.311 0.338 0.443    70.0 0.697  0.917
+nine + low b (12)    a=1           putamen        0.50      0.50      0.60      2.977        5.951 1.000 35.0 1.386 0.312 0.433    45.0 0.754  0.841
+nine + low b (12)    a=1       hippocampus        0.65      0.65      1.00      3.801        4.509 1.000 30.0 0.886 0.462 0.409    40.0 0.816  0.692
+nine + low b (12)    a=1 cerebellar_cortex        1.10      0.80      1.20      2.677        2.729 1.000 30.0 1.140 0.635 0.724    30.0 0.595  0.702
+nine + low b (12)    a=1       cerebral_WM        0.55      0.55      0.60      0.876        9.919 1.000 19.0 1.670 0.243 0.406    26.0 0.550  0.686
+nine + low b (12)    a=1          thalamus        0.60      0.60      0.65      3.489       10.630 1.000 24.0 1.243 0.324 0.403    28.0 0.697  0.660
+nine + low b (12) a free       cortical_GM        0.50      0.50      1.05      0.686        1.917 0.984 40.0 1.114 0.365 0.406    60.0 0.754  0.841
+nine + low b (12) a free           caudate        0.50      0.50      0.95      2.032        3.990 1.028 40.0 1.313 0.312 0.409    45.0 0.815  0.816
+nine + low b (12) a free           putamen        0.50      0.50      0.65      2.510        3.977 1.007 30.0 1.242 0.337 0.419    40.0 0.754  0.797
+nine + low b (12) a free       hippocampus        0.60      0.60      0.75      3.010        4.466 0.973 35.0 0.999 0.410 0.409    40.0 0.816  0.692
+nine + low b (12) a free cerebellar_cortex        0.55      0.45      1.00      0.736        1.697 0.937 30.0 1.864 0.263 0.489    35.0 0.551  0.765
+nine + low b (12) a free       cerebral_WM        0.55      0.55      0.65      0.526        6.011 0.995 19.0 1.670 0.243 0.406    23.0 0.550  0.614
+nine + low b (12) a free          thalamus        0.60      0.55      0.65      3.243        7.980 1.005 24.0 1.243 0.324 0.403    30.0 0.644  0.644
+
+--- detail: nine (b>=1500) ---
+        subset   mode            region  alpha_best  alpha_lo  alpha_hi  chi2_best  chi2_alpha1   amp  kio   rho     V    vi  kio_a1  V_a1  vi_a1
+nine (b>=1500)    a=1       cortical_GM        0.55      0.50      1.20      0.540        1.320 1.000 45.0 1.137 0.422 0.479    50.0 0.882  0.835
+nine (b>=1500)    a=1           caudate        0.50      0.50      0.65      1.964        2.964 1.000 40.0 1.311 0.338 0.443    50.0 0.754  0.841
+nine (b>=1500)    a=1           putamen        0.50      0.50      1.20      2.214        3.517 1.000 30.0 1.242 0.337 0.419    40.0 0.697  0.778
+nine (b>=1500)    a=1       hippocampus        0.65      0.60      0.85      2.322        4.123 1.000 35.0 0.988 0.428 0.422    40.0 0.816  0.692
+nine (b>=1500)    a=1 cerebellar_cortex        0.60      0.50      0.90      0.427        1.675 1.000 29.0 1.636 0.299 0.489    30.0 0.595  0.702
+nine (b>=1500)    a=1       cerebral_WM        0.55      0.55      0.65      0.619        3.473 1.000 19.0 1.670 0.243 0.406    21.0 0.509  0.600
+nine (b>=1500)    a=1          thalamus        0.60      0.60      0.70      2.601        5.631 1.000 24.0 1.243 0.324 0.403    27.0 0.595  0.595
+nine (b>=1500) a free       cortical_GM        1.15      0.40      1.20      0.376        0.412 1.136 55.0 0.857 1.006 0.862    50.0 0.882  0.791
+nine (b>=1500) a free           caudate        0.55      0.45      1.20      1.568        1.805 1.104 40.0 1.137 0.390 0.443    45.0 0.815  0.772
+nine (b>=1500) a free           putamen        0.55      0.45      1.15      2.049        3.099 1.093 30.0 1.138 0.360 0.409    35.0 0.754  0.676
+nine (b>=1500) a free       hippocampus        0.65      0.50      0.90      2.267        3.544 1.006 35.0 0.988 0.428 0.422    35.0 0.754  0.513
+nine (b>=1500) a free cerebellar_cortex        0.45      0.40      1.20      0.094        1.019 0.901 28.0 2.136 0.194 0.415    35.0 0.550  0.808
+nine (b>=1500) a free       cerebral_WM        0.50      0.40      0.70      0.281        3.138 0.924 19.0 1.927 0.210 0.406    22.0 0.509  0.634
+nine (b>=1500) a free          thalamus        0.55      0.45      0.75      2.492        5.039 0.930 24.0 1.417 0.284 0.403    27.0 0.595  0.533
+
+=== F. model-free statistics (region-mean signals) ===
+           region  eq_b4250  matched_q_1500_4250  matched_q_3450_9850  Dlow_D19_350to800  Dlow_D19_0to800  Dlow_D49_0to950
+      cortical_GM     0.862                0.242                0.271              0.821            0.863            0.838
+          caudate     0.852                0.257                0.341              0.776            0.783            0.770
+          putamen     0.890                0.299                0.399              0.741            0.769            0.741
+      hippocampus     0.836                0.268                0.423              0.897            0.984            0.933
+cerebellar_cortex     0.900                0.373                0.367              0.701            0.809            0.773
+      cerebral_WM     0.979                0.447                0.512              0.739            0.784            0.744
+         thalamus     0.908                0.353                0.493              0.817            0.874            0.820
+   library prediction at the cortical nine-shell geometry (nearest node), k_io = 0 / 30 / 60 / 90:
+     k_io 0: S49(4250)/S19(1500) = 0.963; S49(9850)/S19(3450) = 0.956
+     k_io 30: S49(4250)/S19(1500) = 0.423; S49(9850)/S19(3450) = 0.371
+     k_io 60: S49(4250)/S19(1500) = 0.240; S49(9850)/S19(3450) = 0.194
+     k_io 90: S49(4250)/S19(1500) = 0.151; S49(9850)/S19(3450) = 0.130
+total 818s

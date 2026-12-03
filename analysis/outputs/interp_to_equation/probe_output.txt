@@ -1,0 +1,186 @@
+WARNING: madi.fitters_gpu — CUDA not available, GPU fitters cannot run (CPU path will be used instead).
+[load 0s] 18819 cellular entries x 1225 columns (delta = 8 ms block); min S in block -1.18e-03
+
+1. Monte Carlo SE of the library signal
+   9 columns, over sigma_m      n=169371 median 0.0286  p95 0.0381  p99 0.0446  max 0.0818
+   9 columns, absolute          n=169371 median 0.000312  p95 0.000417  p99 0.000487  max 0.000894
+   block b>=500, absolute       n=22131144 median 0.000305  p95 0.000408  p99 0.000496  max 0.00139
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\interp_to_equation_probe.py:103: RuntimeWarning: All-NaN slice encountered
+  e = np.nanmax(np.abs(d2), axis=-1)
+
+2. |second difference| of S on the native grid, worst of 9 columns, / sigma_m (linear-midpoint error ~ half)
+   k_io (1 s^-1 steps, 0-30)      n=10701 median 0.0345  p95 0.121  p99 0.184  max 0.379
+   k_io (5 s^-1 steps, 30-130)    n= 7011 median 0.0552  p95 0.274  p99 0.433  max 0.64
+   log rho                        n=13821 median 0.31  p95 3.16  p99 11.6  max 25.7
+   log V                          n=12291 median 0.237  p95 4.51  p99 14.5  max 27.8
+
+3. PCA, delta = 8 block, b >= 500 (1176 columns); reconstruction error / sigma_m. 13.1% of block values have S < 1e-3 (log S there is MC noise)
+   PCA of log S
+   K=  1 cum.var 0.894379  all cols: n=18819 median 6.13  p95 30.8  p99 54  max 95.5
+                         9 cols:   n=18819 median 2.83  p95 23  p99 38.9  max 70.1
+   K=  2 cum.var 0.915780  all cols: n=18819 median 5.1  p95 21.1  p99 35.5  max 58.7
+                         9 cols:   n=18819 median 2.09  p95 13.8  p99 22.5  max 38.2
+   K=  3 cum.var 0.925038  all cols: n=18819 median 4.94  p95 19.5  p99 32.4  max 54.2
+                         9 cols:   n=18819 median 1.99  p95 12.3  p99 20.4  max 35.7
+   K=  4 cum.var 0.931626  all cols: n=18819 median 4.8  p95 18.9  p99 32.3  max 55.2
+                         9 cols:   n=18819 median 1.9  p95 11  p99 15.3  max 25.7
+   K=  6 cum.var 0.942473  all cols: n=18819 median 4.53  p95 14.7  p99 18.4  max 26.7
+                         9 cols:   n=18819 median 1.87  p95 10.1  p99 12.8  max 17.5
+   K=  8 cum.var 0.949179  all cols: n=18819 median 4.48  p95 14.5  p99 18  max 26.6
+                         9 cols:   n=18819 median 1.85  p95 10.1  p99 12.8  max 17.5
+   K= 10 cum.var 0.954001  all cols: n=18819 median 4.42  p95 14.2  p99 18  max 26.6
+                         9 cols:   n=18819 median 1.81  p95 9.89  p99 12.4  max 17
+   K= 15 cum.var 0.962942  all cols: n=18819 median 3.81  p95 11.7  p99 15.8  max 23.2
+                         9 cols:   n=18819 median 1.35  p95 7.21  p99 9.04  max 12.4
+   K= 20 cum.var 0.969185  all cols: n=18819 median 3.39  p95 9.64  p99 13.7  max 19.8
+                         9 cols:   n=18819 median 1.11  p95 5.21  p99 6.81  max 8.87
+   K= 30 cum.var 0.977555  all cols: n=18819 median 2.9  p95 7.93  p99 11.4  max 17.5
+                         9 cols:   n=18819 median 0.833  p95 3.48  p99 4.94  max 8.8
+   K= 40 cum.var 0.982891  all cols: n=18819 median 2.46  p95 6.47  p99 9.96  max 15.1
+                         9 cols:   n=18819 median 0.635  p95 2.45  p99 4.7  max 8.96
+   PCA of S
+   K=  1 cum.var 0.911901  all cols: n=18819 median 8.36  p95 18.2  p99 25.1  max 35.8
+                         9 cols:   n=18819 median 3.65  p95 11  p99 15  max 23.9
+   K=  2 cum.var 0.966386  all cols: n=18819 median 4.34  p95 12.8  p99 17.1  max 28
+                         9 cols:   n=18819 median 2.14  p95 6.55  p99 8.97  max 14.3
+   K=  3 cum.var 0.993759  all cols: n=18819 median 3.2  p95 7.21  p99 10.8  max 17.4
+                         9 cols:   n=18819 median 1.26  p95 3.05  p99 4.36  max 6.81
+   K=  4 cum.var 0.996817  all cols: n=18819 median 2.13  p95 5.01  p99 7.03  max 9.63
+                         9 cols:   n=18819 median 0.765  p95 2  p99 3.19  max 5.33
+   K=  6 cum.var 0.999475  all cols: n=18819 median 1.04  p95 2.83  p99 4.28  max 6.86
+                         9 cols:   n=18819 median 0.3  p95 0.757  p99 0.965  max 1.53
+   K=  8 cum.var 0.999878  all cols: n=18819 median 0.543  p95 1.27  p99 1.76  max 2.71
+                         9 cols:   n=18819 median 0.165  p95 0.374  p99 0.562  max 0.992
+   K= 10 cum.var 0.999965  all cols: n=18819 median 0.29  p95 0.787  p99 1.27  max 2.6
+                         9 cols:   n=18819 median 0.103  p95 0.242  p99 0.354  max 0.575
+   K= 15 cum.var 0.999997  all cols: n=18819 median 0.0954  p95 0.201  p99 0.316  max 0.768
+                         9 cols:   n=18819 median 0.0343  p95 0.0614  p99 0.0797  max 0.123
+   K= 20 cum.var 0.999998  all cols: n=18819 median 0.0573  p95 0.0909  p99 0.124  max 0.304
+                         9 cols:   n=18819 median 0.0235  p95 0.0402  p99 0.0487  max 0.0734
+   K= 30 cum.var 0.999999  all cols: n=18819 median 0.0411  p95 0.0603  p99 0.0726  max 0.196
+                         9 cols:   n=18819 median 0.0162  p95 0.0279  p99 0.0348  max 0.0624
+   K= 40 cum.var 1.000000  all cols: n=18819 median 0.0321  p95 0.0477  p99 0.0577  max 0.138
+                         9 cols:   n=18819 median 0.0125  p95 0.0221  p99 0.0274  max 0.0394
+   [17s]
+
+4. Karger fits per entry (600 random entries, 38 columns: Delta 19/49, b 1000-10000); max |residual| / sigma_m
+   K2 (f = v_i, k = k_io fixed; Di, De free)    n=  600 median 2.74  p95 10.3  p99 13.1  max 16.9
+   K4 (Di, De, f, k free)                       n=  600 median 1.02  p95 6.84  p99 10.3  max 14.3
+   K4 fitted k vs library k_io: {'spearman_kfit_vs_kio': 0.6318991254405699, 'median_kfit_over_kio (k_io>0)': 0.0025000000000000035, 'IQR_kfit_over_kio': [0.00047619047619047803, 0.4114019583152684]}   [31s]
+
+5. Hold-out error / sigma_m, worst of 9 columns per entry
+   [odd rho/V nodes from even (2x spacing)] Clough-Tocher per k_io            n=14076 median 0.0612  p95 0.668  p99 2.65  max 17.8
+                                                       inside hull n=13107 median 0.0595  p95 0.379  p99 1.78  max 17.8
+                                                       hull edge   n=  969 median 0.388  p95 3.37  p99 6.44  max 7.7
+   [odd rho/V nodes from even (2x spacing)] poly d= 4 K=10 (k_io, log V, log(1-v_i))  coef   350  9 cols n=14076 median 1.15  p95 3.75  p99 7.01  max 30.6
+                                                       inside hull n=13107 median 1.13  p95 3.31  p99 5.35  max 10.1
+                                                       hull edge   n=  969 median 2.07  p95 11.8  p99 15.7  max 30.6
+                                                       PCA truncation only, 9 cols n=14076 median 0.106  p95 0.255  p99 0.372  max 0.591
+                                                                 all cols n=14076 median 1.52  p95 4.7  p99 9.36  max 33.3
+   [odd rho/V nodes from even (2x spacing)] poly d= 8 K=10 (k_io, log V, log(1-v_i))  coef  1650  9 cols n=14076 median 0.167  p95 1.55  p99 57.4  max 256
+                                                       inside hull n=13107 median 0.164  p95 1.09  p99 13.9  max 85.7
+                                                       hull edge   n=  969 median 0.347  p95 220  p99 233  max 256
+                                                       PCA truncation only, 9 cols n=14076 median 0.106  p95 0.255  p99 0.372  max 0.591
+                                                                 all cols n=14076 median 0.334  p95 2.29  p99 81.5  max 400
+   [odd rho/V nodes from even (2x spacing)] poly d= 8 K=20 (k_io, log V, log(1-v_i))  coef  3300  9 cols n=14076 median 0.113  p95 1.75  p99 70.3  max 310
+                                                       inside hull n=13107 median 0.111  p95 1.23  p99 16.2  max 95.7
+                                                       hull edge   n=  969 median 0.372  p95 264  p99 286  max 310
+                                                       PCA truncation only, 9 cols n=14076 median 0.0242  p95 0.0412  p99 0.0508  max 0.0779
+                                                                 all cols n=14076 median 0.181  p95 2.35  p99 71.2  max 562
+   [odd rho/V nodes from even (2x spacing)] poly d=12 K=20 (k_io, log V, log(1-v_i))  coef  9100  9 cols n=14076 median 0.663  p95 2.86e+04  p99 4.92e+06  max 8.3e+06
+                                                       inside hull n=13107 median 0.584  p95 1.88e+04  p99 7e+05  max 4.97e+06
+                                                       hull edge   n=  969 median 9.94  p95 8.15e+06  p99 8.24e+06  max 8.3e+06
+                                                       PCA truncation only, 9 cols n=14076 median 0.0242  p95 0.0412  p99 0.0508  max 0.0779
+                                                                 all cols n=14076 median 1.15  p95 9.74e+04  p99 9.6e+06  max 1.3e+07
+   [odd rho/V nodes from even (2x spacing)] poly d=12 K=40 (k_io, log V, log(1-v_i))  coef 18200  9 cols n=14076 median 0.839  p95 4.09e+04  p99 5.81e+06  max 8.05e+06
+                                                       inside hull n=13107 median 0.685  p95 2.08e+04  p99 1.01e+06  max 6.71e+06
+                                                       hull edge   n=  969 median 12.7  p95 7.71e+06  p99 8.02e+06  max 8.05e+06
+                                                       PCA truncation only, 9 cols n=14076 median 0.0128  p95 0.0228  p99 0.0282  max 0.0402
+                                                                 all cols n=14076 median 1.32  p95 1.29e+05  p99 1.18e+07  max 1.63e+07
+   [odd rho/V nodes from even (2x spacing)] poly d= 4 K=10 (k_io, log rho, log V)     coef   350  9 cols n=14076 median 1.28  p95 3.99  p99 6.25  max 10.4
+                                                       inside hull n=13107 median 1.27  p95 3.85  p99 5.92  max 9.47
+                                                       hull edge   n=  969 median 1.52  p95 5.38  p99 9.12  max 10.4
+                                                       PCA truncation only, 9 cols n=14076 median 0.106  p95 0.255  p99 0.372  max 0.591
+                                                                 all cols n=14076 median 1.7  p95 5.16  p99 8.4  max 14
+   [odd rho/V nodes from even (2x spacing)] poly d= 8 K=10 (k_io, log rho, log V)     coef  1650  9 cols n=14076 median 0.259  p95 1.12  p99 3.55  max 10.6
+                                                       inside hull n=13107 median 0.249  p95 0.939  p99 2.19  max 4.18
+                                                       hull edge   n=  969 median 0.792  p95 5.62  p99 9.45  max 10.6
+                                                       PCA truncation only, 9 cols n=14076 median 0.106  p95 0.255  p99 0.372  max 0.591
+                                                                 all cols n=14076 median 0.444  p95 1.8  p99 4.05  max 11.7
+   [odd rho/V nodes from even (2x spacing)] poly d= 8 K=20 (k_io, log rho, log V)     coef  3300  9 cols n=14076 median 0.223  p95 1.09  p99 3.5  max 10.6
+                                                       inside hull n=13107 median 0.214  p95 0.903  p99 2.08  max 4.21
+                                                       hull edge   n=  969 median 0.836  p95 5.63  p99 9.43  max 10.6
+                                                       PCA truncation only, 9 cols n=14076 median 0.0242  p95 0.0412  p99 0.0508  max 0.0779
+                                                                 all cols n=14076 median 0.322  p95 1.51  p99 3.96  max 11.7
+   [odd rho/V nodes from even (2x spacing)] poly d=12 K=20 (k_io, log rho, log V)     coef  9100  9 cols n=14076 median 10.2  p95 1.09e+03  p99 2.5e+04  max 2.51e+04
+                                                       inside hull n=13107 median 10.1  p95 1.09e+03  p99 1.09e+03  max 1.09e+03
+                                                       hull edge   n=  969 median 41.4  p95 2.51e+04  p99 2.51e+04  max 2.51e+04
+                                                       PCA truncation only, 9 cols n=14076 median 0.0242  p95 0.0412  p99 0.0508  max 0.0779
+                                                                 all cols n=14076 median 13.4  p95 1.43e+03  p99 3.3e+04  max 3.3e+04
+   [odd rho/V nodes from even (2x spacing)] poly d=12 K=40 (k_io, log rho, log V)     coef 18200  9 cols n=14076 median 9.84  p95 1.05e+03  p99 2.42e+04  max 2.43e+04
+                                                       inside hull n=13107 median 9.79  p95 1.05e+03  p99 1.05e+03  max 1.06e+03
+                                                       hull edge   n=  969 median 40.1  p95 2.43e+04  p99 2.43e+04  max 2.43e+04
+                                                       PCA truncation only, 9 cols n=14076 median 0.0128  p95 0.0228  p99 0.0282  max 0.0402
+                                                                 all cols n=14076 median 13.5  p95 1.45e+03  p99 3.34e+04  max 3.35e+04
+   [55s]
+   [random 20 %] Clough-Tocher per k_io            n= 3787 median 0.0584  p95 0.306  p99 2.01  max 42.9
+                                                       inside hull n= 3586 median 0.0578  p95 0.206  p99 0.635  max 42.9
+                                                       hull edge   n=  201 median 0.196  p95 6.59  p99 8.36  max 11.3
+   [random 20 %] poly d= 4 K=10 (k_io, log V, log(1-v_i))  coef   350  9 cols n= 3787 median 1.14  p95 3.49  p99 5.86  max 9.36
+                                                       inside hull n= 3586 median 1.11  p95 3.19  p99 5.16  max 9.34
+                                                       hull edge   n=  201 median 2.23  p95 6.04  p99 7.95  max 9.36
+                                                       PCA truncation only, 9 cols n= 3787 median 0.103  p95 0.242  p99 0.344  max 0.518
+                                                                 all cols n= 3787 median 1.51  p95 4.45  p99 7.72  max 14.4
+   [random 20 %] poly d= 8 K=10 (k_io, log V, log(1-v_i))  coef  1650  9 cols n= 3787 median 0.163  p95 0.418  p99 0.607  max 1.21
+                                                       inside hull n= 3586 median 0.161  p95 0.397  p99 0.568  max 1.21
+                                                       hull edge   n=  201 median 0.252  p95 0.607  p99 0.719  max 0.815
+                                                       PCA truncation only, 9 cols n= 3787 median 0.103  p95 0.242  p99 0.344  max 0.518
+                                                                 all cols n= 3787 median 0.327  p95 0.868  p99 1.47  max 2.41
+   [random 20 %] poly d= 8 K=20 (k_io, log V, log(1-v_i))  coef  3300  9 cols n= 3787 median 0.113  p95 0.368  p99 0.567  max 1.03
+                                                       inside hull n= 3586 median 0.112  p95 0.343  p99 0.55  max 1.03
+                                                       hull edge   n=  201 median 0.165  p95 0.549  p99 0.667  max 0.862
+                                                       PCA truncation only, 9 cols n= 3787 median 0.0236  p95 0.0397  p99 0.0475  max 0.0736
+                                                                 all cols n= 3787 median 0.178  p95 0.547  p99 0.872  max 1.68
+   [random 20 %] poly d=12 K=20 (k_io, log V, log(1-v_i))  coef  9100  9 cols n= 3787 median 0.0417  p95 0.0735  p99 0.0939  max 0.197
+                                                       inside hull n= 3586 median 0.0417  p95 0.0732  p99 0.0937  max 0.197
+                                                       hull edge   n=  201 median 0.0431  p95 0.0762  p99 0.0952  max 0.186
+                                                       PCA truncation only, 9 cols n= 3787 median 0.0236  p95 0.0397  p99 0.0475  max 0.0736
+                                                                 all cols n= 3787 median 0.0767  p95 0.12  p99 0.185  max 0.503
+   [random 20 %] poly d=12 K=40 (k_io, log V, log(1-v_i))  coef 18200  9 cols n= 3787 median 0.0393  p95 0.0711  p99 0.0929  max 0.169
+                                                       inside hull n= 3586 median 0.0395  p95 0.0711  p99 0.0929  max 0.169
+                                                       hull edge   n=  201 median 0.0329  p95 0.0709  p99 0.092  max 0.135
+                                                       PCA truncation only, 9 cols n= 3787 median 0.0123  p95 0.0218  p99 0.0271  max 0.037
+                                                                 all cols n= 3787 median 0.0699  p95 0.107  p99 0.156  max 0.448
+   [random 20 %] poly d= 4 K=10 (k_io, log rho, log V)     coef   350  9 cols n= 3787 median 1.19  p95 3.58  p99 6.31  max 18
+                                                       inside hull n= 3586 median 1.16  p95 3.33  p99 5.5  max 9.09
+                                                       hull edge   n=  201 median 2.18  p95 9.93  p99 16.1  max 18
+                                                       PCA truncation only, 9 cols n= 3787 median 0.103  p95 0.242  p99 0.344  max 0.518
+                                                                 all cols n= 3787 median 1.59  p95 4.78  p99 8.52  max 20.4
+   [random 20 %] poly d= 8 K=10 (k_io, log rho, log V)     coef  1650  9 cols n= 3787 median 0.238  p95 0.767  p99 2.01  max 3.87
+                                                       inside hull n= 3586 median 0.234  p95 0.706  p99 1.5  max 3.31
+                                                       hull edge   n=  201 median 0.371  p95 3.16  p99 3.69  max 3.87
+                                                       PCA truncation only, 9 cols n= 3787 median 0.103  p95 0.242  p99 0.344  max 0.518
+                                                                 all cols n= 3787 median 0.401  p95 1.34  p99 2.54  max 4.48
+   [random 20 %] poly d= 8 K=20 (k_io, log rho, log V)     coef  3300  9 cols n= 3787 median 0.206  p95 0.761  p99 1.96  max 3.76
+                                                       inside hull n= 3586 median 0.202  p95 0.703  p99 1.46  max 3.38
+                                                       hull edge   n=  201 median 0.349  p95 3.07  p99 3.74  max 3.76
+                                                       PCA truncation only, 9 cols n= 3787 median 0.0236  p95 0.0397  p99 0.0475  max 0.0736
+                                                                 all cols n= 3787 median 0.29  p95 0.957  p99 2.48  max 4.49
+   [random 20 %] poly d=12 K=20 (k_io, log rho, log V)     coef  9100  9 cols n= 3787 median 0.0905  p95 0.382  p99 1.12  max 2.09
+                                                       inside hull n= 3586 median 0.09  p95 0.355  p99 0.933  max 2.09
+                                                       hull edge   n=  201 median 0.114  p95 1.34  p99 1.87  max 1.93
+                                                       PCA truncation only, 9 cols n= 3787 median 0.0236  p95 0.0397  p99 0.0475  max 0.0736
+                                                                 all cols n= 3787 median 0.138  p95 0.497  p99 1.46  max 2.5
+   [random 20 %] poly d=12 K=40 (k_io, log rho, log V)     coef 18200  9 cols n= 3787 median 0.0892  p95 0.382  p99 1.13  max 2.12
+                                                       inside hull n= 3586 median 0.0886  p95 0.353  p99 0.925  max 2.12
+                                                       hull edge   n=  201 median 0.108  p95 1.33  p99 1.86  max 1.92
+                                                       PCA truncation only, 9 cols n= 3787 median 0.0123  p95 0.0218  p99 0.0271  max 0.037
+                                                                 all cols n= 3787 median 0.132  p95 0.487  p99 1.43  max 2.48
+   [94s]
+
+6. analyze_library.py-style leave-one-out (200 entries, RMSE over 9 columns)
+   nearest neighbour                            median RMSE 0.00556 (0.508 sigma_m), mean 0.01531, singular solves 0/200
+   linear RBF (64 nbrs)                         median RMSE 0.00070 (0.064 sigma_m), mean 0.00568, singular solves 0/200
+   thin-plate RBF (64 nbrs, smoothing 1e-4)     median RMSE 0.00088 (0.081 sigma_m), mean 0.00437, singular solves 37/200
+
+wrote analysis\outputs\interp_to_equation\probe_results.json  [95s total]

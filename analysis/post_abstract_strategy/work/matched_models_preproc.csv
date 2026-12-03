@@ -1,0 +1,337 @@
+block,voxel_set,pair,model,amp,dataset,chi2_sigma_m,n_free_params,k_io,rho,V,v_i,f,t_ex_ms,D_i,D_e,amplitudes,at_bound,entry_index
+reference separate,reference: CDMD real real,-,M1,fixed,CDMD real real,1.0761457937292107,3,75.0,1.2455298707202862,0.7538734902007134,0.9389719507891454,,,,,1.0000,-,58082.0
+reference separate,reference: CDMD real real,-,M1,free,CDMD real real,0.3347410071046397,3,50.0,0.8964373908626081,0.8821631416072194,0.7908040249775372,,,,,1.1564,-,50695.0
+reference separate,reference: CDMD real real,-,M2,fixed,CDMD real real,0.5920766703670779,4,65.0,1.1166225191452688,0.8152316332441548,0.910306,0.025,,,,1.0000,-,55132.0
+reference separate,reference: CDMD real real,-,M2,free,CDMD real real,0.2533466629161012,4,75.0,1.0571030242333757,0.8818601378060498,0.9322170186256367,0.05,,,,1.0681,-,58047.0
+reference separate,reference: CDMD real real,-,M3,fixed,CDMD real real,0.4548154273719927,4,,,,,0.3258651055971121,45.878409248538446,3.4999999999999996,0.7887108737450755,1.0000,D_i@hi,
+reference separate,reference: CDMD real real,-,M3,free,CDMD real real,0.09164631529796705,4,,,,,0.3160481945623283,50.78651030729592,3.4999999999999987,0.7165030573951665,0.9204,D_i@hi,
+separate,all class voxels,-,M1,fixed,CDMD,0.38361000310669624,3,75.0,1.2455298707202862,0.7538734902007134,0.9389719507891454,,,,,1.0000,-,58082.0
+separate,all class voxels,CDMD + C2 sub-02,M1,fixed,C2 sub-02,0.8463708703554857,3,70.0,1.9311269051056343,0.4019771692256262,0.7762689267298074,,,,,1.0000,-,56708.0
+separate,all class voxels,CDMD + C2 sub-01raw,M1,fixed,C2 sub-01raw,0.19269276769978205,3,80.0,2.0395542949602774,0.4020988279878008,0.820102391621013,,,,,1.0000,-,59647.0
+separate,all class voxels,CDMD + C2 sub-01pre,M1,fixed,C2 sub-01pre,0.7099448419992314,3,95.0,2.276201529017361,0.3716795438330486,0.8460175459772603,,,,,1.0000,-,64059.0
+separate,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,fixed,C2 sub-01pre-rawsig,0.49243279546999474,3,95.0,2.276201529017361,0.3716795438330486,0.8460175459772603,,,,,1.0000,-,64059.0
+separate,all class voxels,CDMD + C2 sub-01pre-none,M1,fixed,C2 sub-01pre-none,0.5216034390632558,3,80.0,2.1547167036038783,0.3716635920910483,0.80082975,,,,,1.0000,-,59658.0
+joint,all class voxels,CDMD + C2 sub-02,M1,fixed,joint CDMD + C2 sub-02,16.44671749253098,3,110.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,,,,,1.0000;1.0000,-,68438.0
+oos,all class voxels,CDMD + C2 sub-02,M1,fixed,CDMD -> C2 sub-02,50.35650960320049,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-02,M1,fixed,C2 sub-02 -> CDMD,23.99843253964673,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01raw,M1,fixed,joint CDMD + C2 sub-01raw,12.612779772481872,3,95.0,1.930691468280175,0.4705399521622493,0.9084674711246165,,,,,1.0000;1.0000,-,64025.0
+oos,all class voxels,CDMD + C2 sub-01raw,M1,fixed,CDMD -> C2 sub-01raw,40.59169754590357,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01raw,M1,fixed,C2 sub-01raw -> CDMD,18.109001785491046,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre,M1,fixed,joint CDMD + C2 sub-01pre,11.76052696699412,3,95.0,1.930691468280175,0.4705399521622493,0.9084674711246165,,,,,1.0000;1.0000,-,64025.0
+oos,all class voxels,CDMD + C2 sub-01pre,M1,fixed,CDMD -> C2 sub-01pre,39.23734004680182,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre,M1,fixed,C2 sub-01pre -> CDMD,17.710218194059053,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,fixed,joint CDMD + C2 sub-01pre-rawsig,11.465840743844183,3,95.0,1.930691468280175,0.4705399521622493,0.9084674711246165,,,,,1.0000;1.0000,-,64025.0
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,fixed,CDMD -> C2 sub-01pre-rawsig,37.83274154927517,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,fixed,C2 sub-01pre-rawsig -> CDMD,17.710218194059053,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre-none,M1,fixed,joint CDMD + C2 sub-01pre-none,15.224410659154273,3,95.0,1.930691468280175,0.4705399521622493,0.9084674711246165,,,,,1.0000;1.0000,-,64025.0
+oos,all class voxels,CDMD + C2 sub-01pre-none,M1,fixed,CDMD -> C2 sub-01pre-none,45.70380818298395,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M1,fixed,C2 sub-01pre-none -> CDMD,21.683044565997534,0,,,,,,,,,1.0000,-,
+separate,all class voxels,-,M1,free,CDMD,0.17827573086515258,3,60.0,1.000301181963492,0.8822067850518376,0.8824724898235654,,,,,1.0963,-,53646.0
+separate,all class voxels,CDMD + C2 sub-02,M1,free,C2 sub-02,0.3686512891702023,3,80.0,2.276201529017361,0.3716795438330486,0.8460175459772603,,,,,0.9209,-,59670.0
+separate,all class voxels,CDMD + C2 sub-01raw,M1,free,C2 sub-01raw,0.16359239812277337,3,80.0,2.0395542949602774,0.4020988279878008,0.820102391621013,,,,,0.9960,-,59647.0
+separate,all class voxels,CDMD + C2 sub-01pre,M1,free,C2 sub-01pre,0.22920581284779473,3,90.0,2.276201529017361,0.3716795438330486,0.8460175459772603,,,,,0.9746,-,62596.0
+separate,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,free,C2 sub-01pre-rawsig,0.23598710972646586,3,90.0,2.276201529017361,0.3716795438330486,0.8460175459772603,,,,,0.9707,-,62596.0
+separate,all class voxels,CDMD + C2 sub-01pre-none,M1,free,C2 sub-01pre-none,0.4891410088414432,3,80.0,2.1547167036038783,0.3716635920910483,0.80082975,,,,,0.9958,-,59658.0
+joint,all class voxels,CDMD + C2 sub-02,M1,free,joint CDMD + C2 sub-02,10.073189053196757,3,100.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,,,,,0.8916;0.9437,-,65512.0
+oos,all class voxels,CDMD + C2 sub-02,M1,free,CDMD -> C2 sub-02,40.2666875737159,0,,,,,,,,,1.2352,-,
+oos,all class voxels,CDMD + C2 sub-02,M1,free,C2 sub-02 -> CDMD,17.77245284015612,0,,,,,,,,,0.8884,-,
+joint,all class voxels,CDMD + C2 sub-01raw,M1,free,joint CDMD + C2 sub-01raw,9.180696352269933,3,115.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8752;0.8930,-,69935.0
+oos,all class voxels,CDMD + C2 sub-01raw,M1,free,CDMD -> C2 sub-01raw,37.97402041984765,0,,,,,,,,,1.2079,-,
+oos,all class voxels,CDMD + C2 sub-01raw,M1,free,C2 sub-01raw -> CDMD,17.60487906500157,0,,,,,,,,,0.9836,-,
+joint,all class voxels,CDMD + C2 sub-01pre,M1,free,joint CDMD + C2 sub-01pre,8.800998924177748,3,115.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8752;0.8902,-,69935.0
+oos,all class voxels,CDMD + C2 sub-01pre,M1,free,CDMD -> C2 sub-01pre,37.468141825025214,0,,,,,,,,,1.2040,-,
+oos,all class voxels,CDMD + C2 sub-01pre,M1,free,C2 sub-01pre -> CDMD,16.45662458563197,0,,,,,,,,,0.9727,-,
+joint,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,free,joint CDMD + C2 sub-01pre-rawsig,8.820132149758365,3,115.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8752;0.8866,-,69935.0
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,free,CDMD -> C2 sub-01pre-rawsig,37.11020074291355,0,,,,,,,,,1.1993,-,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M1,free,C2 sub-01pre-rawsig -> CDMD,16.45662458563197,0,,,,,,,,,0.9727,-,
+joint,all class voxels,CDMD + C2 sub-01pre-none,M1,free,joint CDMD + C2 sub-01pre-none,10.658550943029695,3,115.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8752;0.8982,-,69935.0
+oos,all class voxels,CDMD + C2 sub-01pre-none,M1,free,CDMD -> C2 sub-01pre-none,41.92513423612468,0,,,,,,,,,1.2143,-,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M1,free,C2 sub-01pre-none -> CDMD,21.37256349148697,0,,,,,,,,,0.9871,-,
+separate,all class voxels,-,M2,fixed,CDMD,0.38361000310669624,4,75.0,1.2455298707202862,0.7538734902007134,0.9389719507891454,0.0,,,,1.0000,-,58082.0
+separate,all class voxels,CDMD + C2 sub-02,M2,fixed,C2 sub-02,0.1890997910813894,4,100.0,2.0398627280995068,0.4348637925319439,0.887062442185909,0.075,,,,1.0000,-,65500.0
+separate,all class voxels,CDMD + C2 sub-01raw,M2,fixed,C2 sub-01raw,0.19269276769978205,4,80.0,2.0395542949602774,0.4020988279878008,0.820102391621013,0.0,,,,1.0000,-,59647.0
+separate,all class voxels,CDMD + C2 sub-01pre,M2,fixed,C2 sub-01pre,0.5636582740810354,4,115.0,2.4041761974320948,0.3717251988246765,0.8936928749999999,0.05,,,,1.0000,-,69923.0
+separate,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,fixed,C2 sub-01pre-rawsig,0.49243279546999474,4,95.0,2.276201529017361,0.3716795438330486,0.8460175459772603,0.0,,,,1.0000,-,64059.0
+separate,all class voxels,CDMD + C2 sub-01pre-none,M2,fixed,C2 sub-01pre-none,0.3821569594322227,4,125.0,2.2757950647402287,0.4021490432031291,0.9152088078116862,0.1,,,,1.0000,-,72838.0
+joint,all class voxels,CDMD + C2 sub-02,M2,fixed,joint CDMD + C2 sub-02,8.701898042595303,4,130.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.1,,,,1.0000;1.0000,k_io at max (130),74290.0
+oos,all class voxels,CDMD + C2 sub-02,M2,fixed,CDMD -> C2 sub-02,50.35650960320049,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-02,M2,fixed,C2 sub-02 -> CDMD,13.68080281799007,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01raw,M2,fixed,joint CDMD + C2 sub-01raw,7.147254795227809,4,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.075,,,,1.0000;1.0000,-,72827.0
+oos,all class voxels,CDMD + C2 sub-01raw,M2,fixed,CDMD -> C2 sub-01raw,40.59169754590357,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01raw,M2,fixed,C2 sub-01raw -> CDMD,18.109001785491046,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre,M2,fixed,joint CDMD + C2 sub-01pre,7.584843724908751,4,120.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.05,,,,1.0000;1.0000,-,71364.0
+oos,all class voxels,CDMD + C2 sub-01pre,M2,fixed,CDMD -> C2 sub-01pre,39.23734004680182,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre,M2,fixed,C2 sub-01pre -> CDMD,9.930613114405332,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,fixed,joint CDMD + C2 sub-01pre-rawsig,7.592673856680221,4,120.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.05,,,,1.0000;1.0000,-,71364.0
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,fixed,CDMD -> C2 sub-01pre-rawsig,37.83274154927517,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,fixed,C2 sub-01pre-rawsig -> CDMD,17.710218194059053,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre-none,M2,fixed,joint CDMD + C2 sub-01pre-none,7.713634327115869,4,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.075,,,,1.0000;1.0000,-,72827.0
+oos,all class voxels,CDMD + C2 sub-01pre-none,M2,fixed,CDMD -> C2 sub-01pre-none,45.70380818298395,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M2,fixed,C2 sub-01pre-none -> CDMD,8.928351537748313,0,,,,,,,,,1.0000,-,
+separate,all class voxels,-,M2,free,CDMD,0.17827573086515258,4,60.0,1.000301181963492,0.8822067850518376,0.8824724898235654,0.0,,,,1.0963,-,53646.0
+separate,all class voxels,CDMD + C2 sub-02,M2,free,C2 sub-02,0.10646937189653727,4,110.0,2.2757950647402287,0.4021490432031291,0.9152088078116862,0.075,,,,0.9566,-,68449.0
+separate,all class voxels,CDMD + C2 sub-01raw,M2,free,C2 sub-01raw,0.16359239812277337,4,80.0,2.0395542949602774,0.4020988279878008,0.820102391621013,0.0,,,,0.9960,-,59647.0
+separate,all class voxels,CDMD + C2 sub-01pre,M2,free,C2 sub-01pre,0.22920581284779473,4,90.0,2.276201529017361,0.3716795438330486,0.8460175459772603,0.0,,,,0.9746,-,62596.0
+separate,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,free,C2 sub-01pre-rawsig,0.23598710972646586,4,90.0,2.276201529017361,0.3716795438330486,0.8460175459772603,0.0,,,,0.9707,-,62596.0
+separate,all class voxels,CDMD + C2 sub-01pre-none,M2,free,C2 sub-01pre-none,0.2443150343956404,4,90.0,2.0395542949602774,0.4020988279878008,0.820102391621013,0.05,,,,1.0269,-,62573.0
+joint,all class voxels,CDMD + C2 sub-02,M2,free,joint CDMD + C2 sub-02,7.2773804135410955,4,130.0,2.0401160738459603,0.47039757013978106,0.9596656439402499,0.075,,,,0.9362;0.9855,k_io at max (130),74279.0
+oos,all class voxels,CDMD + C2 sub-02,M2,free,CDMD -> C2 sub-02,40.2666875737159,0,,,,,,,,,1.2352,-,
+oos,all class voxels,CDMD + C2 sub-02,M2,free,C2 sub-02 -> CDMD,9.291906798415312,0,,,,,,,,,0.9254,-,
+joint,all class voxels,CDMD + C2 sub-01raw,M2,free,joint CDMD + C2 sub-01raw,6.842801124755852,4,130.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.075,,,,1.0207;1.0309,k_io at max (130),74290.0
+oos,all class voxels,CDMD + C2 sub-01raw,M2,free,CDMD -> C2 sub-01raw,37.97402041984765,0,,,,,,,,,1.2079,-,
+oos,all class voxels,CDMD + C2 sub-01raw,M2,free,C2 sub-01raw -> CDMD,17.60487906500157,0,,,,,,,,,0.9836,-,
+joint,all class voxels,CDMD + C2 sub-01pre,M2,free,joint CDMD + C2 sub-01pre,7.185463824461067,4,120.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.05,,,,0.9854;0.9998,-,71364.0
+oos,all class voxels,CDMD + C2 sub-01pre,M2,free,CDMD -> C2 sub-01pre,37.468141825025214,0,,,,,,,,,1.2040,-,
+oos,all class voxels,CDMD + C2 sub-01pre,M2,free,C2 sub-01pre -> CDMD,16.45662458563197,0,,,,,,,,,0.9727,-,
+joint,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,free,joint CDMD + C2 sub-01pre-rawsig,7.162688095528665,4,120.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.05,,,,0.9854;0.9959,-,71364.0
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,free,CDMD -> C2 sub-01pre-rawsig,37.11020074291355,0,,,,,,,,,1.1993,-,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M2,free,C2 sub-01pre-rawsig -> CDMD,16.45662458563197,0,,,,,,,,,0.9727,-,
+joint,all class voxels,CDMD + C2 sub-01pre-none,M2,free,joint CDMD + C2 sub-01pre-none,7.375714959642437,4,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.075,,,,0.9900;1.0091,-,72827.0
+oos,all class voxels,CDMD + C2 sub-01pre-none,M2,free,CDMD -> C2 sub-01pre-none,41.92513423612468,0,,,,,,,,,1.2143,-,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M2,free,C2 sub-01pre-none -> CDMD,16.024687439170066,0,,,,,,,,,1.0180,-,
+separate,all class voxels,-,M3,fixed,CDMD,0.6547092915233681,4,,,,,0.32276464360022494,34.204165013795176,3.4999999999999996,0.7708078281045525,1.0000,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-02,M3,fixed,C2 sub-02,0.5196966185949653,4,,,,,0.4472840214478802,17.841667750583095,3.4999999999999996,0.8280920585007613,1.0000,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-01raw,M3,fixed,C2 sub-01raw,0.5047234489154301,4,,,,,0.4565172342418358,12.284322127461072,3.4999999999999996,0.8317081637565792,1.0000,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-01pre,M3,fixed,C2 sub-01pre,0.43508609150256844,4,,,,,0.5131098310407799,6.525766007914963,3.4999999999999996,0.8253109043682378,1.0000,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,fixed,C2 sub-01pre-rawsig,0.4183596727813286,4,,,,,0.5129609460361679,6.483357755391581,3.4999999999999996,0.8293959450257021,1.0000,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-01pre-none,M3,fixed,C2 sub-01pre-none,0.539497149068183,4,,,,,0.44982489877317083,15.79197728381239,3.4999999999999996,0.8411601318500497,1.0000,D_i@hi,
+joint,all class voxels,CDMD + C2 sub-02,M3,fixed,joint CDMD + C2 sub-02,3.2586113308836584,4,,,,,0.39808906214620793,21.84221136442094,3.4999999999999996,0.7967637079963064,1.0000;1.0000,D_i@hi,
+oos,all class voxels,CDMD + C2 sub-02,M3,fixed,CDMD -> C2 sub-02,5.611753875266913,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-02,M3,fixed,C2 sub-02 -> CDMD,4.276908495306088,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01raw,M3,fixed,joint CDMD + C2 sub-01raw,3.219167540042341,4,,,,,0.38139053020163044,21.875251999655337,3.4999999999999996,0.7962050782843729,1.0000;1.0000,D_i@hi,
+oos,all class voxels,CDMD + C2 sub-01raw,M3,fixed,CDMD -> C2 sub-01raw,4.373734642528461,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01raw,M3,fixed,C2 sub-01raw -> CDMD,5.003157639334404,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre,M3,fixed,joint CDMD + C2 sub-01pre,3.511337501314365,4,,,,,0.5763288870056217,3.150757288465654,3.4999999999999996,0.7929906826170092,1.0000;1.0000,D_i@hi,
+oos,all class voxels,CDMD + C2 sub-01pre,M3,fixed,CDMD -> C2 sub-01pre,4.595577284590718,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre,M3,fixed,C2 sub-01pre -> CDMD,5.375603881596589,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,fixed,joint CDMD + C2 sub-01pre-rawsig,3.7346118668521697,4,,,,,0.579237866431407,3.0434711973988122,3.4999999999999996,0.7956875652976529,1.0000;1.0000,D_i@hi,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,fixed,CDMD -> C2 sub-01pre-rawsig,4.932217736590246,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,fixed,C2 sub-01pre-rawsig -> CDMD,6.005323117458602,0,,,,,,,,,1.0000,-,
+joint,all class voxels,CDMD + C2 sub-01pre-none,M3,fixed,joint CDMD + C2 sub-01pre-none,3.4352991941767606,4,,,,,0.38981379956653067,22.538150964980364,3.4999999999999996,0.8014153078962576,1.0000;1.0000,D_i@hi,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M3,fixed,CDMD -> C2 sub-01pre-none,5.353554078810703,0,,,,,,,,,1.0000,-,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M3,fixed,C2 sub-01pre-none -> CDMD,4.971656945752102,0,,,,,,,,,1.0000,-,
+separate,all class voxels,-,M3,free,CDMD,0.04424278576740402,4,,,,,0.30208204252539916,38.380590236346556,3.4999999999999996,0.6813865713458793,0.8997,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-02,M3,free,C2 sub-02,0.05833186236093908,4,,,,,0.24020253932074653,26.695719995076146,0.7177491488794141,0.8085933997442345,0.8014,none at bound,
+separate,all class voxels,CDMD + C2 sub-01raw,M3,free,C2 sub-01raw,0.17712262797074807,4,,,,,0.44110366203521256,13.513855813477784,3.4999999999999996,0.732419143321926,0.9164,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-01pre,M3,free,C2 sub-01pre,0.1318797653200158,4,,,,,0.4549049097791152,9.467768553176535,3.4999999999999996,0.7126697830163861,0.9120,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,free,C2 sub-01pre-rawsig,0.12618115866484442,4,,,,,0.4554597672494091,9.3602343633742,3.4999999999999996,0.7174926425221793,0.9132,D_i@hi,
+separate,all class voxels,CDMD + C2 sub-01pre-none,M3,free,C2 sub-01pre-none,0.3794186561099987,4,,,,,0.44578955213227944,16.515211095473976,3.4999999999999996,0.7714332285611815,0.9408,D_i@hi,
+joint,all class voxels,CDMD + C2 sub-02,M3,free,joint CDMD + C2 sub-02,2.184677416398454,4,,,,,0.23353537900993665,28.341229844087856,0.8689588351525521,0.7904500674837591,0.8231;0.8223,none at bound,
+oos,all class voxels,CDMD + C2 sub-02,M3,free,CDMD -> C2 sub-02,5.902984625073259,0,,,,,,,,,0.9025,-,
+oos,all class voxels,CDMD + C2 sub-02,M3,free,C2 sub-02 -> CDMD,3.4813886444767377,0,,,,,,,,,0.8044,-,
+joint,all class voxels,CDMD + C2 sub-01raw,M3,free,joint CDMD + C2 sub-01raw,1.498950523673197,4,,,,,0.3650669875682831,20.39578643604567,2.899200128443572,0.7217746186464158,0.8988;0.8759,none at bound,
+oos,all class voxels,CDMD + C2 sub-01raw,M3,free,CDMD -> C2 sub-01raw,3.310555827079952,0,,,,,,,,,0.8830,-,
+oos,all class voxels,CDMD + C2 sub-01raw,M3,free,C2 sub-01raw -> CDMD,2.1014225613844246,0,,,,,,,,,0.9471,-,
+joint,all class voxels,CDMD + C2 sub-01pre,M3,free,joint CDMD + C2 sub-01pre,1.3866567499649196,4,,,,,0.37460339669458254,17.706334296159245,3.315448116609261,0.6926134003059715,0.9065;0.8789,none at bound,
+oos,all class voxels,CDMD + C2 sub-01pre,M3,free,CDMD -> C2 sub-01pre,2.7679569848019128,0,,,,,,,,,0.8802,-,
+oos,all class voxels,CDMD + C2 sub-01pre,M3,free,C2 sub-01pre -> CDMD,1.7833248847096002,0,,,,,,,,,0.9473,-,
+joint,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,free,joint CDMD + C2 sub-01pre-rawsig,1.3711326112425857,4,,,,,0.3743218533161366,17.730893626166356,3.337018354833498,0.6931641829430188,0.9088;0.8776,none at bound,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,free,CDMD -> C2 sub-01pre-rawsig,2.6996076206139605,0,,,,,,,,,0.8768,-,
+oos,all class voxels,CDMD + C2 sub-01pre-rawsig,M3,free,C2 sub-01pre-rawsig -> CDMD,1.7697300348136196,0,,,,,,,,,0.9525,-,
+joint,all class voxels,CDMD + C2 sub-01pre-none,M3,free,joint CDMD + C2 sub-01pre-none,2.303966525807628,4,,,,,0.24238311685202327,27.206265739069238,0.9534947418097028,0.805173454542872,0.8416;0.8265,none at bound,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M3,free,CDMD -> C2 sub-01pre-none,5.304231528789387,0,,,,,,,,,0.8880,-,
+oos,all class voxels,CDMD + C2 sub-01pre-none,M3,free,C2 sub-01pre-none -> CDMD,3.2624698351321513,0,,,,,,,,,0.9655,-,
+separate,cortex-like tail,-,M1,fixed,CDMD,2.122853447291618,3,90.0,1.1793156878951043,0.8152870188125478,0.9614807714228687,,,,,1.0000,-,62460.0
+separate,cortex-like tail,CDMD + C2 sub-02,M1,fixed,C2 sub-02,0.9311902849219678,3,80.0,1.7300418644411228,0.47055138663456264,0.8140735982486145,,,,,1.0000,-,59612.0
+separate,cortex-like tail,CDMD + C2 sub-01raw,M1,fixed,C2 sub-01raw,0.49003912110606507,3,95.0,2.0395542949602774,0.4020988279878008,0.820102391621013,,,,,1.0000,-,64036.0
+separate,cortex-like tail,CDMD + C2 sub-01pre,M1,fixed,C2 sub-01pre,1.04303791457869,3,110.0,2.154496379661297,0.40210091122155955,0.8663249574853585,,,,,1.0000,-,68437.0
+separate,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,C2 sub-01pre-rawsig,1.060980164460716,3,110.0,2.154496379661297,0.40210091122155955,0.8663249574853585,,,,,1.0000,-,68437.0
+joint,cortex-like tail,CDMD + C2 sub-02,M1,fixed,joint CDMD + C2 sub-02,8.553644019102876,3,115.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,,,,,1.0000;1.0000,-,69855.0
+oos,cortex-like tail,CDMD + C2 sub-02,M1,fixed,CDMD -> C2 sub-02,25.48512888280402,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-02,M1,fixed,C2 sub-02 -> CDMD,16.694949007217247,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01raw,M1,fixed,joint CDMD + C2 sub-01raw,8.469649531491086,3,115.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,,,,,1.0000;1.0000,-,69855.0
+oos,cortex-like tail,CDMD + C2 sub-01raw,M1,fixed,CDMD -> C2 sub-01raw,25.148298786641362,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M1,fixed,C2 sub-01raw -> CDMD,19.98835361401393,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre,M1,fixed,joint CDMD + C2 sub-01pre,9.06929018635924,3,115.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,,,,,1.0000;1.0000,-,69855.0
+oos,cortex-like tail,CDMD + C2 sub-01pre,M1,fixed,CDMD -> C2 sub-01pre,25.00771087719886,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M1,fixed,C2 sub-01pre -> CDMD,16.164061645015636,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,joint CDMD + C2 sub-01pre-rawsig,9.161099235484016,3,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,,,,,1.0000;1.0000,-,72827.0
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,CDMD -> C2 sub-01pre-rawsig,25.219190451669647,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,C2 sub-01pre-rawsig -> CDMD,16.164061645015636,0,,,,,,,,,1.0000,-,
+separate,cortex-like tail,-,M1,free,CDMD,1.0106423405541136,3,100.0,1.1793156878951043,0.8152870188125478,0.9614807714228687,,,,,1.1017,-,65386.0
+separate,cortex-like tail,CDMD + C2 sub-02,M1,free,C2 sub-02,0.09305267075387746,3,125.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8561,-,72861.0
+separate,cortex-like tail,CDMD + C2 sub-01raw,M1,free,C2 sub-01raw,0.24456803803400362,3,100.0,2.154496379661297,0.40210091122155955,0.8663249574853585,,,,,0.9444,-,65511.0
+separate,cortex-like tail,CDMD + C2 sub-01pre,M1,free,C2 sub-01pre,0.4857490845176926,3,130.0,2.6823976037589254,0.343680285952553,0.9218871754983105,,,,,0.9018,k_io at max (130),74335.0
+separate,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,C2 sub-01pre-rawsig,0.46474997873269785,3,130.0,2.6823976037589254,0.343680285952553,0.9218871754983105,,,,,0.9020,k_io at max (130),74335.0
+joint,cortex-like tail,CDMD + C2 sub-02,M1,free,joint CDMD + C2 sub-02,7.401805328260934,3,130.0,2.0401160738459603,0.47039757013978106,0.9596656439402499,,,,,0.9366;0.9408,k_io at max (130),74279.0
+oos,cortex-like tail,CDMD + C2 sub-02,M1,free,CDMD -> C2 sub-02,18.020377151920457,0,,,,,,,,,1.1610,-,
+oos,cortex-like tail,CDMD + C2 sub-02,M1,free,C2 sub-02 -> CDMD,8.686047092299532,0,,,,,,,,,0.8698,-,
+joint,cortex-like tail,CDMD + C2 sub-01raw,M1,free,joint CDMD + C2 sub-01raw,7.549507125089804,3,120.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,,,,,0.9635;0.9465,-,71364.0
+oos,cortex-like tail,CDMD + C2 sub-01raw,M1,free,CDMD -> C2 sub-01raw,18.269867643902217,0,,,,,,,,,1.1510,-,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M1,free,C2 sub-01raw -> CDMD,13.215730489045427,0,,,,,,,,,0.9729,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre,M1,free,joint CDMD + C2 sub-01pre,7.77823438186806,3,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,,,,,0.9986;0.9702,-,72827.0
+oos,cortex-like tail,CDMD + C2 sub-01pre,M1,free,CDMD -> C2 sub-01pre,18.72533066087294,0,,,,,,,,,1.1424,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M1,free,C2 sub-01pre -> CDMD,8.361199009935945,0,,,,,,,,,0.9482,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,joint CDMD + C2 sub-01pre-rawsig,7.837383990315402,3,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,,,,,0.9986;0.9704,-,72827.0
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,CDMD -> C2 sub-01pre-rawsig,18.957071299607378,0,,,,,,,,,1.1426,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,C2 sub-01pre-rawsig -> CDMD,8.361199009935945,0,,,,,,,,,0.9482,-,
+separate,cortex-like tail,-,M2,fixed,CDMD,2.122853447291618,4,90.0,1.1793156878951043,0.8152870188125478,0.9614807714228687,0.0,,,,1.0000,-,62460.0
+separate,cortex-like tail,CDMD + C2 sub-02,M2,fixed,C2 sub-02,0.7364139450644416,4,110.0,2.0398627280995068,0.4348637925319439,0.887062442185909,0.025,,,,1.0000,-,68426.0
+separate,cortex-like tail,CDMD + C2 sub-01raw,M2,fixed,C2 sub-01raw,0.49003912110606507,4,95.0,2.0395542949602774,0.4020988279878008,0.820102391621013,0.0,,,,1.0000,-,64036.0
+separate,cortex-like tail,CDMD + C2 sub-01pre,M2,fixed,C2 sub-01pre,1.04303791457869,4,110.0,2.154496379661297,0.40210091122155955,0.8663249574853585,0.0,,,,1.0000,-,68437.0
+separate,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,C2 sub-01pre-rawsig,1.060980164460716,4,110.0,2.154496379661297,0.40210091122155955,0.8663249574853585,0.0,,,,1.0000,-,68437.0
+joint,cortex-like tail,CDMD + C2 sub-02,M2,fixed,joint CDMD + C2 sub-02,8.27448027761261,4,130.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.025,,,,1.0000;1.0000,k_io at max (130),74290.0
+oos,cortex-like tail,CDMD + C2 sub-02,M2,fixed,CDMD -> C2 sub-02,25.48512888280402,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-02,M2,fixed,C2 sub-02 -> CDMD,11.071243741603894,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01raw,M2,fixed,joint CDMD + C2 sub-01raw,8.312980102025449,4,130.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.025,,,,1.0000;1.0000,k_io at max (130),74290.0
+oos,cortex-like tail,CDMD + C2 sub-01raw,M2,fixed,CDMD -> C2 sub-01raw,25.148298786641362,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M2,fixed,C2 sub-01raw -> CDMD,19.98835361401393,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre,M2,fixed,joint CDMD + C2 sub-01pre,9.06929018635924,4,115.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,0.0,,,,1.0000;1.0000,-,69855.0
+oos,cortex-like tail,CDMD + C2 sub-01pre,M2,fixed,CDMD -> C2 sub-01pre,25.00771087719886,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M2,fixed,C2 sub-01pre -> CDMD,16.164061645015636,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,joint CDMD + C2 sub-01pre-rawsig,9.161099235484016,4,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.0,,,,1.0000;1.0000,-,72827.0
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,CDMD -> C2 sub-01pre-rawsig,25.219190451669647,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,C2 sub-01pre-rawsig -> CDMD,16.164061645015636,0,,,,,,,,,1.0000,-,
+separate,cortex-like tail,-,M2,free,CDMD,1.0106423405541136,4,100.0,1.1793156878951043,0.8152870188125478,0.9614807714228687,0.0,,,,1.1017,-,65386.0
+separate,cortex-like tail,CDMD + C2 sub-02,M2,free,C2 sub-02,0.09305267075387746,4,125.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,0.0,,,,0.8561,-,72861.0
+separate,cortex-like tail,CDMD + C2 sub-01raw,M2,free,C2 sub-01raw,0.24456803803400362,4,100.0,2.154496379661297,0.40210091122155955,0.8663249574853585,0.0,,,,0.9444,-,65511.0
+separate,cortex-like tail,CDMD + C2 sub-01pre,M2,free,C2 sub-01pre,0.4857490845176926,4,130.0,2.6823976037589254,0.343680285952553,0.9218871754983105,0.0,,,,0.9018,k_io at max (130),74335.0
+separate,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,C2 sub-01pre-rawsig,0.46474997873269785,4,130.0,2.6823976037589254,0.343680285952553,0.9218871754983105,0.0,,,,0.9020,k_io at max (130),74335.0
+joint,cortex-like tail,CDMD + C2 sub-02,M2,free,joint CDMD + C2 sub-02,7.401805328260934,4,130.0,2.0401160738459603,0.47039757013978106,0.9596656439402499,0.0,,,,0.9366;0.9408,k_io at max (130),74279.0
+oos,cortex-like tail,CDMD + C2 sub-02,M2,free,CDMD -> C2 sub-02,18.020377151920457,0,,,,,,,,,1.1610,-,
+oos,cortex-like tail,CDMD + C2 sub-02,M2,free,C2 sub-02 -> CDMD,8.686047092299532,0,,,,,,,,,0.8698,-,
+joint,cortex-like tail,CDMD + C2 sub-01raw,M2,free,joint CDMD + C2 sub-01raw,7.5418807076919165,4,130.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.025,,,,1.0038;0.9777,k_io at max (130),74290.0
+oos,cortex-like tail,CDMD + C2 sub-01raw,M2,free,CDMD -> C2 sub-01raw,18.269867643902217,0,,,,,,,,,1.1510,-,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M2,free,C2 sub-01raw -> CDMD,13.215730489045427,0,,,,,,,,,0.9729,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre,M2,free,joint CDMD + C2 sub-01pre,7.77823438186806,4,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.0,,,,0.9986;0.9702,-,72827.0
+oos,cortex-like tail,CDMD + C2 sub-01pre,M2,free,CDMD -> C2 sub-01pre,18.72533066087294,0,,,,,,,,,1.1424,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M2,free,C2 sub-01pre -> CDMD,8.361199009935945,0,,,,,,,,,0.9482,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,joint CDMD + C2 sub-01pre-rawsig,7.837383990315402,4,125.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.0,,,,0.9986;0.9704,-,72827.0
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,CDMD -> C2 sub-01pre-rawsig,18.957071299607378,0,,,,,,,,,1.1426,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,C2 sub-01pre-rawsig -> CDMD,8.361199009935945,0,,,,,,,,,0.9482,-,
+separate,cortex-like tail,-,M3,fixed,CDMD,0.12693416558456128,4,,,,,0.49274386562536754,2.604304489493522,3.4763609873329,0.7758574269883142,1.0000,none at bound,
+separate,cortex-like tail,CDMD + C2 sub-02,M3,fixed,C2 sub-02,0.6220638521117948,4,,,,,0.6711284235456281,1.6806178483517358,3.4999999999999996,1.0706530804720191,1.0000,D_i@hi,
+separate,cortex-like tail,CDMD + C2 sub-01raw,M3,fixed,C2 sub-01raw,0.5599709585760883,4,,,,,0.6049805572336964,2.5829028084570247,3.4999999999999996,0.9932610272109934,1.0000,D_i@hi,
+separate,cortex-like tail,CDMD + C2 sub-01pre,M3,fixed,C2 sub-01pre,0.2624783305426833,4,,,,,0.7578382933758083,1.0,2.6998911564081056,1.6556394239329606,1.0000,ln t_ex@lo,
+separate,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,C2 sub-01pre-rawsig,0.22519102002555236,4,,,,,0.7597735916619951,1.0,2.7030546183289363,1.667069075584751,1.0000,ln t_ex@lo,
+joint,cortex-like tail,CDMD + C2 sub-02,M3,fixed,joint CDMD + C2 sub-02,5.171127107047456,4,,,,,0.6331146824964633,1.5903158318987696,3.1802290525437327,1.0024992411644453,1.0000;1.0000,none at bound,
+oos,cortex-like tail,CDMD + C2 sub-02,M3,fixed,CDMD -> C2 sub-02,10.230483118447637,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-02,M3,fixed,C2 sub-02 -> CDMD,8.689081486519399,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01raw,M3,fixed,joint CDMD + C2 sub-01raw,5.402052335537981,4,,,,,0.6169864993014356,1.699962087769287,3.1805524780922494,0.9831079294363577,1.0000;1.0000,none at bound,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M3,fixed,CDMD -> C2 sub-01raw,10.463188445122796,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M3,fixed,C2 sub-01raw -> CDMD,9.952044240306805,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre,M3,fixed,joint CDMD + C2 sub-01pre,5.234105205668809,4,,,,,0.6464826228309127,1.3442104123557745,2.9835849454217565,1.073256686039503,1.0000;1.0000,none at bound,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M3,fixed,CDMD -> C2 sub-01pre,10.511296732916207,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M3,fixed,C2 sub-01pre -> CDMD,10.97324022746102,0,,,,,,,,,1.0000,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,joint CDMD + C2 sub-01pre-rawsig,5.237585663178416,4,,,,,0.6469958533981145,1.356633198915836,2.983002681814549,1.0752628936781048,1.0000;1.0000,none at bound,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,CDMD -> C2 sub-01pre-rawsig,10.554581832010626,0,,,,,,,,,1.0000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,C2 sub-01pre-rawsig -> CDMD,11.052608308372783,0,,,,,,,,,1.0000,-,
+separate,cortex-like tail,-,M3,free,CDMD,0.0704772002060324,4,,,,,0.2473168945247439,18.53880873348626,3.044820725138472,0.6816000846652284,0.8541,none at bound,
+separate,cortex-like tail,CDMD + C2 sub-02,M3,free,C2 sub-02,0.01768540632309014,4,,,,,0.38530853047096447,11.741349233942772,2.9297727547674803,0.7171323640939666,0.8000,a[C2 sub-02]@lo,
+separate,cortex-like tail,CDMD + C2 sub-01raw,M3,free,C2 sub-01raw,0.09303948996751873,4,,,,,0.414093090614897,9.253684666777824,3.4999999999999996,0.7376583195251045,0.8562,D_i@hi,
+separate,cortex-like tail,CDMD + C2 sub-01pre,M3,free,C2 sub-01pre,0.14362904681164826,4,,,,,0.45167366890069366,5.4727092785282645,3.499999999999986,0.7360229040892842,0.8663,D_i@hi,
+separate,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,C2 sub-01pre-rawsig,0.1329748486319834,4,,,,,0.4608176545415362,5.24696133722356,3.499999999991092,0.744823504924039,0.8724,D_i@hi,
+joint,cortex-like tail,CDMD + C2 sub-02,M3,free,joint CDMD + C2 sub-02,1.827018740545388,4,,,,,0.3275820978310364,11.914389225057706,2.1809343819320897,0.7560338149013563,0.8478;0.8000,a[C2 sub-02]@lo,
+oos,cortex-like tail,CDMD + C2 sub-02,M3,free,CDMD -> C2 sub-02,4.484752888555931,0,,,,,,,,,0.8094,-,
+oos,cortex-like tail,CDMD + C2 sub-02,M3,free,C2 sub-02 -> CDMD,3.5551359896983286,0,,,,,,,,,0.8498,-,
+joint,cortex-like tail,CDMD + C2 sub-01raw,M3,free,joint CDMD + C2 sub-01raw,1.4630013377025695,4,,,,,0.34805633776537315,10.100401723039093,2.4472230151353465,0.752264326350481,0.8671;0.8093,none at bound,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M3,free,CDMD -> C2 sub-01raw,3.508978380705912,0,,,,,,,,,0.8029,-,
+oos,cortex-like tail,CDMD + C2 sub-01raw,M3,free,C2 sub-01raw -> CDMD,2.4445380905322054,0,,,,,,,,,0.9221,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre,M3,free,joint CDMD + C2 sub-01pre,0.8518042402497294,4,,,,,0.5728683710939667,2.364124650737239,2.4250397573805413,0.9857387477567406,0.9550;0.8818,none at bound,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M3,free,CDMD -> C2 sub-01pre,2.756330297590921,0,,,,,,,,,0.8000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre,M3,free,C2 sub-01pre -> CDMD,1.3003240920018015,0,,,,,,,,,0.9401,-,
+joint,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,joint CDMD + C2 sub-01pre-rawsig,0.859182615462439,4,,,,,0.6109177946741209,1.9708911989724338,2.362658955156998,1.0776447950434869,0.9679;0.8934,none at bound,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,CDMD -> C2 sub-01pre-rawsig,2.9037150175024635,0,,,,,,,,,0.8000,-,
+oos,cortex-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,C2 sub-01pre-rawsig -> CDMD,1.3709387152355248,0,,,,,,,,,0.9468,-,
+separate,striatum-like tail,-,M1,fixed,CDMD,1.025901384586632,3,45.0,1.116298017110419,0.7537489873462441,0.8414084999735985,,,,,1.0000,-,49279.0
+separate,striatum-like tail,CDMD + C2 sub-02,M1,fixed,C2 sub-02,1.076753652320349,3,65.0,2.039776365047984,0.3716372603737788,0.7580569000816177,,,,,1.0000,-,55257.0
+separate,striatum-like tail,CDMD + C2 sub-01raw,M1,fixed,C2 sub-01raw,0.745371005420111,3,65.0,2.039776365047984,0.3716372603737788,0.7580569000816177,,,,,1.0000,-,55257.0
+separate,striatum-like tail,CDMD + C2 sub-01pre,M1,fixed,C2 sub-01pre,0.9785910862933633,3,75.0,2.2759874298987652,0.3435961228801681,0.7820204566372141,,,,,1.0000,-,58206.0
+separate,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,C2 sub-01pre-rawsig,0.7454548073844762,3,75.0,2.1547167036038783,0.3716635920910483,0.80082975,,,,,1.0000,-,58195.0
+joint,striatum-like tail,CDMD + C2 sub-02,M1,fixed,joint CDMD + C2 sub-02,19.579120727846202,3,60.0,1.6379262968789337,0.5088985716712473,0.8335383529844647,,,,,1.0000;1.0000,-,53748.0
+oos,striatum-like tail,CDMD + C2 sub-02,M1,fixed,CDMD -> C2 sub-02,49.342362699017485,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-02,M1,fixed,C2 sub-02 -> CDMD,35.72430272307747,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01raw,M1,fixed,joint CDMD + C2 sub-01raw,21.230717378857662,3,60.0,1.6379262968789337,0.5088985716712473,0.8335383529844647,,,,,1.0000;1.0000,-,53748.0
+oos,striatum-like tail,CDMD + C2 sub-01raw,M1,fixed,CDMD -> C2 sub-01raw,52.464582759894256,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M1,fixed,C2 sub-01raw -> CDMD,35.72430272307747,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre,M1,fixed,joint CDMD + C2 sub-01pre,21.19430019905758,3,70.0,1.827793748464508,0.47044657471552165,0.8598793082515714,,,,,1.0000;1.0000,-,56698.0
+oos,striatum-like tail,CDMD + C2 sub-01pre,M1,fixed,CDMD -> C2 sub-01pre,54.00788299011674,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M1,fixed,C2 sub-01pre -> CDMD,43.0784722951546,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,joint CDMD + C2 sub-01pre-rawsig,21.27859162609502,3,70.0,1.827793748464508,0.47044657471552165,0.8598793082515714,,,,,1.0000;1.0000,-,56698.0
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,CDMD -> C2 sub-01pre-rawsig,52.19774694941407,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,fixed,C2 sub-01pre-rawsig -> CDMD,37.46314383091635,0,,,,,,,,,1.0000,-,
+separate,striatum-like tail,-,M1,free,CDMD,0.5975621761863295,3,40.0,1.000388360453786,0.7537906318323646,0.7540833743042026,,,,,1.0974,-,47792.0
+separate,striatum-like tail,CDMD + C2 sub-02,M1,free,C2 sub-02,0.8027108740179756,3,70.0,2.1547167036038783,0.3716635920910483,0.80082975,,,,,0.9772,-,56732.0
+separate,striatum-like tail,CDMD + C2 sub-01raw,M1,free,C2 sub-01raw,0.401480336329314,3,70.0,2.1547167036038783,0.3716635920910483,0.80082975,,,,,0.9745,-,56732.0
+separate,striatum-like tail,CDMD + C2 sub-01pre,M1,free,C2 sub-01pre,0.16927257704810472,3,75.0,2.1547167036038783,0.3716635920910483,0.80082975,,,,,1.0228,-,58195.0
+separate,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,C2 sub-01pre-rawsig,0.13131369186930897,3,75.0,2.1547167036038783,0.3716635920910483,0.80082975,,,,,1.0174,-,58195.0
+joint,striatum-like tail,CDMD + C2 sub-02,M1,free,joint CDMD + C2 sub-02,15.450939312755054,3,80.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,,,,,0.8405;0.8545,-,59660.0
+oos,striatum-like tail,CDMD + C2 sub-02,M1,free,CDMD -> C2 sub-02,40.76880405723523,0,,,,,,,,,1.1661,-,
+oos,striatum-like tail,CDMD + C2 sub-02,M1,free,C2 sub-02 -> CDMD,28.567903493252743,0,,,,,,,,,0.9996,-,
+joint,striatum-like tail,CDMD + C2 sub-01raw,M1,free,joint CDMD + C2 sub-01raw,16.868121714973313,3,95.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8400;0.8363,-,64083.0
+oos,striatum-like tail,CDMD + C2 sub-01raw,M1,free,CDMD -> C2 sub-01raw,44.91088486100807,0,,,,,,,,,1.1615,-,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M1,free,C2 sub-01raw -> CDMD,28.567903493252743,0,,,,,,,,,0.9996,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre,M1,free,joint CDMD + C2 sub-01pre,16.734894553322192,3,95.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8400;0.8384,-,64083.0
+oos,striatum-like tail,CDMD + C2 sub-01pre,M1,free,CDMD -> C2 sub-01pre,46.00145260763793,0,,,,,,,,,1.1642,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M1,free,C2 sub-01pre -> CDMD,32.10191209044979,0,,,,,,,,,1.0512,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,joint CDMD + C2 sub-01pre-rawsig,16.94073793052621,3,95.0,2.5398408386457003,0.37170798279724304,0.9440791147590513,,,,,0.8400;0.8340,-,64083.0
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,CDMD -> C2 sub-01pre-rawsig,45.50402356834002,0,,,,,,,,,1.1581,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M1,free,C2 sub-01pre-rawsig -> CDMD,32.10191209044979,0,,,,,,,,,1.0512,-,
+separate,striatum-like tail,-,M2,fixed,CDMD,0.8377386932352238,4,80.0,1.1793156878951043,0.8152870188125478,0.9614807714228687,0.1,,,,1.0000,-,59534.0
+separate,striatum-like tail,CDMD + C2 sub-02,M2,fixed,C2 sub-02,0.17075788954207383,4,120.0,2.1547167036038783,0.43499175480114993,0.9372840000000002,0.125,,,,1.0000,-,71364.0
+separate,striatum-like tail,CDMD + C2 sub-01raw,M2,fixed,C2 sub-01raw,0.3041153721869705,4,75.0,2.1547167036038783,0.3716635920910483,0.80082975,0.025,,,,1.0000,-,58195.0
+separate,striatum-like tail,CDMD + C2 sub-01pre,M2,fixed,C2 sub-01pre,0.12492955624475144,4,90.0,2.276201529017361,0.3716795438330486,0.8460175459772603,0.05,,,,1.0000,-,62596.0
+separate,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,C2 sub-01pre-rawsig,0.14138519214748158,4,90.0,2.276201529017361,0.3716795438330486,0.8460175459772603,0.05,,,,1.0000,-,62596.0
+joint,striatum-like tail,CDMD + C2 sub-02,M2,fixed,joint CDMD + C2 sub-02,6.319941655385264,4,110.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,0.15,,,,1.0000;1.0000,-,68392.0
+oos,striatum-like tail,CDMD + C2 sub-02,M2,fixed,CDMD -> C2 sub-02,24.719414800031473,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-02,M2,fixed,C2 sub-02 -> CDMD,7.605918901325822,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01raw,M2,fixed,joint CDMD + C2 sub-01raw,7.604793062880617,4,130.0,2.0401160738459603,0.47039757013978106,0.9596656439402499,0.125,,,,1.0000;1.0000,k_io at max (130),74279.0
+oos,striatum-like tail,CDMD + C2 sub-01raw,M2,fixed,CDMD -> C2 sub-01raw,27.7595144933764,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M2,fixed,C2 sub-01raw -> CDMD,28.601239096361496,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre,M2,fixed,joint CDMD + C2 sub-01pre,8.07072125882678,4,130.0,2.0401160738459603,0.47039757013978106,0.9596656439402499,0.125,,,,1.0000;1.0000,k_io at max (130),74279.0
+oos,striatum-like tail,CDMD + C2 sub-01pre,M2,fixed,CDMD -> C2 sub-01pre,29.451100584500864,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M2,fixed,C2 sub-01pre -> CDMD,24.37731061994191,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,joint CDMD + C2 sub-01pre-rawsig,8.644231231894537,4,130.0,2.0401160738459603,0.47039757013978106,0.9596656439402499,0.125,,,,1.0000;1.0000,k_io at max (130),74279.0
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,CDMD -> C2 sub-01pre-rawsig,28.3001620350758,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,fixed,C2 sub-01pre-rawsig -> CDMD,24.37731061994191,0,,,,,,,,,1.0000,-,
+separate,striatum-like tail,-,M2,free,CDMD,0.1320787705717521,4,60.0,1.000301181963492,0.8822067850518376,0.8824724898235654,0.1,,,,1.0897,-,53646.0
+separate,striatum-like tail,CDMD + C2 sub-02,M2,free,C2 sub-02,0.14206345080265237,4,105.0,2.0398627280995068,0.4348637925319439,0.887062442185909,0.125,,,,1.0240,-,66963.0
+separate,striatum-like tail,CDMD + C2 sub-01raw,M2,free,C2 sub-01raw,0.1801348926423998,4,80.0,2.0395542949602774,0.4020988279878008,0.820102391621013,0.05,,,,1.0176,-,59647.0
+separate,striatum-like tail,CDMD + C2 sub-01pre,M2,free,C2 sub-01pre,0.09871747568513456,4,90.0,2.276201529017361,0.3716795438330486,0.8460175459772603,0.05,,,,1.0035,-,62596.0
+separate,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,C2 sub-01pre-rawsig,0.11399953357567938,4,85.0,2.276201529017361,0.3716795438330486,0.8460175459772603,0.025,,,,0.9849,-,61133.0
+joint,striatum-like tail,CDMD + C2 sub-02,M2,free,joint CDMD + C2 sub-02,4.888811599377277,4,120.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,0.15,,,,1.0478;1.0392,-,71318.0
+oos,striatum-like tail,CDMD + C2 sub-02,M2,free,CDMD -> C2 sub-02,20.07209286946636,0,,,,,,,,,1.1398,-,
+oos,striatum-like tail,CDMD + C2 sub-02,M2,free,C2 sub-02 -> CDMD,9.131185964531142,0,,,,,,,,,1.0537,-,
+joint,striatum-like tail,CDMD + C2 sub-01raw,M2,free,joint CDMD + C2 sub-01raw,6.392647565063726,4,125.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,0.15,,,,1.0763;1.0608,-,72781.0
+oos,striatum-like tail,CDMD + C2 sub-01raw,M2,free,CDMD -> C2 sub-01raw,24.054105993662688,0,,,,,,,,,1.1354,-,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M2,free,C2 sub-01raw -> CDMD,20.583481872023185,0,,,,,,,,,1.0474,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre,M2,free,joint CDMD + C2 sub-01pre,7.359395299365588,4,130.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,0.15,,,,1.1042;1.0879,k_io at max (130),74244.0
+oos,striatum-like tail,CDMD + C2 sub-01pre,M2,free,CDMD -> C2 sub-01pre,25.451693907238223,0,,,,,,,,,1.1379,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M2,free,C2 sub-01pre -> CDMD,21.52283171887484,0,,,,,,,,,1.0368,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,joint CDMD + C2 sub-01pre-rawsig,7.5200567505362415,4,130.0,1.7307976752715541,0.5504916273889321,0.9527896289412182,0.15,,,,1.1042;1.0822,k_io at max (130),74244.0
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,CDMD -> C2 sub-01pre-rawsig,25.34506832992747,0,,,,,,,,,1.1319,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M2,free,C2 sub-01pre-rawsig -> CDMD,24.543647964434513,0,,,,,,,,,1.0172,-,
+separate,striatum-like tail,-,M3,fixed,CDMD,0.12786769140064835,4,,,,,0.39721763609989325,70.11378460352208,3.4999999999999996,0.7356910145994783,1.0000,D_i@hi,
+separate,striatum-like tail,CDMD + C2 sub-02,M3,fixed,C2 sub-02,0.24006105803950573,4,,,,,0.45636663449453957,24.49352580898948,3.4999999999999996,0.7944351939496674,1.0000,D_i@hi,
+separate,striatum-like tail,CDMD + C2 sub-01raw,M3,fixed,C2 sub-01raw,0.2801672749449922,4,,,,,0.4744113668613036,17.018520337599917,3.4999999999999996,0.7881680936981942,1.0000,D_i@hi,
+separate,striatum-like tail,CDMD + C2 sub-01pre,M3,fixed,C2 sub-01pre,0.19890854622924017,4,,,,,0.48845137636692226,13.165455935548625,3.4999999999999996,0.7757654583519754,1.0000,D_i@hi,
+separate,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,C2 sub-01pre-rawsig,0.19265498897737082,4,,,,,0.48339328759575045,13.201525929666142,3.4999999999999996,0.7781327572825428,1.0000,D_i@hi,
+joint,striatum-like tail,CDMD + C2 sub-02,M3,fixed,joint CDMD + C2 sub-02,4.085138195780034,4,,,,,0.3993449063190364,66.92850792151495,3.4999999999999996,0.7614576184585335,1.0000;1.0000,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-02,M3,fixed,CDMD -> C2 sub-02,6.745366306766755,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-02,M3,fixed,C2 sub-02 -> CDMD,10.916546676229473,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01raw,M3,fixed,joint CDMD + C2 sub-01raw,5.464875203658885,4,,,,,0.39741215274700775,59.97354451137257,3.4999999999999996,0.758255225726769,1.0000;1.0000,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M3,fixed,CDMD -> C2 sub-01raw,8.523237979042733,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M3,fixed,C2 sub-01raw -> CDMD,15.170138086960378,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre,M3,fixed,joint CDMD + C2 sub-01pre,6.007897658352532,4,,,,,0.3963264248286524,54.71304277430021,3.4999999999999982,0.753096897558544,1.0000;1.0000,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M3,fixed,CDMD -> C2 sub-01pre,8.969577661346193,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M3,fixed,C2 sub-01pre -> CDMD,16.790620340212627,0,,,,,,,,,1.0000,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,joint CDMD + C2 sub-01pre-rawsig,6.7427898897798055,4,,,,,0.3909023436642356,58.029149871272686,3.4999999999999996,0.7540944800777402,1.0000;1.0000,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,CDMD -> C2 sub-01pre-rawsig,10.378916086056506,0,,,,,,,,,1.0000,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,fixed,C2 sub-01pre-rawsig -> CDMD,18.846439023981247,0,,,,,,,,,1.0000,-,
+separate,striatum-like tail,-,M3,free,CDMD,0.04724362590838958,4,,,,,0.39445115245528717,75.6681429136087,3.4999999999999996,0.7012982000187916,0.9645,D_i@hi,
+separate,striatum-like tail,CDMD + C2 sub-02,M3,free,C2 sub-02,0.06247016751848894,4,,,,,0.2508648840581957,35.1932306909856,0.741334367603034,0.8146516243837267,0.8298,none at bound,
+separate,striatum-like tail,CDMD + C2 sub-01raw,M3,free,C2 sub-01raw,0.2083925424409556,4,,,,,0.470941265217215,17.66902901104968,3.4999999999999996,0.7434138856587951,0.9623,D_i@hi,
+separate,striatum-like tail,CDMD + C2 sub-01pre,M3,free,C2 sub-01pre,0.12794144960356957,4,,,,,0.48145001003080273,13.812703315687395,3.4999999999999996,0.7297588992131697,0.9622,D_i@hi,
+separate,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,C2 sub-01pre-rawsig,0.1317904762142508,4,,,,,0.47710462713193313,13.778679873175752,3.4999999999999996,0.7357175019774809,0.9649,D_i@hi,
+joint,striatum-like tail,CDMD + C2 sub-02,M3,free,joint CDMD + C2 sub-02,0.5951535289045387,4,,,,,0.41637592076784236,50.43341519278003,3.4999999999999996,0.7086621245001207,0.9733;0.9225,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-02,M3,free,CDMD -> C2 sub-02,0.7786938920016837,0,,,,,,,,,0.9179,-,
+oos,striatum-like tail,CDMD + C2 sub-02,M3,free,C2 sub-02 -> CDMD,2.1813232547247026,0,,,,,,,,,0.8811,-,
+joint,striatum-like tail,CDMD + C2 sub-01raw,M3,free,joint CDMD + C2 sub-01raw,1.4505645236268876,4,,,,,0.41604742227247254,44.368641881421205,3.4999999999999996,0.7039509249459923,0.9739;0.9191,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M3,free,CDMD -> C2 sub-01raw,1.80048766749087,0,,,,,,,,,0.9150,-,
+oos,striatum-like tail,CDMD + C2 sub-01raw,M3,free,C2 sub-01raw -> CDMD,3.78794330269875,0,,,,,,,,,1.0315,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre,M3,free,joint CDMD + C2 sub-01pre,2.0795566659126825,4,,,,,0.41336682067678676,41.57844708663412,3.4999999999999996,0.6913763420228962,0.9655;0.9130,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M3,free,CDMD -> C2 sub-01pre,2.6747279532214634,0,,,,,,,,,0.9171,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre,M3,free,C2 sub-01pre -> CDMD,5.502276113989865,0,,,,,,,,,1.0305,-,
+joint,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,joint CDMD + C2 sub-01pre-rawsig,2.216603643504285,4,,,,,0.4097488071966743,42.48423848855859,3.4999999999999996,0.6927163785687417,0.9677;0.9105,D_i@hi,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,CDMD -> C2 sub-01pre-rawsig,2.83938672119848,0,,,,,,,,,0.9123,-,
+oos,striatum-like tail,CDMD + C2 sub-01pre-rawsig,M3,free,C2 sub-01pre-rawsig -> CDMD,6.030305205342302,0,,,,,,,,,1.0389,-,

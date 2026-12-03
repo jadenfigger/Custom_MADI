@@ -1,0 +1,152 @@
+{
+  "subjects": {
+    "sub-001": {
+      "n_voxels_in_original_mask": 91913,
+      "n_voxels_fitted": 91846,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 67,
+      "sigma_m": 0.006548941989834077,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0
+      ]
+    },
+    "sub-002": {
+      "n_voxels_in_original_mask": 105607,
+      "n_voxels_fitted": 105501,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 106,
+      "sigma_m": 0.010282016636133238,
+      "n_cpu_reference_voxels": 25,
+      "n_maps": 10,
+      "retained_bvalues": [
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0
+      ]
+    },
+    "sub-003": {
+      "n_voxels_in_original_mask": 90520,
+      "n_voxels_fitted": 90486,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 34,
+      "sigma_m": 0.007154200549449233,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0
+      ]
+    },
+    "sub-011": {
+      "n_voxels_in_original_mask": 105412,
+      "n_voxels_fitted": 105376,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 36,
+      "sigma_m": 0.008319252836864932,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0
+      ]
+    },
+    "sub-132": {
+      "n_voxels_in_original_mask": 90925,
+      "n_voxels_fitted": 90925,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 0,
+      "sigma_m": 0.007323517912352123,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        500.0,
+        1000.0,
+        2000.0
+      ]
+    },
+    "sub-150": {
+      "n_voxels_in_original_mask": 169275,
+      "n_voxels_fitted": 169275,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 0,
+      "sigma_m": 0.003957521455626235,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        500.0,
+        1000.0,
+        2000.0
+      ]
+    },
+    "sub-175": {
+      "n_voxels_in_original_mask": 100063,
+      "n_voxels_fitted": 100061,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 2,
+      "sigma_m": 0.011005611146808635,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        500.0,
+        1000.0,
+        2000.0
+      ]
+    },
+    "sub-187": {
+      "n_voxels_in_original_mask": 95473,
+      "n_voxels_fitted": 95365,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 108,
+      "sigma_m": 0.009359493330757624,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0
+      ]
+    },
+    "sub-196": {
+      "n_voxels_in_original_mask": 100079,
+      "n_voxels_fitted": 100076,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 3,
+      "sigma_m": 0.007279377075423539,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        500.0,
+        1000.0,
+        2000.0
+      ]
+    },
+    "sub-260": {
+      "n_voxels_in_original_mask": 103790,
+      "n_voxels_fitted": 103789,
+      "n_zero_corrected_b0_voxels_with_NaN_maps": 1,
+      "sigma_m": 0.006818326970997254,
+      "n_cpu_reference_voxels": 26,
+      "n_maps": 10,
+      "retained_bvalues": [
+        500.0,
+        1000.0,
+        2000.0
+      ]
+    }
+  },
+  "method": "method-BAYES-library-rhoV2x",
+  "library": "madi_edema_d20_D50_rhoV2x_validated.npz",
+  "library_sha256": "6a22d9e5cda0cc6ba463f711ed5c910a8244485d5927d29b49a16461932bdde9",
+  "n_candidates": 74550,
+  "n_subjects": 10,
+  "n_maps": 100,
+  "n_voxels_fitted": 1052700,
+  "n_zero_corrected_b0_voxels_with_NaN_maps": 357,
+  "n_cpu_reference_voxels": 259,
+  "sigma_m_range": [
+    0.003957521455626235,
+    0.011005611146808635
+  ]
+}

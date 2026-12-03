@@ -1,0 +1,30 @@
+sub-01: shape (110, 110, 66), mask voxels 98468, B median in mask 139.4250
+sub-02: shape (110, 110, 72), mask voxels 117622, B median in mask 111.8654
+sub-03: shape (110, 110, 70), mask voxels 116004, B median in mask 121.1820
+Shell: Delta=13 ms, b=800; CSF-like = B/A < 0.25
+Pairs are moving -> static; registration on A (b0), evaluation inside static brain mask.
+
+done 01->02
+done 01->03
+done 02->01
+done 02->03
+done 03->01
+done 03->02
+
+moving->static mode        r(A)    r(B)  r(|gB|)  CSF Dice    nvox  sv_affine (min, mid, max)            max|s-1| %
+-------------------------------------------------------------------------------------------------------------------
+01->02         rigid     0.8115  0.6993   0.5465    0.3066  111397                                                 
+               affine    0.5174  0.3847   0.2677    0.0896  117599  0.5896, 0.8065, 0.8849                    41.04
+01->03         rigid     0.8381  0.5944   0.5053    0.3479  114737                                                 
+               affine    0.8450  0.6300   0.5318    0.3898  114698  0.9828, 1.0349, 1.0651                     6.51
+02->01         rigid     0.5956  0.3799   0.4373    0.2776   98468                                                 
+               affine    0.7849  0.6092   0.4797    0.2585   98468  0.9290, 0.9570, 0.9907                     7.10
+02->03         rigid     0.8504  0.7426   0.5462    0.4212  116004                                                 
+               affine    0.8223  0.6689   0.4984    0.3996  116004  0.9738, 1.0090, 1.0577                     5.77
+03->01         rigid     0.6684  0.2391   0.3797    0.2873   98466                                                 
+               affine    0.8118  0.5108   0.5173    0.3259   98468  0.9340, 0.9541, 1.0000                     6.60
+03->02         rigid     0.8167  0.7117   0.5264    0.4010  117622                                                 
+               affine    0.8457  0.7579   0.5409    0.4172  117622  0.9484, 0.9766, 1.0252                     5.16
+
+Note: sub-02 vs sub-03 is a baseline; it is not known for certain to be two different people.
+wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\work\c2_same_person.png

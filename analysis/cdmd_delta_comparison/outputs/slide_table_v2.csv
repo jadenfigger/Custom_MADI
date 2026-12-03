@@ -1,0 +1,201 @@
+arm,region,n_voxels,n_in_mask,fraction_excluded,kept,parameter,unit,median,median_rel_sd
+A1_D19_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,k_io,1/s,62.3835,0.613523
+A1_D19_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,rho,cells/uL,1.47125e+06,0.81722
+A1_D19_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,V,pL,0.850614,0.596149
+A1_D19_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,v_i,-,0.78672,
+A1_D19_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,k_io,1/s,61.0941,0.441159
+A1_D19_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,rho,cells/uL,3.71936e+06,0.653095
+A1_D19_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,V,pL,0.267203,0.610268
+A1_D19_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,v_i,-,0.659863,
+A1_D19_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,k_io,1/s,90.8126,0.315653
+A1_D19_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,rho,cells/uL,1.84766e+06,0.673372
+A1_D19_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,V,pL,0.493575,0.921397
+A1_D19_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,v_i,-,0.521226,
+A1_D19_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,k_io,1/s,73.1723,0.438941
+A1_D19_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,rho,cells/uL,3.32377e+06,0.709006
+A1_D19_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,V,pL,0.331574,0.656222
+A1_D19_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,v_i,-,0.676406,
+A1_D19_bayes_sigopt,Caudate,776,799,0.028786,True,k_io,1/s,72.5842,0.497352
+A1_D19_bayes_sigopt,Caudate,776,799,0.028786,True,rho,cells/uL,2.3916e+06,0.812338
+A1_D19_bayes_sigopt,Caudate,776,799,0.028786,True,V,pL,0.511675,0.644021
+A1_D19_bayes_sigopt,Caudate,776,799,0.028786,True,v_i,-,0.732249,
+A1_D19_bayes_sigopt,Putamen,865,865,0,True,k_io,1/s,72.358,0.485567
+A1_D19_bayes_sigopt,Putamen,865,865,0,True,rho,cells/uL,2.93255e+06,0.766764
+A1_D19_bayes_sigopt,Putamen,865,865,0,True,V,pL,0.435408,0.639432
+A1_D19_bayes_sigopt,Putamen,865,865,0,True,v_i,-,0.75674,
+A1_D19_bayes_sigopt,Hippocampus,880,924,0.047619,True,k_io,1/s,77.2795,0.450892
+A1_D19_bayes_sigopt,Hippocampus,880,924,0.047619,True,rho,cells/uL,2.38115e+06,0.795703
+A1_D19_bayes_sigopt,Hippocampus,880,924,0.047619,True,V,pL,0.484061,0.67636
+A1_D19_bayes_sigopt,Hippocampus,880,924,0.047619,True,v_i,-,0.682609,
+A1_D19_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,k_io,1/s,69.1262,0.461649
+A1_D19_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,rho,cells/uL,3.48074e+06,0.688724
+A1_D19_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,V,pL,0.323633,0.628377
+A1_D19_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,v_i,-,0.714554,
+A1_D19_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,k_io,1/s,49.414,0.443593
+A1_D19_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,rho,cells/uL,4.01376e+06,0.603855
+A1_D19_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,V,pL,0.216902,0.559695
+A1_D19_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,v_i,-,0.625469,
+A1_D19_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,k_io,1/s,51.4882,0.415822
+A1_D19_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,rho,cells/uL,4.01865e+06,0.603195
+A1_D19_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,V,pL,0.215117,0.569707
+A1_D19_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,v_i,-,0.599815,
+A2_D49_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,k_io,1/s,59.6947,0.465522
+A2_D49_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,rho,cells/uL,2.49158e+06,0.992811
+A2_D49_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,V,pL,1.0466,1.24675
+A2_D49_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,v_i,-,0.76785,
+A2_D49_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,k_io,1/s,29.8765,0.345817
+A2_D49_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,rho,cells/uL,2.96862e+06,0.851162
+A2_D49_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,V,pL,0.45447,0.878355
+A2_D49_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,v_i,-,0.629632,
+A2_D49_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,k_io,1/s,50.1089,0.352472
+A2_D49_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,rho,cells/uL,1.82489e+06,1.10539
+A2_D49_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,V,pL,0.865006,1.38634
+A2_D49_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,v_i,-,0.512306,
+A2_D49_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,k_io,1/s,36.5437,0.372738
+A2_D49_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,rho,cells/uL,2.64148e+06,0.945258
+A2_D49_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,V,pL,0.608297,0.963864
+A2_D49_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,v_i,-,0.625303,
+A2_D49_bayes_sigopt,Caudate,776,799,0.028786,True,k_io,1/s,48.9828,0.422916
+A2_D49_bayes_sigopt,Caudate,776,799,0.028786,True,rho,cells/uL,2.47689e+06,0.992308
+A2_D49_bayes_sigopt,Caudate,776,799,0.028786,True,V,pL,0.861133,1.08367
+A2_D49_bayes_sigopt,Caudate,776,799,0.028786,True,v_i,-,0.708506,
+A2_D49_bayes_sigopt,Putamen,865,865,0,True,k_io,1/s,44.4159,0.41004
+A2_D49_bayes_sigopt,Putamen,865,865,0,True,rho,cells/uL,2.63472e+06,0.948664
+A2_D49_bayes_sigopt,Putamen,865,865,0,True,V,pL,0.792527,1.00673
+A2_D49_bayes_sigopt,Putamen,865,865,0,True,v_i,-,0.740741,
+A2_D49_bayes_sigopt,Hippocampus,880,924,0.047619,True,k_io,1/s,49.6999,0.42455
+A2_D49_bayes_sigopt,Hippocampus,880,924,0.047619,True,rho,cells/uL,2.38477e+06,1.01645
+A2_D49_bayes_sigopt,Hippocampus,880,924,0.047619,True,V,pL,0.926727,1.13973
+A2_D49_bayes_sigopt,Hippocampus,880,924,0.047619,True,v_i,-,0.669349,
+A2_D49_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,k_io,1/s,35.6076,0.397379
+A2_D49_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,rho,cells/uL,2.54532e+06,0.976338
+A2_D49_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,V,pL,0.679679,0.914521
+A2_D49_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,v_i,-,0.686226,
+A2_D49_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,k_io,1/s,23.997,0.363659
+A2_D49_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,rho,cells/uL,3.004e+06,0.836448
+A2_D49_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,V,pL,0.406159,0.796136
+A2_D49_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,v_i,-,0.614494,
+A2_D49_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,k_io,1/s,25.407,0.322776
+A2_D49_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,rho,cells/uL,3.07032e+06,0.821316
+A2_D49_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,V,pL,0.385053,0.813201
+A2_D49_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,v_i,-,0.590384,
+A3_mixA_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,k_io,1/s,67.1102,0.332844
+A3_mixA_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,rho,cells/uL,1.27344e+06,0.40797
+A3_mixA_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,V,pL,0.660473,0.292905
+A3_mixA_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,v_i,-,0.804402,
+A3_mixA_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,k_io,1/s,26.2721,0.234731
+A3_mixA_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,rho,cells/uL,1.30327e+06,0.144996
+A3_mixA_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,V,pL,0.466206,0.200066
+A3_mixA_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,v_i,-,0.581985,
+A3_mixA_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,k_io,1/s,44.5264,0.464977
+A3_mixA_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,rho,cells/uL,595937,0.663806
+A3_mixA_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,V,pL,1.45605,0.622928
+A3_mixA_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,v_i,-,0.622412,
+A3_mixA_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,k_io,1/s,35.8324,0.333038
+A3_mixA_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,rho,cells/uL,1.17537e+06,0.193328
+A3_mixA_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,V,pL,0.556166,0.236819
+A3_mixA_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,v_i,-,0.62936,
+A3_mixA_bayes_sigopt,Caudate,776,799,0.028786,True,k_io,1/s,55.2477,0.353162
+A3_mixA_bayes_sigopt,Caudate,776,799,0.028786,True,rho,cells/uL,1.20735e+06,0.346466
+A3_mixA_bayes_sigopt,Caudate,776,799,0.028786,True,V,pL,0.64097,0.273473
+A3_mixA_bayes_sigopt,Caudate,776,799,0.028786,True,v_i,-,0.75088,
+A3_mixA_bayes_sigopt,Putamen,865,865,0,True,k_io,1/s,51.2371,0.350074
+A3_mixA_bayes_sigopt,Putamen,865,865,0,True,rho,cells/uL,1.34574e+06,0.276811
+A3_mixA_bayes_sigopt,Putamen,865,865,0,True,V,pL,0.572507,0.234533
+A3_mixA_bayes_sigopt,Putamen,865,865,0,True,v_i,-,0.771338,
+A3_mixA_bayes_sigopt,Hippocampus,880,924,0.047619,True,k_io,1/s,55.6916,0.365185
+A3_mixA_bayes_sigopt,Hippocampus,880,924,0.047619,True,rho,cells/uL,1.13429e+06,0.406225
+A3_mixA_bayes_sigopt,Hippocampus,880,924,0.047619,True,V,pL,0.665189,0.311877
+A3_mixA_bayes_sigopt,Hippocampus,880,924,0.047619,True,v_i,-,0.695315,
+A3_mixA_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,k_io,1/s,37.7243,0.355256
+A3_mixA_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,rho,cells/uL,1.35033e+06,0.194666
+A3_mixA_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,V,pL,0.522971,0.215399
+A3_mixA_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,v_i,-,0.692395,
+A3_mixA_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,k_io,1/s,19.9075,0.182644
+A3_mixA_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,rho,cells/uL,1.52981e+06,0.124375
+A3_mixA_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,V,pL,0.371497,0.180639
+A3_mixA_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,v_i,-,0.544344,
+A3_mixA_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,k_io,1/s,20.3563,0.180806
+A3_mixA_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,rho,cells/uL,1.42154e+06,0.131354
+A3_mixA_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,V,pL,0.385842,0.189403
+A3_mixA_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,v_i,-,0.52068,
+A4_mixB_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,k_io,1/s,59.4169,0.36474
+A4_mixB_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,rho,cells/uL,1.10882e+06,0.454067
+A4_mixB_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,V,pL,0.817903,0.308021
+A4_mixB_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,v_i,-,0.830839,
+A4_mixB_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,k_io,1/s,25.0254,0.215698
+A4_mixB_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,rho,cells/uL,1.16234e+06,0.157004
+A4_mixB_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,V,pL,0.562542,0.141722
+A4_mixB_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,v_i,-,0.649046,
+A4_mixB_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,k_io,1/s,58.3904,0.367455
+A4_mixB_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,rho,cells/uL,968043,0.715339
+A4_mixB_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,V,pL,0.716245,0.525238
+A4_mixB_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,v_i,-,0.549052,
+A4_mixB_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,k_io,1/s,32.7086,0.281913
+A4_mixB_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,rho,cells/uL,1.05164e+06,0.219745
+A4_mixB_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,V,pL,0.653372,0.170641
+A4_mixB_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,v_i,-,0.657306,
+A4_mixB_bayes_sigopt,Caudate,776,799,0.028786,True,k_io,1/s,51.1847,0.353422
+A4_mixB_bayes_sigopt,Caudate,776,799,0.028786,True,rho,cells/uL,1.11269e+06,0.379995
+A4_mixB_bayes_sigopt,Caudate,776,799,0.028786,True,V,pL,0.725645,0.237107
+A4_mixB_bayes_sigopt,Caudate,776,799,0.028786,True,v_i,-,0.758566,
+A4_mixB_bayes_sigopt,Putamen,865,865,0,True,k_io,1/s,44.8493,0.335136
+A4_mixB_bayes_sigopt,Putamen,865,865,0,True,rho,cells/uL,1.18921e+06,0.289878
+A4_mixB_bayes_sigopt,Putamen,865,865,0,True,V,pL,0.688129,0.19584
+A4_mixB_bayes_sigopt,Putamen,865,865,0,True,v_i,-,0.791109,
+A4_mixB_bayes_sigopt,Hippocampus,880,924,0.047619,True,k_io,1/s,52.5981,0.379122
+A4_mixB_bayes_sigopt,Hippocampus,880,924,0.047619,True,rho,cells/uL,1.02976e+06,0.44078
+A4_mixB_bayes_sigopt,Hippocampus,880,924,0.047619,True,V,pL,0.757552,0.28092
+A4_mixB_bayes_sigopt,Hippocampus,880,924,0.047619,True,v_i,-,0.717416,
+A4_mixB_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,k_io,1/s,37.4999,0.268994
+A4_mixB_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,rho,cells/uL,1.33032e+06,0.220356
+A4_mixB_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,V,pL,0.566937,0.164524
+A4_mixB_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,v_i,-,0.731994,
+A4_mixB_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,k_io,1/s,21.7555,0.179852
+A4_mixB_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,rho,cells/uL,1.42931e+06,0.128688
+A4_mixB_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,V,pL,0.457481,0.127907
+A4_mixB_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,v_i,-,0.636922,
+A4_mixB_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,k_io,1/s,22.1638,0.18861
+A4_mixB_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,rho,cells/uL,1.29954e+06,0.134021
+A4_mixB_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,V,pL,0.479443,0.132213
+A4_mixB_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,v_i,-,0.605993,
+A8_all_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,k_io,1/s,61.7494,0.223653
+A8_all_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,rho,cells/uL,1.09816e+06,0.151264
+A8_all_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,V,pL,0.761752,0.137966
+A8_all_bayes_sigopt,Cortical GM,48516,49162,0.0131402,True,v_i,-,0.860278,
+A8_all_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,k_io,1/s,24.0451,0.103683
+A8_all_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,rho,cells/uL,1.14728e+06,0.0750373
+A8_all_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,V,pL,0.545618,0.0922934
+A8_all_bayes_sigopt,Cerebral WM,43419,43654,0.00538324,True,v_i,-,0.623416,
+A8_all_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,k_io,1/s,35.5161,0.200741
+A8_all_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,rho,cells/uL,496550,0.222747
+A8_all_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,V,pL,0.934833,0.259575
+A8_all_bayes_sigopt,Ventricles/CSF,228,6560,0.965244,False,v_i,-,0.426146,
+A8_all_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,k_io,1/s,29.69,0.114696
+A8_all_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,rho,cells/uL,996338,0.0868199
+A8_all_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,V,pL,0.643339,0.106383
+A8_all_bayes_sigopt,Thalamus,1428,1456,0.0192308,True,v_i,-,0.618285,
+A8_all_bayes_sigopt,Caudate,776,799,0.028786,True,k_io,1/s,41.0285,0.169272
+A8_all_bayes_sigopt,Caudate,776,799,0.028786,True,rho,cells/uL,1.02299e+06,0.119349
+A8_all_bayes_sigopt,Caudate,776,799,0.028786,True,V,pL,0.713384,0.119499
+A8_all_bayes_sigopt,Caudate,776,799,0.028786,True,v_i,-,0.741366,
+A8_all_bayes_sigopt,Putamen,865,865,0,True,k_io,1/s,39.0202,0.146488
+A8_all_bayes_sigopt,Putamen,865,865,0,True,rho,cells/uL,1.08285e+06,0.0967567
+A8_all_bayes_sigopt,Putamen,865,865,0,True,V,pL,0.685239,0.102302
+A8_all_bayes_sigopt,Putamen,865,865,0,True,v_i,-,0.75758,
+A8_all_bayes_sigopt,Hippocampus,880,924,0.047619,True,k_io,1/s,41.291,0.182666
+A8_all_bayes_sigopt,Hippocampus,880,924,0.047619,True,rho,cells/uL,910785,0.135063
+A8_all_bayes_sigopt,Hippocampus,880,924,0.047619,True,V,pL,0.767819,0.13425
+A8_all_bayes_sigopt,Hippocampus,880,924,0.047619,True,v_i,-,0.696939,
+A8_all_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,k_io,1/s,32.2866,0.117175
+A8_all_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,rho,cells/uL,1.19985e+06,0.0881456
+A8_all_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,V,pL,0.580246,0.0940244
+A8_all_bayes_sigopt,Cerebellar cortex,12037,12556,0.0413348,True,v_i,-,0.703911,
+A8_all_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,k_io,1/s,19.9295,0.0825344
+A8_all_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,rho,cells/uL,1.37938e+06,0.0683064
+A8_all_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,V,pL,0.443613,0.0864961
+A8_all_bayes_sigopt,Cerebellar WM,2787,2811,0.00853789,True,v_i,-,0.597528,
+A8_all_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,k_io,1/s,19.3184,0.091969
+A8_all_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,rho,cells/uL,1.24645e+06,0.07096
+A8_all_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,V,pL,0.465424,0.0916486
+A8_all_bayes_sigopt,Brainstem,2452,2544,0.0361635,True,v_i,-,0.559777,

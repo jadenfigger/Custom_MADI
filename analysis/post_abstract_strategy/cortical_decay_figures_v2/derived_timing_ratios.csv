@@ -1,0 +1,13 @@
+timings,b_s_per_mm2,source,ratio_long_over_short
+CDMD sub-002,2300.0,observed (interpolated short shells),0.9601341094022432
+CDMD sub-002,2300.0,predicted: own cell entry,1.0013243567384693
+CDMD sub-002,2300.0,predicted: other subject's cell entry,0.8394512132122476
+CDMD sub-002,4250.0,observed (interpolated short shells),0.8661723120484212
+CDMD sub-002,4250.0,predicted: own cell entry,0.8711735373868924
+CDMD sub-002,4250.0,predicted: other subject's cell entry,0.560471188027569
+Connectome 2.0 sub-01,2300.0,observed (interpolated short shells),0.9133432444951258
+Connectome 2.0 sub-01,2300.0,predicted: own cell entry,0.9217106180626118
+Connectome 2.0 sub-01,2300.0,predicted: other subject's cell entry,1.190513274742991
+Connectome 2.0 sub-01,4250.0,observed (interpolated short shells),0.8060809313691307
+Connectome 2.0 sub-01,4250.0,predicted: own cell entry,0.7639615639250913
+Connectome 2.0 sub-01,4250.0,predicted: other subject's cell entry,1.3069291235616207

@@ -1,0 +1,1705 @@
+P4 matched three-way model comparison, preprocessing-variant C2 datasets (13 Nov 2026; copy of X6 matched_models.py)
+Inputs: work/preproc_test_signals.csv; fits for Check 1: work/window_test_matched_fits.csv (CDMD), work/preproc_test_fits.csv (C2); sigma_m = 0.010934; libraries share entry ordering: True
+Library entries: 74613 (after vi filter); k_io range 0.0 to 130.0
+Pairings: CDMD (delta 8; Delta 19/49) with five C2 datasets (delta 6; Delta 13/30): sub-02, sub-01raw, sub-01pre, sub-01pre-rawsig, sub-01pre-none. sub-01pre-none has no tail voxel sets. Shells: b1500 short, b2400 short, b3450 short, b4750 short, b6000 short, b2300 long, b4250 long, b6750 long, b9850 long
+Residuals printed as (data - model)/sigma_m. Chi2 in sigma_m units. Amplitude 'free' = one amplitude per dataset in [0.8, 1.25].
+Free-parameter counts (amplitude fixed): separate M1 6, M2 8, M3 8 (per dataset 3, 4, 4); joint M1 3, M2 4, M3 4.
+Amplitude free adds one parameter per dataset.
+
+## Check 1: M1 separate fits vs fits CSVs (class median)
+   CDMD vs work/window_test_matched_fits.csv; C2 vs work/preproc_test_fits.csv (set and data tag from the dataset table; tail sets found by name pattern and data tag)
+| voxel set | dataset | amp | k_io (mine) | k_io (csv) | rho (mine) | rho (csv) | V (mine) | V (csv) | chi2 (mine) | chi2 (csv) | chi2 (pas.profile_chi2) | result |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all class voxels | CDMD | fixed | 75.0 | 75.0 | 1.2455 | 1.2455 | 0.7539 | 0.7539 | 0.3836 | 0.3836 | 0.3836 | MATCH |
+| all class voxels | CDMD | free | 60.0 | 60.0 | 1.0003 | 1.0003 | 0.8822 | 0.8822 | 0.1783 | 0.1783 | 0.1783 | MATCH |
+| all class voxels | C2 sub-02 | fixed | 70.0 | 70.0 | 1.9311 | 1.9311 | 0.4020 | 0.4020 | 0.8464 | 0.8464 | 0.8464 | MATCH |
+| all class voxels | C2 sub-02 | free | 80.0 | 80.0 | 2.2762 | 2.2762 | 0.3717 | 0.3717 | 0.3687 | 0.3687 | 0.3687 | MATCH |
+| all class voxels | C2 sub-01raw | fixed | 80.0 | 80.0 | 2.0396 | 2.0396 | 0.4021 | 0.4021 | 0.1927 | 0.1927 | 0.1927 | MATCH |
+| all class voxels | C2 sub-01raw | free | 80.0 | 80.0 | 2.0396 | 2.0396 | 0.4021 | 0.4021 | 0.1636 | 0.1636 | 0.1636 | MATCH |
+| all class voxels | C2 sub-01pre | fixed | 95.0 | 95.0 | 2.2762 | 2.2762 | 0.3717 | 0.3717 | 0.7099 | 0.7099 | 0.7099 | MATCH |
+| all class voxels | C2 sub-01pre | free | 90.0 | 90.0 | 2.2762 | 2.2762 | 0.3717 | 0.3717 | 0.2292 | 0.2292 | 0.2292 | MATCH |
+| all class voxels | C2 sub-01pre-rawsig | fixed | 95.0 | 95.0 | 2.2762 | 2.2762 | 0.3717 | 0.3717 | 0.4924 | 0.4924 | 0.4924 | MATCH |
+| all class voxels | C2 sub-01pre-rawsig | free | 90.0 | 90.0 | 2.2762 | 2.2762 | 0.3717 | 0.3717 | 0.2360 | 0.2360 | 0.2360 | MATCH |
+| all class voxels | C2 sub-01pre-none | fixed | 80.0 | 80.0 | 2.1547 | 2.1547 | 0.3717 | 0.3717 | 0.5216 | 0.5216 | 0.5216 | MATCH |
+| all class voxels | C2 sub-01pre-none | free | 80.0 | 80.0 | 2.1547 | 2.1547 | 0.3717 | 0.3717 | 0.4891 | 0.4891 | 0.4891 | MATCH |
+| cortex-like tail | CDMD | fixed | 90.0 | 90.0 | 1.1793 | 1.1793 | 0.8153 | 0.8153 | 2.1229 | 2.1229 | 2.1229 | MATCH |
+| cortex-like tail | CDMD | free | 100.0 | 100.0 | 1.1793 | 1.1793 | 0.8153 | 0.8153 | 1.0106 | 1.0106 | 1.0106 | MATCH |
+| cortex-like tail | C2 sub-02 | fixed | 80.0 | 80.0 | 1.7300 | 1.7300 | 0.4706 | 0.4706 | 0.9312 | 0.9312 | 0.9312 | MATCH |
+| cortex-like tail | C2 sub-02 | free | 125.0 | 125.0 | 2.5398 | 2.5398 | 0.3717 | 0.3717 | 0.0931 | 0.0931 | 0.0931 | MATCH |
+| cortex-like tail | C2 sub-01raw | fixed | 95.0 | 95.0 | 2.0396 | 2.0396 | 0.4021 | 0.4021 | 0.4900 | 0.4900 | 0.4900 | MATCH |
+| cortex-like tail | C2 sub-01raw | free | 100.0 | 100.0 | 2.1545 | 2.1545 | 0.4021 | 0.4021 | 0.2446 | 0.2446 | 0.2446 | MATCH |
+| cortex-like tail | C2 sub-01pre | fixed | 110.0 | 110.0 | 2.1545 | 2.1545 | 0.4021 | 0.4021 | 1.0430 | 1.0430 | 1.0430 | MATCH |
+| cortex-like tail | C2 sub-01pre | free | 130.0 | 130.0 | 2.6824 | 2.6824 | 0.3437 | 0.3437 | 0.4857 | 0.4857 | 0.4857 | MATCH |
+| cortex-like tail | C2 sub-01pre-rawsig | fixed | 110.0 | 110.0 | 2.1545 | 2.1545 | 0.4021 | 0.4021 | 1.0610 | 1.0610 | 1.0610 | MATCH |
+| cortex-like tail | C2 sub-01pre-rawsig | free | 130.0 | 130.0 | 2.6824 | 2.6824 | 0.3437 | 0.3437 | 0.4647 | 0.4647 | 0.4647 | MATCH |
+| striatum-like tail | CDMD | fixed | 45.0 | 45.0 | 1.1163 | 1.1163 | 0.7537 | 0.7537 | 1.0259 | 1.0259 | 1.0259 | MATCH |
+| striatum-like tail | CDMD | free | 40.0 | 40.0 | 1.0004 | 1.0004 | 0.7538 | 0.7538 | 0.5976 | 0.5976 | 0.5976 | MATCH |
+| striatum-like tail | C2 sub-02 | fixed | 65.0 | 65.0 | 2.0398 | 2.0398 | 0.3716 | 0.3716 | 1.0768 | 1.0768 | 1.0768 | MATCH |
+| striatum-like tail | C2 sub-02 | free | 70.0 | 70.0 | 2.1547 | 2.1547 | 0.3717 | 0.3717 | 0.8027 | 0.8027 | 0.8027 | MATCH |
+| striatum-like tail | C2 sub-01raw | fixed | 65.0 | 65.0 | 2.0398 | 2.0398 | 0.3716 | 0.3716 | 0.7454 | 0.7454 | 0.7454 | MATCH |
+| striatum-like tail | C2 sub-01raw | free | 70.0 | 70.0 | 2.1547 | 2.1547 | 0.3717 | 0.3717 | 0.4015 | 0.4015 | 0.4015 | MATCH |
+| striatum-like tail | C2 sub-01pre | fixed | 75.0 | 75.0 | 2.2760 | 2.2760 | 0.3436 | 0.3436 | 0.9786 | 0.9786 | 0.9786 | MATCH |
+| striatum-like tail | C2 sub-01pre | free | 75.0 | 75.0 | 2.1547 | 2.1547 | 0.3717 | 0.3717 | 0.1693 | 0.1693 | 0.1693 | MATCH |
+| striatum-like tail | C2 sub-01pre-rawsig | fixed | 75.0 | 75.0 | 2.1547 | 2.1547 | 0.3717 | 0.3717 | 0.7455 | 0.7455 | 0.7455 | MATCH |
+| striatum-like tail | C2 sub-01pre-rawsig | free | 75.0 | 75.0 | 2.1547 | 2.1547 | 0.3717 | 0.3717 | 0.1313 | 0.1313 | 0.1313 | MATCH |
+
+## Check 2: M2 with f = 0 equals M1 (all entries, chi2 per entry)
+| voxel set | dataset | amp | max |chi2(M2,f=0) - chi2(M1)| over entries | M1 min chi2 | M2 (f=0 only) min chi2 |
+|---|---|---|---|---|---|
+| all class voxels | CDMD | fixed | 0.00e+00 | 0.3836 | 0.3836 |
+| all class voxels | CDMD | free | 0.00e+00 | 0.1783 | 0.1783 |
+| all class voxels | C2 sub-02 | fixed | 0.00e+00 | 0.8464 | 0.8464 |
+| all class voxels | C2 sub-02 | free | 0.00e+00 | 0.3687 | 0.3687 |
+| all class voxels | C2 sub-01raw | fixed | 0.00e+00 | 0.1927 | 0.1927 |
+| all class voxels | C2 sub-01raw | free | 0.00e+00 | 0.1636 | 0.1636 |
+| all class voxels | C2 sub-01pre | fixed | 0.00e+00 | 0.7099 | 0.7099 |
+| all class voxels | C2 sub-01pre | free | 0.00e+00 | 0.2292 | 0.2292 |
+| all class voxels | C2 sub-01pre-rawsig | fixed | 0.00e+00 | 0.4924 | 0.4924 |
+| all class voxels | C2 sub-01pre-rawsig | free | 0.00e+00 | 0.2360 | 0.2360 |
+| all class voxels | C2 sub-01pre-none | fixed | 0.00e+00 | 0.5216 | 0.5216 |
+| all class voxels | C2 sub-01pre-none | free | 0.00e+00 | 0.4891 | 0.4891 |
+| cortex-like tail | CDMD | fixed | 0.00e+00 | 2.1229 | 2.1229 |
+| cortex-like tail | CDMD | free | 0.00e+00 | 1.0106 | 1.0106 |
+| cortex-like tail | C2 sub-02 | fixed | 0.00e+00 | 0.9312 | 0.9312 |
+| cortex-like tail | C2 sub-02 | free | 0.00e+00 | 0.0931 | 0.0931 |
+| cortex-like tail | C2 sub-01raw | fixed | 0.00e+00 | 0.4900 | 0.4900 |
+| cortex-like tail | C2 sub-01raw | free | 0.00e+00 | 0.2446 | 0.2446 |
+| cortex-like tail | C2 sub-01pre | fixed | 0.00e+00 | 1.0430 | 1.0430 |
+| cortex-like tail | C2 sub-01pre | free | 0.00e+00 | 0.4857 | 0.4857 |
+| cortex-like tail | C2 sub-01pre-rawsig | fixed | 0.00e+00 | 1.0610 | 1.0610 |
+| cortex-like tail | C2 sub-01pre-rawsig | free | 0.00e+00 | 0.4647 | 0.4647 |
+| striatum-like tail | CDMD | fixed | 0.00e+00 | 1.0259 | 1.0259 |
+| striatum-like tail | CDMD | free | 0.00e+00 | 0.5976 | 0.5976 |
+| striatum-like tail | C2 sub-02 | fixed | 0.00e+00 | 1.0768 | 1.0768 |
+| striatum-like tail | C2 sub-02 | free | 0.00e+00 | 0.8027 | 0.8027 |
+| striatum-like tail | C2 sub-01raw | fixed | 0.00e+00 | 0.7454 | 0.7454 |
+| striatum-like tail | C2 sub-01raw | free | 0.00e+00 | 0.4015 | 0.4015 |
+| striatum-like tail | C2 sub-01pre | fixed | 0.00e+00 | 0.9786 | 0.9786 |
+| striatum-like tail | C2 sub-01pre | free | 0.00e+00 | 0.1693 | 0.1693 |
+| striatum-like tail | C2 sub-01pre-rawsig | fixed | 0.00e+00 | 0.7455 | 0.7455 |
+| striatum-like tail | C2 sub-01pre-rawsig | free | 0.00e+00 | 0.1313 | 0.1313 |
+Check 2b: stick term at f = 1 (SMEX, tex = 1e6 ms, D_i = 2.0, delta 8) vs closed form used for M2:
+   max abs diff = 3.33e-16
+
+## Check 3: SMEX function limits (repository smex_signal; b in ms/um^2)
+   f = 0 vs exp(-b D_e) (D_e = 1): max abs err 1.67e-16
+   f = 1 vs sqrt(pi/(4 b D_i)) erf(sqrt(b D_i)) (D_i = 2): max abs err 3.33e-16
+   interior point vs nexi_model.smex_reference (ODE): max abs diff 4.77e-08
+
+## Reference: CDMD real real (all voxels), separate fits
+### reference M1
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|
+| CDMD real real | fixed | 1.076 | 75.0 | 1.2455 | 0.7539 | 0.9390 | 1.0000 | - |
+| CDMD real real | free | 0.335 | 50.0 | 0.8964 | 0.8822 | 0.7908 | 1.1564 | - |
+### reference M2
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | f | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD real real | fixed | 0.592 | 65.0 | 1.1166 | 0.8152 | 0.9103 | 0.025 | 1.0000 | - |
+| CDMD real real | free | 0.253 | 75.0 | 1.0571 | 0.8819 | 0.9322 | 0.050 | 1.0681 | - |
+### reference M3
+| dataset | amp | chi2 (sigma_m) | t_ex (ms) | f | D_i | D_e | a | at bound | D_e > D_i |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD real real | fixed | 0.455 | 45.878 | 0.3259 | 3.5000 | 0.7887 | 1.0000 | D_i@hi | no |
+| CDMD real real | free | 0.092 | 50.787 | 0.3160 | 3.5000 | 0.7165 | 0.9204 | D_i@hi | no |
+
+
+################################ VOXEL SET: all class voxels ################################
+
+### all class voxels | M1 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 0.384 | 75.0 | 1.2455 | 0.7539 | 0.9390 | 1.0000 | - |
+| C2 sub-02 | fixed | 0.846 | 70.0 | 1.9311 | 0.4020 | 0.7763 | 1.0000 | - |
+| C2 sub-01raw | fixed | 0.193 | 80.0 | 2.0396 | 0.4021 | 0.8201 | 1.0000 | - |
+| C2 sub-01pre | fixed | 0.710 | 95.0 | 2.2762 | 0.3717 | 0.8460 | 1.0000 | - |
+| C2 sub-01pre-rawsig | fixed | 0.492 | 95.0 | 2.2762 | 0.3717 | 0.8460 | 1.0000 | - |
+| C2 sub-01pre-none | fixed | 0.522 | 80.0 | 2.1547 | 0.3717 | 0.8008 | 1.0000 | - |
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: entry: k_io = 110.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373
+joint amplitudes: fixed at 1
+joint chi2 = 16.447 (CDMD part 9.928, C2 part 6.519); sum of separate fits = 1.230
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -1.227 | -0.541 |
+| b2400 short | -0.930 | +0.557 |
+| b3450 short | -0.984 | +0.810 |
+| b4750 short | -1.174 | +1.019 |
+| b6000 short | -1.263 | +1.225 |
+| b2300 long | +0.353 | -0.166 |
+| b4250 long | +1.108 | +0.689 |
+| b6750 long | +1.138 | +0.943 |
+| b9850 long | +0.985 | +1.153 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 50.357, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 23.998, a = 1.0000
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: entry: k_io = 95.0 (-), rho = 1.9307 (1e6/uL), V = 0.4705 pL, v_i = 0.9085
+joint amplitudes: fixed at 1
+joint chi2 = 12.613 (CDMD part 8.257, C2 part 4.356); sum of separate fits = 0.576
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.528 | +0.077 |
+| b2400 short | -0.542 | +1.005 |
+| b3450 short | -0.829 | +0.939 |
+| b4750 short | -1.131 | +0.892 |
+| b6000 short | -1.234 | +0.987 |
+| b2300 long | +0.989 | -0.510 |
+| b4250 long | +1.229 | +0.236 |
+| b6750 long | +1.018 | +0.333 |
+| b9850 long | +0.818 | +0.513 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 40.592, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 18.109, a = 1.0000
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: entry: k_io = 95.0 (-), rho = 1.9307 (1e6/uL), V = 0.4705 pL, v_i = 0.9085
+joint amplitudes: fixed at 1
+joint chi2 = 11.761 (CDMD part 8.257, C2 part 3.504); sum of separate fits = 1.094
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.528 | +0.099 |
+| b2400 short | -0.542 | +1.028 |
+| b3450 short | -0.829 | +0.910 |
+| b4750 short | -1.131 | +0.796 |
+| b6000 short | -1.234 | +0.822 |
+| b2300 long | +0.989 | -0.539 |
+| b4250 long | +1.229 | +0.036 |
+| b6750 long | +1.018 | -0.050 |
+| b9850 long | +0.818 | +0.056 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 39.237, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 17.710, a = 1.0000
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: entry: k_io = 95.0 (-), rho = 1.9307 (1e6/uL), V = 0.4705 pL, v_i = 0.9085
+joint amplitudes: fixed at 1
+joint chi2 = 11.466 (CDMD part 8.257, C2 part 3.209); sum of separate fits = 0.876
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.528 | +0.019 |
+| b2400 short | -0.542 | +0.942 |
+| b3450 short | -0.829 | +0.853 |
+| b4750 short | -1.131 | +0.757 |
+| b6000 short | -1.234 | +0.792 |
+| b2300 long | +0.989 | -0.622 |
+| b4250 long | +1.229 | -0.017 |
+| b6750 long | +1.018 | -0.074 |
+| b9850 long | +0.818 | +0.027 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 37.833, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 17.710, a = 1.0000
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01pre-none | amplitude fixed
+joint parameters: entry: k_io = 95.0 (-), rho = 1.9307 (1e6/uL), V = 0.4705 pL, v_i = 0.9085
+joint amplitudes: fixed at 1
+joint chi2 = 15.224 (CDMD part 8.257, C2 part 6.968); sum of separate fits = 0.905
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-none (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.528 | +0.104 |
+| b2400 short | -0.542 | +1.076 |
+| b3450 short | -0.829 | +1.077 |
+| b4750 short | -1.131 | +1.106 |
+| b6000 short | -1.234 | +1.254 |
+| b2300 long | +0.989 | -0.479 |
+| b4250 long | +1.229 | +0.335 |
+| b6750 long | +1.018 | +0.621 |
+| b9850 long | +0.818 | +1.057 |
+OOS CDMD -> C2 sub-01pre-none (C2 9 shells): chi2 = 45.704, a = 1.0000; OOS C2 sub-01pre-none -> CDMD (CDMD 9 shells): chi2 = 21.683, a = 1.0000
+
+### all class voxels | M1 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 0.178 | 60.0 | 1.0003 | 0.8822 | 0.8825 | 1.0963 | - |
+| C2 sub-02 | free | 0.369 | 80.0 | 2.2762 | 0.3717 | 0.8460 | 0.9209 | - |
+| C2 sub-01raw | free | 0.164 | 80.0 | 2.0396 | 0.4021 | 0.8201 | 0.9960 | - |
+| C2 sub-01pre | free | 0.229 | 90.0 | 2.2762 | 0.3717 | 0.8460 | 0.9746 | - |
+| C2 sub-01pre-rawsig | free | 0.236 | 90.0 | 2.2762 | 0.3717 | 0.8460 | 0.9707 | - |
+| C2 sub-01pre-none | free | 0.489 | 80.0 | 2.1547 | 0.3717 | 0.8008 | 0.9958 | - |
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: entry: k_io = 100.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373
+joint amplitudes: CDMD 0.8916, C2 0.9437
+joint chi2 = 10.073 (CDMD part 6.667, C2 part 3.406); sum of separate fits = 0.547
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.514 | -0.352 |
+| b2400 short | -0.345 | +0.272 |
+| b3450 short | -0.872 | +0.434 |
+| b4750 short | -1.221 | +0.693 |
+| b6000 short | -1.327 | +0.966 |
+| b2300 long | +0.670 | -0.775 |
+| b4250 long | +0.765 | +0.021 |
+| b6750 long | +0.825 | +0.493 |
+| b9850 long | +0.747 | +0.873 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 40.267, a = 1.2352; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 17.772, a = 0.8884
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: entry: k_io = 115.0 (-), rho = 2.5398 (1e6/uL), V = 0.3717 pL, v_i = 0.9441
+joint amplitudes: CDMD 0.8752, C2 0.8930
+joint chi2 = 9.181 (CDMD part 7.852, C2 part 1.329); sum of separate fits = 0.342
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.475 | +0.108 |
+| b2400 short | -0.394 | +0.332 |
+| b3450 short | -0.876 | +0.130 |
+| b4750 short | -1.221 | +0.107 |
+| b6000 short | -1.364 | +0.265 |
+| b2300 long | +0.731 | -0.838 |
+| b4250 long | +0.914 | +0.002 |
+| b6750 long | +1.027 | +0.330 |
+| b9850 long | +0.963 | +0.545 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 37.974, a = 1.2079; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 17.605, a = 0.9836
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: entry: k_io = 115.0 (-), rho = 2.5398 (1e6/uL), V = 0.3717 pL, v_i = 0.9441
+joint amplitudes: CDMD 0.8752, C2 0.8902
+joint chi2 = 8.801 (CDMD part 7.852, C2 part 0.949); sum of separate fits = 0.407
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.475 | +0.220 |
+| b2400 short | -0.394 | +0.413 |
+| b3450 short | -0.876 | +0.138 |
+| b4750 short | -1.221 | +0.035 |
+| b6000 short | -1.364 | +0.119 |
+| b2300 long | +0.731 | -0.809 |
+| b4250 long | +0.914 | -0.173 |
+| b6750 long | +1.027 | -0.041 |
+| b9850 long | +0.963 | +0.096 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 37.468, a = 1.2040; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 16.457, a = 0.9727
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: entry: k_io = 115.0 (-), rho = 2.5398 (1e6/uL), V = 0.3717 pL, v_i = 0.9441
+joint amplitudes: CDMD 0.8752, C2 0.8866
+joint chi2 = 8.820 (CDMD part 7.852, C2 part 0.968); sum of separate fits = 0.414
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.475 | +0.253 |
+| b2400 short | -0.394 | +0.398 |
+| b3450 short | -0.876 | +0.127 |
+| b4750 short | -1.221 | +0.028 |
+| b6000 short | -1.364 | +0.112 |
+| b2300 long | +0.731 | -0.819 |
+| b4250 long | +0.914 | -0.196 |
+| b6750 long | +1.027 | -0.049 |
+| b9850 long | +0.963 | +0.076 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 37.110, a = 1.1993; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 16.457, a = 0.9727
+
+#### all class voxels | M1 joint, pair CDMD + C2 sub-01pre-none | amplitude free
+joint parameters: entry: k_io = 115.0 (-), rho = 2.5398 (1e6/uL), V = 0.3717 pL, v_i = 0.9441
+joint amplitudes: CDMD 0.8752, C2 0.8982
+joint chi2 = 10.659 (CDMD part 7.852, C2 part 2.806); sum of separate fits = 0.667
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-none (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.475 | -0.035 |
+| b2400 short | -0.394 | +0.297 |
+| b3450 short | -0.876 | +0.197 |
+| b4750 short | -1.221 | +0.274 |
+| b6000 short | -1.364 | +0.499 |
+| b2300 long | +0.731 | -0.918 |
+| b4250 long | +0.914 | +0.055 |
+| b6750 long | +1.027 | +0.594 |
+| b9850 long | +0.963 | +1.075 |
+OOS CDMD -> C2 sub-01pre-none (C2 9 shells): chi2 = 41.925, a = 1.2143; OOS C2 sub-01pre-none -> CDMD (CDMD 9 shells): chi2 = 21.373, a = 0.9871
+
+### all class voxels | M2 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | f | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 0.384 | 75.0 | 1.2455 | 0.7539 | 0.9390 | 0.000 | 1.0000 | - |
+| C2 sub-02 | fixed | 0.189 | 100.0 | 2.0399 | 0.4349 | 0.8871 | 0.075 | 1.0000 | - |
+| C2 sub-01raw | fixed | 0.193 | 80.0 | 2.0396 | 0.4021 | 0.8201 | 0.000 | 1.0000 | - |
+| C2 sub-01pre | fixed | 0.564 | 115.0 | 2.4042 | 0.3717 | 0.8937 | 0.050 | 1.0000 | - |
+| C2 sub-01pre-rawsig | fixed | 0.492 | 95.0 | 2.2762 | 0.3717 | 0.8460 | 0.000 | 1.0000 | - |
+| C2 sub-01pre-none | fixed | 0.382 | 125.0 | 2.2758 | 0.4021 | 0.9152 | 0.100 | 1.0000 | - |
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.100
+joint amplitudes: fixed at 1
+joint chi2 = 8.702 (CDMD part 7.357, C2 part 1.345); sum of separate fits = 0.573
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.073 | +0.223 |
+| b2400 short | -0.222 | +0.716 |
+| b3450 short | -0.837 | +0.438 |
+| b4750 short | -1.453 | +0.253 |
+| b6000 short | -1.769 | +0.250 |
+| b2300 long | +1.035 | +0.555 |
+| b4250 long | +0.444 | +0.332 |
+| b6750 long | -0.079 | +0.106 |
+| b9850 long | -0.296 | +0.187 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 50.357, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 13.681, a = 1.0000
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.075
+joint amplitudes: fixed at 1
+joint chi2 = 7.147 (CDMD part 6.564, C2 part 0.583); sum of separate fits = 0.576
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.151 | -0.110 |
+| b2400 short | -0.305 | +0.600 |
+| b3450 short | -0.796 | +0.299 |
+| b4750 short | -1.324 | +0.043 |
+| b6000 short | -1.599 | +0.023 |
+| b2300 long | +0.984 | -0.315 |
+| b4250 long | +0.678 | +0.041 |
+| b6750 long | +0.267 | -0.109 |
+| b9850 long | +0.052 | -0.078 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 40.592, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 18.109, a = 1.0000
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: entry: k_io = 120.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.050
+joint amplitudes: fixed at 1
+joint chi2 = 7.585 (CDMD part 6.560, C2 part 1.025); sum of separate fits = 0.947
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.431 | -0.242 |
+| b2400 short | -0.440 | +0.622 |
+| b3450 short | -0.799 | +0.401 |
+| b4750 short | -1.228 | +0.172 |
+| b6000 short | -1.449 | +0.132 |
+| b2300 long | +0.845 | -0.490 |
+| b4250 long | +0.872 | -0.049 |
+| b6750 long | +0.573 | -0.260 |
+| b9850 long | +0.361 | -0.248 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 39.237, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 9.931, a = 1.0000
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: entry: k_io = 120.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.050
+joint amplitudes: fixed at 1
+joint chi2 = 7.593 (CDMD part 6.560, C2 part 1.032); sum of separate fits = 0.876
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.431 | -0.321 |
+| b2400 short | -0.440 | +0.536 |
+| b3450 short | -0.799 | +0.343 |
+| b4750 short | -1.228 | +0.133 |
+| b6000 short | -1.449 | +0.101 |
+| b2300 long | +0.845 | -0.573 |
+| b4250 long | +0.872 | -0.102 |
+| b6750 long | +0.573 | -0.284 |
+| b9850 long | +0.361 | -0.278 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 37.833, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 17.710, a = 1.0000
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01pre-none | amplitude fixed
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.075
+joint amplitudes: fixed at 1
+joint chi2 = 7.714 (CDMD part 6.564, C2 part 1.149); sum of separate fits = 0.766
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-none (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.151 | -0.084 |
+| b2400 short | -0.305 | +0.671 |
+| b3450 short | -0.796 | +0.436 |
+| b4750 short | -1.324 | +0.256 |
+| b6000 short | -1.599 | +0.291 |
+| b2300 long | +0.984 | -0.285 |
+| b4250 long | +0.678 | +0.141 |
+| b6750 long | +0.267 | +0.179 |
+| b9850 long | +0.052 | +0.467 |
+OOS CDMD -> C2 sub-01pre-none (C2 9 shells): chi2 = 45.704, a = 1.0000; OOS C2 sub-01pre-none -> CDMD (CDMD 9 shells): chi2 = 8.928, a = 1.0000
+
+### all class voxels | M2 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | f | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 0.178 | 60.0 | 1.0003 | 0.8822 | 0.8825 | 0.000 | 1.0963 | - |
+| C2 sub-02 | free | 0.106 | 110.0 | 2.2758 | 0.4021 | 0.9152 | 0.075 | 0.9566 | - |
+| C2 sub-01raw | free | 0.164 | 80.0 | 2.0396 | 0.4021 | 0.8201 | 0.000 | 0.9960 | - |
+| C2 sub-01pre | free | 0.229 | 90.0 | 2.2762 | 0.3717 | 0.8460 | 0.000 | 0.9746 | - |
+| C2 sub-01pre-rawsig | free | 0.236 | 90.0 | 2.2762 | 0.3717 | 0.8460 | 0.000 | 0.9707 | - |
+| C2 sub-01pre-none | free | 0.244 | 90.0 | 2.0396 | 0.4021 | 0.8201 | 0.050 | 1.0269 | - |
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.0401 (1e6/uL), V = 0.4704 pL, v_i = 0.9597, f = 0.075
+joint amplitudes: CDMD 0.9362, C2 0.9855
+joint chi2 = 7.277 (CDMD part 6.012, C2 part 1.265); sum of separate fits = 0.285
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.568 | -0.290 |
+| b2400 short | -0.156 | +0.413 |
+| b3450 short | -0.810 | +0.405 |
+| b4750 short | -1.330 | +0.433 |
+| b6000 short | -1.552 | +0.542 |
+| b2300 long | +0.825 | -0.513 |
+| b4250 long | +0.381 | -0.179 |
+| b6750 long | +0.071 | +0.000 |
+| b9850 long | -0.052 | +0.266 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 40.267, a = 1.2352; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 9.292, a = 0.9254
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.075
+joint amplitudes: CDMD 1.0207, C2 1.0309
+joint chi2 = 6.843 (CDMD part 6.151, C2 part 0.692); sum of separate fits = 0.342
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.077 | -0.394 |
+| b2400 short | -0.074 | +0.566 |
+| b3450 short | -0.558 | +0.333 |
+| b4750 short | -1.125 | +0.079 |
+| b6000 short | -1.435 | +0.043 |
+| b2300 long | +1.251 | -0.252 |
+| b4250 long | +0.891 | +0.179 |
+| b6750 long | +0.366 | -0.019 |
+| b9850 long | +0.095 | -0.019 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 37.974, a = 1.2079; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 17.605, a = 0.9836
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: entry: k_io = 120.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.050
+joint amplitudes: CDMD 0.9854, C2 0.9998
+joint chi2 = 7.185 (CDMD part 6.161, C2 part 1.025); sum of separate fits = 0.407
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.009 | -0.236 |
+| b2400 short | -0.170 | +0.625 |
+| b3450 short | -0.623 | +0.403 |
+| b4750 short | -1.107 | +0.174 |
+| b6000 short | -1.356 | +0.133 |
+| b2300 long | +1.101 | -0.487 |
+| b4250 long | +0.967 | -0.048 |
+| b6750 long | +0.617 | -0.259 |
+| b9850 long | +0.389 | -0.248 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 37.468, a = 1.2040; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 16.457, a = 0.9727
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: entry: k_io = 120.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.050
+joint amplitudes: CDMD 0.9854, C2 0.9959
+joint chi2 = 7.163 (CDMD part 6.161, C2 part 1.002); sum of separate fits = 0.414
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.009 | -0.201 |
+| b2400 short | -0.170 | +0.609 |
+| b3450 short | -0.623 | +0.390 |
+| b4750 short | -1.107 | +0.165 |
+| b6000 short | -1.356 | +0.125 |
+| b2300 long | +1.101 | -0.498 |
+| b4250 long | +0.967 | -0.070 |
+| b6750 long | +0.617 | -0.267 |
+| b9850 long | +0.389 | -0.267 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 37.110, a = 1.1993; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 16.457, a = 0.9727
+
+#### all class voxels | M2 joint, pair CDMD + C2 sub-01pre-none | amplitude free
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.075
+joint amplitudes: CDMD 0.9900, C2 1.0091
+joint chi2 = 7.376 (CDMD part 6.377, C2 part 0.998); sum of separate fits = 0.423
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-none (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.149 | -0.349 |
+| b2400 short | -0.121 | +0.509 |
+| b3450 short | -0.675 | +0.330 |
+| b4750 short | -1.240 | +0.184 |
+| b6000 short | -1.534 | +0.235 |
+| b2300 long | +1.159 | -0.451 |
+| b4250 long | +0.746 | +0.069 |
+| b6750 long | +0.300 | +0.139 |
+| b9850 long | +0.074 | +0.439 |
+OOS CDMD -> C2 sub-01pre-none (C2 9 shells): chi2 = 41.925, a = 1.2143; OOS C2 sub-01pre-none -> CDMD (CDMD 9 shells): chi2 = 16.025, a = 1.0180
+
+### all class voxels | M3 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | t_ex (ms) | f | D_i | D_e | a | at bound | D_e > D_i |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 0.655 | 34.204 | 0.3228 | 3.5000 | 0.7708 | 1.0000 | D_i@hi | no |
+| C2 sub-02 | fixed | 0.520 | 17.842 | 0.4473 | 3.5000 | 0.8281 | 1.0000 | D_i@hi | no |
+| C2 sub-01raw | fixed | 0.505 | 12.284 | 0.4565 | 3.5000 | 0.8317 | 1.0000 | D_i@hi | no |
+| C2 sub-01pre | fixed | 0.435 | 6.526 | 0.5131 | 3.5000 | 0.8253 | 1.0000 | D_i@hi | no |
+| C2 sub-01pre-rawsig | fixed | 0.418 | 6.483 | 0.5130 | 3.5000 | 0.8294 | 1.0000 | D_i@hi | no |
+| C2 sub-01pre-none | fixed | 0.539 | 15.792 | 0.4498 | 3.5000 | 0.8412 | 1.0000 | D_i@hi | no |
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: t_ex = 21.842 ms, f = 0.3981, D_i = 3.5000, D_e = 0.7968, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 3.259 (CDMD part 1.869, C2 part 1.390); sum of separate fits = 1.174
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.054 | -0.952 |
+| b2400 short | +0.066 | +0.144 |
+| b3450 short | -0.147 | +0.409 |
+| b4750 short | -0.598 | +0.356 |
+| b6000 short | -0.980 | +0.199 |
+| b2300 long | +0.683 | +0.167 |
+| b4250 long | +0.071 | +0.188 |
+| b6750 long | -0.165 | +0.112 |
+| b9850 long | -0.155 | +0.233 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 5.612, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 4.277, a = 1.0000
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: t_ex = 21.875 ms, f = 0.3814, D_i = 3.5000, D_e = 0.7962, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 3.219 (CDMD part 1.597, C2 part 1.622); sum of separate fits = 1.159
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.151 | -1.071 |
+| b2400 short | +0.275 | +0.213 |
+| b3450 short | +0.113 | +0.390 |
+| b4750 short | -0.332 | +0.189 |
+| b6000 short | -0.729 | -0.044 |
+| b2300 long | +0.865 | -0.452 |
+| b4250 long | +0.308 | -0.030 |
+| b6750 long | +0.035 | -0.147 |
+| b9850 long | -0.000 | -0.118 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 4.374, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 5.003, a = 1.0000
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: t_ex = 3.151 ms, f = 0.5763, D_i = 3.5000, D_e = 0.7930, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 3.511 (CDMD part 2.213, C2 part 1.299); sum of separate fits = 1.090
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.804 | -0.548 |
+| b2400 short | +0.154 | -0.081 |
+| b3450 short | -0.164 | -0.160 |
+| b4750 short | -0.279 | -0.145 |
+| b6000 short | -0.268 | -0.063 |
+| b2300 long | +0.459 | -0.571 |
+| b4250 long | -0.066 | -0.298 |
+| b6750 long | +0.485 | +0.218 |
+| b9850 long | +0.957 | +0.692 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 4.596, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 5.376, a = 1.0000
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: t_ex = 3.043 ms, f = 0.5792, D_i = 3.5000, D_e = 0.7957, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 3.735 (CDMD part 2.315, C2 part 1.419); sum of separate fits = 1.073
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.856 | -0.569 |
+| b2400 short | +0.191 | -0.124 |
+| b3450 short | -0.136 | -0.183 |
+| b4750 short | -0.251 | -0.150 |
+| b6000 short | -0.238 | -0.057 |
+| b2300 long | +0.474 | -0.628 |
+| b4250 long | -0.062 | -0.335 |
+| b6750 long | +0.493 | +0.213 |
+| b9850 long | +0.968 | +0.685 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 4.932, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 6.005, a = 1.0000
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01pre-none | amplitude fixed
+joint parameters: t_ex = 22.538 ms, f = 0.3898, D_i = 3.5000, D_e = 0.8014, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 3.435 (CDMD part 1.830, C2 part 1.605); sum of separate fits = 1.194
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-none (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.201 | -0.991 |
+| b2400 short | +0.238 | +0.250 |
+| b3450 short | +0.013 | +0.430 |
+| b4750 short | -0.467 | +0.270 |
+| b6000 short | -0.874 | +0.082 |
+| b2300 long | +0.832 | -0.454 |
+| b4250 long | +0.186 | -0.057 |
+| b6750 long | -0.101 | -0.003 |
+| b9850 long | -0.121 | +0.295 |
+OOS CDMD -> C2 sub-01pre-none (C2 9 shells): chi2 = 5.354, a = 1.0000; OOS C2 sub-01pre-none -> CDMD (CDMD 9 shells): chi2 = 4.972, a = 1.0000
+
+### all class voxels | M3 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | t_ex (ms) | f | D_i | D_e | a | at bound | D_e > D_i |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 0.044 | 38.381 | 0.3021 | 3.5000 | 0.6814 | 0.8997 | D_i@hi | no |
+| C2 sub-02 | free | 0.058 | 26.696 | 0.2402 | 0.7177 | 0.8086 | 0.8014 | none at bound | yes |
+| C2 sub-01raw | free | 0.177 | 13.514 | 0.4411 | 3.5000 | 0.7324 | 0.9164 | D_i@hi | no |
+| C2 sub-01pre | free | 0.132 | 9.468 | 0.4549 | 3.5000 | 0.7127 | 0.9120 | D_i@hi | no |
+| C2 sub-01pre-rawsig | free | 0.126 | 9.360 | 0.4555 | 3.5000 | 0.7175 | 0.9132 | D_i@hi | no |
+| C2 sub-01pre-none | free | 0.379 | 16.515 | 0.4458 | 3.5000 | 0.7714 | 0.9408 | D_i@hi | no |
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: t_ex = 28.341 ms, f = 0.2335, D_i = 0.8690, D_e = 0.7905, D_e > D_i: no
+joint amplitudes: CDMD 0.8231, C2 0.8223
+joint chi2 = 2.185 (CDMD part 1.339, C2 part 0.845); sum of separate fits = 0.103
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.406 | -0.424 |
+| b2400 short | -0.097 | +0.110 |
+| b3450 short | -0.242 | +0.389 |
+| b4750 short | -0.559 | +0.431 |
+| b6000 short | -0.880 | +0.319 |
+| b2300 long | +0.129 | -0.151 |
+| b4250 long | -0.021 | +0.142 |
+| b6750 long | -0.036 | +0.226 |
+| b9850 long | -0.029 | +0.347 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 5.903, a = 0.9025; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 3.481, a = 0.8044
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: t_ex = 20.396 ms, f = 0.3651, D_i = 2.8992, D_e = 0.7218, D_e > D_i: no
+joint amplitudes: CDMD 0.8988, C2 0.8759
+joint chi2 = 1.499 (CDMD part 0.793, C2 part 0.706); sum of separate fits = 0.221
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.198 | -0.214 |
+| b2400 short | -0.142 | +0.309 |
+| b3450 short | -0.208 | +0.403 |
+| b4750 short | -0.409 | +0.339 |
+| b6000 short | -0.643 | +0.219 |
+| b2300 long | +0.281 | -0.454 |
+| b4250 long | +0.009 | -0.043 |
+| b6750 long | +0.077 | +0.071 |
+| b9850 long | +0.157 | +0.164 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 3.311, a = 0.8830; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 2.101, a = 0.9471
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: t_ex = 17.706 ms, f = 0.3746, D_i = 3.3154, D_e = 0.6926, D_e > D_i: no
+joint amplitudes: CDMD 0.9065, C2 0.8789
+joint chi2 = 1.387 (CDMD part 0.753, C2 part 0.634); sum of separate fits = 0.176
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.153 | -0.144 |
+| b2400 short | -0.231 | +0.294 |
+| b3450 short | -0.234 | +0.381 |
+| b4750 short | -0.331 | +0.344 |
+| b6000 short | -0.494 | +0.220 |
+| b2300 long | +0.315 | -0.416 |
+| b4250 long | +0.059 | -0.149 |
+| b6750 long | +0.222 | -0.121 |
+| b9850 long | +0.339 | -0.070 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 2.768, a = 0.8802; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 1.783, a = 0.9473
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: t_ex = 17.731 ms, f = 0.3743, D_i = 3.3370, D_e = 0.6932, D_e > D_i: no
+joint amplitudes: CDMD 0.9088, C2 0.8776
+joint chi2 = 1.371 (CDMD part 0.740, C2 part 0.631); sum of separate fits = 0.170
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.138 | -0.124 |
+| b2400 short | -0.229 | +0.281 |
+| b3450 short | -0.226 | +0.377 |
+| b4750 short | -0.323 | +0.344 |
+| b6000 short | -0.486 | +0.220 |
+| b2300 long | +0.321 | -0.424 |
+| b4250 long | +0.069 | -0.162 |
+| b6750 long | +0.227 | -0.123 |
+| b9850 long | +0.342 | -0.086 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 2.700, a = 0.8768; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 1.770, a = 0.9525
+
+#### all class voxels | M3 joint, pair CDMD + C2 sub-01pre-none | amplitude free
+joint parameters: t_ex = 27.206 ms, f = 0.2424, D_i = 0.9535, D_e = 0.8052, D_e > D_i: no
+joint amplitudes: CDMD 0.8416, C2 0.8265
+joint chi2 = 2.304 (CDMD part 1.158, C2 part 1.146); sum of separate fits = 0.424
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-none (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.263 | -0.266 |
+| b2400 short | -0.063 | +0.368 |
+| b3450 short | -0.178 | +0.487 |
+| b4750 short | -0.517 | +0.363 |
+| b6000 short | -0.859 | +0.194 |
+| b2300 long | +0.197 | -0.569 |
+| b4250 long | +0.087 | -0.014 |
+| b6750 long | +0.026 | +0.146 |
+| b9850 long | +0.011 | +0.435 |
+OOS CDMD -> C2 sub-01pre-none (C2 9 shells): chi2 = 5.304, a = 0.8880; OOS C2 sub-01pre-none -> CDMD (CDMD 9 shells): chi2 = 3.262, a = 0.9655
+
+
+################################ VOXEL SET: cortex-like tail ################################
+
+### cortex-like tail | M1 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 2.123 | 90.0 | 1.1793 | 0.8153 | 0.9615 | 1.0000 | - |
+| C2 sub-02 | fixed | 0.931 | 80.0 | 1.7300 | 0.4706 | 0.8141 | 1.0000 | - |
+| C2 sub-01raw | fixed | 0.490 | 95.0 | 2.0396 | 0.4021 | 0.8201 | 1.0000 | - |
+| C2 sub-01pre | fixed | 1.043 | 110.0 | 2.1545 | 0.4021 | 0.8663 | 1.0000 | - |
+| C2 sub-01pre-rawsig | fixed | 1.061 | 110.0 | 2.1545 | 0.4021 | 0.8663 | 1.0000 | - |
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: entry: k_io = 115.0 (-), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528
+joint amplitudes: fixed at 1
+joint chi2 = 8.554 (CDMD part 4.098, C2 part 4.456); sum of separate fits = 3.054
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.022 | -0.384 |
+| b2400 short | -0.127 | +0.931 |
+| b3450 short | -0.583 | +1.057 |
+| b4750 short | -1.040 | +1.008 |
+| b6000 short | -1.258 | +1.037 |
+| b2300 long | +0.789 | -0.454 |
+| b4250 long | +0.626 | +0.113 |
+| b6750 long | +0.153 | -0.049 |
+| b9850 long | -0.195 | +0.102 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 25.485, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 16.695, a = 1.0000
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: entry: k_io = 115.0 (-), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528
+joint amplitudes: fixed at 1
+joint chi2 = 8.470 (CDMD part 4.098, C2 part 4.372); sum of separate fits = 2.613
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.022 | -0.296 |
+| b2400 short | -0.127 | +0.912 |
+| b3450 short | -0.583 | +0.980 |
+| b4750 short | -1.040 | +0.860 |
+| b6000 short | -1.258 | +0.812 |
+| b2300 long | +0.789 | -1.019 |
+| b4250 long | +0.626 | -0.142 |
+| b6750 long | +0.153 | -0.178 |
+| b9850 long | -0.195 | -0.032 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 25.148, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 19.988, a = 1.0000
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: entry: k_io = 115.0 (-), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528
+joint amplitudes: fixed at 1
+joint chi2 = 9.069 (CDMD part 4.098, C2 part 4.971); sum of separate fits = 3.166
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.022 | -0.431 |
+| b2400 short | -0.127 | +0.936 |
+| b3450 short | -0.583 | +0.936 |
+| b4750 short | -1.040 | +0.750 |
+| b6000 short | -1.258 | +0.657 |
+| b2300 long | +0.789 | -1.114 |
+| b4250 long | +0.626 | -0.436 |
+| b6750 long | +0.153 | -0.579 |
+| b9850 long | -0.195 | -0.522 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 25.008, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 16.164, a = 1.0000
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373
+joint amplitudes: fixed at 1
+joint chi2 = 9.161 (CDMD part 6.597, C2 part 2.564); sum of separate fits = 3.184
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.126 | -1.263 |
+| b2400 short | -0.170 | +0.133 |
+| b3450 short | -0.603 | +0.196 |
+| b4750 short | -1.119 | +0.090 |
+| b6000 short | -1.414 | +0.074 |
+| b2300 long | +1.225 | -0.822 |
+| b4250 long | +1.072 | +0.012 |
+| b6750 long | +0.530 | -0.226 |
+| b9850 long | +0.077 | -0.414 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 25.219, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 16.164, a = 1.0000
+
+### cortex-like tail | M1 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 1.011 | 100.0 | 1.1793 | 0.8153 | 0.9615 | 1.1017 | - |
+| C2 sub-02 | free | 0.093 | 125.0 | 2.5398 | 0.3717 | 0.9441 | 0.8561 | - |
+| C2 sub-01raw | free | 0.245 | 100.0 | 2.1545 | 0.4021 | 0.8663 | 0.9444 | - |
+| C2 sub-01pre | free | 0.486 | 130.0 | 2.6824 | 0.3437 | 0.9219 | 0.9018 | k_io at max (130) |
+| C2 sub-01pre-rawsig | free | 0.465 | 130.0 | 2.6824 | 0.3437 | 0.9219 | 0.9020 | k_io at max (130) |
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.0401 (1e6/uL), V = 0.4704 pL, v_i = 0.9597
+joint amplitudes: CDMD 0.9366, C2 0.9408
+joint chi2 = 7.402 (CDMD part 5.769, C2 part 1.633); sum of separate fits = 1.104
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.403 | -0.429 |
+| b2400 short | -0.207 | +0.484 |
+| b3450 short | -0.781 | +0.544 |
+| b4750 short | -1.264 | +0.530 |
+| b6000 short | -1.485 | +0.616 |
+| b2300 long | +0.851 | -0.491 |
+| b4250 long | +0.605 | +0.073 |
+| b6750 long | +0.204 | -0.004 |
+| b9850 long | -0.130 | +0.109 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 18.020, a = 1.1610; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 8.686, a = 0.8698
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: entry: k_io = 120.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373
+joint amplitudes: CDMD 0.9635, C2 0.9465
+joint chi2 = 7.550 (CDMD part 6.691, C2 part 0.858); sum of separate fits = 1.255
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.191 | -0.264 |
+| b2400 short | -0.198 | +0.467 |
+| b3450 short | -0.735 | +0.383 |
+| b4750 short | -1.259 | +0.247 |
+| b6000 short | -1.534 | +0.242 |
+| b2300 long | +1.104 | -0.510 |
+| b4250 long | +0.873 | +0.186 |
+| b6750 long | +0.393 | +0.055 |
+| b9850 long | -0.015 | +0.078 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 18.270, a = 1.1510; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 13.216, a = 0.9729
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373
+joint amplitudes: CDMD 0.9986, C2 0.9702
+joint chi2 = 7.778 (CDMD part 6.594, C2 part 1.184); sum of separate fits = 1.496
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.085 | -0.438 |
+| b2400 short | -0.147 | +0.623 |
+| b3450 short | -0.588 | +0.487 |
+| b4750 short | -1.109 | +0.253 |
+| b6000 short | -1.407 | +0.173 |
+| b2300 long | +1.247 | -0.325 |
+| b4250 long | +1.079 | +0.174 |
+| b6750 long | +0.533 | -0.169 |
+| b9850 long | +0.078 | -0.329 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 18.725, a = 1.1424; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 8.361, a = 0.9482
+
+#### cortex-like tail | M1 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373
+joint amplitudes: CDMD 0.9986, C2 0.9704
+joint chi2 = 7.837 (CDMD part 6.594, C2 part 1.243); sum of separate fits = 1.475
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.085 | -0.449 |
+| b2400 short | -0.147 | +0.613 |
+| b3450 short | -0.588 | +0.494 |
+| b4750 short | -1.109 | +0.281 |
+| b6000 short | -1.407 | +0.210 |
+| b2300 long | +1.247 | -0.333 |
+| b4250 long | +1.079 | +0.195 |
+| b6750 long | +0.533 | -0.140 |
+| b9850 long | +0.078 | -0.360 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 18.957, a = 1.1426; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 8.361, a = 0.9482
+
+### cortex-like tail | M2 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | f | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 2.123 | 90.0 | 1.1793 | 0.8153 | 0.9615 | 0.000 | 1.0000 | - |
+| C2 sub-02 | fixed | 0.736 | 110.0 | 2.0399 | 0.4349 | 0.8871 | 0.025 | 1.0000 | - |
+| C2 sub-01raw | fixed | 0.490 | 95.0 | 2.0396 | 0.4021 | 0.8201 | 0.000 | 1.0000 | - |
+| C2 sub-01pre | fixed | 1.043 | 110.0 | 2.1545 | 0.4021 | 0.8663 | 0.000 | 1.0000 | - |
+| C2 sub-01pre-rawsig | fixed | 1.061 | 110.0 | 2.1545 | 0.4021 | 0.8663 | 0.000 | 1.0000 | - |
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.025
+joint amplitudes: fixed at 1
+joint chi2 = 8.274 (CDMD part 6.923, C2 part 1.352); sum of separate fits = 2.859
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.154 | -1.051 |
+| b2400 short | -0.038 | +0.145 |
+| b3450 short | -0.605 | +0.192 |
+| b4750 short | -1.218 | +0.111 |
+| b6000 short | -1.559 | +0.157 |
+| b2300 long | +1.325 | -0.049 |
+| b4250 long | +0.866 | +0.386 |
+| b6750 long | +0.198 | +0.024 |
+| b9850 long | -0.264 | -0.014 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 25.485, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 11.071, a = 1.0000
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.025
+joint amplitudes: fixed at 1
+joint chi2 = 8.313 (CDMD part 6.923, C2 part 1.390); sum of separate fits = 2.613
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.154 | -0.963 |
+| b2400 short | -0.038 | +0.126 |
+| b3450 short | -0.605 | +0.115 |
+| b4750 short | -1.218 | -0.037 |
+| b6000 short | -1.559 | -0.068 |
+| b2300 long | +1.325 | -0.614 |
+| b4250 long | +0.866 | +0.132 |
+| b6750 long | +0.198 | -0.104 |
+| b9850 long | -0.264 | -0.148 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 25.148, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 19.988, a = 1.0000
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: entry: k_io = 115.0 (-), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528, f = 0.000
+joint amplitudes: fixed at 1
+joint chi2 = 9.069 (CDMD part 4.098, C2 part 4.971); sum of separate fits = 3.166
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.022 | -0.431 |
+| b2400 short | -0.127 | +0.936 |
+| b3450 short | -0.583 | +0.936 |
+| b4750 short | -1.040 | +0.750 |
+| b6000 short | -1.258 | +0.657 |
+| b2300 long | +0.789 | -1.114 |
+| b4250 long | +0.626 | -0.436 |
+| b6750 long | +0.153 | -0.579 |
+| b9850 long | -0.195 | -0.522 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 25.008, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 16.164, a = 1.0000
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.000
+joint amplitudes: fixed at 1
+joint chi2 = 9.161 (CDMD part 6.597, C2 part 2.564); sum of separate fits = 3.184
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.126 | -1.263 |
+| b2400 short | -0.170 | +0.133 |
+| b3450 short | -0.603 | +0.196 |
+| b4750 short | -1.119 | +0.090 |
+| b6000 short | -1.414 | +0.074 |
+| b2300 long | +1.225 | -0.822 |
+| b4250 long | +1.072 | +0.012 |
+| b6750 long | +0.530 | -0.226 |
+| b9850 long | +0.077 | -0.414 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 25.219, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 16.164, a = 1.0000
+
+### cortex-like tail | M2 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | f | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 1.011 | 100.0 | 1.1793 | 0.8153 | 0.9615 | 0.000 | 1.1017 | - |
+| C2 sub-02 | free | 0.093 | 125.0 | 2.5398 | 0.3717 | 0.9441 | 0.000 | 0.8561 | - |
+| C2 sub-01raw | free | 0.245 | 100.0 | 2.1545 | 0.4021 | 0.8663 | 0.000 | 0.9444 | - |
+| C2 sub-01pre | free | 0.486 | 130.0 | 2.6824 | 0.3437 | 0.9219 | 0.000 | 0.9018 | k_io at max (130) |
+| C2 sub-01pre-rawsig | free | 0.465 | 130.0 | 2.6824 | 0.3437 | 0.9219 | 0.000 | 0.9020 | k_io at max (130) |
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.0401 (1e6/uL), V = 0.4704 pL, v_i = 0.9597, f = 0.000
+joint amplitudes: CDMD 0.9366, C2 0.9408
+joint chi2 = 7.402 (CDMD part 5.769, C2 part 1.633); sum of separate fits = 1.104
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.403 | -0.429 |
+| b2400 short | -0.207 | +0.484 |
+| b3450 short | -0.781 | +0.544 |
+| b4750 short | -1.264 | +0.530 |
+| b6000 short | -1.485 | +0.616 |
+| b2300 long | +0.851 | -0.491 |
+| b4250 long | +0.605 | +0.073 |
+| b6750 long | +0.204 | -0.004 |
+| b9850 long | -0.130 | +0.109 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 18.020, a = 1.1610; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 8.686, a = 0.8698
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.025
+joint amplitudes: CDMD 1.0038, C2 0.9777
+joint chi2 = 7.542 (CDMD part 6.901, C2 part 0.641); sum of separate fits = 1.255
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.048 | -0.353 |
+| b2400 short | -0.101 | +0.488 |
+| b3450 short | -0.645 | +0.342 |
+| b4750 short | -1.245 | +0.112 |
+| b6000 short | -1.579 | +0.041 |
+| b2300 long | +1.267 | -0.248 |
+| b4250 long | +0.846 | +0.273 |
+| b6750 long | +0.190 | -0.034 |
+| b9850 long | -0.269 | -0.102 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 18.270, a = 1.1510; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 13.216, a = 0.9729
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.000
+joint amplitudes: CDMD 0.9986, C2 0.9702
+joint chi2 = 7.778 (CDMD part 6.594, C2 part 1.184); sum of separate fits = 1.496
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.085 | -0.438 |
+| b2400 short | -0.147 | +0.623 |
+| b3450 short | -0.588 | +0.487 |
+| b4750 short | -1.109 | +0.253 |
+| b6000 short | -1.407 | +0.173 |
+| b2300 long | +1.247 | -0.325 |
+| b4250 long | +1.079 | +0.174 |
+| b6750 long | +0.533 | -0.169 |
+| b9850 long | +0.078 | -0.329 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 18.725, a = 1.1424; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 8.361, a = 0.9482
+
+#### cortex-like tail | M2 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: entry: k_io = 125.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373, f = 0.000
+joint amplitudes: CDMD 0.9986, C2 0.9704
+joint chi2 = 7.837 (CDMD part 6.594, C2 part 1.243); sum of separate fits = 1.475
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.085 | -0.449 |
+| b2400 short | -0.147 | +0.613 |
+| b3450 short | -0.588 | +0.494 |
+| b4750 short | -1.109 | +0.281 |
+| b6000 short | -1.407 | +0.210 |
+| b2300 long | +1.247 | -0.333 |
+| b4250 long | +1.079 | +0.195 |
+| b6750 long | +0.533 | -0.140 |
+| b9850 long | +0.078 | -0.360 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 18.957, a = 1.1426; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 8.361, a = 0.9482
+
+### cortex-like tail | M3 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | t_ex (ms) | f | D_i | D_e | a | at bound | D_e > D_i |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 0.127 | 2.604 | 0.4927 | 3.4764 | 0.7759 | 1.0000 | none at bound | no |
+| C2 sub-02 | fixed | 0.622 | 1.681 | 0.6711 | 3.5000 | 1.0707 | 1.0000 | D_i@hi | no |
+| C2 sub-01raw | fixed | 0.560 | 2.583 | 0.6050 | 3.5000 | 0.9933 | 1.0000 | D_i@hi | no |
+| C2 sub-01pre | fixed | 0.262 | 1.000 | 0.7578 | 2.6999 | 1.6556 | 1.0000 | ln t_ex@lo | no |
+| C2 sub-01pre-rawsig | fixed | 0.225 | 1.000 | 0.7598 | 2.7031 | 1.6671 | 1.0000 | ln t_ex@lo | no |
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: t_ex = 1.590 ms, f = 0.6331, D_i = 3.1802, D_e = 1.0025, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 5.171 (CDMD part 2.379, C2 part 2.793); sum of separate fits = 0.749
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +1.288 | -1.164 |
+| b2400 short | +0.436 | -0.382 |
+| b3450 short | -0.057 | -0.183 |
+| b4750 short | -0.278 | +0.047 |
+| b6000 short | -0.323 | +0.289 |
+| b2300 long | +0.466 | -0.448 |
+| b4250 long | -0.323 | -0.044 |
+| b6750 long | -0.049 | +0.431 |
+| b9850 long | +0.143 | +0.886 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 10.230, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 8.689, a = 1.0000
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: t_ex = 1.700 ms, f = 0.6170, D_i = 3.1806, D_e = 0.9831, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 5.402 (CDMD part 2.432, C2 part 2.970); sum of separate fits = 0.687
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +1.291 | -1.086 |
+| b2400 short | +0.526 | -0.322 |
+| b3450 short | +0.062 | -0.150 |
+| b4750 short | -0.170 | +0.001 |
+| b6000 short | -0.235 | +0.147 |
+| b2300 long | +0.573 | -0.915 |
+| b4250 long | -0.192 | -0.173 |
+| b6750 long | +0.035 | +0.384 |
+| b9850 long | +0.184 | +0.793 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 10.463, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 9.952, a = 1.0000
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: t_ex = 1.344 ms, f = 0.6465, D_i = 2.9836, D_e = 1.0733, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 5.234 (CDMD part 2.466, C2 part 2.768); sum of separate fits = 0.389
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +1.293 | -1.189 |
+| b2400 short | +0.584 | -0.219 |
+| b3450 short | +0.157 | -0.083 |
+| b4750 short | -0.047 | +0.034 |
+| b6000 short | -0.099 | +0.157 |
+| b2300 long | +0.579 | -0.985 |
+| b4250 long | -0.132 | -0.384 |
+| b6750 long | +0.100 | +0.079 |
+| b9850 long | +0.233 | +0.387 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 10.511, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 10.973, a = 1.0000
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: t_ex = 1.357 ms, f = 0.6470, D_i = 2.9830, D_e = 1.0753, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 5.238 (CDMD part 2.487, C2 part 2.751); sum of separate fits = 0.352
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +1.299 | -1.190 |
+| b2400 short | +0.583 | -0.231 |
+| b3450 short | +0.149 | -0.087 |
+| b4750 short | -0.059 | +0.047 |
+| b6000 short | -0.112 | +0.176 |
+| b2300 long | +0.585 | -0.987 |
+| b4250 long | -0.133 | -0.367 |
+| b6750 long | +0.096 | +0.101 |
+| b9850 long | +0.230 | +0.349 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 10.555, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 11.053, a = 1.0000
+
+### cortex-like tail | M3 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | t_ex (ms) | f | D_i | D_e | a | at bound | D_e > D_i |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 0.070 | 18.539 | 0.2473 | 3.0448 | 0.6816 | 0.8541 | none at bound | no |
+| C2 sub-02 | free | 0.018 | 11.741 | 0.3853 | 2.9298 | 0.7171 | 0.8000 | a[C2 sub-02]@lo | no |
+| C2 sub-01raw | free | 0.093 | 9.254 | 0.4141 | 3.5000 | 0.7377 | 0.8562 | D_i@hi | no |
+| C2 sub-01pre | free | 0.144 | 5.473 | 0.4517 | 3.5000 | 0.7360 | 0.8663 | D_i@hi | no |
+| C2 sub-01pre-rawsig | free | 0.133 | 5.247 | 0.4608 | 3.5000 | 0.7448 | 0.8724 | D_i@hi | no |
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: t_ex = 11.914 ms, f = 0.3276, D_i = 2.1809, D_e = 0.7560, D_e > D_i: no
+joint amplitudes: CDMD 0.8478, C2 0.8000
+joint chi2 = 1.827 (CDMD part 1.049, C2 part 0.778); sum of separate fits = 0.088
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.323 | -0.460 |
+| b2400 short | -0.165 | +0.079 |
+| b3450 short | -0.271 | +0.317 |
+| b4750 short | -0.492 | +0.343 |
+| b6000 short | -0.737 | +0.279 |
+| b2300 long | +0.186 | -0.010 |
+| b4250 long | -0.001 | +0.322 |
+| b6750 long | -0.032 | +0.253 |
+| b9850 long | -0.152 | +0.310 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 4.485, a = 0.8094; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 3.555, a = 0.8498
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: t_ex = 10.100 ms, f = 0.3481, D_i = 2.4472, D_e = 0.7523, D_e > D_i: no
+joint amplitudes: CDMD 0.8671, C2 0.8093
+joint chi2 = 1.463 (CDMD part 0.820, C2 part 0.643); sum of separate fits = 0.164
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.231 | -0.208 |
+| b2400 short | -0.174 | +0.186 |
+| b3450 short | -0.245 | +0.336 |
+| b4750 short | -0.432 | +0.288 |
+| b6000 short | -0.650 | +0.156 |
+| b2300 long | +0.242 | -0.365 |
+| b4250 long | +0.059 | +0.205 |
+| b6750 long | +0.051 | +0.262 |
+| b9850 long | -0.054 | +0.319 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 3.509, a = 0.8029; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 2.445, a = 0.9221
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: t_ex = 2.364 ms, f = 0.5729, D_i = 2.4250, D_e = 0.9857, D_e > D_i: no
+joint amplitudes: CDMD 0.9550, C2 0.8818
+joint chi2 = 0.852 (CDMD part 0.447, C2 part 0.404); sum of separate fits = 0.214
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.162 | -0.207 |
+| b2400 short | -0.084 | +0.305 |
+| b3450 short | -0.219 | +0.202 |
+| b4750 short | -0.330 | +0.092 |
+| b6000 short | -0.385 | +0.055 |
+| b2300 long | +0.147 | -0.215 |
+| b4250 long | -0.058 | +0.042 |
+| b6750 long | +0.169 | +0.205 |
+| b9850 long | +0.235 | +0.355 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 2.756, a = 0.8000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 1.300, a = 0.9401
+
+#### cortex-like tail | M3 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: t_ex = 1.971 ms, f = 0.6109, D_i = 2.3627, D_e = 1.0776, D_e > D_i: no
+joint amplitudes: CDMD 0.9679, C2 0.8934
+joint chi2 = 0.859 (CDMD part 0.466, C2 part 0.393); sum of separate fits = 0.203
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.163 | -0.206 |
+| b2400 short | -0.078 | +0.292 |
+| b3450 short | -0.232 | +0.177 |
+| b4750 short | -0.343 | +0.090 |
+| b6000 short | -0.383 | +0.079 |
+| b2300 long | +0.156 | -0.205 |
+| b4250 long | -0.068 | +0.057 |
+| b6750 long | +0.167 | +0.239 |
+| b9850 long | +0.241 | +0.342 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 2.904, a = 0.8000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 1.371, a = 0.9468
+
+
+################################ VOXEL SET: striatum-like tail ################################
+
+### striatum-like tail | M1 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 1.026 | 45.0 | 1.1163 | 0.7537 | 0.8414 | 1.0000 | - |
+| C2 sub-02 | fixed | 1.077 | 65.0 | 2.0398 | 0.3716 | 0.7581 | 1.0000 | - |
+| C2 sub-01raw | fixed | 0.745 | 65.0 | 2.0398 | 0.3716 | 0.7581 | 1.0000 | - |
+| C2 sub-01pre | fixed | 0.979 | 75.0 | 2.2760 | 0.3436 | 0.7820 | 1.0000 | - |
+| C2 sub-01pre-rawsig | fixed | 0.745 | 75.0 | 2.1547 | 0.3717 | 0.8008 | 1.0000 | - |
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: entry: k_io = 60.0 (-), rho = 1.6379 (1e6/uL), V = 0.5089 pL, v_i = 0.8335
+joint amplitudes: fixed at 1
+joint chi2 = 19.579 (CDMD part 12.235, C2 part 7.344); sum of separate fits = 2.103
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.586 | +0.076 |
+| b2400 short | -1.097 | +0.467 |
+| b3450 short | -1.358 | +0.661 |
+| b4750 short | -1.265 | +1.104 |
+| b6000 short | -0.994 | +1.546 |
+| b2300 long | +0.875 | -1.274 |
+| b4250 long | +1.248 | -1.045 |
+| b6750 long | +1.386 | -0.366 |
+| b9850 long | +1.418 | +0.474 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 49.342, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 35.724, a = 1.0000
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: entry: k_io = 60.0 (-), rho = 1.6379 (1e6/uL), V = 0.5089 pL, v_i = 0.8335
+joint amplitudes: fixed at 1
+joint chi2 = 21.231 (CDMD part 12.235, C2 part 8.996); sum of separate fits = 1.771
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.586 | +0.199 |
+| b2400 short | -1.097 | +0.699 |
+| b3450 short | -1.358 | +0.737 |
+| b4750 short | -1.265 | +1.026 |
+| b6000 short | -0.994 | +1.377 |
+| b2300 long | +0.875 | -1.724 |
+| b4250 long | +1.248 | -1.261 |
+| b6750 long | +1.386 | -0.627 |
+| b9850 long | +1.418 | +0.152 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 52.465, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 35.724, a = 1.0000
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: entry: k_io = 70.0 (-), rho = 1.8278 (1e6/uL), V = 0.4704 pL, v_i = 0.8599
+joint amplitudes: fixed at 1
+joint chi2 = 21.194 (CDMD part 15.992, C2 part 5.202); sum of separate fits = 2.004
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.727 | -0.082 |
+| b2400 short | -0.950 | +0.485 |
+| b3450 short | -1.101 | +0.555 |
+| b4750 short | -1.043 | +0.814 |
+| b6000 short | -0.856 | +1.093 |
+| b2300 long | +1.042 | -1.436 |
+| b4250 long | +1.748 | -0.752 |
+| b6750 long | +1.936 | -0.404 |
+| b9850 long | +1.908 | +0.073 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 54.008, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 43.078, a = 1.0000
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: entry: k_io = 70.0 (-), rho = 1.8278 (1e6/uL), V = 0.4704 pL, v_i = 0.8599
+joint amplitudes: fixed at 1
+joint chi2 = 21.279 (CDMD part 15.992, C2 part 5.286); sum of separate fits = 1.771
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.727 | -0.155 |
+| b2400 short | -0.950 | +0.380 |
+| b3450 short | -1.101 | +0.439 |
+| b4750 short | -1.043 | +0.718 |
+| b6000 short | -0.856 | +1.012 |
+| b2300 long | +1.042 | -1.553 |
+| b4250 long | +1.748 | -0.863 |
+| b6750 long | +1.936 | -0.478 |
+| b9850 long | +1.908 | +0.015 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 52.198, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 37.463, a = 1.0000
+
+### striatum-like tail | M1 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 0.598 | 40.0 | 1.0004 | 0.7538 | 0.7541 | 1.0974 | - |
+| C2 sub-02 | free | 0.803 | 70.0 | 2.1547 | 0.3717 | 0.8008 | 0.9772 | - |
+| C2 sub-01raw | free | 0.401 | 70.0 | 2.1547 | 0.3717 | 0.8008 | 0.9745 | - |
+| C2 sub-01pre | free | 0.169 | 75.0 | 2.1547 | 0.3717 | 0.8008 | 1.0228 | - |
+| C2 sub-01pre-rawsig | free | 0.131 | 75.0 | 2.1547 | 0.3717 | 0.8008 | 1.0174 | - |
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: entry: k_io = 80.0 (-), rho = 2.1547 (1e6/uL), V = 0.4350 pL, v_i = 0.9373
+joint amplitudes: CDMD 0.8405, C2 0.8545
+joint chi2 = 15.451 (CDMD part 9.626, C2 part 5.825); sum of separate fits = 1.400
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.697 | +0.667 |
+| b2400 short | -0.557 | +0.295 |
+| b3450 short | -0.950 | +0.259 |
+| b4750 short | -0.954 | +0.601 |
+| b6000 short | -0.819 | +1.017 |
+| b2300 long | +0.063 | -1.570 |
+| b4250 long | +0.821 | -0.928 |
+| b6750 long | +1.558 | +0.001 |
+| b9850 long | +1.800 | +0.711 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 40.769, a = 1.1661; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 28.568, a = 0.9996
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: entry: k_io = 95.0 (-), rho = 2.5398 (1e6/uL), V = 0.3717 pL, v_i = 0.9441
+joint amplitudes: CDMD 0.8400, C2 0.8363
+joint chi2 = 16.868 (CDMD part 13.082, C2 part 3.787); sum of separate fits = 0.999
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.508 | +0.758 |
+| b2400 short | -0.626 | +0.307 |
+| b3450 short | -0.949 | +0.016 |
+| b4750 short | -0.957 | +0.138 |
+| b6000 short | -0.868 | +0.440 |
+| b2300 long | +0.257 | -1.443 |
+| b4250 long | +1.190 | -0.616 |
+| b6750 long | +1.964 | +0.154 |
+| b9850 long | +2.127 | +0.648 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 44.911, a = 1.1615; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 28.568, a = 0.9996
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: entry: k_io = 95.0 (-), rho = 2.5398 (1e6/uL), V = 0.3717 pL, v_i = 0.9441
+joint amplitudes: CDMD 0.8400, C2 0.8384
+joint chi2 = 16.735 (CDMD part 13.082, C2 part 3.653); sum of separate fits = 0.767
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.508 | +0.854 |
+| b2400 short | -0.626 | +0.337 |
+| b3450 short | -0.949 | +0.037 |
+| b4750 short | -0.957 | +0.137 |
+| b6000 short | -0.868 | +0.366 |
+| b2300 long | +0.257 | -1.451 |
+| b4250 long | +1.190 | -0.676 |
+| b6750 long | +1.964 | -0.103 |
+| b9850 long | +2.127 | +0.293 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 46.001, a = 1.1642; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 32.102, a = 1.0512
+
+#### striatum-like tail | M1 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: entry: k_io = 95.0 (-), rho = 2.5398 (1e6/uL), V = 0.3717 pL, v_i = 0.9441
+joint amplitudes: CDMD 0.8400, C2 0.8340
+joint chi2 = 16.941 (CDMD part 13.082, C2 part 3.859); sum of separate fits = 0.729
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.508 | +0.939 |
+| b2400 short | -0.626 | +0.334 |
+| b3450 short | -0.949 | -0.009 |
+| b4750 short | -0.957 | +0.088 |
+| b6000 short | -0.868 | +0.320 |
+| b2300 long | +0.257 | -1.459 |
+| b4250 long | +1.190 | -0.736 |
+| b6750 long | +1.964 | -0.149 |
+| b9850 long | +2.127 | +0.252 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 45.504, a = 1.1581; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 32.102, a = 1.0512
+
+### striatum-like tail | M2 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | f | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 0.838 | 80.0 | 1.1793 | 0.8153 | 0.9615 | 0.100 | 1.0000 | - |
+| C2 sub-02 | fixed | 0.171 | 120.0 | 2.1547 | 0.4350 | 0.9373 | 0.125 | 1.0000 | - |
+| C2 sub-01raw | fixed | 0.304 | 75.0 | 2.1547 | 0.3717 | 0.8008 | 0.025 | 1.0000 | - |
+| C2 sub-01pre | fixed | 0.125 | 90.0 | 2.2762 | 0.3717 | 0.8460 | 0.050 | 1.0000 | - |
+| C2 sub-01pre-rawsig | fixed | 0.141 | 90.0 | 2.2762 | 0.3717 | 0.8460 | 0.050 | 1.0000 | - |
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: entry: k_io = 110.0 (-), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528, f = 0.150
+joint amplitudes: fixed at 1
+joint chi2 = 6.320 (CDMD part 3.634, C2 part 2.686); sum of separate fits = 1.008
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.004 | +0.040 |
+| b2400 short | -0.308 | +0.345 |
+| b3450 short | -0.727 | +0.145 |
+| b4750 short | -1.033 | +0.080 |
+| b6000 short | -1.152 | +0.168 |
+| b2300 long | +0.415 | -0.966 |
+| b4250 long | +0.448 | -0.968 |
+| b6750 long | +0.368 | -0.738 |
+| b9850 long | +0.328 | -0.307 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 24.719, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 7.606, a = 1.0000
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.0401 (1e6/uL), V = 0.4704 pL, v_i = 0.9597, f = 0.125
+joint amplitudes: fixed at 1
+joint chi2 = 7.605 (CDMD part 5.250, C2 part 2.355); sum of separate fits = 1.142
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.216 | -0.290 |
+| b2400 short | -0.295 | +0.314 |
+| b3450 short | -0.570 | +0.105 |
+| b4750 short | -0.816 | -0.015 |
+| b6000 short | -0.928 | +0.043 |
+| b2300 long | +0.724 | -1.215 |
+| b4250 long | +1.046 | -0.669 |
+| b6750 long | +0.964 | -0.448 |
+| b9850 long | +0.847 | -0.184 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 27.760, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 28.601, a = 1.0000
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.0401 (1e6/uL), V = 0.4704 pL, v_i = 0.9597, f = 0.125
+joint amplitudes: fixed at 1
+joint chi2 = 8.071 (CDMD part 5.250, C2 part 2.821); sum of separate fits = 0.963
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.216 | -0.119 |
+| b2400 short | -0.295 | +0.393 |
+| b3450 short | -0.570 | +0.160 |
+| b4750 short | -0.816 | +0.006 |
+| b6000 short | -0.928 | -0.014 |
+| b2300 long | +0.724 | -1.170 |
+| b4250 long | +1.046 | -0.705 |
+| b6750 long | +0.964 | -0.692 |
+| b9850 long | +0.847 | -0.531 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 29.451, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 24.377, a = 1.0000
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 2.0401 (1e6/uL), V = 0.4704 pL, v_i = 0.9597, f = 0.125
+joint amplitudes: fixed at 1
+joint chi2 = 8.644 (CDMD part 5.250, C2 part 3.394); sum of separate fits = 0.979
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.216 | -0.191 |
+| b2400 short | -0.295 | +0.288 |
+| b3450 short | -0.570 | +0.044 |
+| b4750 short | -0.816 | -0.090 |
+| b6000 short | -0.928 | -0.096 |
+| b2300 long | +0.724 | -1.287 |
+| b4250 long | +1.046 | -0.817 |
+| b6750 long | +0.964 | -0.765 |
+| b9850 long | +0.847 | -0.588 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 28.300, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 24.377, a = 1.0000
+
+### striatum-like tail | M2 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | k_io | rho (1e6/uL) | V (pL) | v_i | f | a | k_io bound |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 0.132 | 60.0 | 1.0003 | 0.8822 | 0.8825 | 0.100 | 1.0897 | - |
+| C2 sub-02 | free | 0.142 | 105.0 | 2.0399 | 0.4349 | 0.8871 | 0.125 | 1.0240 | - |
+| C2 sub-01raw | free | 0.180 | 80.0 | 2.0396 | 0.4021 | 0.8201 | 0.050 | 1.0176 | - |
+| C2 sub-01pre | free | 0.099 | 90.0 | 2.2762 | 0.3717 | 0.8460 | 0.050 | 1.0035 | - |
+| C2 sub-01pre-rawsig | free | 0.114 | 85.0 | 2.2762 | 0.3717 | 0.8460 | 0.025 | 0.9849 | - |
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: entry: k_io = 120.0 (-), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528, f = 0.150
+joint amplitudes: CDMD 1.0478, C2 1.0392
+joint chi2 = 4.889 (CDMD part 3.630, C2 part 1.258); sum of separate fits = 0.274
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.113 | +0.018 |
+| b2400 short | -0.074 | +0.538 |
+| b3450 short | -0.455 | +0.326 |
+| b4750 short | -0.822 | +0.193 |
+| b6000 short | -1.008 | +0.230 |
+| b2300 long | +0.839 | -0.458 |
+| b4250 long | +0.790 | -0.539 |
+| b6750 long | +0.507 | -0.490 |
+| b9850 long | +0.357 | -0.180 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 20.072, a = 1.1398; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 9.131, a = 1.0537
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: entry: k_io = 125.0 (-), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528, f = 0.150
+joint amplitudes: CDMD 1.0763, C2 1.0608
+joint chi2 = 6.393 (CDMD part 3.985, C2 part 2.408); sum of separate fits = 0.312
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.297 | +0.075 |
+| b2400 short | -0.041 | +0.829 |
+| b3450 short | -0.382 | +0.460 |
+| b4750 short | -0.772 | +0.138 |
+| b6000 short | -0.984 | +0.060 |
+| b2300 long | +0.962 | -0.700 |
+| b4250 long | +0.907 | -0.573 |
+| b6750 long | +0.547 | -0.659 |
+| b9850 long | +0.368 | -0.479 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 24.054, a = 1.1354; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 20.583, a = 1.0474
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528, f = 0.150
+joint amplitudes: CDMD 1.1042, C2 1.0879
+joint chi2 = 7.359 (CDMD part 4.309, C2 part 3.051); sum of separate fits = 0.231
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.461 | +0.027 |
+| b2400 short | +0.001 | +0.871 |
+| b3450 short | -0.307 | +0.515 |
+| b4750 short | -0.718 | +0.152 |
+| b6000 short | -0.950 | -0.019 |
+| b2300 long | +1.055 | -0.582 |
+| b4250 long | +1.006 | -0.516 |
+| b6750 long | +0.572 | -0.860 |
+| b9850 long | +0.361 | -0.811 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 25.452, a = 1.1379; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 21.523, a = 1.0368
+
+#### striatum-like tail | M2 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: entry: k_io = 130.0 (k_io at max (130)), rho = 1.7308 (1e6/uL), V = 0.5505 pL, v_i = 0.9528, f = 0.150
+joint amplitudes: CDMD 1.1042, C2 1.0822
+joint chi2 = 7.520 (CDMD part 4.309, C2 part 3.211); sum of separate fits = 0.246
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.461 | +0.115 |
+| b2400 short | +0.001 | +0.866 |
+| b3450 short | -0.307 | +0.466 |
+| b4750 short | -0.718 | +0.104 |
+| b6000 short | -0.950 | -0.063 |
+| b2300 long | +1.055 | -0.596 |
+| b4250 long | +1.006 | -0.577 |
+| b6750 long | +0.572 | -0.902 |
+| b9850 long | +0.361 | -0.846 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 25.345, a = 1.1319; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 24.544, a = 1.0172
+
+### striatum-like tail | M3 separate fits | amplitude fixed
+| dataset | amp | chi2 (sigma_m) | t_ex (ms) | f | D_i | D_e | a | at bound | D_e > D_i |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | fixed | 0.128 | 70.114 | 0.3972 | 3.5000 | 0.7357 | 1.0000 | D_i@hi | no |
+| C2 sub-02 | fixed | 0.240 | 24.494 | 0.4564 | 3.5000 | 0.7944 | 1.0000 | D_i@hi | no |
+| C2 sub-01raw | fixed | 0.280 | 17.019 | 0.4744 | 3.5000 | 0.7882 | 1.0000 | D_i@hi | no |
+| C2 sub-01pre | fixed | 0.199 | 13.165 | 0.4885 | 3.5000 | 0.7758 | 1.0000 | D_i@hi | no |
+| C2 sub-01pre-rawsig | fixed | 0.193 | 13.202 | 0.4834 | 3.5000 | 0.7781 | 1.0000 | D_i@hi | no |
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-02 | amplitude fixed
+joint parameters: t_ex = 66.929 ms, f = 0.3993, D_i = 3.5000, D_e = 0.7615, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 4.085 (CDMD part 1.555, C2 part 2.530); sum of separate fits = 0.368
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.527 | -1.135 |
+| b2400 short | +0.601 | -0.228 |
+| b3450 short | +0.534 | +0.100 |
+| b4750 short | +0.221 | +0.126 |
+| b6000 short | -0.153 | +0.016 |
+| b2300 long | +0.659 | -0.639 |
+| b4250 long | +0.335 | -0.532 |
+| b6750 long | +0.111 | -0.543 |
+| b9850 long | +0.029 | -0.420 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 6.745, a = 1.0000; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 10.917, a = 1.0000
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-01raw | amplitude fixed
+joint parameters: t_ex = 59.974 ms, f = 0.3974, D_i = 3.5000, D_e = 0.7583, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 5.465 (CDMD part 1.840, C2 part 3.625); sum of separate fits = 0.408
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.494 | -1.057 |
+| b2400 short | +0.606 | -0.005 |
+| b3450 short | +0.574 | +0.201 |
+| b4750 short | +0.287 | +0.098 |
+| b6000 short | -0.073 | -0.090 |
+| b2300 long | +0.713 | -1.065 |
+| b4250 long | +0.453 | -0.664 |
+| b6750 long | +0.258 | -0.693 |
+| b9850 long | +0.178 | -0.628 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 8.523, a = 1.0000; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 15.170, a = 1.0000
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-01pre | amplitude fixed
+joint parameters: t_ex = 54.713 ms, f = 0.3963, D_i = 3.5000, D_e = 0.7531, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 6.008 (CDMD part 1.877, C2 part 4.131); sum of separate fits = 0.327
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.400 | -0.991 |
+| b2400 short | +0.552 | +0.008 |
+| b3450 short | +0.566 | +0.235 |
+| b4750 short | +0.319 | +0.137 |
+| b6000 short | -0.021 | -0.109 |
+| b2300 long | +0.701 | -1.058 |
+| b4250 long | +0.522 | -0.659 |
+| b6750 long | +0.371 | -0.855 |
+| b9850 long | +0.299 | -0.883 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 8.970, a = 1.0000; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 16.791, a = 1.0000
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude fixed
+joint parameters: t_ex = 58.029 ms, f = 0.3909, D_i = 3.5000, D_e = 0.7541, D_e > D_i: no
+joint amplitudes: fixed at 1
+joint chi2 = 6.743 (CDMD part 2.174, C2 part 4.569); sum of separate fits = 0.321
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.432 | -1.023 |
+| b2400 short | +0.613 | -0.028 |
+| b3450 short | +0.636 | +0.199 |
+| b4750 short | +0.383 | +0.116 |
+| b6000 short | +0.034 | -0.124 |
+| b2300 long | +0.726 | -1.131 |
+| b4250 long | +0.550 | -0.720 |
+| b6750 long | +0.379 | -0.896 |
+| b9850 long | +0.292 | -0.924 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 10.379, a = 1.0000; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 18.846, a = 1.0000
+
+### striatum-like tail | M3 separate fits | amplitude free
+| dataset | amp | chi2 (sigma_m) | t_ex (ms) | f | D_i | D_e | a | at bound | D_e > D_i |
+|---|---|---|---|---|---|---|---|---|---|
+| CDMD | free | 0.047 | 75.668 | 0.3945 | 3.5000 | 0.7013 | 0.9645 | D_i@hi | no |
+| C2 sub-02 | free | 0.062 | 35.193 | 0.2509 | 0.7413 | 0.8147 | 0.8298 | none at bound | yes |
+| C2 sub-01raw | free | 0.208 | 17.669 | 0.4709 | 3.5000 | 0.7434 | 0.9623 | D_i@hi | no |
+| C2 sub-01pre | free | 0.128 | 13.813 | 0.4815 | 3.5000 | 0.7298 | 0.9622 | D_i@hi | no |
+| C2 sub-01pre-rawsig | free | 0.132 | 13.779 | 0.4771 | 3.5000 | 0.7357 | 0.9649 | D_i@hi | no |
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-02 | amplitude free
+joint parameters: t_ex = 50.433 ms, f = 0.4164, D_i = 3.5000, D_e = 0.7087, D_e > D_i: no
+joint amplitudes: CDMD 0.9733, C2 0.9225
+joint chi2 = 0.595 (CDMD part 0.191, C2 part 0.404); sum of separate fits = 0.110
+| shell | CDMD (data-model)/sigma_m | C2 sub-02 (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | +0.017 | -0.011 |
+| b2400 short | -0.089 | +0.113 |
+| b3450 short | -0.016 | +0.221 |
+| b4750 short | -0.091 | +0.269 |
+| b6000 short | -0.299 | +0.222 |
+| b2300 long | +0.103 | -0.180 |
+| b4250 long | +0.062 | -0.349 |
+| b6750 long | +0.162 | -0.245 |
+| b9850 long | +0.211 | -0.079 |
+OOS CDMD -> C2 sub-02 (C2 9 shells): chi2 = 0.779, a = 0.9179; OOS C2 sub-02 -> CDMD (CDMD 9 shells): chi2 = 2.181, a = 0.8811
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-01raw | amplitude free
+joint parameters: t_ex = 44.369 ms, f = 0.4160, D_i = 3.5000, D_e = 0.7040, D_e > D_i: no
+joint amplitudes: CDMD 0.9739, C2 0.9191
+joint chi2 = 1.451 (CDMD part 0.362, C2 part 1.089); sum of separate fits = 0.256
+| shell | CDMD (data-model)/sigma_m | C2 sub-01raw (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.066 | +0.146 |
+| b2400 short | -0.134 | +0.366 |
+| b3450 short | -0.017 | +0.332 |
+| b4750 short | -0.052 | +0.245 |
+| b6000 short | -0.236 | +0.120 |
+| b2300 long | +0.125 | -0.561 |
+| b4250 long | +0.162 | -0.467 |
+| b6750 long | +0.313 | -0.380 |
+| b9850 long | +0.375 | -0.266 |
+OOS CDMD -> C2 sub-01raw (C2 9 shells): chi2 = 1.800, a = 0.9150; OOS C2 sub-01raw -> CDMD (CDMD 9 shells): chi2 = 3.788, a = 1.0315
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-01pre | amplitude free
+joint parameters: t_ex = 41.578 ms, f = 0.4134, D_i = 3.5000, D_e = 0.6914, D_e > D_i: no
+joint amplitudes: CDMD 0.9655, C2 0.9130
+joint chi2 = 2.080 (CDMD part 0.561, C2 part 1.519); sum of separate fits = 0.175
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.090 | +0.227 |
+| b2400 short | -0.185 | +0.350 |
+| b3450 short | -0.028 | +0.343 |
+| b4750 short | -0.007 | +0.284 |
+| b6000 short | -0.156 | +0.118 |
+| b2300 long | +0.102 | -0.593 |
+| b4250 long | +0.210 | -0.487 |
+| b6750 long | +0.426 | -0.537 |
+| b9850 long | +0.507 | -0.506 |
+OOS CDMD -> C2 sub-01pre (C2 9 shells): chi2 = 2.675, a = 0.9171; OOS C2 sub-01pre -> CDMD (CDMD 9 shells): chi2 = 5.502, a = 1.0305
+
+#### striatum-like tail | M3 joint, pair CDMD + C2 sub-01pre-rawsig | amplitude free
+joint parameters: t_ex = 42.484 ms, f = 0.4097, D_i = 3.5000, D_e = 0.6927, D_e > D_i: no
+joint amplitudes: CDMD 0.9677, C2 0.9105
+joint chi2 = 2.217 (CDMD part 0.582, C2 part 1.634); sum of separate fits = 0.179
+| shell | CDMD (data-model)/sigma_m | C2 sub-01pre-rawsig (data-model)/sigma_m |
+|---|---|---|
+| b1500 short | -0.128 | +0.274 |
+| b2400 short | -0.177 | +0.353 |
+| b3450 short | +0.001 | +0.322 |
+| b4750 short | +0.026 | +0.268 |
+| b6000 short | -0.125 | +0.104 |
+| b2300 long | +0.095 | -0.612 |
+| b4250 long | +0.230 | -0.526 |
+| b6750 long | +0.441 | -0.562 |
+| b9850 long | +0.513 | -0.531 |
+OOS CDMD -> C2 sub-01pre-rawsig (C2 9 shells): chi2 = 2.839, a = 0.9123; OOS C2 sub-01pre-rawsig -> CDMD (CDMD 9 shells): chi2 = 6.030, a = 1.0389
+
+
+################################ SUMMARY TABLES ################################
+chi2 in sigma_m units. Separate and joint: sum over both datasets (18 shells in joint). OOS: target dataset's 9 shells only.
+n_par: separate (both datasets) / joint, amplitude fixed.
+
+### all class voxels | CDMD + C2 sub-02
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 1.23 | 16.45 | 50.36 | 24.00 | 0.55 | 10.07 | 40.27 | 17.77 |
+| M2 | 8 / 4 | 0.57 | 8.70 | 50.36 | 13.68 | 0.28 | 7.28 | 40.27 | 9.29 |
+| M3 | 8 / 4 | 1.17 | 3.26 | 5.61 | 4.28 | 0.10 | 2.18 | 5.90 | 3.48 |
+
+### all class voxels | CDMD + C2 sub-01raw
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 0.58 | 12.61 | 40.59 | 18.11 | 0.34 | 9.18 | 37.97 | 17.60 |
+| M2 | 8 / 4 | 0.58 | 7.15 | 40.59 | 18.11 | 0.34 | 6.84 | 37.97 | 17.60 |
+| M3 | 8 / 4 | 1.16 | 3.22 | 4.37 | 5.00 | 0.22 | 1.50 | 3.31 | 2.10 |
+
+### all class voxels | CDMD + C2 sub-01pre
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 1.09 | 11.76 | 39.24 | 17.71 | 0.41 | 8.80 | 37.47 | 16.46 |
+| M2 | 8 / 4 | 0.95 | 7.58 | 39.24 | 9.93 | 0.41 | 7.19 | 37.47 | 16.46 |
+| M3 | 8 / 4 | 1.09 | 3.51 | 4.60 | 5.38 | 0.18 | 1.39 | 2.77 | 1.78 |
+
+### all class voxels | CDMD + C2 sub-01pre-rawsig
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 0.88 | 11.47 | 37.83 | 17.71 | 0.41 | 8.82 | 37.11 | 16.46 |
+| M2 | 8 / 4 | 0.88 | 7.59 | 37.83 | 17.71 | 0.41 | 7.16 | 37.11 | 16.46 |
+| M3 | 8 / 4 | 1.07 | 3.73 | 4.93 | 6.01 | 0.17 | 1.37 | 2.70 | 1.77 |
+
+### all class voxels | CDMD + C2 sub-01pre-none
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 0.91 | 15.22 | 45.70 | 21.68 | 0.67 | 10.66 | 41.93 | 21.37 |
+| M2 | 8 / 4 | 0.77 | 7.71 | 45.70 | 8.93 | 0.42 | 7.38 | 41.93 | 16.02 |
+| M3 | 8 / 4 | 1.19 | 3.44 | 5.35 | 4.97 | 0.42 | 2.30 | 5.30 | 3.26 |
+
+### cortex-like tail | CDMD + C2 sub-02
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 3.05 | 8.55 | 25.49 | 16.69 | 1.10 | 7.40 | 18.02 | 8.69 |
+| M2 | 8 / 4 | 2.86 | 8.27 | 25.49 | 11.07 | 1.10 | 7.40 | 18.02 | 8.69 |
+| M3 | 8 / 4 | 0.75 | 5.17 | 10.23 | 8.69 | 0.09 | 1.83 | 4.48 | 3.56 |
+
+### cortex-like tail | CDMD + C2 sub-01raw
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 2.61 | 8.47 | 25.15 | 19.99 | 1.26 | 7.55 | 18.27 | 13.22 |
+| M2 | 8 / 4 | 2.61 | 8.31 | 25.15 | 19.99 | 1.26 | 7.54 | 18.27 | 13.22 |
+| M3 | 8 / 4 | 0.69 | 5.40 | 10.46 | 9.95 | 0.16 | 1.46 | 3.51 | 2.44 |
+
+### cortex-like tail | CDMD + C2 sub-01pre
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 3.17 | 9.07 | 25.01 | 16.16 | 1.50 | 7.78 | 18.73 | 8.36 |
+| M2 | 8 / 4 | 3.17 | 9.07 | 25.01 | 16.16 | 1.50 | 7.78 | 18.73 | 8.36 |
+| M3 | 8 / 4 | 0.39 | 5.23 | 10.51 | 10.97 | 0.21 | 0.85 | 2.76 | 1.30 |
+
+### cortex-like tail | CDMD + C2 sub-01pre-rawsig
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 3.18 | 9.16 | 25.22 | 16.16 | 1.48 | 7.84 | 18.96 | 8.36 |
+| M2 | 8 / 4 | 3.18 | 9.16 | 25.22 | 16.16 | 1.48 | 7.84 | 18.96 | 8.36 |
+| M3 | 8 / 4 | 0.35 | 5.24 | 10.55 | 11.05 | 0.20 | 0.86 | 2.90 | 1.37 |
+
+### striatum-like tail | CDMD + C2 sub-02
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 2.10 | 19.58 | 49.34 | 35.72 | 1.40 | 15.45 | 40.77 | 28.57 |
+| M2 | 8 / 4 | 1.01 | 6.32 | 24.72 | 7.61 | 0.27 | 4.89 | 20.07 | 9.13 |
+| M3 | 8 / 4 | 0.37 | 4.09 | 6.75 | 10.92 | 0.11 | 0.60 | 0.78 | 2.18 |
+
+### striatum-like tail | CDMD + C2 sub-01raw
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 1.77 | 21.23 | 52.46 | 35.72 | 1.00 | 16.87 | 44.91 | 28.57 |
+| M2 | 8 / 4 | 1.14 | 7.60 | 27.76 | 28.60 | 0.31 | 6.39 | 24.05 | 20.58 |
+| M3 | 8 / 4 | 0.41 | 5.46 | 8.52 | 15.17 | 0.26 | 1.45 | 1.80 | 3.79 |
+
+### striatum-like tail | CDMD + C2 sub-01pre
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 2.00 | 21.19 | 54.01 | 43.08 | 0.77 | 16.73 | 46.00 | 32.10 |
+| M2 | 8 / 4 | 0.96 | 8.07 | 29.45 | 24.38 | 0.23 | 7.36 | 25.45 | 21.52 |
+| M3 | 8 / 4 | 0.33 | 6.01 | 8.97 | 16.79 | 0.18 | 2.08 | 2.67 | 5.50 |
+
+### striatum-like tail | CDMD + C2 sub-01pre-rawsig
+| model | n_par sep / joint | chi2 separate (a=1) | chi2 joint (a=1) | chi2 OOS CDMD->C2 (a=1) | chi2 OOS C2->CDMD (a=1) | chi2 separate (a free) | chi2 joint (a free) | chi2 OOS CDMD->C2 (a free) | chi2 OOS C2->CDMD (a free) |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | 6 / 3 | 1.77 | 21.28 | 52.20 | 37.46 | 0.73 | 16.94 | 45.50 | 32.10 |
+| M2 | 8 / 4 | 0.98 | 8.64 | 28.30 | 24.38 | 0.25 | 7.52 | 25.35 | 24.54 |
+| M3 | 8 / 4 | 0.32 | 6.74 | 10.38 | 18.85 | 0.18 | 2.22 | 2.84 | 6.03 |
+
+wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\work\matched_models_preproc.csv (336 rows)

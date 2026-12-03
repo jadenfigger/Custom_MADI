@@ -1,0 +1,13 @@
+set,test,n,median,p95,p99,frac_gt_1sigma
+all library nodes,rho midpoint (ρ/V cubic),4692,0.0676,0.6477,1.832,0.02856
+all library nodes,V midpoint (ρ/V cubic),4692,0.06191,0.5836,4.972,0.02621
+all library nodes,cell centre (ρ/V cubic),4692,0.05595,0.7901,2.169,0.02749
+all library nodes,k_io midpoint (linear),3690,0.02119,0.05335,0.0775,0
+all library nodes,k_io midpoint (PCHIP),3690,0.01927,0.0364,0.04604,0
+all library nodes,k_io midpoint (cubic spline),3690,0.02042,0.04059,0.05574,0
+"grey-matter range (V 0.3-2 pL, ρ 0.4-3)",rho midpoint (ρ/V cubic),1071,0.07355,0.2049,0.2403,0
+"grey-matter range (V 0.3-2 pL, ρ 0.4-3)",V midpoint (ρ/V cubic),1122,0.06786,1.084,5.3,0.05169
+"grey-matter range (V 0.3-2 pL, ρ 0.4-3)",cell centre (ρ/V cubic),1071,0.06346,0.7253,1.892,0.03548
+"grey-matter range (V 0.3-2 pL, ρ 0.4-3)",k_io midpoint (linear),870,0.02552,0.05796,0.0778,0
+"grey-matter range (V 0.3-2 pL, ρ 0.4-3)",k_io midpoint (PCHIP),870,0.02137,0.03878,0.04714,0
+"grey-matter range (V 0.3-2 pL, ρ 0.4-3)",k_io midpoint (cubic spline),870,0.02235,0.04197,0.05412,0

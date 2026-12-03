@@ -1,0 +1,2 @@
+n_joint_gate_verdict_flips,n_V_gate_flips,median_abs_dV_ratio,max_abs_dV_ratio,median_dkio_CDMD,median_dkio_C2,median_dkio_ratio,n_kio_ratio_up,n_kio_ratio_down,a_profiled_CDMD_range,a_profiled_C2_range,n_a_at_bound
+22,11,0.043491965563796864,1.1087753802023181,-5.0,-5.0,0.019191919191919204,37,30,0.966-1.250,0.958-1.250,6

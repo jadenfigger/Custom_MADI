@@ -1,0 +1,10 @@
+[run ] A8_all sigma_m=0.010934
+[done] A8_all rc=0 wall=346.5s peak=3.485GB
+[run ] A1_D19 sigma_m=0.010934
+[done] A1_D19 rc=0 wall=321.3s peak=3.471GB
+[run ] A2_D49 sigma_m=0.010934
+[done] A2_D49 rc=0 wall=310.7s peak=3.467GB
+[run ] A3_mixA sigma_m=0.010934
+[done] A3_mixA rc=0 wall=302.8s peak=3.47GB
+[run ] A4_mixB sigma_m=0.010934
+[done] A4_mixB rc=0 wall=303.5s peak=3.472GB

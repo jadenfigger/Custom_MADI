@@ -1,0 +1,122 @@
+[
+  {
+    "subject": "sub-001",
+    "tissue": "edema",
+    "n_voxels": 51,
+    "signal": [
+      0.3014760147839569,
+      0.18243287195482485,
+      0.11913437154067268,
+      0.08276108080376428
+    ],
+    "bvalues": [
+      1000.0,
+      1500.0,
+      2000.0,
+      2500.0
+    ],
+    "sigma_m": 0.006548941989834077,
+    "mask_path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\rois\\sub-001\\sub-001_desc-edema-dwi_mask.nii.gz",
+    "n_roi_voxels": 51
+  },
+  {
+    "subject": "sub-001",
+    "tissue": "contra",
+    "n_voxels": 31,
+    "signal": [
+      0.4899224638319874,
+      0.37493769382431064,
+      0.2855925797502149,
+      0.2251930116017681
+    ],
+    "bvalues": [
+      1000.0,
+      1500.0,
+      2000.0,
+      2500.0
+    ],
+    "sigma_m": 0.006548941989834077,
+    "mask_path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\rois\\sub-001\\sub-001_desc-contra-dwi_mask.nii.gz",
+    "n_roi_voxels": 31
+  },
+  {
+    "subject": "sub-003",
+    "tissue": "edema",
+    "n_voxels": 331,
+    "signal": [
+      0.20662389987663604,
+      0.1176984183774872,
+      0.07817054807753972,
+      0.05879751572559435
+    ],
+    "bvalues": [
+      1000.0,
+      1500.0,
+      2000.0,
+      2500.0
+    ],
+    "sigma_m": 0.007154200549449233,
+    "mask_path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\rois\\sub-003\\sub-003_desc-edema-dwi_mask.nii.gz",
+    "n_roi_voxels": 331
+  },
+  {
+    "subject": "sub-003",
+    "tissue": "contra",
+    "n_voxels": 219,
+    "signal": [
+      0.4319732742286983,
+      0.32767517519869327,
+      0.2647161509912108,
+      0.2263646794568688
+    ],
+    "bvalues": [
+      1000.0,
+      1500.0,
+      2000.0,
+      2500.0
+    ],
+    "sigma_m": 0.007154200549449233,
+    "mask_path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\rois\\sub-003\\sub-003_desc-contra-dwi_mask.nii.gz",
+    "n_roi_voxels": 219
+  },
+  {
+    "subject": "sub-187",
+    "tissue": "edema",
+    "n_voxels": 472,
+    "signal": [
+      0.18236726435746725,
+      0.09304092418451276,
+      0.054285670262748026,
+      0.03749475108094496
+    ],
+    "bvalues": [
+      1000.0,
+      1500.0,
+      2000.0,
+      2500.0
+    ],
+    "sigma_m": 0.009359493330757624,
+    "mask_path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\rois\\sub-187\\sub-187_desc-edema-dwi_mask.nii.gz",
+    "n_roi_voxels": 472
+  },
+  {
+    "subject": "sub-187",
+    "tissue": "contra",
+    "n_voxels": 136,
+    "signal": [
+      0.4574177172802091,
+      0.3443850214750159,
+      0.2688329587786533,
+      0.21887338260872163
+    ],
+    "bvalues": [
+      1000.0,
+      1500.0,
+      2000.0,
+      2500.0
+    ],
+    "sigma_m": 0.009359493330757624,
+    "mask_path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\rois\\sub-187\\sub-187_desc-contra-dwi_mask.nii.gz",
+    "n_roi_voxels": 136
+  }
+]

@@ -1,0 +1,473 @@
+{
+  "source": {
+    "path": "data\\libraries\\madi_dense_universal_remediated.npz",
+    "size_bytes": 15242165309,
+    "mtime_utc": "2026-09-02T22:48:03.314298+00:00"
+  },
+  "created_utc": "2026-11-12T19:14:48.907395+00:00",
+  "pairs": [
+    {
+      "delta_ms": 8.0,
+      "Delta_ms": 19.0,
+      "source_pair_index": 382
+    },
+    {
+      "delta_ms": 8.0,
+      "Delta_ms": 49.0,
+      "source_pair_index": 412
+    }
+  ],
+  "target_b_values": [
+    0.0,
+    500.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3000.0,
+    3500.0,
+    4000.0,
+    4500.0,
+    5000.0,
+    5500.0,
+    6000.0,
+    6500.0,
+    7000.0,
+    7500.0,
+    8000.0,
+    8500.0,
+    9000.0,
+    9500.0,
+    10000.0,
+    10500.0,
+    11000.0,
+    11500.0,
+    12000.0
+  ],
+  "source_grid_b_values": [
+    0.0,
+    500.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3000.0,
+    3500.0,
+    4000.0,
+    4500.0,
+    5000.0,
+    5500.0,
+    6000.0,
+    6500.0,
+    7000.0,
+    7500.0,
+    8000.0,
+    8500.0,
+    9000.0,
+    9500.0,
+    10000.0,
+    10500.0,
+    11000.0,
+    11500.0,
+    12000.0
+  ],
+  "interpolated_b_values": [],
+  "exact_grid_b_values": [
+    0.0,
+    500.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3000.0,
+    3500.0,
+    4000.0,
+    4500.0,
+    5000.0,
+    5500.0,
+    6000.0,
+    6500.0,
+    7000.0,
+    7500.0,
+    8000.0,
+    8500.0,
+    9000.0,
+    9500.0,
+    10000.0,
+    10500.0,
+    11000.0,
+    11500.0,
+    12000.0
+  ],
+  "interpolation": null,
+  "source_columns": [
+    {
+      "pair_index": 382,
+      "delta_ms": 8.0,
+      "Delta_ms": 19.0,
+      "columns": [
+        {
+          "b": 0.0,
+          "interpolated": false,
+          "source_columns": [
+            9550
+          ]
+        },
+        {
+          "b": 500.0,
+          "interpolated": false,
+          "source_columns": [
+            9551
+          ]
+        },
+        {
+          "b": 1000.0,
+          "interpolated": false,
+          "source_columns": [
+            9552
+          ]
+        },
+        {
+          "b": 1500.0,
+          "interpolated": false,
+          "source_columns": [
+            9553
+          ]
+        },
+        {
+          "b": 2000.0,
+          "interpolated": false,
+          "source_columns": [
+            9554
+          ]
+        },
+        {
+          "b": 2500.0,
+          "interpolated": false,
+          "source_columns": [
+            9555
+          ]
+        },
+        {
+          "b": 3000.0,
+          "interpolated": false,
+          "source_columns": [
+            9556
+          ]
+        },
+        {
+          "b": 3500.0,
+          "interpolated": false,
+          "source_columns": [
+            9557
+          ]
+        },
+        {
+          "b": 4000.0,
+          "interpolated": false,
+          "source_columns": [
+            9558
+          ]
+        },
+        {
+          "b": 4500.0,
+          "interpolated": false,
+          "source_columns": [
+            9559
+          ]
+        },
+        {
+          "b": 5000.0,
+          "interpolated": false,
+          "source_columns": [
+            9560
+          ]
+        },
+        {
+          "b": 5500.0,
+          "interpolated": false,
+          "source_columns": [
+            9561
+          ]
+        },
+        {
+          "b": 6000.0,
+          "interpolated": false,
+          "source_columns": [
+            9562
+          ]
+        },
+        {
+          "b": 6500.0,
+          "interpolated": false,
+          "source_columns": [
+            9563
+          ]
+        },
+        {
+          "b": 7000.0,
+          "interpolated": false,
+          "source_columns": [
+            9564
+          ]
+        },
+        {
+          "b": 7500.0,
+          "interpolated": false,
+          "source_columns": [
+            9565
+          ]
+        },
+        {
+          "b": 8000.0,
+          "interpolated": false,
+          "source_columns": [
+            9566
+          ]
+        },
+        {
+          "b": 8500.0,
+          "interpolated": false,
+          "source_columns": [
+            9567
+          ]
+        },
+        {
+          "b": 9000.0,
+          "interpolated": false,
+          "source_columns": [
+            9568
+          ]
+        },
+        {
+          "b": 9500.0,
+          "interpolated": false,
+          "source_columns": [
+            9569
+          ]
+        },
+        {
+          "b": 10000.0,
+          "interpolated": false,
+          "source_columns": [
+            9570
+          ]
+        },
+        {
+          "b": 10500.0,
+          "interpolated": false,
+          "source_columns": [
+            9571
+          ]
+        },
+        {
+          "b": 11000.0,
+          "interpolated": false,
+          "source_columns": [
+            9572
+          ]
+        },
+        {
+          "b": 11500.0,
+          "interpolated": false,
+          "source_columns": [
+            9573
+          ]
+        },
+        {
+          "b": 12000.0,
+          "interpolated": false,
+          "source_columns": [
+            9574
+          ]
+        }
+      ]
+    },
+    {
+      "pair_index": 412,
+      "delta_ms": 8.0,
+      "Delta_ms": 49.0,
+      "columns": [
+        {
+          "b": 0.0,
+          "interpolated": false,
+          "source_columns": [
+            10300
+          ]
+        },
+        {
+          "b": 500.0,
+          "interpolated": false,
+          "source_columns": [
+            10301
+          ]
+        },
+        {
+          "b": 1000.0,
+          "interpolated": false,
+          "source_columns": [
+            10302
+          ]
+        },
+        {
+          "b": 1500.0,
+          "interpolated": false,
+          "source_columns": [
+            10303
+          ]
+        },
+        {
+          "b": 2000.0,
+          "interpolated": false,
+          "source_columns": [
+            10304
+          ]
+        },
+        {
+          "b": 2500.0,
+          "interpolated": false,
+          "source_columns": [
+            10305
+          ]
+        },
+        {
+          "b": 3000.0,
+          "interpolated": false,
+          "source_columns": [
+            10306
+          ]
+        },
+        {
+          "b": 3500.0,
+          "interpolated": false,
+          "source_columns": [
+            10307
+          ]
+        },
+        {
+          "b": 4000.0,
+          "interpolated": false,
+          "source_columns": [
+            10308
+          ]
+        },
+        {
+          "b": 4500.0,
+          "interpolated": false,
+          "source_columns": [
+            10309
+          ]
+        },
+        {
+          "b": 5000.0,
+          "interpolated": false,
+          "source_columns": [
+            10310
+          ]
+        },
+        {
+          "b": 5500.0,
+          "interpolated": false,
+          "source_columns": [
+            10311
+          ]
+        },
+        {
+          "b": 6000.0,
+          "interpolated": false,
+          "source_columns": [
+            10312
+          ]
+        },
+        {
+          "b": 6500.0,
+          "interpolated": false,
+          "source_columns": [
+            10313
+          ]
+        },
+        {
+          "b": 7000.0,
+          "interpolated": false,
+          "source_columns": [
+            10314
+          ]
+        },
+        {
+          "b": 7500.0,
+          "interpolated": false,
+          "source_columns": [
+            10315
+          ]
+        },
+        {
+          "b": 8000.0,
+          "interpolated": false,
+          "source_columns": [
+            10316
+          ]
+        },
+        {
+          "b": 8500.0,
+          "interpolated": false,
+          "source_columns": [
+            10317
+          ]
+        },
+        {
+          "b": 9000.0,
+          "interpolated": false,
+          "source_columns": [
+            10318
+          ]
+        },
+        {
+          "b": 9500.0,
+          "interpolated": false,
+          "source_columns": [
+            10319
+          ]
+        },
+        {
+          "b": 10000.0,
+          "interpolated": false,
+          "source_columns": [
+            10320
+          ]
+        },
+        {
+          "b": 10500.0,
+          "interpolated": false,
+          "source_columns": [
+            10321
+          ]
+        },
+        {
+          "b": 11000.0,
+          "interpolated": false,
+          "source_columns": [
+            10322
+          ]
+        },
+        {
+          "b": 11500.0,
+          "interpolated": false,
+          "source_columns": [
+            10323
+          ]
+        },
+        {
+          "b": 12000.0,
+          "interpolated": false,
+          "source_columns": [
+            10324
+          ]
+        }
+      ]
+    }
+  ],
+  "n_entries": 18820,
+  "n_columns": 50,
+  "validation": null,
+  "note": null
+}

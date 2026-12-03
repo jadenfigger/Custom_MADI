@@ -1,0 +1,145 @@
+amp_mode,c2_subject,direction,shell,resid_sigma_m
+a_fixed,C2 sub-02,CDMD own fit,short b1500,0.45651116147834486
+a_fixed,C2 sub-02,CDMD own fit,short b2400,-0.2538641993370941
+a_fixed,C2 sub-02,CDMD own fit,short b3450,-0.39778747450992447
+a_fixed,C2 sub-02,CDMD own fit,short b4750,-0.21942895716353675
+a_fixed,C2 sub-02,CDMD own fit,short b6000,0.2563311846443971
+a_fixed,C2 sub-02,CDMD own fit,long b2300,0.032878095745057
+a_fixed,C2 sub-02,CDMD own fit,long b4250,-0.41225458457909525
+a_fixed,C2 sub-02,CDMD own fit,long b6750,0.11610157848942589
+a_fixed,C2 sub-02,CDMD own fit,long b9850,0.9906395452712138
+a_fixed,C2 sub-02,C2 own fit,short b1500,0.28620842911291
+a_fixed,C2 sub-02,C2 own fit,short b2400,0.20994963462270963
+a_fixed,C2 sub-02,C2 own fit,short b3450,-0.045422820483750403
+a_fixed,C2 sub-02,C2 own fit,short b4750,0.13733896577591453
+a_fixed,C2 sub-02,C2 own fit,short b6000,0.4930954314020026
+a_fixed,C2 sub-02,C2 own fit,long b2300,0.5804844604546726
+a_fixed,C2 sub-02,C2 own fit,long b4250,-0.1510065028614666
+a_fixed,C2 sub-02,C2 own fit,long b6750,-0.15982271076519586
+a_fixed,C2 sub-02,C2 own fit,long b9850,0.26645816962271884
+a_fixed,C2 sub-02,CDMD->C2,short b1500,2.931554841334009
+a_fixed,C2 sub-02,CDMD->C2,short b2400,3.1836166829947374
+a_fixed,C2 sub-02,CDMD->C2,short b3450,2.9702094810295088
+a_fixed,C2 sub-02,CDMD->C2,short b4750,2.9047327106910728
+a_fixed,C2 sub-02,CDMD->C2,short b6000,2.8970147146747665
+a_fixed,C2 sub-02,CDMD->C2,long b2300,-0.8509864326419158
+a_fixed,C2 sub-02,CDMD->C2,long b4250,-1.2954046945811375
+a_fixed,C2 sub-02,CDMD->C2,long b6750,-0.5803260324830026
+a_fixed,C2 sub-02,CDMD->C2,long b9850,0.4386692240518817
+a_fixed,C2 sub-02,C2->CDMD,short b1500,0.07302773780347054
+a_fixed,C2 sub-02,C2->CDMD,short b2400,-0.7948240518415481
+a_fixed,C2 sub-02,C2->CDMD,short b3450,-1.277995118616273
+a_fixed,C2 sub-02,C2->CDMD,short b4750,-1.4661783838738394
+a_fixed,C2 sub-02,C2->CDMD,short b6000,-1.1932068530589284
+a_fixed,C2 sub-02,C2->CDMD,long b2300,2.4423183765151486
+a_fixed,C2 sub-02,C2->CDMD,long b4250,1.9272121578070904
+a_fixed,C2 sub-02,C2->CDMD,long b6750,1.919967660634086
+a_fixed,C2 sub-02,C2->CDMD,long b9850,2.2186444542916277
+a_fixed,C2 sub-03,CDMD own fit,short b1500,0.45651116147834486
+a_fixed,C2 sub-03,CDMD own fit,short b2400,-0.2538641993370941
+a_fixed,C2 sub-03,CDMD own fit,short b3450,-0.39778747450992447
+a_fixed,C2 sub-03,CDMD own fit,short b4750,-0.21942895716353675
+a_fixed,C2 sub-03,CDMD own fit,short b6000,0.2563311846443971
+a_fixed,C2 sub-03,CDMD own fit,long b2300,0.032878095745057
+a_fixed,C2 sub-03,CDMD own fit,long b4250,-0.41225458457909525
+a_fixed,C2 sub-03,CDMD own fit,long b6750,0.11610157848942589
+a_fixed,C2 sub-03,CDMD own fit,long b9850,0.9906395452712138
+a_fixed,C2 sub-03,C2 own fit,short b1500,-0.2556142036864051
+a_fixed,C2 sub-03,C2 own fit,short b2400,0.01844019067449972
+a_fixed,C2 sub-03,C2 own fit,short b3450,-0.1635126186827433
+a_fixed,C2 sub-03,C2 own fit,short b4750,-0.0962715278857325
+a_fixed,C2 sub-03,C2 own fit,short b6000,0.1708148237290768
+a_fixed,C2 sub-03,C2 own fit,long b2300,0.41930866323920846
+a_fixed,C2 sub-03,C2 own fit,long b4250,0.3199494056561456
+a_fixed,C2 sub-03,C2 own fit,long b6750,0.3317997251328513
+a_fixed,C2 sub-03,C2 own fit,long b9850,0.577921338944953
+a_fixed,C2 sub-03,CDMD->C2,short b1500,3.2529665583671457
+a_fixed,C2 sub-03,CDMD->C2,short b2400,3.2747055823559243
+a_fixed,C2 sub-03,CDMD->C2,short b3450,2.9012972797505068
+a_fixed,C2 sub-03,CDMD->C2,short b4750,2.716490946640021
+a_fixed,C2 sub-03,CDMD->C2,short b6000,2.6807855854444935
+a_fixed,C2 sub-03,CDMD->C2,long b2300,-0.8385873078728655
+a_fixed,C2 sub-03,CDMD->C2,long b4250,-1.475857361769093
+a_fixed,C2 sub-03,CDMD->C2,long b6750,-0.7767598087045045
+a_fixed,C2 sub-03,CDMD->C2,long b9850,0.23653559057565154
+a_fixed,C2 sub-03,C2->CDMD,short b1500,-0.639284825970047
+a_fixed,C2 sub-03,C2->CDMD,short b2400,-0.7184207479539771
+a_fixed,C2 sub-03,C2->CDMD,short b3450,-0.7866091981302057
+a_fixed,C2 sub-03,C2->CDMD,short b4750,-0.8765732296814454
+a_fixed,C2 sub-03,C2->CDMD,short b6000,-0.667199808756997
+a_fixed,C2 sub-03,C2->CDMD,long b2300,1.8167172396215014
+a_fixed,C2 sub-03,C2->CDMD,long b4250,2.27868996375085
+a_fixed,C2 sub-03,C2->CDMD,long b6750,2.5057275623948536
+a_fixed,C2 sub-03,C2->CDMD,long b9850,2.724369307091657
+a_profiled,C2 sub-02,CDMD own fit,short b1500,0.18232461878725473
+a_profiled,C2 sub-02,CDMD own fit,short b2400,-0.17023094260680122
+a_profiled,C2 sub-02,CDMD own fit,short b3450,-0.20517872659104586
+a_profiled,C2 sub-02,CDMD own fit,short b4750,0.04270091091957887
+a_profiled,C2 sub-02,CDMD own fit,short b6000,0.5483269322279086
+a_profiled,C2 sub-02,CDMD own fit,long b2300,0.09205249719851413
+a_profiled,C2 sub-02,CDMD own fit,long b4250,-0.7091851257402002
+a_profiled,C2 sub-02,CDMD own fit,long b6750,-0.23222862114624135
+a_profiled,C2 sub-02,CDMD own fit,long b9850,0.7860935777006296
+a_profiled,C2 sub-02,C2 own fit,short b1500,0.14931868748783886
+a_profiled,C2 sub-02,C2 own fit,short b2400,-0.08000017145195502
+a_profiled,C2 sub-02,C2 own fit,short b3450,-0.3250447757631142
+a_profiled,C2 sub-02,C2 own fit,short b4750,-0.1576916776581611
+a_profiled,C2 sub-02,C2 own fit,short b6000,0.1720490988775178
+a_profiled,C2 sub-02,C2 own fit,long b2300,0.08532583447085629
+a_profiled,C2 sub-02,C2 own fit,long b4250,-0.15098757746959746
+a_profiled,C2 sub-02,C2 own fit,long b6750,0.00042433096390679666
+a_profiled,C2 sub-02,C2 own fit,long b9850,0.38698268797559887
+a_profiled,C2 sub-02,CDMD->C2,short b1500,2.8710978842422703
+a_profiled,C2 sub-02,CDMD->C2,short b2400,3.480316946945347
+a_profiled,C2 sub-02,CDMD->C2,short b3450,3.322325631845088
+a_profiled,C2 sub-02,CDMD->C2,short b4750,3.2106680984848017
+a_profiled,C2 sub-02,CDMD->C2,short b6000,3.1248501993546154
+a_profiled,C2 sub-02,CDMD->C2,long b2300,-0.9660619588094196
+a_profiled,C2 sub-02,CDMD->C2,long b4250,-1.3955028230739717
+a_profiled,C2 sub-02,CDMD->C2,long b6750,-0.5742359522395815
+a_profiled,C2 sub-02,CDMD->C2,long b9850,0.5329795652037809
+a_profiled,C2 sub-02,C2->CDMD,short b1500,-0.05707431419812725
+a_profiled,C2 sub-02,C2->CDMD,short b2400,-0.9518747261423013
+a_profiled,C2 sub-02,C2->CDMD,short b3450,-1.29055807143414
+a_profiled,C2 sub-02,C2->CDMD,short b4750,-1.4147417333080567
+a_profiled,C2 sub-02,C2->CDMD,short b6000,-1.1578613441278636
+a_profiled,C2 sub-02,C2->CDMD,long b2300,1.4079221473103736
+a_profiled,C2 sub-02,C2->CDMD,long b4250,1.5933990377048852
+a_profiled,C2 sub-02,C2->CDMD,long b6750,1.993946761866853
+a_profiled,C2 sub-02,C2->CDMD,long b9850,2.379649021821203
+a_profiled,C2 sub-03,CDMD own fit,short b1500,0.18232461878725473
+a_profiled,C2 sub-03,CDMD own fit,short b2400,-0.17023094260680122
+a_profiled,C2 sub-03,CDMD own fit,short b3450,-0.20517872659104586
+a_profiled,C2 sub-03,CDMD own fit,short b4750,0.04270091091957887
+a_profiled,C2 sub-03,CDMD own fit,short b6000,0.5483269322279086
+a_profiled,C2 sub-03,CDMD own fit,long b2300,0.09205249719851413
+a_profiled,C2 sub-03,CDMD own fit,long b4250,-0.7091851257402002
+a_profiled,C2 sub-03,CDMD own fit,long b6750,-0.23222862114624135
+a_profiled,C2 sub-03,CDMD own fit,long b9850,0.7860935777006296
+a_profiled,C2 sub-03,C2 own fit,short b1500,-0.023035263050560636
+a_profiled,C2 sub-03,C2 own fit,short b2400,0.10520247055366067
+a_profiled,C2 sub-03,C2 own fit,short b3450,-0.06079617122574272
+a_profiled,C2 sub-03,C2 own fit,short b4750,0.05077220149407382
+a_profiled,C2 sub-03,C2 own fit,short b6000,0.34071321028136525
+a_profiled,C2 sub-03,C2 own fit,long b2300,-0.1604806417374434
+a_profiled,C2 sub-03,C2 own fit,long b4250,-0.15050375847525096
+a_profiled,C2 sub-03,C2 own fit,long b6750,0.031897864368476185
+a_profiled,C2 sub-03,C2 own fit,long b9850,0.388742912914563
+a_profiled,C2 sub-03,CDMD->C2,short b1500,3.192509601275407
+a_profiled,C2 sub-03,CDMD->C2,short b2400,3.571405846306534
+a_profiled,C2 sub-03,CDMD->C2,short b3450,3.253413430566086
+a_profiled,C2 sub-03,CDMD->C2,short b4750,3.02242633443375
+a_profiled,C2 sub-03,CDMD->C2,short b6000,2.9086210701243425
+a_profiled,C2 sub-03,CDMD->C2,long b2300,-0.9536628340403693
+a_profiled,C2 sub-03,CDMD->C2,long b4250,-1.5759554902619273
+a_profiled,C2 sub-03,CDMD->C2,long b6750,-0.7706697284610832
+a_profiled,C2 sub-03,CDMD->C2,long b9850,0.3308459317275507
+a_profiled,C2 sub-03,C2->CDMD,short b1500,-0.7637146514440233
+a_profiled,C2 sub-03,C2->CDMD,short b2400,-1.0481929659366036
+a_profiled,C2 sub-03,C2->CDMD,short b3450,-1.1106639119564794
+a_profiled,C2 sub-03,C2->CDMD,short b4750,-1.1334404929366135
+a_profiled,C2 sub-03,C2->CDMD,short b6000,-0.8594574392123325
+a_profiled,C2 sub-03,C2->CDMD,long b2300,1.0462804440070939
+a_profiled,C2 sub-03,C2->CDMD,long b4250,1.6969982229334468
+a_profiled,C2 sub-03,C2->CDMD,long b6750,2.1853924947443875
+a_profiled,C2 sub-03,C2->CDMD,long b9850,2.5441310517978195

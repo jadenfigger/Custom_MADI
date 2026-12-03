@@ -1,0 +1,24 @@
+check,value,passed
+"identical_kios (CDMD vs C2, same order)",True,True
+"identical_rhos (CDMD vs C2, same order)",True,True
+"identical_Vs (CDMD vs C2, same order)",True,True
+"identical_vis (CDMD vs C2, same order)",True,True
+"identical_weights (CDMD vs C2, same order)",True,True
+"identical_is_free_water (CDMD vs C2, same order)",True,True
+"identical_b_values (CDMD vs C2, same order)",True,True
+n_entries_raw (CDMD),74665,True
+n_admissible (CDMD),74613,True
+n_free_water (CDMD),1,True
+vis range admissible (CDMD),"[0.4002, 0.9892]",True
+pair_deltas (CDMD),"[8.0, 8.0]",True
+pair_Deltas (CDMD),"[19.0, 49.0]",True
+n_admissible (C2),74613,True
+n_free_water (C2),1,True
+vis range admissible (C2),"[0.4002, 0.9892]",True
+pair_deltas (C2),"[6.0, 6.0]",True
+pair_Deltas (C2),"[13.0, 30.0]",True
+n_admissible equal across protocols,"{'CDMD': 74613, 'C2': 74613}",True
+b_values min/max (s/mm^2),0/12000,True
+"all queried b inside [min,max]",True,True
+queried b on the library grid,"[1500, 6000]",True
+queried b off-grid (PCHIP-interpolated),"[2400, 3450, 4750, 2300, 4250, 6750, 9850]",True

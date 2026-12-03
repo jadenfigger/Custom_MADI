@@ -1,0 +1,188 @@
+{
+  "library": "data/libraries/madi_dense_universal_remediated.npz",
+  "runs": "//wsl.localhost/Ubuntu/home/jaden/madi_fisher_runs/full_domain",
+  "cache": {
+    "path": "analysis/adaptive_protocol/outputs/aopt_delta4/cache/delta4_columns.npz"
+  },
+  "output": "analysis/adaptive_protocol/outputs/aopt_delta4",
+  "candidates": {
+    "delta_ms": 4,
+    "b_values_s_mm2": [
+      500,
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      3500,
+      4000,
+      4500,
+      5000,
+      5500,
+      6000,
+      6500,
+      7000,
+      7500,
+      8000,
+      8500,
+      9000,
+      9500,
+      10000,
+      10500,
+      11000,
+      11500,
+      12000
+    ],
+    "variants": {
+      "V1": {
+        "G_max_T_m": null
+      }
+    },
+    "b_min_s_mm2": null
+  },
+  "budgets": [
+    4,
+    8,
+    16
+  ],
+  "noise": {
+    "SNR_ref": 50.0,
+    "TE_ref_s": 0.0,
+    "T2_s": 0.04,
+    "TE_offset_after_delta_s": 0.01,
+    "b0_reference_averages": 4
+  },
+  "evaluation": {
+    "rician_min": 0.0,
+    "noise_floor": "magnitude_smooth",
+    "trust_floor": 0.0,
+    "debias": true,
+    "pd_rtol": 1e-12
+  },
+  "optimizer": {
+    "random_seed": 20261013,
+    "restarts": 32,
+    "iterations_per_restart": 5000,
+    "initial_temperature": 0.15,
+    "final_temperature": 0.002,
+    "p_nearby_swap": 0.5,
+    "nearby_b_steps": 2,
+    "nearby_Delta_steps": 3,
+    "greedy_pool": 200,
+    "max_local_passes": 50,
+    "warm_random_restarts": 4
+  },
+  "theta_extra_exclusion": {
+    "rationale": "non-identifiable at N=4 after MC debias; library-resolution limit",
+    "protocols": [
+      [
+        [
+          500.0,
+          10.0
+        ],
+        [
+          1500.0,
+          24.0
+        ],
+        [
+          500.0,
+          30.0
+        ],
+        [
+          1500.0,
+          45.0
+        ]
+      ],
+      [
+        [
+          500.0,
+          10.0
+        ],
+        [
+          1500.0,
+          29.0
+        ],
+        [
+          500.0,
+          32.0
+        ],
+        [
+          1500.0,
+          55.0
+        ]
+      ],
+      [
+        [
+          500.0,
+          9.0
+        ],
+        [
+          1500.0,
+          25.0
+        ],
+        [
+          500.0,
+          30.0
+        ],
+        [
+          1500.0,
+          55.0
+        ]
+      ],
+      [
+        [
+          1500.0,
+          8.0
+        ],
+        [
+          500.0,
+          13.0
+        ],
+        [
+          500.0,
+          32.0
+        ],
+        [
+          1500.0,
+          42.0
+        ]
+      ],
+      [
+        [
+          1500.0,
+          8.0
+        ],
+        [
+          500.0,
+          12.0
+        ],
+        [
+          500.0,
+          31.0
+        ],
+        [
+          1500.0,
+          42.0
+        ]
+      ],
+      [
+        [
+          500.0,
+          11.0
+        ],
+        [
+          1500.0,
+          18.0
+        ],
+        [
+          500.0,
+          32.0
+        ],
+        [
+          1500.0,
+          49.0
+        ]
+      ]
+    ]
+  }
+}

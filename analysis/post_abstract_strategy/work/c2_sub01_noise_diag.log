@@ -1,0 +1,97 @@
+
+==================== C2 sub-01raw: c2raw_sub-01_maps.npz ====================
+mask voxels: 98468  (non-finite sigma in mask: 0)
+sigmap over mask: median 0.0220389  p10 0.0137074  p90 0.033219
+b0sd_rel median over mask: 0.0429338
+ratio median(sigmap)/median(b0sd_rel): 0.513322
+WARNING: eroded ventricle set has 0 voxels (<30); UN-ERODED FALLBACK csf & deep USED.
+voxels: csf 926; csf & deep 6; vent 6  (FALLBACK USED)
+CSF diffusivity in vent (um^2/ms):
+  (i) short Delta 13, LS slope of ln S over b 50/350/800: median 2.7476  p25 2.6665  p75 2.8141  | voxel-mean signals: 2.7479
+  (ii) short Delta 13, two-point -ln(S800/S350)/0.45: median 2.6306  p25 2.5821  p75 2.7377  | voxel-mean signals: 2.6583
+  (iii) long Delta 30, -ln(S950/S200)/0.75: median 2.4747  p25 2.4419  p75 2.6361  | voxel-mean signals: 2.5226
+Noise floor in vent:
+         shell     m (mean)    s (sigma)        m/s  sqrt(msq)/s
+     D13 b6000     0.018408     0.021019     0.8758       1.0009
+     D30 b6750     0.017621     0.021019     0.8383       0.9723
+     D30 b9850     0.017665     0.021019     0.8404       0.9640
+    D30 b13500     0.017256     0.021019     0.8210       0.9439
+    D30 b17800     0.017677     0.021019     0.8410       0.9714
+
+
+==================== C2 sub-01pre: c2pre_sub-01_maps.npz ====================
+mask voxels: 89792  (non-finite sigma in mask: 0)
+sigmap over mask: median 0.0204169  p10 0.0130444  p90 0.0307061
+b0sd_rel median over mask: 0.0268425
+ratio median(sigmap)/median(b0sd_rel): 0.760619
+WARNING: eroded ventricle set has 0 voxels (<30); UN-ERODED FALLBACK csf & deep USED.
+voxels: csf 731; csf & deep 1; vent 1  (FALLBACK USED)
+CSF diffusivity in vent (um^2/ms):
+  (i) short Delta 13, LS slope of ln S over b 50/350/800: median 2.6381  p25 2.6381  p75 2.6381  | voxel-mean signals: 2.6381
+  (ii) short Delta 13, two-point -ln(S800/S350)/0.45: median 2.5239  p25 2.5239  p75 2.5239  | voxel-mean signals: 2.5239
+  (iii) long Delta 30, -ln(S950/S200)/0.75: median 2.6106  p25 2.6106  p75 2.6106  | voxel-mean signals: 2.6106
+Noise floor in vent:
+         shell     m (mean)    s (sigma)        m/s  sqrt(msq)/s
+     D13 b6000     0.016454     0.018628     0.8833       0.9193
+     D30 b6750     0.014511     0.018628     0.7790       0.8299
+     D30 b9850     0.014075     0.018628     0.7555       0.8031
+    D30 b13500     0.013419     0.018628     0.7203       0.7746
+    D30 b17800     0.015077     0.018628     0.8094       0.8636
+
+
+==================== C2 sub-02: c2_sub-02_maps.npz ====================
+mask voxels: 117622  (non-finite sigma in mask: 0)
+sigmap over mask: median 0.0251885  p10 0.0167  p90 0.0523444
+b0sd_rel median over mask: 0.0563305
+ratio median(sigmap)/median(b0sd_rel): 0.447155
+WARNING: eroded ventricle set has 0 voxels (<30); UN-ERODED FALLBACK csf & deep USED.
+voxels: csf 1003; csf & deep 3; vent 3  (FALLBACK USED)
+CSF diffusivity in vent (um^2/ms):
+  (i) short Delta 13, LS slope of ln S over b 50/350/800: median 2.6636  p25 2.6268  p75 2.6689  | voxel-mean signals: 2.6426
+  (ii) short Delta 13, two-point -ln(S800/S350)/0.45: median 2.5211  p25 2.5206  p75 2.5231  | voxel-mean signals: 2.5221
+  (iii) long Delta 30, -ln(S950/S200)/0.75: median 2.7629  p25 2.6124  p75 2.7933  | voxel-mean signals: 2.6679
+Noise floor in vent:
+         shell     m (mean)    s (sigma)        m/s  sqrt(msq)/s
+     D13 b6000     0.023030     0.017618     1.3072       1.5199
+     D30 b6750     0.022980     0.017618     1.3044       1.5012
+     D30 b9850     0.024606     0.017618     1.3967       1.5806
+    D30 b13500     0.022472     0.017618     1.2755       1.4708
+    D30 b17800     0.024968     0.017618     1.4172       1.6268
+
+
+==================== C2 sub-03: c2_sub-03_maps.npz ====================
+mask voxels: 116004  (non-finite sigma in mask: 0)
+sigmap over mask: median 0.0224535  p10 0.0154052  p90 0.0378334
+b0sd_rel median over mask: 0.0522664
+ratio median(sigmap)/median(b0sd_rel): 0.429597
+WARNING: eroded ventricle set has 0 voxels (<30); UN-ERODED FALLBACK csf & deep USED.
+voxels: csf 3227; csf & deep 5; vent 5  (FALLBACK USED)
+CSF diffusivity in vent (um^2/ms):
+  (i) short Delta 13, LS slope of ln S over b 50/350/800: median 2.6364  p25 2.6225  p75 2.7452  | voxel-mean signals: 2.6558
+  (ii) short Delta 13, two-point -ln(S800/S350)/0.45: median 2.5467  p25 2.5321  p75 2.6067  | voxel-mean signals: 2.5919
+  (iii) long Delta 30, -ln(S950/S200)/0.75: median 2.3861  p25 2.1731  p75 2.4105  | voxel-mean signals: 2.2395
+Noise floor in vent:
+         shell     m (mean)    s (sigma)        m/s  sqrt(msq)/s
+     D13 b6000     0.024947     0.018630     1.3391       1.5581
+     D30 b6750     0.023329     0.018630     1.2522       1.4341
+     D30 b9850     0.022589     0.018630     1.2125       1.4003
+    D30 b13500     0.022222     0.018630     1.1928       1.3721
+    D30 b17800     0.022976     0.018630     1.2332       1.4157
+
+
+==================== across files ====================
+R_sigma (ratio of medians over each own mask): 0.926405
+median of voxelwise sigmap_pre/sigmap_raw over intersection of masks (86469 voxels, 0 non-finite excluded): 0.958332
+F = mean_{D30 b>=6750} m(pre) / same(raw): 0.014270 / 0.017555 = 0.812893
+Floor mean over the four Delta-30 shells (b >= 6750), expressed as m/s:
+  C2 sub-01raw: mean m = 0.017555; s (vent mean sigma) = 0.021019; m/s = 0.8352
+  C2 sub-01pre: mean m = 0.014270; s (vent mean sigma) = 0.018628; m/s = 0.7660
+  C2 sub-01pre with sigma/R_sigma: s/R = 0.020108; m/(s/R) = 0.7097
+
+Per-file ventricle voxel counts and CSF diffusivities:
+  C2 sub-01raw: vent 6 (fallback True); D short LS 2.7476; D short 2pt 2.6306; D long 2.4747
+  C2 sub-01pre: vent 1 (fallback True); D short LS 2.6381; D short 2pt 2.5239; D long 2.6106
+  C2 sub-02: vent 3 (fallback True); D short LS 2.6636; D short 2pt 2.5211; D long 2.7629
+  C2 sub-03: vent 5 (fallback True); D short LS 2.6364; D short 2pt 2.5467; D long 2.3861
+
+written C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\work\c2_sub01_noise_diag.json

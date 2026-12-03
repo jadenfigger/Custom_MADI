@@ -1,0 +1,101 @@
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\probes\wand_test.py:37: RuntimeWarning: divide by zero encountered in log
+  s18 = lambda b: float(np.exp(np.interp(b, [2200., 4400.], np.log(m[0:2])))); s30 = lambda b: float(np.exp(np.interp(b, [4000., 8000.], np.log(m[2:4]))))
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\probes\wand_test.py:39: RuntimeWarning: divide by zero encountered in scalar divide
+  nu1 = -np.log(m[2] / s18(4000.)) / np.log(TT[30.] / TT[18.]); nu2 = -np.log(m[4] / s30(5800.)) / np.log(TT[42.] / TT[30.])
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\probes\wand_test.py:40: RuntimeWarning: invalid value encountered in scalar divide
+  nu3 = -np.log(m[6] / s30(7750.)) / np.log(TT[55.] / TT[30.]); nu4 = -np.log(m[6] / s42(7750.)) / np.log(TT[55.] / TT[42.])
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\probes\wand_test.py:38: RuntimeWarning: divide by zero encountered in log
+  s42 = lambda b: float(np.exp(np.interp(b, [5800., 11600.], np.log(m[4:6]))))
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\probes\wand_test.py:40: RuntimeWarning: divide by zero encountered in scalar divide
+  nu3 = -np.log(m[6] / s30(7750.)) / np.log(TT[55.] / TT[30.]); nu4 = -np.log(m[6] / s42(7750.)) / np.log(TT[55.] / TT[42.])
+
+=== sub-00395: shells [(np.float64(18.0), np.float64(2200.0)), (np.float64(18.0), np.float64(4400.0)), (np.float64(30.0), np.float64(4000.0)), (np.float64(30.0), np.float64(8000.0)), (np.float64(42.0), np.float64(5800.0)), (np.float64(42.0), np.float64(11600.0)), (np.float64(55.0), np.float64(7750.0)), (np.float64(55.0), np.float64(15500.0))]; shifts (mm) [0.0, 2.93, 7.55, 9.97]; 137650 mask voxels ===
+   per-volume sigma: half-split of D18 b2200, median in mask 0.0527; CSF floor estimate (relative to CSF b0) 0.0194 from 3903 voxels
+
+=== sub-01187: shells [(np.float64(18.0), np.float64(2200.0)), (np.float64(18.0), np.float64(4400.0)), (np.float64(30.0), np.float64(4000.0)), (np.float64(30.0), np.float64(8000.0)), (np.float64(42.0), np.float64(5800.0)), (np.float64(42.0), np.float64(11600.0)), (np.float64(55.0), np.float64(7750.0)), (np.float64(55.0), np.float64(15500.0))]; shifts (mm) [0.0, 0.55, 0.43, 0.61]; 103226 mask voxels ===
+   per-volume sigma: half-split of D18 b2200, median in mask 0.0459; CSF floor estimate (relative to CSF b0) 0.0109 from 8273 voxels
+
+=== class-median signals and power-law exponents nu (S ~ t^-nu at fixed b) ===
+      sub                            sigma correction  n_vox  D18b2200  D18b4400  D30b4000  D30b8000  D42b5800  D42b11600  D55b7750  D55b15500  nu_18to30_b4000  nu_30to42_b5800  nu_30to55_b7750  nu_42to55_b7750
+sub-00395               sigma as estimated 2nd-moment  48164    0.2204    0.0816    0.0874    0.0000    0.0328     0.0000    0.0000     0.0000           0.1970             -inf              NaN              NaN
+sub-00395               sigma as estimated  rice-mean  48164    0.2203    0.0835    0.0883    0.0000    0.0327     0.0000    0.0000     0.0000           0.2117             -inf              NaN              NaN
+sub-00395               sigma as estimated       none  48164    0.2263    0.1010    0.1043    0.0572    0.0678     0.0499    0.0564     0.0465           0.2022           0.4474           0.0815           0.2857
+sub-00395 sigma x0.8 (anisotropy-deflated) 2nd-moment  52062    0.2166    0.0834    0.0889    0.0261    0.0445     0.0117    0.0246     0.0000           0.1915           0.3933           0.2131           0.5123
+sub-00395 sigma x0.8 (anisotropy-deflated)  rice-mean  52062    0.2154    0.0833    0.0880    0.0243    0.0432     0.0052    0.0226     0.0000           0.2081           0.3666           0.2370          -0.2118
+sub-00395 sigma x0.8 (anisotropy-deflated)       none  52062    0.2195    0.0948    0.0987    0.0536    0.0637     0.0475    0.0527     0.0444           0.1988           0.4507           0.0842           0.3212
+sub-01187               sigma as estimated 2nd-moment  29216    0.2230    0.0841    0.0917    0.0000    0.0379     0.0000    0.0000     0.0000           0.1584             -inf              NaN              NaN
+sub-01187               sigma as estimated  rice-mean  29216    0.2234    0.0864    0.0933    0.0000    0.0391     0.0000    0.0000     0.0000           0.1698             -inf              NaN              NaN
+sub-01187               sigma as estimated       none  29216    0.2280    0.0998    0.1052    0.0527    0.0658     0.0435    0.0517     0.0404           0.1718           0.4407           0.0969           0.3580
+sub-01187 sigma x0.8 (anisotropy-deflated) 2nd-moment  30665    0.2182    0.0846    0.0913    0.0246    0.0447     0.0000    0.0236     0.0000           0.1695           0.3428           0.1913             -inf
+sub-01187 sigma x0.8 (anisotropy-deflated)  rice-mean  30665    0.2175    0.0850    0.0911    0.0238    0.0443     0.0000    0.0221     0.0000           0.1774           0.3267           0.2493             -inf
+sub-01187 sigma x0.8 (anisotropy-deflated)       none  30665    0.2207    0.0937    0.0991    0.0489    0.0607     0.0407    0.0480     0.0382           0.1741           0.4793           0.0977           0.3538
+
+=== library fits by subset of diffusion times (class median; sigma as estimated) ===
+
+--- correction 2nd-moment, a=1 ---
+      sub                          fit  t_geo   kio   rho     V    vi  amp   chi2
+sub-00395             all 7 (b<=11600) 28.725 130.0 2.834 0.318 0.900  1.0  9.274
+sub-00395              Delta 18+30 (4) 20.819 130.0 2.682 0.344 0.922  1.0  7.276
+sub-00395           Delta 30+42+55 (5) 38.172 130.0 8.483 0.083 0.708  1.0  7.258
+sub-00395              Delta 18+42 (4) 24.929 130.0 2.682 0.344 0.922  1.0  1.522
+sub-00395              Delta 30+55 (3) 38.172 130.0 6.106 0.124 0.755  1.0  6.623
+sub-00395 no b>8000: 18+30+42lo+55 (6) 28.725 130.0 2.682 0.344 0.922  1.0  8.496
+sub-01187             all 7 (b<=11600) 28.725 130.0 2.682 0.344 0.922  1.0 10.242
+sub-01187              Delta 18+30 (4) 20.819 130.0 2.682 0.344 0.922  1.0  7.859
+sub-01187           Delta 30+42+55 (5) 38.172 130.0 8.031 0.090 0.725  1.0  8.291
+sub-01187              Delta 18+42 (4) 24.929 130.0 2.682 0.344 0.922  1.0  1.800
+sub-01187              Delta 30+55 (3) 38.172 130.0 8.031 0.090 0.725  1.0  7.308
+sub-01187 no b>8000: 18+30+42lo+55 (6) 28.725 130.0 2.682 0.344 0.922  1.0  9.408
+
+--- correction 2nd-moment, a free ---
+      sub                          fit  t_geo   kio    rho     V    vi   amp   chi2
+sub-00395             all 7 (b<=11600) 28.725 130.0  2.540 0.344 0.873 1.174  8.877
+sub-00395              Delta 18+30 (4) 20.819 125.0  1.828 0.509 0.930 1.233  6.873
+sub-00395           Delta 30+42+55 (5) 38.172 130.0 10.000 0.071 0.713 0.897  7.115
+sub-00395              Delta 18+42 (4) 24.929 130.0  1.731 0.550 0.953 1.215  1.170
+sub-00395              Delta 30+55 (3) 38.172  85.0  0.106 9.340 0.985 1.250  3.848
+sub-00395 no b>8000: 18+30+42lo+55 (6) 28.725 130.0  2.276 0.402 0.915 1.146  8.027
+sub-01187             all 7 (b<=11600) 28.725 130.0  2.994 0.294 0.879 1.061 10.018
+sub-01187              Delta 18+30 (4) 20.819 130.0  1.731 0.550 0.953 1.234  7.531
+sub-01187           Delta 30+42+55 (5) 38.172 130.0  8.961 0.083 0.748 0.882  8.176
+sub-01187              Delta 18+42 (4) 24.929 130.0  1.731 0.550 0.953 1.236  1.374
+sub-01187              Delta 30+55 (3) 38.172  85.0  0.106 9.340 0.985 1.250  5.534
+sub-01187 no b>8000: 18+30+42lo+55 (6) 28.725 130.0  2.155 0.435 0.937 1.131  9.208
+
+--- correction rice-mean, a=1 ---
+      sub                          fit  t_geo   kio    rho     V    vi  amp   chi2
+sub-00395             all 7 (b<=11600) 28.725 130.0  4.394 0.183 0.805  1.0  9.189
+sub-00395              Delta 18+30 (4) 20.819 130.0  2.682 0.344 0.922  1.0  7.154
+sub-00395           Delta 30+42+55 (5) 38.172 130.0  8.031 0.090 0.725  1.0  7.349
+sub-00395              Delta 18+42 (4) 24.929 130.0  2.682 0.344 0.922  1.0  1.288
+sub-00395              Delta 30+55 (3) 38.172 130.0  6.106 0.124 0.755  1.0  6.772
+sub-00395 no b>8000: 18+30+42lo+55 (6) 28.725 130.0  2.682 0.344 0.922  1.0  8.373
+sub-01187             all 7 (b<=11600) 28.725 130.0  2.682 0.344 0.922  1.0 10.554
+sub-01187              Delta 18+30 (4) 20.819 130.0  2.682 0.344 0.922  1.0  8.020
+sub-01187           Delta 30+42+55 (5) 38.172 130.0 10.000 0.071 0.713  1.0  8.604
+sub-01187              Delta 18+42 (4) 24.929 125.0  2.682 0.344 0.922  1.0  1.751
+sub-01187              Delta 30+55 (3) 38.172 130.0  8.031 0.090 0.725  1.0  7.556
+sub-01187 no b>8000: 18+30+42lo+55 (6) 28.725 130.0  2.682 0.344 0.922  1.0  9.720
+
+--- correction rice-mean, a free ---
+      sub                          fit  t_geo   kio    rho     V    vi   amp   chi2
+sub-00395             all 7 (b<=11600) 28.725 130.0  2.994 0.294 0.879 1.044  8.796
+sub-00395              Delta 18+30 (4) 20.819 130.0  2.276 0.402 0.915 1.151  6.959
+sub-00395           Delta 30+42+55 (5) 38.172 130.0 10.000 0.071 0.713 0.905  7.242
+sub-00395              Delta 18+42 (4) 24.929 130.0  2.155 0.435 0.937 1.115  1.090
+sub-00395              Delta 30+55 (3) 38.172  85.0  0.106 9.340 0.985 1.250  4.187
+sub-00395 no b>8000: 18+30+42lo+55 (6) 28.725 130.0  2.276 0.402 0.915 1.150  8.058
+sub-01187             all 7 (b<=11600) 28.725 130.0  2.994 0.294 0.879 1.068 10.261
+sub-01187              Delta 18+30 (4) 20.819 130.0  2.155 0.435 0.937 1.137  7.717
+sub-01187           Delta 30+42+55 (5) 38.172 130.0  8.961 0.083 0.748 0.899  8.525
+sub-01187              Delta 18+42 (4) 24.929 125.0  2.155 0.435 0.937 1.092  1.475
+sub-01187              Delta 30+55 (3) 38.172  85.0  0.106 9.340 0.985 1.250  6.192
+sub-01187 no b>8000: 18+30+42lo+55 (6) 28.725 130.0  2.682 0.344 0.922 1.025  9.397
+
+--- fitted V (pL) by subset; tracking predicts V(18+30)/V(30+42+55) ~ (20.8/38.2)^1.5 = 0.40 ---
+fit                                         all 7 (b<=11600)  Delta 18+30 (4)  Delta 30+42+55 (5)  Delta 18+42 (4)  Delta 30+55 (3)  no b>8000: 18+30+42lo+55 (6)
+sub       sigma                                                                                                                                                  
+sub-00395 sigma as estimated                           0.318            0.344               0.083            0.344            0.124                         0.344
+          sigma x0.8 (anisotropy-deflated)             0.470            0.470               1.209            0.550            1.209                         0.697
+sub-01187 sigma as estimated                           0.344            0.344               0.090            0.344            0.090                         0.344
+          sigma x0.8 (anisotropy-deflated)             0.470            0.470               0.083            0.470            1.209                         0.550

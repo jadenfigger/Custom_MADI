@@ -1,0 +1,33 @@
+WARNING: madi.fitters_gpu — CUDA not available, GPU fitters cannot run (CPU path will be used instead).
+weights: n=40645 min=329.2 max=2.633e+04; d_rho=14646.5/29292.9/14646.5 d_V(first,second,mid,last)=0.0449/0.0899/0.0899/0.0449; d_k=[0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 5.5, 10.0, 10.0, 10.0, 10.0, 5.0]
+wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\data\libraries\madi_cdmd_d8_D19-49_oldlib.npz (8.2 MB), extraction 31.0s, total 31.0s
+(a) exact-grid columns b=0,1500,6000 x 2 pairs x 50 random entries: bit-identical (max |diff| = 0.0)
+    kios/rhos/Vs identical to source order
+(b) load_library: 40645 entries, vector len 20, weight[0]=1317, vi[0]=0.4008, free=False
+    load_library_meta: format=v2 pairs=[(8.0, 19.0), (8.0, 49.0)] n_b=10 b=[np.float64(0.0), np.float64(1500.0), np.float64(2300.0), np.float64(2400.0), np.float64(3450.0), np.float64(4250.0), np.float64(4750.0), np.float64(6000.0), np.float64(6750.0), np.float64(9850.0)] has_weights=True schema=None
+(c) leave-one-out summary (acceptance b in [2500, 10000], p99|err| < 1e-3):
+{
+  "log": {
+    "worst_p99_abs_error": 0.0006604960551998328,
+    "window_b": [
+      2500.0,
+      10000.0
+    ],
+    "passes": true
+  },
+  "linear": {
+    "worst_p99_abs_error": 0.0016371619961574324,
+    "window_b": [
+      2500.0,
+      10000.0
+    ],
+    "passes": false
+  }
+}
+    interpolation: {"method": "pchip_log_signal", "log_floor": 1e-06, "n_entry_pair_log_fallbacks_to_linear": 103, "axis": "b, per entry and per pair, from that pair's grid columns", "extrapolation": false}
+    current (remediated) sub-library LOO summary for comparison: {"log": {"worst_p99_abs_error": 0.0007004118777577201, "window_b": [2500.0, 10000.0], "passes": true}, "linear": {"worst_p99_abs_error": 0.0017066337154311682, "window_b": [2500.0, 10000.0], "passes": false}}
+    pair 382 log: worst p99 5.918e-04, worst max 8.482e-04
+    pair 382 linear: worst p99 1.552e-03, worst max 1.636e-03
+    pair 412 log: worst p99 6.605e-04, worst max 7.977e-04
+    pair 412 linear: worst p99 1.637e-03, worst max 1.756e-03
+    n log->linear fallbacks: 103 (current: 3617 )

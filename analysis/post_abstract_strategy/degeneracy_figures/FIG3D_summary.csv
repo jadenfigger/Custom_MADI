@@ -1,0 +1,3 @@
+dataset,post_mean_x,post_mean_y,post_sd_x,post_sd_y,map_kio,map_rho,map_V,map_vi,map_chi2
+"CDMD (delta 8 ms; Delta 19/49 ms), nine shells",0.5834,-0.0704,0.3953,0.0374,90,1.1793,0.8153,0.96148,2.1229
+"Connectome 2.0 (delta 6 ms; Delta 13/30 ms), nine shells",1.6639,-0.1690,0.3123,0.0663,110,2.1545,0.4021,0.86632,1.0430

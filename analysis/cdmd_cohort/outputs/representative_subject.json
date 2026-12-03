@@ -1,0 +1,42 @@
+{
+  "subject": "sub-002",
+  "score_root_sum_sq_rel_dev": 0.03434305289504282,
+  "n_cohort": 14,
+  "cohort_median_A8": {
+    "cerebral_WM_V": 0.5176625699999999,
+    "cerebral_WM_kio": 22.2446365,
+    "cerebral_WM_rho": 1.2029755,
+    "cerebral_WM_vi": 0.6222997299999999,
+    "cortical_GM_V": 0.7574095999999999,
+    "cortical_GM_kio": 70.58403949999999,
+    "cortical_GM_rho": 1.1596201,
+    "cortical_GM_vi": 0.894353255
+  },
+  "subject_A8": {
+    "cerebral_WM_V": 0.51172811,
+    "cerebral_WM_kio": 21.614288,
+    "cerebral_WM_rho": 1.2078534,
+    "cerebral_WM_vi": 0.62076682,
+    "cortical_GM_V": 0.75640726,
+    "cortical_GM_kio": 71.624622,
+    "cortical_GM_rho": 1.1575608,
+    "cortical_GM_vi": 0.89482388
+  },
+  "all_scores": {
+    "sub-001": 0.17769127542256424,
+    "sub-002": 0.03434305289504282,
+    "sub-003": 0.06873766211980181,
+    "sub-004": 0.09675658607764853,
+    "sub-005": 0.09793726032872034,
+    "sub-006": 0.1406414968195611,
+    "sub-007": 0.110988629843333,
+    "sub-008": 0.048299084815112116,
+    "sub-009": 0.04307091677743558,
+    "sub-010": 0.07768215555896926,
+    "sub-011": 0.05280264342352738,
+    "sub-012": 0.2753450439035655,
+    "sub-013": 0.04757604113613784,
+    "sub-014": 0.1433044944647702
+  },
+  "criterion": "root-sum-square over 8 values (k_io, rho, V, v_i in cortical GM and cerebral WM) of relative deviation of the subject's A8 Bayes median from the cohort median (all ses-01 part-real sessions with A8 Bayes)"
+}

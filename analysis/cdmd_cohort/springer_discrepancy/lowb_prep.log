@@ -1,0 +1,4 @@
+wrote data\subjects\cdmd\derivatives\madi-prep-lowb\sub-001\ses-01\dwi\sub-001_ses-01_part-real_acq-delta19_desc-shellavg_dwi.nii.gz (+ .bval, .json)
+wrote data\subjects\cdmd\derivatives\madi-prep-lowb\sub-001\ses-01\dwi\sub-001_ses-01_part-real_acq-delta49_desc-shellavg_dwi.nii.gz (+ .bval, .json)
+sigma_b0/S0 median = 0.04742; shell-mean noise n=32: 0.00838, n=64: 0.00593
+peak working set: 543 MB

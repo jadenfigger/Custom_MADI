@@ -1,0 +1,9 @@
+{
+  "kio": 37.57095850623089,
+  "rho": 2.269206369730068,
+  "V": 16.560601024397496,
+  "vi": 0.17005431216605177,
+  "lnrho": 1.9966228695333312,
+  "lnV": 2.012959052991464,
+  "note": "prior SDs under the quadrature weights; ratios use lnrho/lnV for rho/V and linear units for kio/vi"
+}

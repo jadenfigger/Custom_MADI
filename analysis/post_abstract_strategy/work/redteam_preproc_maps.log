@@ -1,0 +1,47 @@
+pre NIfTI shape (110, 110, 66, 896) dtype float32 zooms (np.float32(2.0), np.float32(2.0), np.float32(2.0), np.float32(1.0))
+pre volumes 896 bval 896 bvec (3, 896) dt 896 pe 896
+pre unique bval (count): {0.0: 96, 50.0: 32, 200.0: 32, 350.0: 32, 800.0: 32, 950.0: 32, 1500.0: 32, 2300.0: 32, 2401.0: 64, 3450.0: 64, 4250.0: 64, 4750.0: 64, 6000.0: 64, 6750.0: 64, 9850.0: 64, 13500.0: 64, 17800.0: 64}
+pre unique dt: {13.0: 426, 30.0: 470}
+pre unique pe: {-1.0: 10, 1.0: 886}
+raw D13d6highb64dirs: n 276, unique b (count) {0.0: 20, 2400.0: 64, 3400.0: 1, 3450.0: 59, 3500.0: 4, 4700.0: 5, 4750.0: 51, 4800.0: 8, 5950.0: 8, 6000.0: 43, 6050.0: 13}
+raw D13d6lowb32dirs: n 150, unique b (count) {0.0: 22, 50.0: 32, 350.0: 32, 800.0: 32, 1500.0: 32}
+raw D30d6highb64dirs: n 345, unique b (count) {0.0: 25, 4250.0: 64, 6750.0: 64, 9800.0: 3, 9850.0: 55, 9900.0: 6, 13450.0: 6, 13500.0: 49, 13550.0: 9, 17750.0: 8, 17800.0: 41, 17850.0: 15}
+raw D30d6lowb32dirs: n 115, unique b (count) {0.0: 19, 200.0: 32, 950.0: 32, 2300.0: 32}
+raw D13d6highb64dirs: exact bval-sequence matches in preprocessed file at start indices [(470, 1.0, 1.0)]
+   -> preprocessed indices [470,746) assigned to D13d6highb64dirs; bvec |dot| median 1.0000, fraction > 0.9: 1.000
+raw D13d6lowb32dirs: exact bval-sequence matches in preprocessed file at start indices [(746, 1.0, 1.0)]
+   -> preprocessed indices [746,896) assigned to D13d6lowb32dirs; bvec |dot| median 1.0000, fraction > 0.9: 1.000
+raw D30d6highb64dirs: exact bval-sequence matches in preprocessed file at start indices [(125, 1.0, 1.0)]
+   -> preprocessed indices [125,470) assigned to D30d6highb64dirs; bvec |dot| median 1.0000, fraction > 0.9: 1.000
+raw D30d6lowb32dirs: exact bval-sequence matches in preprocessed file at start indices [(10, 1.0, 1.0)]
+   -> preprocessed indices [10,125) assigned to D30d6lowb32dirs; bvec |dot| median 1.0000, fraction > 0.9: 1.000
+unassigned preprocessed indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] bval there: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] pe there: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+Delta (diffusionTime) and phase-encoding checks inside each assigned block: OK
+pass complete: 3381s
+D13d6highb64dirs: b0 volumes 20, shell counts [64, 64, 64, 64], mean b0 65.163
+D13d6lowb32dirs: b0 volumes 22, shell counts [32, 32, 32, 32], mean b0 66.164
+D30d6highb64dirs: b0 volumes 25, shell counts [64, 64, 64, 64, 64], mean b0 65.577
+D30d6lowb32dirs: b0 volumes 19, shell counts [32, 32, 32], mean b0 66.678
+own mask voxels: 89792
+
+comparison with work/c2pre_sub-01_maps.npz (shell by shell, over own mask):
+  b0 max|diff| 6.09e-05; mask identical: n_old 89792
+  (13.0, 2400.0): n 64 (npz 64); max|diff| mean 1.49e-08 msq 7.31e-09 halfdiff 3.69e-09; mean-signal median over mask 0.2215
+  (13.0, 3450.0): n 64 (npz 64); max|diff| mean 1.48e-08 msq 3.72e-09 halfdiff 3.40e-09; mean-signal median over mask 0.1510
+  (13.0, 4750.0): n 64 (npz 64); max|diff| mean 7.45e-09 msq 3.42e-09 halfdiff 3.71e-09; mean-signal median over mask 0.1076
+  (13.0, 6000.0): n 64 (npz 64); max|diff| mean 7.45e-09 msq 1.86e-09 halfdiff 1.86e-09; mean-signal median over mask 0.0856
+  (13.0, 50.0): n 32 (npz 32); max|diff| mean 5.73e-08 msq 4.27e-08 halfdiff 6.54e-09; mean-signal median over mask 0.9209
+  (13.0, 350.0): n 32 (npz 32); max|diff| mean 2.98e-08 msq 2.98e-08 halfdiff 3.50e-09; mean-signal median over mask 0.7086
+  (13.0, 800.0): n 32 (npz 32); max|diff| mean 2.98e-08 msq 1.68e-08 halfdiff 6.03e-09; mean-signal median over mask 0.5102
+  (13.0, 1500.0): n 32 (npz 32); max|diff| mean 2.24e-08 msq 1.14e-08 halfdiff 3.67e-09; mean-signal median over mask 0.3349
+  (30.0, 4250.0): n 64 (npz 64); max|diff| mean 7.45e-09 msq 3.72e-09 halfdiff 3.09e-09; mean-signal median over mask 0.1073
+  (30.0, 6750.0): n 64 (npz 64); max|diff| mean 7.45e-09 msq 1.86e-09 halfdiff 1.85e-09; mean-signal median over mask 0.0671
+  (30.0, 9850.0): n 64 (npz 64); max|diff| mean 7.45e-09 msq 1.71e-09 halfdiff 1.85e-09; mean-signal median over mask 0.0523
+  (30.0, 13500.0): n 64 (npz 64); max|diff| mean 7.09e-09 msq 9.31e-10 halfdiff 1.82e-09; mean-signal median over mask 0.0458
+  (30.0, 17800.0): n 64 (npz 64); max|diff| mean 5.17e-09 msq 9.22e-10 halfdiff 1.86e-09; mean-signal median over mask 0.0419
+  (30.0, 200.0): n 32 (npz 32); max|diff| mean 2.98e-08 msq 2.98e-08 halfdiff 3.54e-09; mean-signal median over mask 0.8089
+  (30.0, 950.0): n 32 (npz 32); max|diff| mean 2.98e-08 msq 1.49e-08 halfdiff 3.71e-09; mean-signal median over mask 0.4607
+  (30.0, 2300.0): n 32 (npz 32); max|diff| mean 1.49e-08 msq 7.27e-09 halfdiff 3.68e-09; mean-signal median over mask 0.2163
+overall max abs difference in any shell map over mask: 5.735e-08
+sigma map max|diff| vs npz-derived sigma over mask: 3.420e-09
+done 3391s

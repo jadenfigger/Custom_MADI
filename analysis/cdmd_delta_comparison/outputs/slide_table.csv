@@ -1,0 +1,201 @@
+arm,region,n_voxels,kept,parameter,unit,median,median_rel_sd,n_rel_sd_voxels
+A1_D19,Cortical GM,49144,True,k_io,1/s,59.3064,0.620271,49138
+A1_D19,Cortical GM,49144,True,rho,cells/uL,1.19107e+06,0.663303,49144
+A1_D19,Cortical GM,49144,True,V,pL,0.897905,0.499944,49144
+A1_D19,Cortical GM,49144,True,v_i,-,0.809363,,0
+A1_D19,Cerebral WM,43654,True,k_io,1/s,60.7799,0.410968,43654
+A1_D19,Cerebral WM,43654,True,rho,cells/uL,3.76209e+06,0.634115,43654
+A1_D19,Cerebral WM,43654,True,V,pL,0.255547,0.57756,43654
+A1_D19,Cerebral WM,43654,True,v_i,-,0.656361,,0
+A1_D19,Ventricles/CSF,6560,True,k_io,1/s,61.5755,0.61532,6560
+A1_D19,Ventricles/CSF,6560,True,rho,cells/uL,96818.3,0.916468,6560
+A1_D19,Ventricles/CSF,6560,True,V,pL,17.2871,0.983208,6560
+A1_D19,Ventricles/CSF,6560,True,v_i,-,0.689515,,0
+A1_D19,Thalamus,1456,True,k_io,1/s,74.9415,0.405591,1456
+A1_D19,Thalamus,1456,True,rho,cells/uL,3.36457e+06,0.680701,1456
+A1_D19,Thalamus,1456,True,V,pL,0.309276,0.618673,1456
+A1_D19,Thalamus,1456,True,v_i,-,0.670259,,0
+A1_D19,Caudate,799,True,k_io,1/s,75.1572,0.474931,799
+A1_D19,Caudate,799,True,rho,cells/uL,2.31002e+06,0.737095,799
+A1_D19,Caudate,799,True,V,pL,0.48442,0.579214,799
+A1_D19,Caudate,799,True,v_i,-,0.735276,,0
+A1_D19,Putamen,865,True,k_io,1/s,73.8323,0.462179,865
+A1_D19,Putamen,865,True,rho,cells/uL,2.94344e+06,0.728326,865
+A1_D19,Putamen,865,True,V,pL,0.407639,0.595575,865
+A1_D19,Putamen,865,True,v_i,-,0.76983,,0
+A1_D19,Hippocampus,924,True,k_io,1/s,80.668,0.410315,924
+A1_D19,Hippocampus,924,True,rho,cells/uL,2.43468e+06,0.70623,924
+A1_D19,Hippocampus,924,True,V,pL,0.428135,0.608534,924
+A1_D19,Hippocampus,924,True,v_i,-,0.675943,,0
+A1_D19,Cerebellar cortex,12540,True,k_io,1/s,69.2449,0.432473,12540
+A1_D19,Cerebellar cortex,12540,True,rho,cells/uL,3.45019e+06,0.673169,12540
+A1_D19,Cerebellar cortex,12540,True,V,pL,0.313688,0.596219,12540
+A1_D19,Cerebellar cortex,12540,True,v_i,-,0.705774,,0
+A1_D19,Cerebellar WM,2811,True,k_io,1/s,49.5241,0.413798,2811
+A1_D19,Cerebellar WM,2811,True,rho,cells/uL,4.05351e+06,0.590708,2811
+A1_D19,Cerebellar WM,2811,True,V,pL,0.213003,0.530747,2811
+A1_D19,Cerebellar WM,2811,True,v_i,-,0.622755,,0
+A1_D19,Brainstem,2544,True,k_io,1/s,52.6004,0.374637,2544
+A1_D19,Brainstem,2544,True,rho,cells/uL,4.06694e+06,0.580062,2544
+A1_D19,Brainstem,2544,True,V,pL,0.204609,0.534,2544
+A1_D19,Brainstem,2544,True,v_i,-,0.591441,,0
+A2_D49,Cortical GM,49144,True,k_io,1/s,57.9184,0.409729,49139
+A2_D49,Cortical GM,49144,True,rho,cells/uL,2.47476e+06,0.976973,49144
+A2_D49,Cortical GM,49144,True,V,pL,1.01595,1.13566,49144
+A2_D49,Cortical GM,49144,True,v_i,-,0.772924,,0
+A2_D49,Cerebral WM,43654,True,k_io,1/s,31.3713,0.261236,43654
+A2_D49,Cerebral WM,43654,True,rho,cells/uL,3.22462e+06,0.776028,43654
+A2_D49,Cerebral WM,43654,True,V,pL,0.37385,0.823387,43654
+A2_D49,Cerebral WM,43654,True,v_i,-,0.63072,,0
+A2_D49,Ventricles/CSF,6560,True,k_io,1/s,72.8438,0.473893,6560
+A2_D49,Ventricles/CSF,6560,True,rho,cells/uL,130930,1.07122,6560
+A2_D49,Ventricles/CSF,6560,True,V,pL,14.6531,1.12083,6560
+A2_D49,Ventricles/CSF,6560,True,v_i,-,0.665684,,0
+A2_D49,Thalamus,1456,True,k_io,1/s,38.0567,0.282663,1456
+A2_D49,Thalamus,1456,True,rho,cells/uL,2.8377e+06,0.869245,1456
+A2_D49,Thalamus,1456,True,V,pL,0.496712,0.909687,1456
+A2_D49,Thalamus,1456,True,v_i,-,0.619466,,0
+A2_D49,Caudate,799,True,k_io,1/s,48.5495,0.32731,799
+A2_D49,Caudate,799,True,rho,cells/uL,2.49189e+06,0.959715,799
+A2_D49,Caudate,799,True,V,pL,0.725949,1.00454,799
+A2_D49,Caudate,799,True,v_i,-,0.694587,,0
+A2_D49,Putamen,865,True,k_io,1/s,44.964,0.308292,865
+A2_D49,Putamen,865,True,rho,cells/uL,2.7809e+06,0.890225,865
+A2_D49,Putamen,865,True,V,pL,0.65577,0.957389,865
+A2_D49,Putamen,865,True,v_i,-,0.731208,,0
+A2_D49,Hippocampus,924,True,k_io,1/s,48.8873,0.328402,924
+A2_D49,Hippocampus,924,True,rho,cells/uL,2.40962e+06,0.964246,924
+A2_D49,Hippocampus,924,True,V,pL,0.755659,1.03877,924
+A2_D49,Hippocampus,924,True,v_i,-,0.644221,,0
+A2_D49,Cerebellar cortex,12540,True,k_io,1/s,36.4537,0.320587,12540
+A2_D49,Cerebellar cortex,12540,True,rho,cells/uL,2.62585e+06,0.924934,12540
+A2_D49,Cerebellar cortex,12540,True,V,pL,0.589812,0.857268,12540
+A2_D49,Cerebellar cortex,12540,True,v_i,-,0.676471,,0
+A2_D49,Cerebellar WM,2811,True,k_io,1/s,24.9466,0.291436,2811
+A2_D49,Cerebellar WM,2811,True,rho,cells/uL,3.20331e+06,0.776298,2811
+A2_D49,Cerebellar WM,2811,True,V,pL,0.365553,0.740232,2811
+A2_D49,Cerebellar WM,2811,True,v_i,-,0.616117,,0
+A2_D49,Brainstem,2544,True,k_io,1/s,26.7684,0.239923,2544
+A2_D49,Brainstem,2544,True,rho,cells/uL,3.252e+06,0.746387,2544
+A2_D49,Brainstem,2544,True,V,pL,0.326229,0.740981,2544
+A2_D49,Brainstem,2544,True,v_i,-,0.584999,,0
+A3_mixA,Cortical GM,49144,True,k_io,1/s,65.5594,0.261702,49139
+A3_mixA,Cortical GM,49144,True,rho,cells/uL,1.17807e+06,0.183264,49144
+A3_mixA,Cortical GM,49144,True,V,pL,0.689299,0.180918,49144
+A3_mixA,Cortical GM,49144,True,v_i,-,0.830722,,0
+A3_mixA,Cerebral WM,43654,True,k_io,1/s,24.52,0.120949,43654
+A3_mixA,Cerebral WM,43654,True,rho,cells/uL,1.26983e+06,0.086869,43654
+A3_mixA,Cerebral WM,43654,True,V,pL,0.452619,0.127436,43654
+A3_mixA,Cerebral WM,43654,True,v_i,-,0.560049,,0
+A3_mixA,Ventricles/CSF,6560,True,k_io,1/s,55.7409,0.650277,6560
+A3_mixA,Ventricles/CSF,6560,True,rho,cells/uL,91171.6,0.860796,6560
+A3_mixA,Ventricles/CSF,6560,True,V,pL,16.9241,0.959927,6560
+A3_mixA,Ventricles/CSF,6560,True,v_i,-,0.697242,,0
+A3_mixA,Thalamus,1456,True,k_io,1/s,31.2248,0.162106,1456
+A3_mixA,Thalamus,1456,True,rho,cells/uL,1.12015e+06,0.104952,1456
+A3_mixA,Thalamus,1456,True,V,pL,0.540937,0.151379,1456
+A3_mixA,Thalamus,1456,True,v_i,-,0.582246,,0
+A3_mixA,Caudate,799,True,k_io,1/s,48.3544,0.269109,799
+A3_mixA,Caudate,799,True,rho,cells/uL,1.11433e+06,0.154321,799
+A3_mixA,Caudate,799,True,V,pL,0.664743,0.168735,799
+A3_mixA,Caudate,799,True,v_i,-,0.731754,,0
+A3_mixA,Putamen,865,True,k_io,1/s,46.3766,0.24913,865
+A3_mixA,Putamen,865,True,rho,cells/uL,1.26062e+06,0.125683,865
+A3_mixA,Putamen,865,True,V,pL,0.585148,0.147182,865
+A3_mixA,Putamen,865,True,v_i,-,0.756398,,0
+A3_mixA,Hippocampus,924,True,k_io,1/s,46.3844,0.273549,924
+A3_mixA,Hippocampus,924,True,rho,cells/uL,1.00825e+06,0.174413,924
+A3_mixA,Hippocampus,924,True,V,pL,0.672229,0.195312,924
+A3_mixA,Hippocampus,924,True,v_i,-,0.645947,,0
+A3_mixA,Cerebellar cortex,12540,True,k_io,1/s,31.8967,0.199223,12540
+A3_mixA,Cerebellar cortex,12540,True,rho,cells/uL,1.26866e+06,0.104268,12540
+A3_mixA,Cerebellar cortex,12540,True,V,pL,0.520117,0.136657,12540
+A3_mixA,Cerebellar cortex,12540,True,v_i,-,0.656464,,0
+A3_mixA,Cerebellar WM,2811,True,k_io,1/s,19.2774,0.114628,2811
+A3_mixA,Cerebellar WM,2811,True,rho,cells/uL,1.49206e+06,0.0760705,2811
+A3_mixA,Cerebellar WM,2811,True,V,pL,0.366798,0.117447,2811
+A3_mixA,Cerebellar WM,2811,True,v_i,-,0.53608,,0
+A3_mixA,Brainstem,2544,True,k_io,1/s,19.5778,0.115639,2544
+A3_mixA,Brainstem,2544,True,rho,cells/uL,1.38725e+06,0.0815396,2544
+A3_mixA,Brainstem,2544,True,V,pL,0.382914,0.124384,2544
+A3_mixA,Brainstem,2544,True,v_i,-,0.505878,,0
+A4_mixB,Cortical GM,49144,True,k_io,1/s,58.5909,0.272926,49137
+A4_mixB,Cortical GM,49144,True,rho,cells/uL,1.03855e+06,0.208601,49144
+A4_mixB,Cortical GM,49144,True,V,pL,0.823072,0.168833,49144
+A4_mixB,Cortical GM,49144,True,v_i,-,0.843517,,0
+A4_mixB,Cerebral WM,43654,True,k_io,1/s,24.4655,0.135917,43654
+A4_mixB,Cerebral WM,43654,True,rho,cells/uL,1.13698e+06,0.0967539,43654
+A4_mixB,Cerebral WM,43654,True,V,pL,0.565001,0.0890396,43654
+A4_mixB,Cerebral WM,43654,True,v_i,-,0.646507,,0
+A4_mixB,Ventricles/CSF,6560,True,k_io,1/s,77.0041,0.451958,6560
+A4_mixB,Ventricles/CSF,6560,True,rho,cells/uL,150798,1.06723,6560
+A4_mixB,Ventricles/CSF,6560,True,V,pL,14.6334,1.10018,6560
+A4_mixB,Ventricles/CSF,6560,True,v_i,-,0.653134,,0
+A4_mixB,Thalamus,1456,True,k_io,1/s,31.1349,0.162978,1456
+A4_mixB,Thalamus,1456,True,rho,cells/uL,1.0057e+06,0.125969,1456
+A4_mixB,Thalamus,1456,True,V,pL,0.656093,0.104924,1456
+A4_mixB,Thalamus,1456,True,v_i,-,0.645824,,0
+A4_mixB,Caudate,799,True,k_io,1/s,45.2363,0.239171,799
+A4_mixB,Caudate,799,True,rho,cells/uL,1.01031e+06,0.170662,799
+A4_mixB,Caudate,799,True,V,pL,0.737156,0.135466,799
+A4_mixB,Caudate,799,True,v_i,-,0.739715,,0
+A4_mixB,Putamen,865,True,k_io,1/s,40.4303,0.198795,865
+A4_mixB,Putamen,865,True,rho,cells/uL,1.11707e+06,0.14004,865
+A4_mixB,Putamen,865,True,V,pL,0.699412,0.112293,865
+A4_mixB,Putamen,865,True,v_i,-,0.780022,,0
+A4_mixB,Hippocampus,924,True,k_io,1/s,45.2825,0.249026,924
+A4_mixB,Hippocampus,924,True,rho,cells/uL,915966,0.196731,924
+A4_mixB,Hippocampus,924,True,V,pL,0.762024,0.156103,924
+A4_mixB,Hippocampus,924,True,v_i,-,0.683407,,0
+A4_mixB,Cerebellar cortex,12540,True,k_io,1/s,35.3756,0.15133,12539
+A4_mixB,Cerebellar cortex,12540,True,rho,cells/uL,1.24997e+06,0.120494,12540
+A4_mixB,Cerebellar cortex,12540,True,V,pL,0.576468,0.101223,12540
+A4_mixB,Cerebellar cortex,12540,True,v_i,-,0.720402,,0
+A4_mixB,Cerebellar WM,2811,True,k_io,1/s,21.5238,0.115472,2811
+A4_mixB,Cerebellar WM,2811,True,rho,cells/uL,1.40522e+06,0.0808333,2811
+A4_mixB,Cerebellar WM,2811,True,V,pL,0.458527,0.0819337,2811
+A4_mixB,Cerebellar WM,2811,True,v_i,-,0.636963,,0
+A4_mixB,Brainstem,2544,True,k_io,1/s,21.8765,0.12241,2544
+A4_mixB,Brainstem,2544,True,rho,cells/uL,1.26384e+06,0.0856639,2544
+A4_mixB,Brainstem,2544,True,V,pL,0.485967,0.0851199,2544
+A4_mixB,Brainstem,2544,True,v_i,-,0.600135,,0
+A8_all,Cortical GM,49144,True,k_io,1/s,57.74,0.133824,49129
+A8_all,Cortical GM,49144,True,rho,cells/uL,1.05778e+06,0.0890045,49144
+A8_all,Cortical GM,49144,True,V,pL,0.77105,0.0840565,49144
+A8_all,Cortical GM,49144,True,v_i,-,0.857577,,0
+A8_all,Cerebral WM,43654,True,k_io,1/s,23.814,0.0480789,43654
+A8_all,Cerebral WM,43654,True,rho,cells/uL,1.12888e+06,0.0490078,43654
+A8_all,Cerebral WM,43654,True,V,pL,0.541251,0.0606239,43654
+A8_all,Cerebral WM,43654,True,v_i,-,0.624233,,0
+A8_all,Ventricles/CSF,6560,True,k_io,1/s,72.6718,0.399329,6560
+A8_all,Ventricles/CSF,6560,True,rho,cells/uL,26843.6,0.646586,6560
+A8_all,Ventricles/CSF,6560,True,V,pL,34.5413,0.538562,6560
+A8_all,Ventricles/CSF,6560,True,v_i,-,0.677105,,0
+A8_all,Thalamus,1456,True,k_io,1/s,29.1426,0.0683364,1456
+A8_all,Thalamus,1456,True,rho,cells/uL,988746,0.0548166,1456
+A8_all,Thalamus,1456,True,V,pL,0.646715,0.0709239,1456
+A8_all,Thalamus,1456,True,v_i,-,0.611523,,0
+A8_all,Caudate,799,True,k_io,1/s,39.8375,0.0993713,799
+A8_all,Caudate,799,True,rho,cells/uL,997674,0.0695442,799
+A8_all,Caudate,799,True,V,pL,0.710405,0.0768892,799
+A8_all,Caudate,799,True,v_i,-,0.72492,,0
+A8_all,Putamen,865,True,k_io,1/s,37.5588,0.082924,865
+A8_all,Putamen,865,True,rho,cells/uL,1.06451e+06,0.0567815,865
+A8_all,Putamen,865,True,V,pL,0.690711,0.0675553,865
+A8_all,Putamen,865,True,v_i,-,0.74876,,0
+A8_all,Hippocampus,924,True,k_io,1/s,39.4823,0.112375,924
+A8_all,Hippocampus,924,True,rho,cells/uL,871992,0.0802773,924
+A8_all,Hippocampus,924,True,V,pL,0.768843,0.0851249,924
+A8_all,Hippocampus,924,True,v_i,-,0.671796,,0
+A8_all,Cerebellar cortex,12540,True,k_io,1/s,30.7156,0.0641267,12539
+A8_all,Cerebellar cortex,12540,True,rho,cells/uL,1.1622e+06,0.0548743,12540
+A8_all,Cerebellar cortex,12540,True,V,pL,0.590435,0.0671915,12540
+A8_all,Cerebellar cortex,12540,True,v_i,-,0.693676,,0
+A8_all,Cerebellar WM,2811,True,k_io,1/s,19.9013,0.0311368,2811
+A8_all,Cerebellar WM,2811,True,rho,cells/uL,1.38407e+06,0.0434308,2811
+A8_all,Cerebellar WM,2811,True,V,pL,0.437829,0.0539872,2811
+A8_all,Cerebellar WM,2811,True,v_i,-,0.599933,,0
+A8_all,Brainstem,2544,True,k_io,1/s,19.313,0.03741,2544
+A8_all,Brainstem,2544,True,rho,cells/uL,1.23933e+06,0.0466341,2544
+A8_all,Brainstem,2544,True,V,pL,0.469078,0.0598421,2544
+A8_all,Brainstem,2544,True,v_i,-,0.55661,,0

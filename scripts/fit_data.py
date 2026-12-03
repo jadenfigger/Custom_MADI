@@ -82,11 +82,12 @@ from madi.library  import (build_library, build_library_from_triplets,
                             edge_railing_diagnostics, resolve_grid_columns,
                             B_SNAP_TOL_S_MM2, TIMING_SNAP_TOL_MS)
 from madi.fitters  import (bayes_fit, amico_fit, estimate_sigma_m,
-                           calibrate_sigma_m,
+                           calibrate_sigma_m, prepare_bayes_candidates,
                            DEFAULT_SIGMA_M, DEFAULT_LAMBDA1, DEFAULT_LAMBDA2)
 from madi.signal   import signals_to_flat
 from madi import fitters_gpu
-from madi.biomarkers import derive_voxelwise_biomarkers
+from madi.biomarkers import (derive_voxelwise_biomarkers,
+                             INTRACELLULAR_WATER_NMOL_PER_PL)
 
 
 # ===================================================================
@@ -104,6 +105,9 @@ LEGACY_SHELLS = [
 LEGACY_B0_INDEX = 0
 LEGACY_N_VOLS   = 97
 
+
+# Default voxels per block for the CPU matchers (--voxel-chunk).
+DEFAULT_VOXEL_CHUNK = 2000
 
 # Anything below B0_THRESHOLD is treated as b=0 [s/mm²].
 B0_THRESHOLD = 50.0
@@ -587,6 +591,30 @@ def load_remediation_entry_subset(
     return selected, provenance
 
 
+_DRIVE_PREFIX = re.compile(r"^[A-Za-z]:[\\/]")
+
+
+def _split_input_fields(s: str) -> list[str]:
+    """Split an --input spec on ':' but keep Windows drive prefixes intact.
+
+    A lone letter followed by a field that starts with a path separator
+    ('C' + '\\data\\dwi.nii.gz', or 'C' + '/data/dwi.nii.gz') is re-joined into
+    one 'C:\\data\\dwi.nii.gz' path field.  The first (timing) field is numeric
+    and is never treated as a drive.
+    """
+    raw = s.split(":")
+    fields = [raw[0]]
+    i = 1
+    while i < len(raw):
+        if i + 1 < len(raw) and _DRIVE_PREFIX.match(raw[i] + ":" + raw[i + 1]):
+            fields.append(raw[i] + ":" + raw[i + 1])
+            i += 2
+        else:
+            fields.append(raw[i])
+            i += 1
+    return fields
+
+
 def parse_input(s: str):
     """Parse a single --input spec.
 
@@ -601,6 +629,10 @@ def parse_input(s: str):
         Δ:dwi.nii.gz:bvals.bval:bvecs.bvec    — bvals + bvecs
         δ,Δ:dwi.nii.gz:bvals.bval[:bvecs]     — explicit per-scan δ
 
+    Paths may be relative, POSIX-style, or Windows drive-letter absolute
+    (``C:\\data\\dwi.nii.gz`` or ``C:/data/dwi.nii.gz``): a single letter
+    followed by a path separator is a drive prefix, not a field separator.
+
     Returns
     -------
     (delta_small_or_None, Delta_ms, dwi_path, bvals_path_or_None,
@@ -608,7 +640,7 @@ def parse_input(s: str):
         delta_small_or_None is the per-scan δ if given as 'δ,Δ', else None
         (meaning "use the global --small-delta").
     """
-    parts = s.split(":")
+    parts = _split_input_fields(s)
     if len(parts) < 2:
         raise ValueError(
             f"Input must be '[δ,]Δ:dwi.nii.gz[:bvals[:bvecs]]', got '{s}'")
@@ -1398,15 +1430,33 @@ def save_map(data_1d, mask_idx, shape, affine, path, dtype=np.float32):
 
 
 def save_derived_biomarker_maps(kio_map, rho_map, V_map,
-                                mask_idx, shape, affine, out_dir: str) -> list[str]:
-    """Write voxel-first MADI derived endpoints and return their filenames."""
-    biomarkers = derive_voxelwise_biomarkers(kio_map, rho_map, V_map)
-    outputs = {
-        "vi_map.nii.gz": biomarkers.vi,
-        "kioV_map.nii.gz": biomarkers.kioV,
-        "kioVrho_map.nii.gz": biomarkers.kioVrho,
-        "water_efflux_nmol_s_cell_map.nii.gz": biomarkers.water_efflux_nmol_s_cell,
-    }
+                                mask_idx, shape, affine, out_dir: str,
+                                posterior_means: dict | None = None) -> list[str]:
+    """Write voxel-first MADI derived endpoints and return their filenames.
+
+    By default each endpoint is computed from the voxel's (k_io, rho, V)
+    triplet.  For a posterior (Bayes) fit that would be a product of marginal
+    means; pass ``posterior_means`` (the ``vi_mean``, ``kioV_mean`` and
+    ``kioVrho_mean`` entries of ``bayes_fit``) to write the posterior mean of
+    each product instead.  Water efflux is linear in kioV, so its posterior
+    mean is the constant times ``kioV_mean``.
+    """
+    if posterior_means is None:
+        biomarkers = derive_voxelwise_biomarkers(kio_map, rho_map, V_map)
+        outputs = {
+            "vi_map.nii.gz": biomarkers.vi,
+            "kioV_map.nii.gz": biomarkers.kioV,
+            "kioVrho_map.nii.gz": biomarkers.kioVrho,
+            "water_efflux_nmol_s_cell_map.nii.gz": biomarkers.water_efflux_nmol_s_cell,
+        }
+    else:
+        outputs = {
+            "vi_map.nii.gz": posterior_means["vi_mean"],
+            "kioV_map.nii.gz": posterior_means["kioV_mean"],
+            "kioVrho_map.nii.gz": posterior_means["kioVrho_mean"],
+            "water_efflux_nmol_s_cell_map.nii.gz":
+                INTRACELLULAR_WATER_NMOL_PER_PL * posterior_means["kioV_mean"],
+        }
     for filename, values in outputs.items():
         save_map(values, mask_idx, shape, affine, os.path.join(out_dir, filename))
     return list(outputs)
@@ -1440,6 +1490,7 @@ def _record_fit_completion(
     primary_maps: list[str],
     derived_maps: list[str],
     method_metadata: dict | None = None,
+    derived_map_estimator: str = "voxelwise_from_fitted_triplet",
 ) -> None:
     """Fill the single structured sidecar at the successful end of a fit."""
     if artifacts is None:
@@ -1488,6 +1539,10 @@ def _record_fit_completion(
             "residual": _distribution_summary(residual),
             "primary_maps_written": primary_maps,
             "derived_maps_written": derived_maps,
+            # How the derived maps were formed: from the single fitted
+            # triplet (MAP), as the posterior mean of each product (Bayes,
+            # CPU), or as a product of marginal means (Bayes GPU, AMICO).
+            "derived_map_estimator": derived_map_estimator,
             "aggregation_order_assertion": (
                 "PASS: v_i, k_ioV, k_ioVrho, and water efflux were computed "
                 "voxel-wise before any ROI aggregation API can operate."
@@ -1502,6 +1557,14 @@ def _record_fit_completion(
 # ===================================================================
 
 def main():
+    # Status lines carry δ/Δ/ρ/σ and ⚠ symbols; a Windows console or a
+    # redirected pipe defaults to cp1252 and raises on the first one.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
     ap = argparse.ArgumentParser(
         description="MADI library builder & fitter (with Rician correction "
                     "and flexible S0 handling)",
@@ -1734,6 +1797,15 @@ def main():
              "though it is still slowly dropping — raise --amico-gpu-iters "
              "substantially (tens of thousands) in that regime, or use "
              "--device cpu for an exact answer.")
+    method_grp.add_argument(
+        "--voxel-chunk", type=int, default=DEFAULT_VOXEL_CHUNK,
+        help="[CPU only: map and bayes] voxels per block. The CPU matchers "
+             "build several (voxels x n_library) float64 matrices, so memory "
+             "grows with the voxel count unless the volume is processed in "
+             f"blocks (default {DEFAULT_VOXEL_CHUNK}; 0 = all voxels in one "
+             "block, the pre-chunking behaviour). Every voxel is fitted "
+             "independently, so the block size does not change the maps. "
+             "Ignored on the GPU path and for amico.")
     # -- NEW: acquisition metadata (must match library) --
     ap.add_argument("--small-delta", type=float, default=None,
                     help="Global δ (PFG gradient duration) [ms] of the data "
@@ -2259,6 +2331,14 @@ def main():
                   "only affect --method amico with --device gpu (resolved: "
                   f"method={args.method}, device={resolved_device}); ignored.")
 
+        if args.voxel_chunk < 0:
+            print("ERROR: --voxel-chunk must be >= 0 (0 = all voxels at once)."); return
+        if args.voxel_chunk != DEFAULT_VOXEL_CHUNK and not (
+                args.method in ("map", "bayes") and resolved_device == "cpu"):
+            print("  ⚠ --voxel-chunk only affects --method map/bayes on the CPU "
+                  f"(resolved: method={args.method}, device={resolved_device}); "
+                  "ignored.")
+
         print("=" * 60)
         print("MADI Fitting")
         print("=" * 60)
@@ -2462,6 +2542,7 @@ def main():
                     rho_max=args.rho_max,
                     include_free_water=args.include_free_water,
                     use_gpu=use_gpu,
+                    voxel_chunk=args.voxel_chunk,
                 )
                 print(f"  Done in {time.time()-t0:.1f}s")
                 save_map(s0_fit_map, mask_idx, shape, affine,
@@ -2490,6 +2571,7 @@ def main():
                     include_free_water=args.include_free_water,
                     log_space=args.log_space,
                     use_gpu=use_gpu,
+                    voxel_chunk=args.voxel_chunk,
                 )
                 print(f"  Done in {time.time()-t0:.1f}s")
 
@@ -2577,6 +2659,21 @@ def main():
         n_lib = int(lib_mask.sum())
 
         if args.method == "bayes":
+            if args.include_free_water and resolved_device == "gpu":
+                print("ERROR: --include-free-water with --method bayes is "
+                      "CPU-only (the GPU kernel cannot carry the free-water "
+                      "atom's undefined k_io); pass --device cpu."); return
+
+            # The candidate matrix depends only on the library and the
+            # vi/rho/free-water filter, so build it once for the calibration
+            # bisection (~27 bayes_fit calls) and the final fit.
+            bayes_candidates = prepare_bayes_candidates(
+                lib, lib_delta_pairs=lib_delta_pairs,
+                lib_b_values=lib_b_values, n_b=lib_n_b,
+                fit_triples=fit_triples,
+                vi_min=args.vi_min, vi_max=args.vi_max, rho_max=args.rho_max,
+                include_free_water=args.include_free_water)
+
             # Resolve σ_m: target-n_eff calibration > user > auto-from-Rician
             # > placeholder default.
             if args.target_n_eff is not None:
@@ -2593,7 +2690,9 @@ def main():
                     target_n_eff=args.target_n_eff,
                     fit_s0=args.fit_s0, raw_signal=raw_signal,
                     vi_min=args.vi_min, vi_max=args.vi_max, rho_max=args.rho_max,
-                    use_gpu=use_gpu,
+                    include_free_water=args.include_free_water,
+                    use_gpu=use_gpu, voxel_chunk=args.voxel_chunk,
+                    candidates=bayes_candidates,
                 )
                 sigma_src = "target-n-eff"
                 print(f"  σ_m = {sigma_m:.4g}  (calibrated for target "
@@ -2619,8 +2718,13 @@ def main():
                     print(f"\n  ⚠ σ_m = {sigma_m:.4g}  (PLACEHOLDER default — "
                           f"pass --sigma-m or --rician-correct for a "
                           f"data-driven value).")
+            # Count the atoms actually fitted (this includes the free-water
+            # atom under --include-free-water).
+            n_lib = int(len(bayes_candidates[1]))
             method_meta = dict(sigma_m=sigma_m, sigma_m_source=sigma_src,
                                n_lib=n_lib)
+            if resolved_device == "cpu":
+                method_meta["voxel_chunk"] = int(args.voxel_chunk)
 
             print(f"\nBayes posterior over {measured.shape[0]} voxels "
                   f"({'S0 FITTED' if args.fit_s0 else 'S0 fixed'}) ...")
@@ -2631,9 +2735,11 @@ def main():
                 lib_delta_pairs=lib_delta_pairs, lib_b_values=lib_b_values,
                 n_b=lib_n_b, fit_triples=fit_triples,
                 vi_min=args.vi_min, vi_max=args.vi_max, rho_max=args.rho_max,
+                include_free_water=args.include_free_water,
                 log_space=args.log_space,
                 fit_s0=args.fit_s0, raw_signal=raw_signal,
-                use_gpu=use_gpu,
+                use_gpu=use_gpu, voxel_chunk=args.voxel_chunk,
+                candidates=bayes_candidates,
             )
             print(f"  Done in {time.time()-t0:.1f}s")
 
@@ -2666,11 +2772,12 @@ def main():
             print(f"  Done in {time.time()-t0:.1f}s")
 
         # ---- Stats (weighted means + posterior std) ----
-        print(f"\n  kio_mean: median={np.median(res['kio_mean']):.1f}, "
-              f"range=[{res['kio_mean'].min():.1f}, {res['kio_mean'].max():.1f}] s-1")
+        # nan-aware: k_io is NaN for a voxel that is entirely free water.
+        print(f"\n  kio_mean: median={np.nanmedian(res['kio_mean']):.1f}, "
+              f"range=[{np.nanmin(res['kio_mean']):.1f}, {np.nanmax(res['kio_mean']):.1f}] s-1")
         print(f"  rho_mean: median={np.median(res['rho_mean'])/1e3:.0f}k cells/uL")
         print(f"  V_mean:   median={np.median(res['V_mean']):.2f} pL")
-        print(f"  kio_std:  median={np.median(res['kio_std']):.2f}")
+        print(f"  kio_std:  median={np.nanmedian(res['kio_std']):.2f}")
         print(f"  rho_std:  median={np.median(res['rho_std'])/1e3:.1f}k")
         print(f"  V_std:    median={np.median(res['V_std']):.3f}")
         print(f"  n_eff:    median={np.median(res['n_eff']):.2f} "f"(effective # of library atoms per voxel)")
@@ -2710,9 +2817,30 @@ def main():
             save_map(res['s0_fit'], mask_idx, shape, affine,
                      os.path.join(args.out, "s0_fit_map.nii.gz"))
 
-        derived_maps = save_derived_biomarker_maps(
-            res['kio_mean'], res['rho_mean'], res['V_mean'],
-            mask_idx, shape, affine, args.out)
+        if "free_water_mass" in res:
+            save_map(res['free_water_mass'], mask_idx, shape, affine,
+                     os.path.join(args.out, "free_water_mass.nii.gz"))
+
+        # Derived maps: for Bayes on the CPU these are the posterior means
+        # E[rho*V*1e-6], E[kio*V], E[kio*V*rho] (the filenames are unchanged,
+        # but vi_map etc. are now posterior means, not products of the
+        # kio/rho/V posterior means).  The GPU kernel and AMICO only produce
+        # marginal means, so there the products of means are all that exists.
+        if args.method == "bayes" and "vi_mean" in res:
+            derived_maps = save_derived_biomarker_maps(
+                res['kio_mean'], res['rho_mean'], res['V_mean'],
+                mask_idx, shape, affine, args.out, posterior_means=res)
+            derived_estimator = "posterior_mean_of_per_atom_product"
+        else:
+            print(f"  ⚠ --method {args.method} on {resolved_device}: derived maps "
+                  "(vi, kioV, kioVrho, water efflux) are PRODUCTS OF POSTERIOR "
+                  "MEANS, not posterior means of the products; they are biased "
+                  "wherever the posterior is wide or kio, rho, V co-vary. "
+                  "Use --method bayes --device cpu for posterior-mean maps.")
+            derived_maps = save_derived_biomarker_maps(
+                res['kio_mean'], res['rho_mean'], res['V_mean'],
+                mask_idx, shape, affine, args.out)
+            derived_estimator = "product_of_posterior_marginal_means"
         primary_maps = [
             "kio_mean.nii.gz", "rho_mean.nii.gz", "V_mean.nii.gz",
             "kio_std.nii.gz", "rho_std.nii.gz", "V_std.nii.gz",
@@ -2720,6 +2848,8 @@ def main():
         ]
         if "s0_fit" in res:
             primary_maps.append("s0_fit_map.nii.gz")
+        if "free_water_mass" in res:
+            primary_maps.append("free_water_mass.nii.gz")
         _record_fit_completion(
             artifacts,
             args=args,
@@ -2732,6 +2862,7 @@ def main():
             primary_maps=primary_maps,
             derived_maps=derived_maps,
             method_metadata=method_meta,
+            derived_map_estimator=derived_estimator,
         )
 
         print("\nDone!")

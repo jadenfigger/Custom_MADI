@@ -1,0 +1,224 @@
+library candidate edges: {'kio': (0.0, 130.0), 'rho': (9950.664543978408, 9999558.125000007), 'V': (0.04115639359814209, 91.60494969671221), 'vi': (0.400244875, 0.98665475)}
+thalamus slice z = 69
+                arm method  wall_time_s  peak_rss_gb
+0            A1_D19    map         30.6        0.988
+1            A1_D19  bayes        150.0        1.695
+2            A2_D49    map         30.0        1.068
+3            A2_D49  bayes        147.4        1.704
+4           A3_mixA    map         27.2        1.065
+5           A3_mixA  bayes        143.4        1.700
+6           A4_mixB    map         27.4        1.061
+7           A4_mixB  bayes        143.5        1.704
+8   A5_both_matched    map         27.3        1.078
+9   A5_both_matched  bayes        158.5        1.707
+10       A6_D19_all    map         27.3        1.074
+11       A6_D19_all  bayes        148.7        1.701
+12       A7_D49_all    map         26.5        1.078
+13       A7_D49_all  bayes        145.9        1.703
+14           A8_all    map         31.2        1.089
+15           A8_all  bayes        165.0        1.713
+S0<=0 fractions: {'cortical_GM': 0.00036613644684919245, 'cerebral_WM': 0.0, 'thalamus': 0.0, 'caudate': 0.0, 'putamen': 0.0, 'hippocampus': 0.0, 'all_mask': 0.03472314965677502}
+
+== cortical_GM
+method             arm  n_voxels  kio_median  rho_median  V_median  vi_median  kio_relsd_median  rho_relsd_median  V_relsd_median  residual_median
+ bayes          A1_D19     49162        59.3   1.191e+06    0.8978     0.8094            0.6202            0.6633          0.4999              NaN
+ bayes          A2_D49     49162       57.92   2.475e+06     1.016     0.7729            0.4097            0.9769           1.135              NaN
+ bayes         A3_mixA     49162       65.56   1.178e+06    0.6893     0.8308            0.2617            0.1833          0.1809              NaN
+ bayes         A4_mixB     49162       58.59   1.039e+06     0.823     0.8435            0.2729            0.2086          0.1688              NaN
+ bayes A5_both_matched     49162       63.98   1.088e+06     0.765     0.8658            0.1983             0.121          0.1004              NaN
+ bayes      A6_D19_all     49162       57.36   1.045e+06    0.9269     0.8261            0.5861            0.5484          0.4488              NaN
+ bayes      A7_D49_all     49162       57.42   2.585e+06     0.791     0.7492             0.329              0.89           1.021              NaN
+ bayes          A8_all     49162       57.73   1.058e+06     0.771     0.8576            0.1338             0.089         0.08405              NaN
+   map          A1_D19     49162          23   7.197e+05    0.9548     0.7749               NaN               NaN             NaN        1.545e-05
+   map          A2_D49     49162          50    1.39e+06    0.5957     0.7524               NaN               NaN             NaN        1.791e-05
+   map         A3_mixA     49162          60   1.117e+06    0.6967     0.8679               NaN               NaN             NaN        3.337e-05
+   map         A4_mixB     49162          55   1.001e+06    0.8153     0.8555               NaN               NaN             NaN        2.966e-05
+   map A5_both_matched     49162          60   1.001e+06    0.8152     0.8679               NaN               NaN             NaN        0.0002839
+   map      A6_D19_all     49162          27   7.197e+05     1.117     0.7779               NaN               NaN             NaN        0.0001172
+   map      A7_D49_all     49162          60   1.731e+06    0.4348     0.7176               NaN               NaN             NaN         6.43e-05
+   map          A8_all     49162          55   1.001e+06    0.8152     0.8555               NaN               NaN             NaN        0.0007099
+
+== cerebral_WM
+method             arm  n_voxels  kio_median  rho_median  V_median  vi_median  kio_relsd_median  rho_relsd_median  V_relsd_median  residual_median
+ bayes          A1_D19     43654       60.78   3.762e+06    0.2555     0.6564             0.411            0.6341          0.5776              NaN
+ bayes          A2_D49     43654       31.37   3.225e+06    0.3738     0.6307            0.2612             0.776          0.8234              NaN
+ bayes         A3_mixA     43654       24.52    1.27e+06    0.4526       0.56            0.1209           0.08687          0.1274              NaN
+ bayes         A4_mixB     43654       24.47   1.137e+06     0.565     0.6465            0.1359           0.09675         0.08904              NaN
+ bayes A5_both_matched     43654       24.36   1.161e+06    0.5301     0.6228           0.09285            0.0577         0.07363              NaN
+ bayes      A6_D19_all     43654       65.29   4.055e+06     0.229     0.6712            0.2657            0.5403          0.5361              NaN
+ bayes      A7_D49_all     43654       33.27    3.94e+06    0.2373     0.6201             0.156            0.6118          0.6626              NaN
+ bayes          A8_all     43654       23.81   1.129e+06    0.5413     0.6242           0.04808           0.04901         0.06062              NaN
+   map          A1_D19     43654          70    3.34e+06    0.1982     0.6428               NaN               NaN             NaN        1.071e-05
+   map          A2_D49     43654          35   2.994e+06    0.2317     0.6312               NaN               NaN             NaN        2.162e-05
+   map         A3_mixA     43654          24   1.245e+06    0.4347     0.5414               NaN               NaN             NaN        3.103e-05
+   map         A4_mixB     43654          24   1.117e+06    0.5951     0.6337               NaN               NaN             NaN        3.523e-05
+   map A5_both_matched     43654          24   1.117e+06    0.5088     0.6337               NaN               NaN             NaN        0.0003507
+   map      A6_D19_all     43654          70    3.34e+06    0.1982     0.6593               NaN               NaN             NaN        7.313e-05
+   map      A7_D49_all     43654          35   3.728e+06    0.1693     0.6196               NaN               NaN             NaN        6.326e-05
+   map          A8_all     43654          24   1.117e+06    0.5088     0.6337               NaN               NaN             NaN         0.000723
+
+== thalamus
+method             arm  n_voxels  kio_median  rho_median  V_median  vi_median  kio_relsd_median  rho_relsd_median  V_relsd_median  residual_median
+ bayes          A1_D19      1456       74.94   3.365e+06    0.3093     0.6703            0.4056            0.6807          0.6187              NaN
+ bayes          A2_D49      1456       38.06   2.838e+06    0.4967     0.6195            0.2827            0.8692          0.9097              NaN
+ bayes         A3_mixA      1456       31.22    1.12e+06    0.5409     0.5822            0.1621             0.105          0.1514              NaN
+ bayes         A4_mixB      1456       31.13   1.006e+06    0.6561     0.6458             0.163             0.126          0.1049              NaN
+ bayes A5_both_matched      1456       31.01   1.031e+06    0.6326     0.6325            0.1007            0.0688          0.0805              NaN
+ bayes      A6_D19_all      1456       76.39   3.355e+06    0.2912     0.6554            0.2946            0.6069          0.5849              NaN
+ bayes      A7_D49_all      1456       41.17   3.841e+06    0.2579     0.5977            0.1501            0.6464          0.7465              NaN
+ bayes          A8_all      1456       29.14   9.887e+05    0.6467     0.6115           0.06834           0.05482         0.07092              NaN
+   map          A1_D19      1456          90    3.34e+06    0.1981     0.6408               NaN               NaN             NaN        1.589e-05
+   map          A2_D49      1456          45   2.684e+06    0.2318     0.6016               NaN               NaN             NaN        2.372e-05
+   map         A3_mixA      1456          29   1.117e+06    0.5087     0.5678               NaN               NaN             NaN        2.637e-05
+   map         A4_mixB      1456          29   1.001e+06    0.6966     0.6337               NaN               NaN             NaN        3.416e-05
+   map A5_both_matched      1456          30   1.001e+06    0.5953     0.6245               NaN               NaN             NaN        0.0003227
+   map      A6_D19_all      1456          80   2.404e+06     0.232     0.6408               NaN               NaN             NaN        0.0001225
+   map      A7_D49_all      1456          45   4.641e+06    0.1237     0.5826               NaN               NaN             NaN        0.0001109
+   map          A8_all      1456          28   1.001e+06     0.646     0.5954               NaN               NaN             NaN        0.0007698
+
+== delta consistency
+method      region   arm_a   arm_b param              metric  median_deviation  spearman  n_voxels
+   map cortical_GM  A1_D19  A2_D49   kio     median_abs_diff                45   0.01012     49162
+   map cortical_GM  A1_D19  A2_D49   rho median_abs_ln_ratio             1.098    0.2791     49162
+   map cortical_GM  A1_D19  A2_D49     V median_abs_ln_ratio             1.102    0.2508     49162
+   map cortical_GM  A1_D19  A2_D49    vi median_abs_ln_ratio            0.1354    0.5078     49162
+   map cortical_GM A3_mixA A4_mixB   kio     median_abs_diff                20    0.3757     49162
+   map cortical_GM A3_mixA A4_mixB   rho median_abs_ln_ratio            0.2199    0.4438     49162
+   map cortical_GM A3_mixA A4_mixB     V median_abs_ln_ratio            0.3139    0.4776     49162
+   map cortical_GM A3_mixA A4_mixB    vi median_abs_ln_ratio            0.1094    0.5985     49162
+   map cortical_GM  A1_D19  A8_all   kio     median_abs_diff                51   -0.2789     49162
+   map cortical_GM  A1_D19  A8_all   rho median_abs_ln_ratio            0.7688    0.2133     49162
+   map cortical_GM  A1_D19  A8_all     V median_abs_ln_ratio            0.7855    0.3366     49162
+   map cortical_GM  A1_D19  A8_all    vi median_abs_ln_ratio            0.1241    0.5778     49162
+   map cortical_GM  A2_D49  A8_all   kio     median_abs_diff                20    0.2709     49162
+   map cortical_GM  A2_D49  A8_all   rho median_abs_ln_ratio            0.9872      0.22     49162
+   map cortical_GM  A2_D49  A8_all     V median_abs_ln_ratio               1.1    0.1844     49162
+   map cortical_GM  A2_D49  A8_all    vi median_abs_ln_ratio            0.1054    0.7265     49162
+   map cortical_GM A3_mixA  A8_all   kio     median_abs_diff                10    0.7073     49162
+   map cortical_GM A3_mixA  A8_all   rho median_abs_ln_ratio            0.1098    0.8415     49162
+   map cortical_GM A3_mixA  A8_all     V median_abs_ln_ratio            0.1573    0.7138     49162
+   map cortical_GM A3_mixA  A8_all    vi median_abs_ln_ratio           0.09579    0.6432     49162
+   map cortical_GM A4_mixB  A8_all   kio     median_abs_diff                15     0.485     49162
+   map cortical_GM A4_mixB  A8_all   rho median_abs_ln_ratio            0.2191    0.6413     49162
+   map cortical_GM A4_mixB  A8_all     V median_abs_ln_ratio            0.1572    0.6816     49162
+   map cortical_GM A4_mixB  A8_all    vi median_abs_ln_ratio           0.06192    0.7392     49162
+   map cerebral_WM  A1_D19  A2_D49   kio     median_abs_diff                40    0.2381     43654
+   map cerebral_WM  A1_D19  A2_D49   rho median_abs_ln_ratio            0.7673    0.1849     43654
+   map cerebral_WM  A1_D19  A2_D49     V median_abs_ln_ratio            0.7853    0.2316     43654
+   map cerebral_WM  A1_D19  A2_D49    vi median_abs_ln_ratio            0.1095    0.6007     43654
+   map cerebral_WM A3_mixA A4_mixB   kio     median_abs_diff                 3    0.6797     43654
+   map cerebral_WM A3_mixA A4_mixB   rho median_abs_ln_ratio            0.1098    0.5994     43654
+   map cerebral_WM A3_mixA A4_mixB     V median_abs_ln_ratio            0.3141    0.6622     43654
+   map cerebral_WM A3_mixA A4_mixB    vi median_abs_ln_ratio            0.1574    0.7713     43654
+   map cerebral_WM  A1_D19  A8_all   kio     median_abs_diff                49     0.124     43654
+   map cerebral_WM  A1_D19  A8_all   rho median_abs_ln_ratio             1.205  -0.03113     43654
+   map cerebral_WM  A1_D19  A8_all     V median_abs_ln_ratio               1.1    0.3191     43654
+   map cerebral_WM  A1_D19  A8_all    vi median_abs_ln_ratio            0.1063    0.6896     43654
+   map cerebral_WM  A2_D49  A8_all   kio     median_abs_diff                11    0.6114     43654
+   map cerebral_WM  A2_D49  A8_all   rho median_abs_ln_ratio            0.9867  -0.01826     43654
+   map cerebral_WM  A2_D49  A8_all     V median_abs_ln_ratio             0.943     0.109     43654
+   map cerebral_WM  A2_D49  A8_all    vi median_abs_ln_ratio           0.07023    0.8103     43654
+   map cerebral_WM A3_mixA  A8_all   kio     median_abs_diff                 3    0.8466     43654
+   map cerebral_WM A3_mixA  A8_all   rho median_abs_ln_ratio            0.1098    0.8171     43654
+   map cerebral_WM A3_mixA  A8_all     V median_abs_ln_ratio            0.1575    0.7533     43654
+   map cerebral_WM A3_mixA  A8_all    vi median_abs_ln_ratio            0.1096    0.8568     43654
+   map cerebral_WM A4_mixB  A8_all   kio     median_abs_diff                 3    0.7958     43654
+   map cerebral_WM A4_mixB  A8_all   rho median_abs_ln_ratio            0.1091    0.7647     43654
+   map cerebral_WM A4_mixB  A8_all     V median_abs_ln_ratio         0.0004408    0.8241     43654
+   map cerebral_WM A4_mixB  A8_all    vi median_abs_ln_ratio           0.04786    0.8667     43654
+   map    thalamus  A1_D19  A2_D49   kio     median_abs_diff                50    0.3719      1456
+   map    thalamus  A1_D19  A2_D49   rho median_abs_ln_ratio             0.877    0.1477      1456
+   map    thalamus  A1_D19  A2_D49     V median_abs_ln_ratio            0.7865    0.1245      1456
+   map    thalamus  A1_D19  A2_D49    vi median_abs_ln_ratio            0.1391    0.3892      1456
+   map    thalamus A3_mixA A4_mixB   kio     median_abs_diff                 5    0.5248      1456
+   map    thalamus A3_mixA A4_mixB   rho median_abs_ln_ratio            0.1101    0.5383      1456
+   map    thalamus A3_mixA A4_mixB     V median_abs_ln_ratio            0.3141    0.4095      1456
+   map    thalamus A3_mixA A4_mixB    vi median_abs_ln_ratio             0.157    0.5338      1456
+   map    thalamus  A1_D19  A8_all   kio     median_abs_diff              61.5    0.3726      1456
+   map    thalamus  A1_D19  A8_all   rho median_abs_ln_ratio             1.425   0.07282      1456
+   map    thalamus  A1_D19  A8_all     V median_abs_ln_ratio             1.257    0.1238      1456
+   map    thalamus  A1_D19  A8_all    vi median_abs_ln_ratio            0.1238    0.5233      1456
+   map    thalamus  A2_D49  A8_all   kio     median_abs_diff                15    0.6297      1456
+   map    thalamus  A2_D49  A8_all   rho median_abs_ln_ratio             1.097    0.0758      1456
+   map    thalamus  A2_D49  A8_all     V median_abs_ln_ratio             1.101   0.03647      1456
+   map    thalamus  A2_D49  A8_all    vi median_abs_ln_ratio           0.07338    0.6921      1456
+   map    thalamus A3_mixA  A8_all   kio     median_abs_diff                 3    0.8225      1456
+   map    thalamus A3_mixA  A8_all   rho median_abs_ln_ratio            0.1098    0.7922      1456
+   map    thalamus A3_mixA  A8_all     V median_abs_ln_ratio            0.1576    0.6668      1456
+   map    thalamus A3_mixA  A8_all    vi median_abs_ln_ratio           0.09564    0.6872      1456
+   map    thalamus A4_mixB  A8_all   kio     median_abs_diff                 4    0.6393      1456
+   map    thalamus A4_mixB  A8_all   rho median_abs_ln_ratio            0.1098    0.7013      1456
+   map    thalamus A4_mixB  A8_all     V median_abs_ln_ratio         0.0006798    0.6976      1456
+   map    thalamus A4_mixB  A8_all    vi median_abs_ln_ratio           0.06225    0.7302      1456
+ bayes cortical_GM  A1_D19  A2_D49   kio     median_abs_diff             27.54   -0.4456     49162
+ bayes cortical_GM  A1_D19  A2_D49   rho median_abs_ln_ratio            0.7031   0.05225     49162
+ bayes cortical_GM  A1_D19  A2_D49     V median_abs_ln_ratio            0.4538     0.435     49162
+ bayes cortical_GM  A1_D19  A2_D49    vi median_abs_ln_ratio           0.06993    0.7378     49162
+ bayes cortical_GM A3_mixA A4_mixB   kio     median_abs_diff             14.69    0.3321     49162
+ bayes cortical_GM A3_mixA A4_mixB   rho median_abs_ln_ratio            0.2676    0.3706     49162
+ bayes cortical_GM A3_mixA A4_mixB     V median_abs_ln_ratio            0.2596    0.4766     49162
+ bayes cortical_GM A3_mixA A4_mixB    vi median_abs_ln_ratio           0.06005    0.7325     49162
+ bayes cortical_GM  A1_D19  A8_all   kio     median_abs_diff             31.42   -0.4922     49162
+ bayes cortical_GM  A1_D19  A8_all   rho median_abs_ln_ratio            0.6418     0.176     49162
+ bayes cortical_GM  A1_D19  A8_all     V median_abs_ln_ratio            0.5125    0.4568     49162
+ bayes cortical_GM  A1_D19  A8_all    vi median_abs_ln_ratio           0.08523     0.767     49162
+ bayes cortical_GM  A2_D49  A8_all   kio     median_abs_diff             9.018    0.7756     49162
+ bayes cortical_GM  A2_D49  A8_all   rho median_abs_ln_ratio            0.8837    0.7136     49162
+ bayes cortical_GM  A2_D49  A8_all     V median_abs_ln_ratio            0.3187    0.6684     49162
+ bayes cortical_GM  A2_D49  A8_all    vi median_abs_ln_ratio            0.1136    0.8681     49162
+ bayes cortical_GM A3_mixA  A8_all   kio     median_abs_diff             10.05    0.7508     49162
+ bayes cortical_GM A3_mixA  A8_all   rho median_abs_ln_ratio            0.1346    0.8585     49162
+ bayes cortical_GM A3_mixA  A8_all     V median_abs_ln_ratio            0.1545    0.8054     49162
+ bayes cortical_GM A3_mixA  A8_all    vi median_abs_ln_ratio           0.07429    0.7511     49162
+ bayes cortical_GM A4_mixB  A8_all   kio     median_abs_diff              12.8     0.432     49162
+ bayes cortical_GM A4_mixB  A8_all   rho median_abs_ln_ratio            0.1923    0.6023     49162
+ bayes cortical_GM A4_mixB  A8_all     V median_abs_ln_ratio              0.14    0.7295     49162
+ bayes cortical_GM A4_mixB  A8_all    vi median_abs_ln_ratio           0.04949    0.8158     49162
+ bayes cerebral_WM  A1_D19  A2_D49   kio     median_abs_diff             30.52    0.4687     43654
+ bayes cerebral_WM  A1_D19  A2_D49   rho median_abs_ln_ratio            0.1854    0.3803     43654
+ bayes cerebral_WM  A1_D19  A2_D49     V median_abs_ln_ratio            0.4009     0.585     43654
+ bayes cerebral_WM  A1_D19  A2_D49    vi median_abs_ln_ratio           0.06829    0.7859     43654
+ bayes cerebral_WM A3_mixA A4_mixB   kio     median_abs_diff             3.451    0.7386     43654
+ bayes cerebral_WM A3_mixA A4_mixB   rho median_abs_ln_ratio            0.1132    0.6243     43654
+ bayes cerebral_WM A3_mixA A4_mixB     V median_abs_ln_ratio            0.2252     0.709     43654
+ bayes cerebral_WM A3_mixA A4_mixB    vi median_abs_ln_ratio             0.134    0.7891     43654
+ bayes cerebral_WM  A1_D19  A8_all   kio     median_abs_diff             37.12    0.3953     43654
+ bayes cerebral_WM  A1_D19  A8_all   rho median_abs_ln_ratio             1.186    0.1324     43654
+ bayes cerebral_WM  A1_D19  A8_all     V median_abs_ln_ratio            0.7447    0.7073     43654
+ bayes cerebral_WM  A1_D19  A8_all    vi median_abs_ln_ratio           0.07303    0.8634     43654
+ bayes cerebral_WM  A2_D49  A8_all   kio     median_abs_diff             7.551    0.7995     43654
+ bayes cerebral_WM  A2_D49  A8_all   rho median_abs_ln_ratio              1.05    0.1896     43654
+ bayes cerebral_WM  A2_D49  A8_all     V median_abs_ln_ratio            0.3878    0.5574     43654
+ bayes cerebral_WM  A2_D49  A8_all    vi median_abs_ln_ratio           0.05975    0.8982     43654
+ bayes cerebral_WM A3_mixA  A8_all   kio     median_abs_diff             2.452    0.8758     43654
+ bayes cerebral_WM A3_mixA  A8_all   rho median_abs_ln_ratio            0.1086     0.861     43654
+ bayes cerebral_WM A3_mixA  A8_all     V median_abs_ln_ratio            0.1814    0.8356     43654
+ bayes cerebral_WM A3_mixA  A8_all    vi median_abs_ln_ratio           0.09527    0.8702     43654
+ bayes cerebral_WM A4_mixB  A8_all   kio     median_abs_diff             2.334    0.8506     43654
+ bayes cerebral_WM A4_mixB  A8_all   rho median_abs_ln_ratio           0.05727    0.8176     43654
+ bayes cerebral_WM A4_mixB  A8_all     V median_abs_ln_ratio           0.05389    0.8998     43654
+ bayes cerebral_WM A4_mixB  A8_all    vi median_abs_ln_ratio            0.0549    0.9058     43654
+ bayes    thalamus  A1_D19  A2_D49   kio     median_abs_diff             35.91    0.5995      1456
+ bayes    thalamus  A1_D19  A2_D49   rho median_abs_ln_ratio            0.2107     0.392      1456
+ bayes    thalamus  A1_D19  A2_D49     V median_abs_ln_ratio            0.4661    0.4604      1456
+ bayes    thalamus  A1_D19  A2_D49    vi median_abs_ln_ratio           0.09137    0.5952      1456
+ bayes    thalamus A3_mixA A4_mixB   kio     median_abs_diff             5.036    0.6167      1456
+ bayes    thalamus A3_mixA A4_mixB   rho median_abs_ln_ratio             0.148    0.4839      1456
+ bayes    thalamus A3_mixA A4_mixB     V median_abs_ln_ratio            0.2215    0.4803      1456
+ bayes    thalamus A3_mixA A4_mixB    vi median_abs_ln_ratio             0.132    0.5142      1456
+ bayes    thalamus  A1_D19  A8_all   kio     median_abs_diff             43.51    0.5337      1456
+ bayes    thalamus  A1_D19  A8_all   rho median_abs_ln_ratio             1.235     0.362      1456
+ bayes    thalamus  A1_D19  A8_all     V median_abs_ln_ratio            0.7185    0.5794      1456
+ bayes    thalamus  A1_D19  A8_all    vi median_abs_ln_ratio           0.09239    0.7243      1456
+ bayes    thalamus  A2_D49  A8_all   kio     median_abs_diff             8.244    0.7637      1456
+ bayes    thalamus  A2_D49  A8_all   rho median_abs_ln_ratio             1.095    0.3024      1456
+ bayes    thalamus  A2_D49  A8_all     V median_abs_ln_ratio            0.3111    0.4914      1456
+ bayes    thalamus  A2_D49  A8_all    vi median_abs_ln_ratio           0.05874    0.8189      1456
+ bayes    thalamus A3_mixA  A8_all   kio     median_abs_diff              3.68    0.8577      1456
+ bayes    thalamus A3_mixA  A8_all   rho median_abs_ln_ratio            0.1345    0.7993      1456
+ bayes    thalamus A3_mixA  A8_all     V median_abs_ln_ratio            0.1824    0.7481      1456
+ bayes    thalamus A3_mixA  A8_all    vi median_abs_ln_ratio           0.09643    0.6814      1456
+ bayes    thalamus A4_mixB  A8_all   kio     median_abs_diff             3.715    0.7231      1456
+ bayes    thalamus A4_mixB  A8_all   rho median_abs_ln_ratio           0.08915     0.724      1456
+ bayes    thalamus A4_mixB  A8_all     V median_abs_ln_ratio           0.06305    0.8025      1456
+ bayes    thalamus A4_mixB  A8_all    vi median_abs_ln_ratio            0.0742    0.7954      1456

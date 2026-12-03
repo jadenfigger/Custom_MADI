@@ -1,0 +1,79 @@
+{
+  "sigma_noise_rms_9_shells": 0.00805125400331628,
+  "per_shell_noise": {
+    "D19_b1500": {
+      "n_dir": 32,
+      "noise": 0.010299198726408042
+    },
+    "D19_b2400": {
+      "n_dir": 64,
+      "noise": 0.007282633260230981
+    },
+    "D19_b3450": {
+      "n_dir": 64,
+      "noise": 0.007282633260230981
+    },
+    "D19_b4750": {
+      "n_dir": 64,
+      "noise": 0.007282633260230981
+    },
+    "D19_b6000": {
+      "n_dir": 64,
+      "noise": 0.007282633260230981
+    },
+    "D49_b2300": {
+      "n_dir": 32,
+      "noise": 0.010299198726408042
+    },
+    "D49_b4250": {
+      "n_dir": 64,
+      "noise": 0.007282633260230981
+    },
+    "D49_b6750": {
+      "n_dir": 64,
+      "noise": 0.007282633260230981
+    },
+    "D49_b9850": {
+      "n_dir": 64,
+      "noise": 0.007282633260230981
+    }
+  },
+  "residual_map_definition": "squared L2 distance (SSE over 9 shell columns) between S/S0 and best library entry",
+  "dof": 6,
+  "residual_check": {
+    "cortical_GM": {
+      "n_voxels": 53257,
+      "median_rms_resid_per_dof": 0.013133652751012059,
+      "median_sse": 0.0010349570075049996,
+      "p25_p75_rms": [
+        0.00968761629164919,
+        0.017931270059438564
+      ]
+    },
+    "cerebral_WM": {
+      "n_voxels": 47570,
+      "median_rms_resid_per_dof": 0.013362658192778881,
+      "median_sse": 0.0010713638039305806,
+      "p25_p75_rms": [
+        0.010733166025754,
+        0.01686024237826829
+      ]
+    },
+    "GM_union_WM": {
+      "n_voxels": 100827,
+      "median_rms_resid_per_dof": 0.01326235597125465
+    }
+  },
+  "threshold_1p5_sigma_noise": 0.012076881004974421,
+  "branch": "residual",
+  "sigma_m": 0.01326235597125465,
+  "reason": "median tissue RMS residual 0.01326 > 1.5*sigma_noise = 0.01208; sigma_m set to the median tissue RMS residual (reduced chi2 ~ 1, includes model/grid error)",
+  "note": "median tissue RMS residual = median over GM u WM voxels (b0>0, mask); per-region medians in residual_check",
+  "session": {
+    "sub": "sub-008",
+    "ses": "ses-01",
+    "part": "mag"
+  },
+  "map_fit": "data/subjects/cdmd/derivatives/madi-fits/sub-008/ses-01/mag_A8_all_map",
+  "created": "2026-10-17T01:11:28-07:00"
+}

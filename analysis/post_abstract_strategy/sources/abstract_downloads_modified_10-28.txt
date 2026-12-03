@@ -1,0 +1,69 @@
+Title (137 characters)
+A second diffusion time narrows exchange, cell density, and volume posteriors in simulation-library diffusion models of human grey matter
+
+Authors
+Jaden Figger, Scott C. Beeman, Ph.D.*
+
+Impact (40 words)
+Simulation-library diffusion models fitted at one diffusion time give weakly constrained, prior-dominated cell estimates. Acquiring two diffusion times at the same shell count substantially narrows parameter estimate posteriors and, at the same shell count, should become standard for these models.
+
+Synopsis (103 words)Motivation: Simulation-library methods infer water exchange, cell size, and cell density from diffusion MRI, but previous implementations used only a single diffusion time.
+Goal(s): To test whether one diffusion time constrains these parameters, and whether a second helps at a fixed shell cost.
+Approach: In 14 healthy adults, we compared Bayesian library fits from single- and two-diffusion time protocols in grey matter, using posterior uncertainty (SD/mean) and test-retest data as outcomes metrics.
+Results: With one diffusion time, cell density and cell volume posteriors stayed prior-dominated even with all shells; three shells over two diffusion times cut their uncertainty two- to four-fold.
+
+Body (746 words; 750 max)
+
+Introduction (96 words)
+Diffusion MRI models of water exchange include analytical approaches1–5 and newer simulation-library methods6-8. Simulation library methods compare the measured signal to a precomputed library of Monte Carlo signals from virtual cell geometries, inferring efflux exchange rate (kio), cell volume (V) and cell density (ρ)6,7. Previous applications of this simulation-library technique6-8 have used a single diffusion time (Δ); however, different parameter combinations may explain a single decay at one Δ. Using the full Bayesian posterior, we tested in grey matter (GM) whether one Δ constrains these parameters, and whether a second Δ helps more than additional b-values.
+
+Methods (287 words)
+We used the public MGH Connectome Diffusion Microstructure Dataset9 (3 T Connectom, G_max = 300 mT/m, δ = 8 ms, Δ = 19 and 49 ms, TE = 77 ms for both Δs, 2 mm isotropic), including 14 subjects with phase-corrected real-valued data10 and seven rescanned the same day. Directions were averaged per shell (Δ19: b = 1500-6000 s/mm2, five shells; Δ49: b = 2300-9850 s/mm2, four shells). We compared four b-matched three-shell protocols (Fig. 1A), each sampling the same three b-ranges (2300-2400, 4250-4750, 6000-6750 s/mm2): Δ19-only (2400, 4750, 6000), Δ49-only (2300, 4250, 6750), Mixed A (Δ19  2400, 6000 + Δ49 4250, and Mixed B (Δ49 2300, 6750 + Δ19 4750). All shells of each Δ (five and four) and all nine shells served as a reference. Signals were fit to an independent implementation of the contracted-Voronoi cell library6: 18,819 Monte Carlo signals simulated over prior ranges of: kio 0-130 s-1, ρ 104-107 cells/μL, V 0.04-92 pL, (D0 = 3 μm2/ms), interpolated to double the parameter space resolution. The Bayesian posterior used a uniform prior in kio, ρ, and V (0.40 ≤ ρV ≤ 0.99) and a Gaussian likelihood with fixed σm = 0.011 (SNR ≈ 91 for normalized, direction-averaged data). Each voxel’s posterior was summarized by its mean and SD, and medians over all voxels were taken in FreeSurfer11 cortex, caudate, putamen, hippocampus, and cerebellar cortex. White matter was excluded (isotropic cells cannot represent fibres). We report uncertainty as SD/mean (prior: kio 58%, rho 157%, V 164%), test-retest within-subject coefficients of variation (wCV, seven pairs); and cortical surface projections of posterior means. As a model-free check, we computed S(Δ49)/S(Δ19) at b = 2300 and 4250 s/mm2, interpolating (PCHIP) Δ19 signals in log space between neighboring shells. 
+Results (190 words)
+The GM signal was lower at longer Δ: S(Δ49)/S(Δ19) was 0.96-0.97 at b = 2300 and 0.88-0.92 at b = 4250 s/mm2, against 0.99-1.00 in WM (Fig. 1), consistent with previous findings12 and suggestive of exchange. With one Δ, cell density and volume were poorly constrained: posterior SD/mean was 69-101% for ρ across regions and 57-130% for V (Fig. 2, Table 1). All shells of one Δ changed this little (ρ 67-93%, V 52-126%), but three shells over two Δs gave 21-48% and 16-34%, and nine shells 8-17% and 9-15%. Single-Δ ρ estimates were 1.0-2.9 times the nine-shell value (mixed: 0.94-1.28) and single-Δ cortical maps also differed from the nine-shell maps (Fig. 3, 4). For kio, posterior SD/mean was 40-65% with Δ19, 28-47% with Δ49, 28-40% mixed and 12-24% with nine shells. Δ19 fits gave 1.6-2.0 times the nine-shell kio in putamen, hippocampus, and cerebellar cortex even with five shells; Δ49 and mixed fits were within 0.85-1.38 times everywhere. For rho and kio, wCV was lowest where posteriors were most prior-like (three-shell Δ49 rho: 1.0%, SD/mean 96%; three-shell Δ19 kio: 1.0%, SD/mean 50%), but 4.6-5.1% with nine shells (Table 1).  
+
+Discussion (131 words)
+A second Δ, not more b-values, constrained the simulation-library parameters. At three shells, mixing Δs lowered rho and V SD/mean two- to four-fold relative to either single Δ (Table 1), but adding shells at the same Δ lowered them by <10%. With one Δ, posteriors stayed near the prior, so their means barely moved between scans. High repeatability is not evidence of identifiability, because a prior-dominated estimate is repeatable by construction. Limitations include only two diffusion times and b = 1500-9850 s/mm2, one scan site, and GM-only fitting. The cell's geometry is also an approximation of neuro-biological tissue, so the values are apparent, and the posterior widths depend on the assumed noise levels (kept the same for every protocol). Future work will add diffusion times and use Fisher information to optimize acquisition protocols.
+
+Conclusion (42 words)
+Single-Δ fits left simulation-library parameter estimates prior-dominated, even with more b-values, and repeatable only because of the prior. Spending the same three shells across two diffusion times cut their uncertainty two- to four-fold. Simulation-library protocols should sample at least two diffusion times. 
+
+
+References
+1. Kärger J. NMR self-diffusion studies in heterogeneous systems. Adv Colloid Interface Sci. 1985;23:129-148. doi:10.1016/0001-8686(85)80018-X
+2. Jelescu IO, de Skowronski A, Geffroy F, Palombo M, Novikov DS. Neurite Exchange Imaging (NEXI): a minimal model of diffusion in gray matter with inter-compartment water exchange. NeuroImage. 2022;256:119277. doi:10.1016/j.neuroimage.2022.119277
+3. Uhl Q, Pavan T, Molendowska M, Jones DK, Palombo M, Jelescu IO. Quantifying human gray matter microstructure using neurite exchange imaging (NEXI) and 300 mT/m gradients. Imaging Neurosci. 2024;2:1-19. doi:10.1162/imag_a_00104
+4. Olesen JL, Østergaard L, Shemesh N, Jespersen SN. Diffusion time dependence, power-law scaling, and exchange in gray matter. NeuroImage. 2022;251:118976. doi:10.1016/j.neuroimage.2022.118976
+5. Lasič S, Nilsson M, Lätt J, Ståhlberg F, Topgaard D. Apparent exchange rate mapping with diffusion MRI. Magn Reson Med. 2011;66(2):356-365. doi:10.1002/mrm.22782
+6. Springer CS Jr, Baker EM, Li X, et al. Metabolic activity diffusion imaging (MADI): I. Metabolic, cytometric modeling and simulations. NMR Biomed. 2023;36(1):e4781. doi:10.1002/nbm.4781
+7. Springer CS Jr, Baker EM, Li X, et al. Metabolic activity diffusion imaging (MADI): II. Noninvasive, high-resolution human brain mapping of sodium pump flux and cell metrics. NMR Biomed. 2023;36(1):e4782. doi:10.1002/nbm.4782
+8. Schlegel JW, Holland SM, Kelly FD, et al. Non-invasive, high-resolution (1H2O) metabolic activity diffusion imaging [MADI] of rat glioma. NMR Biomed. 2026;39(3):e70232. doi:10.1002/nbm.70232
+9. Tian Q, Fan Q, Witzel T, et al. Comprehensive diffusion MRI dataset for in vivo human brain microstructure mapping using 300 mT/m gradients. Sci Data. 2022;9(1):7. doi:10.1038/s41597-021-01092-6
+10. Eichner C, Cauley SF, Cohen-Adad J, et al. Real diffusion-weighted MRI enabling true signal averaging and increased diffusion contrast. Neuroimage 2015;122:373-384. doi:10.1016/j.neuroimage.2015.07.074
+11. Fischl B. FreeSurfer. NeuroImage. 2012;62(2):774-781. doi:10.1016/j.neuroimage.2012.01.021
+12. Mezzano S, Uhl Q, Pavan T, et al. Comparative systematic analysis of gray matter biophysical models on a public dataset. Magn Reson Med. 2026;96(5):2278-2291. doi:10.1002/mrm.70507
+13. Jallais M, Palombo M. Introducing µGUIDE for quantitative imaging via generalized uncertainty-driven inference using deep learning. eLife. 2024;13:RP101069. doi:10.7554/eLife.101069.3
+
+
+Figures
+
+
+Fig 1. (A) The seven protocols (shell count in brackets). Three-shell  protocols are b-matched (same three b-ranges), differing only in Δ. (B) Voxel-wise model-free signal ratio S(Δ49)/S(Δ19) at b = 2300 and 4250 s/mm2  on the left cortical surface of a single subject. (C) Ratios of region-mean signals in five GM regions and WM (14 subjects; points are subjects; bars are medians). Values below 1 indicate less signal at the longer diffusion time, consistent with exchange.
+
+
+
+
+Fig 2. Marginal Bayesian Posterior distributions of kio, ρ, and V for the representative subject's region-averaged cortex and putamen signal, for each protocol, with the prior (grey). Curves are posterior-weighted Gaussian kernel densities over the library entries (bandwidth 4.5 s-1 for kio, 0.13 and 0.17 log10 decades for rho and V). Points and bars show posterior medians and 90% intervals, computed from the unsmoothed posterior.
+
+
+
+Fig 3. Posterior means of kio, ρ and V on the representative subject’s left cortical surface (lateral and medial views) of a single subject, for the full single-Δ, two mixed-Δ, and multi-Δ nine-shell protocols. Under each protocol, we report the cohort median of the cortical posterior mean (14 subjects). 
+
+
+Fig 4. Posterior SD/mean of kio, ρ and V on representative subject’s left cortical surface (lateral and medial views) for the full single-Δ, two mixed-Δ, and multi-Δ nine-shell protocols. Values below each protocol give the cohort median (14 subjects) of the cortical SD/mean.
+
+
+
+
+Table 1. Regional medians of voxelwise posterior means in cortex, putamen, and hippocampus (mean ± SD across 14 subjects); posterior SD/mean (%, median across five gray matter [GM] regions x 14 subjects); and test–retest wCV (%, 7 pairs; median across five GM regions). Columns represent protocols, with shell counts in brackets. Parentheses report uncertainty (posterior interquartile range/prior range) and ambiguity (posterior FWHM/prior range)13. The prior row reports these metrics for the priors themselves.
+

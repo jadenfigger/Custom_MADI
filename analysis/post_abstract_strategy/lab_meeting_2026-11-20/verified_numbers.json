@@ -1,0 +1,109 @@
+{
+  "checks": {
+    "separate_scores_from_residuals": 288,
+    "pairs_recomputed": 144,
+    "frozen_transfer_scores_recomputed": 288,
+    "CDMD_map_max_abs_error": 1.8189894035458565e-12,
+    "CDMD_tissue15_noexchange_limit_maxdiff": 1.61569041805254e-06,
+    "C2_map_max_abs_error": 1.0658141036401503e-12,
+    "C2_tissue15_noexchange_limit_maxdiff": 9.834633401539783e-07
+  },
+  "summary": {
+    "a_fixed": {
+      "n": 72,
+      "V_ratio_median": 0.5769673363687438,
+      "kio_ratio_median": 1.4285714285714286,
+      "V_below_065": 62,
+      "V_above_one": 3,
+      "kio_above_13": 39,
+      "transfer_excess_ge9": 67,
+      "noex_kio_CDMD": [
+        20.0,
+        90.0
+      ],
+      "noex_kio_C2": [
+        35.0,
+        90.0
+      ],
+      "noex_kio_increase": 16
+    },
+    "a_profiled": {
+      "n": 72,
+      "V_ratio_median": 0.5768835219455838,
+      "kio_ratio_median": 1.4285714285714286,
+      "V_below_065": 71,
+      "V_above_one": 0,
+      "kio_above_13": 45,
+      "transfer_excess_ge9": 72,
+      "noex_kio_CDMD": [
+        20.0,
+        40.0
+      ],
+      "noex_kio_C2": [
+        30.0,
+        70.0
+      ],
+      "noex_kio_increase": 18
+    }
+  },
+  "tissue15": [
+    {
+      "protocol": "CDMD",
+      "amp_mode": "a_fixed",
+      "V": 0.6967633496071367,
+      "kio": 30.0,
+      "a": 1.0,
+      "chi2": 6.287829708233927
+    },
+    {
+      "protocol": "CDMD",
+      "amp_mode": "a_profiled",
+      "V": 0.7536838694895935,
+      "kio": 28.0,
+      "a": 1.25,
+      "chi2": 5.238440731199907
+    },
+    {
+      "protocol": "C2",
+      "amp_mode": "a_fixed",
+      "V": 0.4018460445214914,
+      "kio": 50.0,
+      "a": 1.0,
+      "chi2": 6.22802498603654
+    },
+    {
+      "protocol": "C2",
+      "amp_mode": "a_profiled",
+      "V": 0.4016850280654946,
+      "kio": 45.0,
+      "a": 1.2065123797947828,
+      "chi2": 5.21384415605695
+    }
+  ],
+  "cortex": {
+    "CDMD": {
+      "best": {
+        "V": 0.8152870188125478,
+        "kio": 85.0,
+        "rho": 1.1793156878951043
+      },
+      "chi2": 1.2522051789645512,
+      "nominal_V_profile_span": [
+        0.5957008944260836,
+        0.9546390696098913
+      ]
+    },
+    "C2": {
+      "best": {
+        "V": 0.40210091122155955,
+        "kio": 110.0,
+        "rho": 2.154496379661297
+      },
+      "chi2": 1.043037914578544,
+      "nominal_V_profile_span": [
+        0.2714417616594907,
+        0.5506721255248415
+      ]
+    }
+  }
+}

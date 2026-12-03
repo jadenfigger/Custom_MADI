@@ -1,0 +1,9 @@
+arm,metric,cortical_GM
+A1_D19,marg_relsd_rho,0.8350702070936382
+A1_D19,cond_relsd_rho|k9,0.1834550723022706
+A6_D19_all,marg_relsd_rho,0.7208052625670217
+A6_D19_all,cond_relsd_rho|k9,0.1367504573442375
+A2_D49,marg_relsd_rho,0.977243245065882
+A2_D49,cond_relsd_rho|k9,0.6309485419116938
+A7_D49_all,marg_relsd_rho,0.9424188819021582
+A7_D49_all,cond_relsd_rho|k9,0.6086929540907176

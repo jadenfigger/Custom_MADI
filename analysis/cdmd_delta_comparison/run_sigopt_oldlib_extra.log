@@ -1,0 +1,6 @@
+[run ] A8_all sigma_m=0.010934
+[done] A8_all rc=0 wall=61.0s peak=2.145GB
+[run ] A8_all sigma_m=0.010934
+[done] A8_all rc=0 wall=233.0s peak=2.486GB
+[run ] A8_all sigma_m=0.010934
+[done] A8_all rc=0 wall=102.6s peak=1.123GB

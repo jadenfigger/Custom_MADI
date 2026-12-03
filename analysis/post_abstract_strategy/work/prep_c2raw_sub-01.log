@@ -1,0 +1,11 @@
+  read sub-01_acq-D13d6highb64dirs_dir-AP_dwi: Delta 13.0, shells [2400.0, 3450.0, 4750.0, 6000.0], n [64, 64, 64, 64], n_b0 20  t=6s
+  read sub-01_acq-D13d6lowb32dirs_dir-AP_dwi: Delta 13.0, shells [50.0, 350.0, 800.0, 1500.0], n [32, 32, 32, 32], n_b0 22  t=9s
+  read sub-01_acq-D30d6highb64dirs_dir-AP_dwi: Delta 30.0, shells [4250.0, 6750.0, 9850.0, 13500.0, 17800.0], n [64, 64, 64, 64, 64], n_b0 25  t=15s
+  read sub-01_acq-D30d6lowb32dirs_dir-AP_dwi: Delta 30.0, shells [200.0, 950.0, 2300.0], n [32, 32, 32], n_b0 19  t=17s
+  registered run 0: shift 0.00 mm  t=18s
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\post_abstract_strategy\probes\multi_run_prep.py:81: UserWarning: Pass ['static_grid2world', 'moving_grid2world'] as keyword args. From version 2.0.0 passing these as positional arguments will result in an error. 
+  m = reg.optimize(b0_ref, b0, RigidTransform3D(), None, aff_ref, aff, starting_affine=c.affine)
+  registered run 1: shift 0.13 mm  t=21s
+  registered run 2: shift 1.80 mm  t=23s
+  registered run 3: shift 0.55 mm  t=25s
+wrote c2raw_sub-01_maps.npz: shells [(13.0, 2400.0), (13.0, 3450.0), (13.0, 4750.0), (13.0, 6000.0), (13.0, 50.0), (13.0, 350.0), (13.0, 800.0), (13.0, 1500.0), (30.0, 4250.0), (30.0, 6750.0), (30.0, 9850.0), (30.0, 13500.0), (30.0, 17800.0), (30.0, 200.0), (30.0, 950.0), (30.0, 2300.0)]; run shifts (mm) [0.0, 0.13, 1.8, 0.55]; total 27s

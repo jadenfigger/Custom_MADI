@@ -1,0 +1,56 @@
+{
+ "identical_kios": true,
+ "identical_rhos": true,
+ "identical_Vs": true,
+ "identical_vis": true,
+ "identical_weights": true,
+ "identical_nominal_kios": true,
+ "identical_is_free_water": true,
+ "identical_interpolated": true,
+ "n_admissible": 74613,
+ "kio_min": 0.0,
+ "kio_max": 130.0,
+ "V_min": 0.04115639359814209,
+ "V_max": 99.17341104123783,
+ "rho_min": 0.009940346010065618,
+ "rho_max": 9.999651639321431,
+ "vi_min": 0.400244875,
+ "vi_max": 0.9892353557218942,
+ "b_grid_min": 0.0,
+ "b_grid_max": 12000.0,
+ "b_queries_on_grid": [
+  1500.0,
+  6000.0
+ ],
+ "b_queries_interpolated": [
+  2400.0,
+  3450.0,
+  4750.0,
+  2300.0,
+  4250.0,
+  6750.0,
+  9850.0
+ ],
+ "pairs": {
+  "CDMD": {
+   "delta": [
+    8.0,
+    8.0
+   ],
+   "Delta": [
+    19.0,
+    49.0
+   ]
+  },
+  "C2": {
+   "delta": [
+    6.0,
+    6.0
+   ],
+   "Delta": [
+    13.0,
+    30.0
+   ]
+  }
+ }
+}

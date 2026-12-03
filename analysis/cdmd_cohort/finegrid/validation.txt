@@ -1,0 +1,10 @@
+Leave-one-out at TWICE the refined spacing (conservative): odd rho/V nodes rebuilt from even ones; error = worst of the nine fitted columns, in units of sigma_m = 0.010934.
+  all rebuilt nodes                              Clough-Tocher   n=13107  median 0.059  95th 0.39  99th 1.83  >1 sigma 2.0%
+  all rebuilt nodes                              RBF (hull edge) n=  969  median 0.385  95th 3.37  99th 6.44  >1 sigma 13.0%
+  all rebuilt nodes                              both            n=14076  median 0.061  95th 0.67  99th 2.67  >1 sigma 2.7%
+  grey-matter box (V 0.3-2 pL, rho 0.4-3e6/uL)   Clough-Tocher   n= 3213  median 0.067  95th 0.55  99th 4.60  >1 sigma 3.0%
+  grey-matter box (V 0.3-2 pL, rho 0.4-3e6/uL)   RBF (hull edge) n=   51  median 0.353  95th 0.55  99th 0.59  >1 sigma 0.0%
+  grey-matter box (V 0.3-2 pL, rho 0.4-3e6/uL)   both            n= 3264  median 0.068  95th 0.55  99th 4.58  >1 sigma 2.9%
+  Interpolation error scales at least with spacing^2, so the refined library's errors are expected to be about 4x smaller than these.
+wrote data\libraries\madi_cdmd_d8_D19-49_rhoV2x.npz: 74664 cellular entries (18819 original, 55845 interpolated, of which 1173 by RBF) + 1 free-water atom
+prior weight sum 5.29683e+08 (source 5.29017e+08); realised v_i of new entries 0.4005-0.9901; entries outside the 0.40-0.99 candidate band by realised v_i: 51 (source: 0); b = 0 signal range 0.00e+00

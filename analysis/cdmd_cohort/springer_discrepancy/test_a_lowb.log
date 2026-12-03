@@ -1,0 +1,51 @@
+WARNING: madi.fitters_gpu — CUDA not available, GPU fitters cannot run (CPU path will be used instead).
+[A] set lowb, library madi_cdmd_d8_D19-49_lowb.npz (18820 entries), modes ['fixed', 'free', 'free_le1', 'fw_fixed', 'fw_free']; 95884 region voxels (cortical_GM=48516, cerebral_WM=43419, thalamus=1428, caudate=776, putamen=865, hippocampus=880)
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-L8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 9)
+    bvals: 1 b=0 vols, 8 shells matched to library (±30 s/mm²) (['b=50×1', 'b=350×1', 'b=800×1', 'b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-L8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 7)
+    bvals: 1 b=0 vols, 6 shells matched to library (±30 s/mm²) (['b=200×1', 'b=950×1', 'b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 14 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] L8_all: validation {"arm": "L8_all", "library": "madi_cdmd_d8_D19-49_lowb.npz", "n_features": 14, "b_values": "D19b50 D19b350 D19b800 D19b1500 D19b2400 D19b3450 D19b4750 D19b6000 D49b200 D49b950 D49b2300 D49b4250 D49b6750 D49b9850", "n_lib": 18819, "n_vox": 95884, "map_resid_max_abs_diff": 1.4e-05, "map_resid_max_rel_diff": 6e-08, "map_rho_frac_equal": 1.0, "bayes_kio_max_rel_diff": 6e-08, "bayes_kio_med_rel_diff": 2e-08, "bayes_rho_max_rel_diff": 6e-08, "bayes_rho_med_rel_diff": 2e-08, "bayes_V_max_rel_diff": 6e-08, "bayes_V_med_rel_diff": 2e-08}
+[A] L8_all done in 419s
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-L8_noB50_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 8)
+    bvals: 1 b=0 vols, 7 shells matched to library (±30 s/mm²) (['b=350×1', 'b=800×1', 'b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-L8_noB50_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 7)
+    bvals: 1 b=0 vols, 6 shells matched to library (±30 s/mm²) (['b=200×1', 'b=950×1', 'b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 13 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] L8_noB50: validation {"arm": "L8_noB50", "library": "madi_cdmd_d8_D19-49_lowb.npz", "n_features": 13, "b_values": "D19b350 D19b800 D19b1500 D19b2400 D19b3450 D19b4750 D19b6000 D49b200 D49b950 D49b2300 D49b4250 D49b6750 D49b9850", "n_lib": 18819, "n_vox": 95884, "bayes_kio_max_rel_diff": 6e-08, "bayes_kio_med_rel_diff": 2e-08, "bayes_rho_max_rel_diff": 6e-08, "bayes_rho_med_rel_diff": 2e-08, "bayes_V_max_rel_diff": 6e-08, "bayes_V_med_rel_diff": 2e-08}
+[A] L8_noB50 done in 398s
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-L1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 7)
+    bvals: 1 b=0 vols, 6 shells matched to library (±30 s/mm²) (['b=50×1', 'b=350×1', 'b=800×1', 'b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 6 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] L1_D19: validation {"arm": "L1_D19", "library": "madi_cdmd_d8_D19-49_lowb.npz", "n_features": 6, "b_values": "D19b50 D19b350 D19b800 D19b2400 D19b4750 D19b6000", "n_lib": 18819, "n_vox": 95884}
+[A] L1_D19 done in 367s
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-L2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=200×1', 'b=950×1', 'b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 5 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] L2_D49: validation {"arm": "L2_D49", "library": "madi_cdmd_d8_D19-49_lowb.npz", "n_features": 5, "b_values": "D49b200 D49b950 D49b2300 D49b4250 D49b6750", "n_lib": 18819, "n_vox": 95884, "map_resid_max_abs_diff": 9.1e-07, "map_resid_max_rel_diff": 6e-08, "map_rho_frac_equal": 1.0, "bayes_kio_max_rel_diff": 6e-08, "bayes_kio_med_rel_diff": 2e-08, "bayes_rho_max_rel_diff": 6e-08, "bayes_rho_med_rel_diff": 2e-08, "bayes_V_max_rel_diff": 6e-08, "bayes_V_med_rel_diff": 2e-08}
+[A] L2_D49 done in 356s
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-L2s_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=200×1', 'b=950×1', 'b=2300×1', 'b=4250×1'])
+  → 4 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[A] L2s_D49: validation {"arm": "L2s_D49", "library": "madi_cdmd_d8_D19-49_lowb.npz", "n_features": 4, "b_values": "D49b200 D49b950 D49b2300 D49b4250", "n_lib": 18819, "n_vox": 95884}
+[A] L2s_D49 done in 363s
+[A] all done in 1904s

@@ -1,0 +1,70 @@
+{
+  "sub": "sub-001",
+  "ses": "ses-01",
+  "part": "real",
+  "variant": "smex",
+  "n_vox": 144749,
+  "b_ms_um2": [
+    1.5,
+    2.4,
+    3.45,
+    4.75,
+    6.0,
+    2.3,
+    4.25,
+    6.75,
+    9.85
+  ],
+  "Delta_ms": [
+    19.0,
+    19.0,
+    19.0,
+    19.0,
+    19.0,
+    49.0,
+    49.0,
+    49.0,
+    49.0
+  ],
+  "delta_ms": 8.0,
+  "fit_Delta": [
+    19.0,
+    19.0,
+    19.0,
+    19.0,
+    19.0,
+    49.0,
+    49.0,
+    49.0,
+    49.0
+  ],
+  "fit_delta": 8.0,
+  "free_s0": false,
+  "sigma_m": 0.010934,
+  "n_grid": 272160,
+  "n_xi": 20,
+  "n_ramp": 6,
+  "bounds": {
+    "lo": [
+      1.0,
+      0.1,
+      0.1,
+      0.1
+    ],
+    "hi": [
+      150.0,
+      3.5,
+      3.5,
+      0.9
+    ]
+  },
+  "frac_tex_at_lower": 0.07097803784482104,
+  "frac_tex_at_upper": 0.4783936331166364,
+  "rms_resid_median": 0.007132705118030579,
+  "sources": [
+    "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\madi_gpu\\Custom_MADI\\data\\subjects\\cdmd\\derivatives\\madi-prep\\sub-001\\ses-01\\dwi\\sub-001_ses-01_part-real_acq-delta19_desc-shellavg_dwi.nii.gz",
+    "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\madi_gpu\\Custom_MADI\\data\\subjects\\cdmd\\derivatives\\madi-prep\\sub-001\\ses-01\\dwi\\sub-001_ses-01_part-real_acq-delta49_desc-shellavg_dwi.nii.gz"
+  ],
+  "seconds": 509.6,
+  "note": "maps saved in closest-canonical (RAS) orientation, NaN outside the inclusion mask"
+}

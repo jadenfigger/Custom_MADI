@@ -1,0 +1,228 @@
+{
+  "subject_id": "sub-132",
+  "method": "bayes",
+  "fit_s0": false,
+  "log_space": false,
+  "include_free_water": false,
+  "prior": "uniform in physical kio, rho and V using library quadrature weights",
+  "vi_min": 0.4,
+  "vi_max": 0.99,
+  "fit_triples": [
+    [
+      20.0,
+      50.0,
+      500.0
+    ],
+    [
+      20.0,
+      50.0,
+      1000.0
+    ],
+    [
+      20.0,
+      50.0,
+      2000.0
+    ]
+  ],
+  "n_features": 3,
+  "n_voxels": 90925,
+  "n_positive_s0": 90925,
+  "rician_correct": true,
+  "noise_sigma": 34.34291872390622,
+  "noise_sigma_source": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\madi\\sub-132\\dwi\\method-BAYES\\fit_metadata.json",
+  "avg_s0": false,
+  "s0_median": 851.446540283232,
+  "mean_n_dir": 30.333333333333332,
+  "sigma_m": 0.007323517912352123,
+  "sigma_m_source": "background noise / (median corrected S0 * sqrt(mean retained shell direction count))",
+  "mask": {
+    "path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\preproc\\sub-132\\dwi\\sub-132_desc-nodif-brain_mask.nii",
+    "exists": true,
+    "size_bytes": 1090288,
+    "sha256": "c472e0a659428cbb9a7e698e4d97e6dce696c5bb224767ef85f0aa468aa627a2"
+  },
+  "inputs": [
+    {
+      "declared_timing": {
+        "delta_ms": 20.0,
+        "Delta_ms": 50.0
+      },
+      "dwi": {
+        "path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\preproc\\sub-132\\dwi\\sub-132_desc-preproc_dwi.nii.gz",
+        "exists": true,
+        "size_bytes": 370353225,
+        "sha256": "0fdfdbce937382f0b4e260630f8edd1939467b7a4dd1d25194ce646be2c50f45"
+      },
+      "bvals": {
+        "path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\preproc\\sub-132\\dwi\\sub-132_desc-preproc_dwi.bval",
+        "exists": true,
+        "size_bytes": 467,
+        "sha256": "544a4038ed398125d211aed7b166e1909f5816e428ab547159aeb2a30a2b2a81"
+      },
+      "bvecs": {
+        "path": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\data_storage\\data\\edema\\derivatives\\preproc\\sub-132\\dwi\\sub-132_desc-preproc_dwi.eddy_rotated_bvecs",
+        "exists": true,
+        "size_bytes": 4049,
+        "sha256": "2282be85c8a101f6c88ffc06b3ef81efb935ef625aaebc5125b9786d07657796"
+      },
+      "shape": [
+        116,
+        116,
+        81,
+        100
+      ],
+      "voxel_dimensions_mm": [
+        2.689655065536499,
+        2.689655065536499,
+        2.0
+      ],
+      "n_b0_volumes": 9,
+      "n_dropped_nonzero_volumes": 0
+    }
+  ],
+  "direction_contract": {
+    "declared_scheme": "powder_N",
+    "inferred_from_bvecs": false,
+    "isotropy_spread_threshold": 0.15,
+    "shells": [
+      {
+        "bvecs_available": true,
+        "n_volumes": 6,
+        "n_valid_bvecs": 6,
+        "n_unique_directions": 6,
+        "b_tensor": [
+          [
+            0.32524054282513504,
+            0.011384187020250172,
+            0.010157661148668671
+          ],
+          [
+            0.011384187020250172,
+            0.3497266583079753,
+            0.0027555421228523075
+          ],
+          [
+            0.010157661148668671,
+            0.0027555421228523075,
+            0.32503279886688985
+          ]
+        ],
+        "eigenvalues": [
+          0.3555854683595599,
+          0.330607818705368,
+          0.3138067129350723
+        ],
+        "eigenvalue_spread": 0.04177875542448761,
+        "isotropic": true,
+        "delta_ms": 20.0,
+        "Delta_ms": 50.0,
+        "b_s_mm2": 500.0
+      },
+      {
+        "bvecs_available": true,
+        "n_volumes": 38,
+        "n_valid_bvecs": 38,
+        "n_unique_directions": 38,
+        "b_tensor": [
+          [
+            0.3379734399696045,
+            -0.0015846283344379502,
+            0.0014604960320198257
+          ],
+          [
+            -0.0015846283344379502,
+            0.33229832347743765,
+            0.0006913944797918297
+          ],
+          [
+            0.0014604960320198257,
+            0.0006913944797918297,
+            0.32972823655295813
+          ]
+        ],
+        "eigenvalues": [
+          0.33856297635055826,
+          0.3322707767105088,
+          0.3291662469389335
+        ],
+        "eigenvalue_spread": 0.009396729411624782,
+        "isotropic": true,
+        "delta_ms": 20.0,
+        "Delta_ms": 50.0,
+        "b_s_mm2": 1000.0
+      },
+      {
+        "bvecs_available": true,
+        "n_volumes": 47,
+        "n_valid_bvecs": 47,
+        "n_unique_directions": 47,
+        "b_tensor": [
+          [
+            0.3308275847121959,
+            0.00041590543158500054,
+            -0.0016191136687631518
+          ],
+          [
+            0.00041590543158500054,
+            0.333383124264062,
+            -0.00019949842995100714
+          ],
+          [
+            -0.0016191136687631518,
+            -0.00019949842995100714,
+            0.3357892910237422
+          ]
+        ],
+        "eigenvalues": [
+          0.336303976472989,
+          0.3333882251447164,
+          0.330307798382295
+        ],
+        "eigenvalue_spread": 0.005996178090693971,
+        "isotropic": true,
+        "delta_ms": 20.0,
+        "Delta_ms": 50.0,
+        "b_s_mm2": 2000.0
+      }
+    ],
+    "warnings": [],
+    "single_direction_madi_iii_bias_percent": null
+  },
+  "n_lib": 74550,
+  "cpu_sample_check": {
+    "n_verified_voxels": 26,
+    "max_absolute_differences": {
+      "kio_mean": 8.268941087408166e-13,
+      "rho_mean": 1.2980308383703232e-07,
+      "V_mean": 1.4921397450962104e-13,
+      "kio_std": 1.1674854659415868e-11,
+      "rho_std": 2.2877854917169316e-06,
+      "V_std": 8.573156561834244e-13,
+      "residual": 1.7763568394002505e-15,
+      "n_eff": 1.864464138634503e-11,
+      "vi_mean": 3.4416913763379853e-15,
+      "vi_std": 1.8971406443609771e-10
+    }
+  },
+  "library": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\madi_gpu\\Custom_MADI\\analysis\\outputs\\edema_refit_rhoV2x\\madi_edema_d20_D50_rhoV2x_validated.npz",
+  "library_sha256": "6a22d9e5cda0cc6ba463f711ed5c910a8244485d5927d29b49a16461932bdde9",
+  "library_validation": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\madi_gpu\\Custom_MADI\\analysis\\outputs\\edema_refit_rhoV2x\\madi_edema_d20_D50_rhoV2x_validated.json",
+  "library_excluded_nonphysical_interpolated_entries": 63,
+  "device": "gpu",
+  "fit_seconds": 14.630707799980883,
+  "posterior_n_eff_median": 209.8236916288903,
+  "outputs": [
+    "V_mean.nii.gz",
+    "V_std.nii.gz",
+    "kio_mean.nii.gz",
+    "kio_std.nii.gz",
+    "n_eff.nii.gz",
+    "residual.nii.gz",
+    "rho_mean.nii.gz",
+    "rho_std.nii.gz",
+    "vi_mean.nii.gz",
+    "vi_std.nii.gz"
+  ],
+  "n_invalid_zero_corrected_s0": 0,
+  "invalid_voxel_output": "NaN within acquisition mask where corrected mean b0 is zero"
+}
