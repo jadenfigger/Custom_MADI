@@ -13,7 +13,7 @@ Read this file first. It separates live specifications from immutable provenance
 | Document | Classification | Purpose | Status / Notes | Date |
 |---|---|---|---|---|
 | `deviations_from_paper.md` | CURRENT | Authoritative ledger of deliberate source-method departures and SI corrections from Springer et al. | Current; records the complete 369-group remediated v5 artifact. | 2026-09-05 |
-| `fitting_methods.md` | CURRENT | Supported MAP, Bayesian, AMICO, `--fit-s0`, `--include-free-water`, `--trust-floor`, and `--voxel-chunk` method reference. | Current; amended 2026-10-16 for CPU chunking, Windows drive-letter paths, and posterior-mean derived maps. | 2026-10-16 |
+| `fitting_methods.md` | CURRENT | Supported MAP, Bayesian, AMICO, `--fit-s0`, `--s0-posterior`, `--include-free-water`, `--trust-floor`, and `--voxel-chunk` method reference. | Current; amended 2026-12-03 for `s0_ref`-anchored `--fit-s0` likelihood, Bretthorst Student-t mode, and full GPU parity for derived product moments & `--include-free-water`. | 2026-12-03 |
 | `universal_library.md` | CURRENT | Universal `(delta, Delta, b)` library design and limitations. | Current design reference (seed wording / old identifiability notes await a future doc pass). | — |
 | `sol_package_guide.md` | CURRENT | General ASU Sol HPC environment and batch-job rules. | Current general guidance (64-shard appendix is historical). | — |
 | `Literature_Parameter_Values.xlsx` | CURRENT | Curated literature parameter reference workbook. | Supporting reference (gitignored local binary). | — |
@@ -58,7 +58,7 @@ Read this file first. It separates live specifications from immutable provenance
 | `analysis/two_delta_hypotheses/` | Systematic testing of two-`Delta` identifiability hypotheses. | Active study. | Oct–Nov 2026 |
 | `analysis/adaptive_protocol/` | A-optimal / minimax adaptive PGSE protocol optimizer (`core.py`, `aopt.py`, `run.py`, `validate.py`). | Active protocol-design tool. | Oct–Nov 2026 |
 | `analysis/fse_v184_testE/` | Preclinical FSE-DWI (`FSE-DWI_11-03-2026_v184_testE*`) analysis. | Active preclinical study. | Nov 2026 |
-| `analysis/post_abstract_strategy/` | Post-abstract deep dives: `probes/`, `work/`, `paper/`, `explainer_v3/`, `alternative_substrate_comparison/` (Nov 18–20), `lab_meeting_2026-11-20/`, and figure suites. | See `analysis/post_abstract_strategy/README.md`. | Nov 2026 |
+| `analysis/post_abstract_strategy/` | Post-abstract deep dives: `probes/` (incl. harmonized `c2_sub01_prep_harmonized.py`), `work/`, `paper/`, `explainer_v3/`, `alternative_substrate_comparison/` (Nov 18–20), `lab_meeting_2026-11-20/review/magnitude_cortical_provenance.md`, and figure suites. | See `analysis/post_abstract_strategy/README.md`. | Nov–Dec 2026 |
 | `analysis/exploratory_notebooks/` | Interactive Phase-2 Fisher notebooks (`phase2_single_delta_explorer.ipynb` [CURRENT], `phase2_barebones.ipynb` [CURRENT], `phase2_multi_delta_*.ipynb`, `shard_viewer.ipynb`, `prod_inter_fisher_analysis.ipynb` [SCRATCH]). | See notebook classifications in Section 7 below. | Sep 2026 |
 | `analysis/outputs/` | Derived diagnostic outputs (`edema_refit_rhoV2x/`, `crlb_vs_b/`, `interp_to_equation/`, `option1_bretthorst/`). | Separate from primary NIfTI maps in `data/outputs/`. | Sep–Nov 2026 |
 
@@ -68,6 +68,7 @@ Read this file first. It separates live specifications from immutable provenance
 
 | Document | Purpose | Status / Notes | Date |
 |---|---|---|---|
+| `provenance/golden_v1_schema_sync_2026-12-03.md` | Bitwise verification & `GeometryStats` schema sync record for `tests/physics_audit/data/cpu_gpu_golden_v1.npz`. | Executed 2026-12-03. | 2026-12-03 |
 | `provenance/reorg_2026-12_manifest.md` | Full deletion, duplicate-scan, and archive manifest for the Dec 2026 repository reorganization. | Executed 2026-12-03. | 2026-12-03 |
 | `provenance/bookkeeping_2026-09-26/` | September 2026 project state report and cleanup recommendations. | Historical snapshot. | 2026-09-26 |
 | `provenance/finite_geometry_acceptance.md` | Incident, diagnosis, and restart scope for finite-geometry packing rejection. | Retained audit trail. | — |
@@ -113,4 +114,5 @@ Read this file first. It separates live specifications from immutable provenance
 
 ## Amendment Log
 
+- **2026-12-03 (P0 Hygiene):** Recorded `s0_ref`-anchored `--fit-s0` & GPU parity update in `fitting_methods.md`, harmonized Connectome 2.0 `sub-01` `mag none` + `T1w` cortical mask prep (`c2_sub01_prep_harmonized.py`), and `provenance/golden_v1_schema_sync_2026-12-03.md`.
 - **2026-12-03:** Updated paths after the December 2026 repository reorganization (`fisher_phases/`, `method_reviews/`, `strategy_2026-11/`, `council_review_2026-11/`, `provenance/bookkeeping_2026-09-26/`, `analysis/exploratory_notebooks/`), added `provenance/reorg_2026-12_manifest.md`, and indexed all October–November 2026 studies (`cdmd_cohort`, `cdmd_delta_comparison`, `two_delta_hypotheses`, `adaptive_protocol`, `fse_v184_testE`, `post_abstract_strategy`, and `council_review_2026-11`).

@@ -12,7 +12,7 @@ import pytest
 
 from madi.config import SimConfig
 from madi.ensemble import Ensemble, GeometryStats, PopulationCertificate
-from madi.walker_gpu import WalkRandomStream, run_walk_Y
+from madi.walker_gpu import HAS_CUDA, WalkRandomStream, run_walk_Y
 
 
 pytestmark = pytest.mark.tier_a
@@ -67,4 +67,27 @@ def test_cpu_golden_hash_and_deterministic_reference_replay() -> None:
     assert np.array_equal(Y, data["Y_cpu"])
     assert np.array_equal(
         telemetry["occupancy_fraction"], data["occupancy_fraction_cpu"]
+    )
+
+
+@pytest.mark.skipif(not HAS_CUDA, reason="CUDA not available")
+def test_gpu_golden_matches_cpu_reference_replay() -> None:
+    """Hardware CUDA replay of the fixed golden stream matches CPU reference."""
+    data = np.load(GOLDEN, allow_pickle=False)
+    cfg = SimConfig(**json.loads(str(data["config_json"])))
+    case = json.loads(str(data["case_json"]))
+    stream = WalkRandomStream(
+        initial_positions=np.asarray(data["initial_positions"], dtype=np.float64),
+        increments=np.asarray(data["increments"], dtype=np.float64),
+        acceptance_uniforms=np.asarray(data["acceptance_uniforms"], dtype=np.float64),
+    )
+    Y_gpu, escaped_gpu, telemetry_gpu = run_walk_Y(
+        _ensemble(data, cfg, case), 0.0, cfg, pp=float(case["pp"]),
+        seed=0, verbose=False, return_telemetry=True, classifier="exact",
+        random_stream=stream, use_gpu=True,
+    )
+    assert escaped_gpu == int(data["escaped_cpu"])
+    np.testing.assert_allclose(Y_gpu, data["Y_cpu"], rtol=1e-12, atol=1e-12)
+    assert np.array_equal(
+        telemetry_gpu["occupancy_fraction"], data["occupancy_fraction_cpu"]
     )

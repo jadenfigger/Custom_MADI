@@ -79,15 +79,50 @@ then report, for each parameter θ ∈ {k_io, ρ, V},
 ```
 
 Weights are computed in log-space with a per-voxel `max(log w)` subtraction
-before exponentiating, for numerical stability. With `--fit-s0` the residual
-in the exponent is the free-S₀ residual **divided by that candidate's own
-fitted S₀²** before being compared against `σ_m`, and negative-S₀ candidates
-get zero weight. This keeps `σ_m` on the same normalized S/S₀ scale in both
-modes — the raw free-S₀ residual scales like `S₀²` (thousands, for typical
-DWI intensities), so applying `σ_m` to it directly (without this
-normalization) made the posterior collapse to a one-hot MAP-equivalent pick
-regardless of `σ_m` (`n_eff=1`, `std=0` everywhere) — a bug fixed in both
-the CPU and GPU paths.
+before exponentiating, for numerical stability.
+
+### Free-S₀ Bayesian posterior (`--fit-s0`)
+
+With `--fit-s0`, the raw signal **M** is normalized once per voxel by a
+strictly **candidate-independent** reference scale `s0_ref` (measured `b = 0`
+intensity where available, else a robust positive voxel scale), giving
+`m = M / s0_ref`. For each candidate `i` with library curve **sᵢ** and norm
+`rᵢ = sᵢ·sᵢ`, the unconstrained relative amplitude is `aᵢ_unc = (m·sᵢ)/rᵢ`.
+Candidates with `aᵢ_unc <= 0` are excluded (`log wᵢ = -∞`); otherwise `aᵢ` is
+clamped to `[a_min, a_max]` (default `[0.0, 2.0]` via `--s0-a-min` /
+`--s0-a-max`), giving the exact profile residual on the fixed `s0_ref` scale:
+
+```
+Qᵢ = ||m − aᵢ sᵢ||² = ||m||² − 2 aᵢ (m·sᵢ) + aᵢ² (sᵢ·sᵢ)
+S0ᵢ = aᵢ · s0_ref,    resid_raw,ᵢ = Qᵢ · s0_ref²
+```
+
+**Why noise scale must never be divided by `S0ᵢ²`:** an earlier version divided
+the raw residual by each candidate's own `S0ᵢ²`, i.e. `Qᵢ / aᵢ²`. Because `aᵢ`
+varies across candidates, that gave each candidate an `aᵢ²`-inflated effective
+noise variance `(aᵢ σ_m)²`. Tiny-signal / large-cell candidates that required
+`aᵢ = 13–33` to match high-b data gained an artificial `170–1000×` variance
+bonus, collapsing 90% credible coverage to ~50% and blowing posterior `V` up to
+33–39 pL. Anchoring `m = M / s0_ref` keeps `σ_m` strictly candidate-independent
+across the entire library, and bounding `a_max` prevents runaway amplitude
+inflation when `b = 0` is omitted from the fitted shells.
+
+Two `--s0-posterior` modes are supported on both CPU and GPU:
+
+- **`--s0-posterior fixed_sigma` (default):** bounded-amplitude Gaussian
+  profile likelihood on the fixed `s0_ref` scale:
+  ```
+  log wᵢ = log πᵢ − Qᵢ / (2 σ_m²)
+  ```
+- **`--s0-posterior bretthorst`:** Student-t marginalization over unknown `σ`
+  under a Jeffreys prior (B2 in
+  [option1_bretthorst_posterior_feasibility.md](method_reviews/option1_bretthorst_posterior_feasibility.md)),
+  with a thermal variance floor `σ̂ᵢ² = max(Qᵢ / (N − 1), σ_floor²)`
+  (`--bretthorst-sigma-floor`, default `1e-3`) so small-`N` shells cannot
+  collapse onto a single atom (`n_eff = 1`):
+  ```
+  log wᵢ = log πᵢ − ½ log(sᵢ·sᵢ) − ((N − 1) / 2) log(σ̂ᵢ²)
+  ```
 
 **σ_m** (residual noise std on the *normalized* signal, **regardless of
 whether `--fit-s0` is set**) is chosen as:
@@ -120,9 +155,9 @@ is a small fraction of `n_lib` — enough to smooth over per-entry MC/grid
 noise without washing out the fit; `fit_metadata.json` records `n_lib` so
 this can be judged after the fact.
 
-### Derived maps are posterior means (CPU)
+### Derived maps are posterior means (CPU and GPU)
 
-*Amended 2026-10-16; see the amendment log.*
+*Amended 2026-10-16; unified to GPU 2026-12-03.*
 
 `vi_map`, `kioV_map`, `kioVrho_map` and `water_efflux_nmol_s_cell_map` are
 derived per library entry, so a posterior fit reports their posterior means,
@@ -136,16 +171,15 @@ a product of posterior means ignores the posterior covariance between the
 parameters (ρ and V are strongly anti-correlated at fixed v_i), so it is biased
 wherever the posterior is wide. The filenames are unchanged, so a `vi_map.nii.gz`
 written before 2026-10-16 by `--method bayes` is a product of means and is not
-comparable to a current one. The CPU fitter also returns the matching standard
-deviations (`vi_std`, `kioV_std`, `kioVrho_std`); they are not written as maps.
-The run sidecar records `results_summary.derived_map_estimator`:
+comparable to a current one. Both CPU and GPU Bayes fitters return the matching
+standard deviations (`vi_std`, `kioV_std`, `kioVrho_std`); they are not written
+as maps. The run sidecar records `results_summary.derived_map_estimator`:
 `voxelwise_from_fitted_triplet` (MAP), `posterior_mean_of_per_atom_product`
-(Bayes, CPU) or `product_of_posterior_marginal_means` (Bayes on GPU, and AMICO
-on either device — both only produce marginal means, and the run prints a
-warning).
+(Bayes on both CPU and GPU) or `product_of_posterior_marginal_means` (AMICO on
+either device — which only produces marginal means, and prints a warning).
 
-**Free water.** `--include-free-water` now applies to Bayes as well as MAP
-(CPU only). The free-water atom (ρ = V = 0, k_io undefined) takes part in the
+**Free water.** `--include-free-water` applies to Bayes on both CPU and GPU as
+well as MAP. The free-water atom (ρ = V = 0, k_io undefined) takes part in the
 posterior with its quadrature weight. ρ, V and v_i moments include it, so a
 partly-free-water voxel is pulled toward zero. The k_io-dependent moments
 (`kio_*`, `kioV`, `kioVrho`) are taken *conditional on the cellular atoms* (the

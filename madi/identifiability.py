@@ -1,5 +1,14 @@
 """
-Cramer-Rao / Fisher Information analysis of MADI parameter identifiability.
+LEGACY finite-difference Fisher / CRLB helper for MADI parameter identifiability.
+
+SUPERSEDED NOTICE
+-----------------
+For all v5 and current scientific Fisher/CRLB analyses, this module's legacy
+heuristic finite-difference estimator is **superseded by** :mod:`madi.fisher_crlb`
+(debiased Fisher information, marginal-S0 CRLB, ``ColumnDomain`` substrate
+separation, and ``V5_PARAMETER_ORDER = (log_rho, log_V, k_io)``).  This module
+is retained only for backwards compatibility with legacy CLI utilities and
+imports ``V5_PARAMETER_ORDER`` / ``fisher_matrix`` from :mod:`madi.fisher_crlb`.
 
 WHY THIS EXISTS
 ---------------

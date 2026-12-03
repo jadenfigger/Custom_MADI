@@ -154,12 +154,8 @@ if HAS_CUDA:
         best_s0_out[tid] = best_s0
 
     @cuda.jit
-    def _bayes_kernel_fixed(measured, lib, lib_l2, kios, rhos, Vs, quadrature_weights,
-                             inv_two_sigma2,
-                             out_sumw, out_sumw_kio, out_sumw_kio2,
-                             out_sumw_rho, out_sumw_rho2,
-                             out_sumw_V, out_sumw_V2,
-                             out_sumw_resid, out_sumw2):
+    def _bayes_kernel_fixed(measured, lib, lib_l2, kios, rhos, Vs, log_weights,
+                             inv_two_sigma2, acc):
         tid = cuda.grid(1)
         if tid >= measured.shape[0]:
             return
@@ -170,128 +166,197 @@ if HAS_CUDA:
         for f in range(n_feat):
             m2 += measured[tid, f] * measured[tid, f]
 
-        # Pass 1: min residual (numerical-stability shift, mirrors the CPU's
+        # Pass 1: max log-weight (numerical-stability shift, mirrors the CPU's
         # per-voxel max(log_w) subtraction).
-        min_resid = math.inf
+        max_log_w = -math.inf
         for j in range(n_lib):
             dot = 0.0
             for f in range(n_feat):
                 dot += measured[tid, f] * lib[j, f]
             resid = m2 + lib_l2[j] - 2.0 * dot
-            if resid < min_resid:
-                min_resid = resid
+            if resid < 0.0:
+                resid = 0.0
+            lw = log_weights[j] - resid * inv_two_sigma2
+            if lw > max_log_w:
+                max_log_w = lw
 
-        # Pass 2: accumulate weighted sums.
-        sw = 0.0; swk = 0.0; swk2 = 0.0
+        # Pass 2: accumulate weighted sums, joint product moments, and
+        # cellular-conditional k_io moments (supporting NaN free-water atom).
+        sw = 0.0; sw_cell = 0.0; sw_fw = 0.0
+        swk = 0.0; swk2 = 0.0
         swr = 0.0; swr2 = 0.0
         swv = 0.0; swv2 = 0.0
+        sw_vi = 0.0; sw_vi2 = 0.0
+        sw_kv = 0.0; sw_kv2 = 0.0
+        sw_kvr = 0.0; sw_kvr2 = 0.0
         swres = 0.0; sw2 = 0.0
-        for j in range(n_lib):
-            dot = 0.0
-            for f in range(n_feat):
-                dot += measured[tid, f] * lib[j, f]
-            resid = m2 + lib_l2[j] - 2.0 * dot
-            w = quadrature_weights[j] * math.exp(-(resid - min_resid) * inv_two_sigma2)
-            sw += w
-            swk += w * kios[j]; swk2 += w * kios[j] * kios[j]
-            swr += w * rhos[j]; swr2 += w * rhos[j] * rhos[j]
-            swv += w * Vs[j];   swv2 += w * Vs[j] * Vs[j]
-            swres += w * resid
-            sw2 += w * w
+        if max_log_w > -math.inf:
+            for j in range(n_lib):
+                dot = 0.0
+                for f in range(n_feat):
+                    dot += measured[tid, f] * lib[j, f]
+                resid = m2 + lib_l2[j] - 2.0 * dot
+                if resid < 0.0:
+                    resid = 0.0
+                lw = log_weights[j] - resid * inv_two_sigma2
+                w = math.exp(lw - max_log_w)
+                sw += w
+                sw2 += w * w
+                rj = rhos[j]
+                vj = Vs[j]
+                vi = rj * vj * 1.0e-6
+                swr += w * rj;   swr2 += w * rj * rj
+                swv += w * vj;   swv2 += w * vj * vj
+                sw_vi += w * vi; sw_vi2 += w * vi * vi
+                kj = kios[j]
+                if kj == kj:  # cellular atom (k_io is finite, not NaN free-water)
+                    sw_cell += w
+                    swk += w * kj; swk2 += w * kj * kj
+                    kv = kj * vj
+                    kvr = kv * rj
+                    sw_kv += w * kv;   sw_kv2 += w * kv * kv
+                    sw_kvr += w * kvr; sw_kvr2 += w * kvr * kvr
+                else:
+                    sw_fw += w
+                if resid == resid and resid != math.inf:
+                    swres += w * resid
 
-        out_sumw[tid] = sw
-        out_sumw_kio[tid] = swk; out_sumw_kio2[tid] = swk2
-        out_sumw_rho[tid] = swr; out_sumw_rho2[tid] = swr2
-        out_sumw_V[tid] = swv;   out_sumw_V2[tid] = swv2
-        out_sumw_resid[tid] = swres
-        out_sumw2[tid] = sw2
+        acc[0, tid] = sw
+        acc[1, tid] = sw_cell
+        acc[2, tid] = sw_fw
+        acc[3, tid] = swk;    acc[4, tid] = swk2
+        acc[5, tid] = swr;    acc[6, tid] = swr2
+        acc[7, tid] = swv;    acc[8, tid] = swv2
+        acc[9, tid] = sw_vi;  acc[10, tid] = sw_vi2
+        acc[11, tid] = sw_kv; acc[12, tid] = sw_kv2
+        acc[13, tid] = sw_kvr; acc[14, tid] = sw_kvr2
+        acc[15, tid] = swres
+        acc[16, tid] = sw2
+        acc[17, tid] = 0.0
 
     @cuda.jit
-    def _bayes_kernel_free_s0(raw, lib, lib_rr, kios, rhos, Vs, quadrature_weights,
-                               inv_two_sigma2,
-                               out_sumw, out_sumw_kio, out_sumw_kio2,
-                               out_sumw_rho, out_sumw_rho2,
-                               out_sumw_V, out_sumw_V2,
-                               out_sumw_resid, out_sumw2, out_sumw_s0):
+    def _bayes_kernel_free_s0(raw, s0_ref, lib, lib_rr, log_lib_rr,
+                               kios, rhos, Vs, log_weights, inv_two_sigma2,
+                               use_bretthorst, a_min, a_max, bretthorst_floor2,
+                               acc):
         tid = cuda.grid(1)
         if tid >= raw.shape[0]:
             return
         n_feat = raw.shape[1]
         n_lib = lib.shape[0]
 
-        mm = 0.0
+        # Anchor noise scale strictly on the candidate-independent per-voxel
+        # reference scale s0_ref (never on the candidate's fitted S0_cand):
+        # normalized data m = raw / s0_ref keep sigma_m on the same S/S0 scale
+        # across all library entries without granting tiny-signal candidates an
+        # a_i^2-inflated variance.
+        s0r = s0_ref[tid]
+        inv_s0r = 1.0 / s0r
+        s0r2 = s0r * s0r
+        dof_half = 0.5 * (n_feat - 1)
+        inv_dof = 1.0 / (n_feat - 1) if n_feat > 1 else 1.0
+
+        mm_norm = 0.0
         for f in range(n_feat):
-            mm += raw[tid, f] * raw[tid, f]
+            mf = raw[tid, f] * inv_s0r
+            mm_norm += mf * mf
 
-        # `resid` (below) is on raw signal units -- it scales like s0^2 --
-        # but inv_two_sigma2 = 1/(2 sigma_m^2) is calibrated for the
-        # normalized S/S0 scale (same convention as the fixed-S0 kernel).
-        # Weighting directly by `resid` made the exponent astronomically
-        # large relative to sigma_m whenever S0 ~ thousands (resid ~ S0^2
-        # ~ millions), underflowing exp() to exactly 0 for every candidate
-        # but the single best one -- collapsing the posterior to a one-hot
-        # MAP-equivalent pick (n_eff=1, std=0) regardless of sigma_m.
-        # `resid_w = resid / s0^2` converts it back to the same
-        # normalized-signal residual the fixed-S0 kernel uses
-        # (resid/s0^2 = ||raw/s0 - lib_j||^2); `resid` itself (raw units)
-        # is kept for the reported residual output, matching the MAP
-        # free-S0 matcher's convention.
-        min_resid = math.inf
+        max_log_w = -math.inf
         for j in range(n_lib):
-            mr = 0.0
+            mr_norm = 0.0
             for f in range(n_feat):
-                mr += raw[tid, f] * lib[j, f]
+                mr_norm += (raw[tid, f] * inv_s0r) * lib[j, f]
             rr = lib_rr[j]
-            s0 = mr / rr
-            resid = mm - (mr * mr) / rr
-            if s0 <= 0.0:
-                resid_w = math.inf
+            a_unc = mr_norm / rr
+            if a_unc <= 0.0:
+                continue
+            a = a_unc
+            if a < a_min:
+                a = a_min
+            if a_max > 0.0 and a > a_max:
+                a = a_max
+            q_norm = mm_norm - 2.0 * a * mr_norm + a * a * rr
+            if q_norm < 0.0:
+                q_norm = 0.0
+            if use_bretthorst != 0:
+                sig2 = q_norm * inv_dof
+                if sig2 < bretthorst_floor2:
+                    sig2 = bretthorst_floor2
+                lw = log_weights[j] - 0.5 * log_lib_rr[j] - dof_half * math.log(sig2)
             else:
-                resid_w = resid / (s0 * s0)
-            if resid_w < min_resid:
-                min_resid = resid_w
+                lw = log_weights[j] - q_norm * inv_two_sigma2
+            if lw > max_log_w:
+                max_log_w = lw
 
-        sw = 0.0; swk = 0.0; swk2 = 0.0
+        sw = 0.0; sw_cell = 0.0; sw_fw = 0.0
+        swk = 0.0; swk2 = 0.0
         swr = 0.0; swr2 = 0.0
         swv = 0.0; swv2 = 0.0
+        sw_vi = 0.0; sw_vi2 = 0.0
+        sw_kv = 0.0; sw_kv2 = 0.0
+        sw_kvr = 0.0; sw_kvr2 = 0.0
         swres = 0.0; sw2 = 0.0; sws0 = 0.0
-        # Degenerate-voxel guard: if every candidate got masked to +inf above
-        # (no library entry gives a positive fitted S0 for this voxel — e.g.
-        # background/low-SNR after Rician correction), min_resid is +inf too,
-        # and `resid_w - min_resid` below would be `inf - inf = nan`, which
-        # would poison every weighted sum for this voxel. Skip the loop
-        # entirely in that case and leave all sums at their initialized 0
-        # (same "no support" convention amico_fit already uses).
-        if min_resid < math.inf:
-            for j in range(n_lib):
-                mr = 0.0
-                for f in range(n_feat):
-                    mr += raw[tid, f] * lib[j, f]
-                rr = lib_rr[j]
-                s0 = mr / rr
-                resid = mm - (mr * mr) / rr
-                if s0 <= 0.0:
-                    resid_w = math.inf
-                else:
-                    resid_w = resid / (s0 * s0)
-                # exp(-inf) == 0.0: masked candidates naturally get zero weight.
-                w = quadrature_weights[j] * math.exp(-(resid_w - min_resid) * inv_two_sigma2)
-                sw += w
-                swk += w * kios[j]; swk2 += w * kios[j] * kios[j]
-                swr += w * rhos[j]; swr2 += w * rhos[j] * rhos[j]
-                swv += w * Vs[j];   swv2 += w * Vs[j] * Vs[j]
-                if resid == resid and resid != math.inf:  # finite check
-                    swres += w * resid
-                sw2 += w * w
-                sws0 += w * s0
 
-        out_sumw[tid] = sw
-        out_sumw_kio[tid] = swk; out_sumw_kio2[tid] = swk2
-        out_sumw_rho[tid] = swr; out_sumw_rho2[tid] = swr2
-        out_sumw_V[tid] = swv;   out_sumw_V2[tid] = swv2
-        out_sumw_resid[tid] = swres
-        out_sumw2[tid] = sw2
-        out_sumw_s0[tid] = sws0
+        if max_log_w > -math.inf:
+            for j in range(n_lib):
+                mr_norm = 0.0
+                for f in range(n_feat):
+                    mr_norm += (raw[tid, f] * inv_s0r) * lib[j, f]
+                rr = lib_rr[j]
+                a_unc = mr_norm / rr
+                if a_unc <= 0.0:
+                    continue
+                a = a_unc
+                if a < a_min:
+                    a = a_min
+                if a_max > 0.0 and a > a_max:
+                    a = a_max
+                q_norm = mm_norm - 2.0 * a * mr_norm + a * a * rr
+                if q_norm < 0.0:
+                    q_norm = 0.0
+                if use_bretthorst != 0:
+                    sig2 = q_norm * inv_dof
+                    if sig2 < bretthorst_floor2:
+                        sig2 = bretthorst_floor2
+                    lw = log_weights[j] - 0.5 * log_lib_rr[j] - dof_half * math.log(sig2)
+                else:
+                    lw = log_weights[j] - q_norm * inv_two_sigma2
+                w = math.exp(lw - max_log_w)
+                sw += w
+                sw2 += w * w
+                rj = rhos[j]
+                vj = Vs[j]
+                vi = rj * vj * 1.0e-6
+                swr += w * rj;   swr2 += w * rj * rj
+                swv += w * vj;   swv2 += w * vj * vj
+                sw_vi += w * vi; sw_vi2 += w * vi * vi
+                kj = kios[j]
+                if kj == kj:  # cellular atom
+                    sw_cell += w
+                    swk += w * kj; swk2 += w * kj * kj
+                    kv = kj * vj
+                    kvr = kv * rj
+                    sw_kv += w * kv;   sw_kv2 += w * kv * kv
+                    sw_kvr += w * kvr; sw_kvr2 += w * kvr * kvr
+                else:
+                    sw_fw += w
+                resid_raw = q_norm * s0r2
+                if resid_raw == resid_raw and resid_raw != math.inf:
+                    swres += w * resid_raw
+                sws0 += w * (a * s0r)
+
+        acc[0, tid] = sw
+        acc[1, tid] = sw_cell
+        acc[2, tid] = sw_fw
+        acc[3, tid] = swk;    acc[4, tid] = swk2
+        acc[5, tid] = swr;    acc[6, tid] = swr2
+        acc[7, tid] = swv;    acc[8, tid] = swv2
+        acc[9, tid] = sw_vi;  acc[10, tid] = sw_vi2
+        acc[11, tid] = sw_kv; acc[12, tid] = sw_kv2
+        acc[13, tid] = sw_kvr; acc[14, tid] = sw_kvr2
+        acc[15, tid] = swres
+        acc[16, tid] = sw2
+        acc[17, tid] = sws0
 
 
 # ===========================================================================
@@ -464,67 +529,117 @@ def map_match_fits0_gpu(raw_signal, lib_mat, kios_arr, rhos_arr, Vs_arr):
 
 
 def bayes_fit_gpu(measured_batch, lib_mat, kios_arr, rhos_arr, Vs_arr,
-                   sigma_m, fit_s0=False, quadrature_weights=None):
+                   sigma_m, fit_s0=False, quadrature_weights=None,
+                   s0_ref=None, s0_posterior="fixed_sigma",
+                   a_bounds=(0.0, 2.0), bretthorst_sigma_floor=1e-3):
     """GPU counterpart of ``fitters.bayes_fit``.
 
     ``measured_batch`` is the (already log-transformed if requested)
     normalized signal for ``fit_s0=False``, or the raw un-normalized signal
     for ``fit_s0=True`` — same convention as the CPU function.
     """
-    inv_two_sigma2 = 1.0 / (2.0 * sigma_m ** 2)
+    if s0_posterior not in ("fixed_sigma", "bretthorst"):
+        raise ValueError(f"Unknown s0_posterior={s0_posterior!r}; expected 'fixed_sigma' or 'bretthorst'.")
+    use_bretthorst = 1 if (fit_s0 and s0_posterior == "bretthorst") else 0
+    inv_two_sigma2 = 0.0 if use_bretthorst else 1.0 / (2.0 * float(sigma_m) ** 2)
+
     n_vox = measured_batch.shape[0]
     M = np.ascontiguousarray(measured_batch, dtype=np.float64)
     lib = np.ascontiguousarray(lib_mat, dtype=np.float64)
     d_M = cuda.to_device(M)
     d_lib = cuda.to_device(lib)
-    d_kios = cuda.to_device(np.ascontiguousarray(kios_arr, dtype=np.float64))
+    kios_f = np.ascontiguousarray(kios_arr, dtype=np.float64)
+    d_kios = cuda.to_device(kios_f)
     d_rhos = cuda.to_device(np.ascontiguousarray(rhos_arr, dtype=np.float64))
     d_Vs = cuda.to_device(np.ascontiguousarray(Vs_arr, dtype=np.float64))
     if quadrature_weights is None:
         raise ValueError("Bayesian GPU fitting requires positive quadrature weights.")
     weights = np.ascontiguousarray(quadrature_weights, dtype=np.float64)
-    if weights.shape != kios_arr.shape or not np.all(np.isfinite(weights) & (weights > 0.0)):
+    if weights.shape != kios_f.shape or not np.all(np.isfinite(weights) & (weights > 0.0)):
         raise ValueError("invalid Bayesian quadrature weights")
-    d_weights = cuda.to_device(weights)
+    d_log_weights = cuda.to_device(np.ascontiguousarray(np.log(weights), dtype=np.float64))
 
-    outs = [cuda.device_array(n_vox, dtype=np.float64) for _ in range(9)]
+    d_acc = cuda.device_array((18, n_vox), dtype=np.float64)
     grid = _grid(n_vox)
 
     if fit_s0:
+        if s0_ref is None:
+            raise ValueError("bayes_fit_gpu(..., fit_s0=True) requires s0_ref.")
+        if use_bretthorst and M.shape[1] < 2:
+            raise ValueError("Bretthorst free-S0 posterior requires at least 2 features (N >= 2).")
+        s0_ref_arr = np.ascontiguousarray(s0_ref, dtype=np.float64)
+        a_min = float(a_bounds[0]) if (a_bounds is not None and a_bounds[0] is not None) else 0.0
+        a_max = float(a_bounds[1]) if (a_bounds is not None and a_bounds[1] is not None) else -1.0
+        floor2 = float(bretthorst_sigma_floor) ** 2
         lib_rr = np.maximum(np.sum(lib * lib, axis=1), 1e-30)
+        log_lib_rr = np.log(lib_rr)
+        d_s0_ref = cuda.to_device(s0_ref_arr)
         d_lib_rr = cuda.to_device(lib_rr)
-        d_sumw_s0 = cuda.device_array(n_vox, dtype=np.float64)
+        d_log_lib_rr = cuda.to_device(log_lib_rr)
         _bayes_kernel_free_s0[grid, _THREADS_PER_BLOCK](
-            d_M, d_lib, d_lib_rr, d_kios, d_rhos, d_Vs, d_weights, inv_two_sigma2,
-            *outs, d_sumw_s0)
+            d_M, d_s0_ref, d_lib, d_lib_rr, d_log_lib_rr,
+            d_kios, d_rhos, d_Vs, d_log_weights, inv_two_sigma2,
+            use_bretthorst, a_min, a_max, floor2, d_acc)
         cuda.synchronize()
-        sumw_s0 = d_sumw_s0.copy_to_host()
     else:
         lib_l2 = np.sum(lib * lib, axis=1)
         d_lib_l2 = cuda.to_device(lib_l2)
         _bayes_kernel_fixed[grid, _THREADS_PER_BLOCK](
-            d_M, d_lib, d_lib_l2, d_kios, d_rhos, d_Vs, d_weights, inv_two_sigma2, *outs)
+            d_M, d_lib, d_lib_l2, d_kios, d_rhos, d_Vs, d_log_weights,
+            inv_two_sigma2, d_acc)
         cuda.synchronize()
-        sumw_s0 = None
 
-    (sumw, sumw_kio, sumw_kio2, sumw_rho, sumw_rho2,
-     sumw_V, sumw_V2, sumw_resid, sumw2) = [o.copy_to_host() for o in outs]
+    acc = d_acc.copy_to_host()
+    (sumw, sumw_cell, sumw_fw,
+     sumw_kio, sumw_kio2,
+     sumw_rho, sumw_rho2,
+     sumw_V, sumw_V2,
+     sumw_vi, sumw_vi2,
+     sumw_kv, sumw_kv2,
+     sumw_kvr, sumw_kvr2,
+     sumw_resid, sumw2, sumw_s0) = acc
 
-    W = np.maximum(sumw, 1e-300)
-    kio_mean = sumw_kio / W
-    rho_mean = sumw_rho / W
-    V_mean = sumw_V / W
-    kio_std = np.sqrt(np.maximum(sumw_kio2 / W - kio_mean ** 2, 0.0))
-    rho_std = np.sqrt(np.maximum(sumw_rho2 / W - rho_mean ** 2, 0.0))
-    V_std = np.sqrt(np.maximum(sumw_V2 / W - V_mean ** 2, 0.0))
-    residual = sumw_resid / W
-    n_eff = (W * W) / np.maximum(sumw2, 1e-300)
+    has_mass = sumw > 0.0
+    W = np.where(has_mass, sumw, 1.0)
 
-    out = dict(kio_mean=kio_mean, rho_mean=rho_mean, V_mean=V_mean,
-               kio_std=kio_std, rho_std=rho_std, V_std=V_std,
-               residual=residual, n_eff=n_eff)
+    def _all_moments(s1, s2):
+        mean = np.where(has_mass, s1 / W, 0.0)
+        mean2 = np.where(has_mass, s2 / W, 0.0)
+        std = np.sqrt(np.maximum(mean2 - mean ** 2, 0.0))
+        return mean, std
+
+    has_cell = sumw_cell > 0.0
+    undefined_cell = (~has_cell) & has_mass
+    W_cell = np.where(has_cell, sumw_cell, 1.0)
+
+    def _cell_moments(s1, s2):
+        mean = np.where(undefined_cell, np.nan, np.where(has_cell, s1 / W_cell, 0.0))
+        mean2 = np.where(undefined_cell, np.nan, np.where(has_cell, s2 / W_cell, 0.0))
+        std = np.sqrt(np.maximum(mean2 - mean ** 2, 0.0))
+        return mean, std
+
+    kio_mean, kio_std = _cell_moments(sumw_kio, sumw_kio2)
+    rho_mean, rho_std = _all_moments(sumw_rho, sumw_rho2)
+    V_mean, V_std = _all_moments(sumw_V, sumw_V2)
+    vi_mean, vi_std = _all_moments(sumw_vi, sumw_vi2)
+    kioV_mean, kioV_std = _cell_moments(sumw_kv, sumw_kv2)
+    kioVrho_mean, kioVrho_std = _cell_moments(sumw_kvr, sumw_kvr2)
+
+    residual = np.where(has_mass, sumw_resid / W, 0.0)
+    n_eff = np.where(has_mass, (W * W) / np.maximum(sumw2, 1e-300), 0.0)
+
+    out = dict(
+        kio_mean=kio_mean, rho_mean=rho_mean, V_mean=V_mean,
+        kio_std=kio_std, rho_std=rho_std, V_std=V_std,
+        vi_mean=vi_mean, vi_std=vi_std,
+        kioV_mean=kioV_mean, kioV_std=kioV_std,
+        kioVrho_mean=kioVrho_mean, kioVrho_std=kioVrho_std,
+        residual=residual, n_eff=n_eff,
+    )
     if fit_s0:
-        out["s0_fit"] = sumw_s0 / W
+        out["s0_fit"] = np.where(has_mass, sumw_s0 / W, 0.0)
+    if np.any(~np.isfinite(kios_f)):
+        out["free_water_mass"] = np.where(has_mass, sumw_fw / W, 0.0)
     return out
 
 

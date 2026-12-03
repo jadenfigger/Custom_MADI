@@ -1759,6 +1759,27 @@ def main():
              "run without --fit-s0 first, note its n_eff, then pass that "
              "value here for the --fit-s0 run to match its discrimination.")
     method_grp.add_argument(
+        "--s0-posterior", choices=["fixed_sigma", "bretthorst"], default="fixed_sigma",
+        help="[bayes + --fit-s0 only] Free-S0 posterior formulation on the "
+             "s0_ref-normalized signal m = M / s0_ref. 'fixed_sigma' (default): "
+             "bounded-amplitude profile likelihood with fixed noise scale sigma_m. "
+             "'bretthorst': Student-t unknown-sigma marginalization (B2) with a "
+             "thermal variance floor.")
+    method_grp.add_argument(
+        "--s0-a-min", type=float, default=0.0,
+        help="[bayes + --fit-s0 only] Lower bound on relative amplitude "
+             "a_i = S0_i / s0_ref (default 0.0; candidates with a_unc <= 0 are "
+             "always excluded).")
+    method_grp.add_argument(
+        "--s0-a-max", type=float, default=2.0,
+        help="[bayes + --fit-s0 only] Upper bound on relative amplitude "
+             "a_i = S0_i / s0_ref (default 2.0; pass <= 0 for unbounded).")
+    method_grp.add_argument(
+        "--bretthorst-sigma-floor", type=float, default=1e-3,
+        help="[bayes + --fit-s0 --s0-posterior bretthorst only] Minimum "
+             "per-voxel noise std floor on the normalized signal scale "
+             "(default 1e-3) preventing collapse on small-N shells.")
+    method_grp.add_argument(
         "--lambda1", type=float, default=DEFAULT_LAMBDA1,
         help=f"[amico only] L1 (sparsity) penalty (default {DEFAULT_LAMBDA1}).")
     method_grp.add_argument(
@@ -2659,11 +2680,6 @@ def main():
         n_lib = int(lib_mask.sum())
 
         if args.method == "bayes":
-            if args.include_free_water and resolved_device == "gpu":
-                print("ERROR: --include-free-water with --method bayes is "
-                      "CPU-only (the GPU kernel cannot carry the free-water "
-                      "atom's undefined k_io); pass --device cpu."); return
-
             # The candidate matrix depends only on the library and the
             # vi/rho/free-water filter, so build it once for the calibration
             # bisection (~27 bayes_fit calls) and the final fit.
@@ -2674,9 +2690,19 @@ def main():
                 vi_min=args.vi_min, vi_max=args.vi_max, rho_max=args.rho_max,
                 include_free_water=args.include_free_water)
 
-            # Resolve σ_m: target-n_eff calibration > user > auto-from-Rician
-            # > placeholder default.
-            if args.target_n_eff is not None:
+            s0_ref_vec = extras.get('s0') if args.fit_s0 else None
+            a_bounds = (
+                float(args.s0_a_min),
+                float(args.s0_a_max) if args.s0_a_max > 0 else None,
+            )
+
+            # Resolve σ_m: bretthorst (marginalized) | target-n_eff > user > auto-rician > default.
+            if args.fit_s0 and args.s0_posterior == "bretthorst":
+                sigma_m = None
+                sigma_src = "bretthorst-marginalized"
+                print(f"\n  σ_m marginalized via Bretthorst Student-t "
+                      f"(floor={args.bretthorst_sigma_floor:g}, a_bounds={a_bounds})")
+            elif args.target_n_eff is not None:
                 if args.sigma_m is not None:
                     print(f"  ⚠ --target-n-eff given; ignoring --sigma-m "
                           f"{args.sigma_m:.4g}.")
@@ -2688,7 +2714,9 @@ def main():
                     lib_delta_pairs=lib_delta_pairs, lib_b_values=lib_b_values,
                     n_b=lib_n_b, fit_triples=fit_triples,
                     target_n_eff=args.target_n_eff,
-                    fit_s0=args.fit_s0, raw_signal=raw_signal,
+                    fit_s0=args.fit_s0, raw_signal=raw_signal, s0_ref=s0_ref_vec,
+                    s0_posterior=args.s0_posterior, a_bounds=a_bounds,
+                    bretthorst_sigma_floor=args.bretthorst_sigma_floor,
                     vi_min=args.vi_min, vi_max=args.vi_max, rho_max=args.rho_max,
                     include_free_water=args.include_free_water,
                     use_gpu=use_gpu, voxel_chunk=args.voxel_chunk,
@@ -2723,6 +2751,11 @@ def main():
             n_lib = int(len(bayes_candidates[1]))
             method_meta = dict(sigma_m=sigma_m, sigma_m_source=sigma_src,
                                n_lib=n_lib)
+            if args.fit_s0:
+                method_meta["s0_posterior"] = args.s0_posterior
+                method_meta["s0_a_bounds"] = list(a_bounds)
+                if args.s0_posterior == "bretthorst":
+                    method_meta["bretthorst_sigma_floor"] = float(args.bretthorst_sigma_floor)
             if resolved_device == "cpu":
                 method_meta["voxel_chunk"] = int(args.voxel_chunk)
 
@@ -2737,7 +2770,9 @@ def main():
                 vi_min=args.vi_min, vi_max=args.vi_max, rho_max=args.rho_max,
                 include_free_water=args.include_free_water,
                 log_space=args.log_space,
-                fit_s0=args.fit_s0, raw_signal=raw_signal,
+                fit_s0=args.fit_s0, raw_signal=raw_signal, s0_ref=s0_ref_vec,
+                s0_posterior=args.s0_posterior, a_bounds=a_bounds,
+                bretthorst_sigma_floor=args.bretthorst_sigma_floor,
                 use_gpu=use_gpu, voxel_chunk=args.voxel_chunk,
                 candidates=bayes_candidates,
             )

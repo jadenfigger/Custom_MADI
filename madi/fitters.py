@@ -158,28 +158,55 @@ def prepare_bayes_candidates(
         return_weights=True, require_weights=True)
 
 
-def _bayes_posterior(weight_resid, resid, S0_cand, quadrature_weights,
-                     sigma_m, kios_arr, rhos_arr, Vs_arr):
+def _resolve_s0_ref(M, fit_triples, measured_batch=None, s0_ref=None):
+    """Return a strictly candidate-independent positive per-voxel scale s0_ref.
+
+    Anchors the free-S0 noise scale on measured data rather than on each
+    candidate's fitted S0_cand, preventing tiny-signal candidates from
+    receiving an a_i^2-inflated noise variance.
+    """
+    n_vox = M.shape[0]
+    fallback = np.maximum(np.max(M, axis=1), 1e-30)
+
+    if s0_ref is not None:
+        ref = np.asarray(s0_ref, dtype=np.float64)
+        if ref.shape != (n_vox,):
+            raise ValueError(f"s0_ref must have shape ({n_vox},), got {ref.shape}")
+        return np.where(np.isfinite(ref) & (ref > 0.0), ref, fallback)
+
+    b0_cols = [i for i, (_, _, b) in enumerate(fit_triples) if abs(float(b)) < 1e-9]
+    if b0_cols:
+        b0_mean = np.mean(M[:, b0_cols], axis=1)
+        return np.where(np.isfinite(b0_mean) & (b0_mean > 0.0), b0_mean, fallback)
+
+    if measured_batch is not None and measured_batch.shape == M.shape:
+        mb = np.asarray(measured_batch, dtype=np.float64)
+        j_max = np.argmax(mb, axis=1)
+        row_idx = np.arange(n_vox)
+        mb_max = mb[row_idx, j_max]
+        m_at = M[row_idx, j_max]
+        valid = np.isfinite(mb_max) & (mb_max > 1e-6) & np.isfinite(m_at) & (m_at > 0.0)
+        inferred = np.where(valid, m_at / np.where(valid, mb_max, 1.0), fallback)
+        return np.maximum(inferred, 1e-30)
+
+    return fallback
+
+
+def _bayes_posterior(log_w, resid, S0_cand, kios_arr, rhos_arr, Vs_arr):
     """Posterior weights and summaries for one block of voxels (CPU)."""
     # Posterior weights in log-space, stabilized by per-voxel max subtraction.
     #
     # Degenerate-voxel guard (free-S0 only): if EVERY candidate is masked to
-    # +inf for a voxel (no library entry gives a positive fitted S0 — e.g. a
+    # -inf for a voxel (no library entry gives a positive fitted S0 — e.g. a
     # background/low-SNR voxel after Rician correction), that voxel's whole
     # log_w row is -inf. Subtracting the row max (-inf - (-inf)) is a NaN,
-    # which then poisons that voxel's outputs — and, because the caller's
-    # np.median/.min()/.max() calls aren't NaN-aware, a handful of such
-    # voxels anywhere in the volume made every printed summary stat show
-    # "nan" even though only those specific voxels were actually invalid.
-    # Route those rows to an explicit zero-weight result instead (same
-    # "no support" convention amico_fit already uses for degenerate voxels).
-    # Quadrature, not counting measure: without this factor dense regions of
-    # the grid acquire posterior mass merely by containing more atoms.
-    log_w = np.log(quadrature_weights)[None, :] - weight_resid / (2.0 * sigma_m ** 2)
+    # which then poisons that voxel's outputs — route those rows to an
+    # explicit zero-weight result instead (same "no support" convention
+    # amico_fit already uses for degenerate voxels).
     row_max = np.max(log_w, axis=1, keepdims=True)
     invalid = ~np.isfinite(row_max)
-    log_w = log_w - np.where(invalid, 0.0, row_max)
-    w = np.exp(log_w)
+    log_w_shifted = log_w - np.where(invalid, 0.0, row_max)
+    w = np.exp(log_w_shifted)
     w = np.where(invalid, 0.0, w)
     w /= np.maximum(np.sum(w, axis=1, keepdims=True), 1e-300)
     n_eff = np.where(invalid[:, 0], 0.0,
@@ -212,44 +239,35 @@ def bayes_fit(
     vi_min=0.5, vi_max=0.95, rho_max=None,
     include_free_water=False,
     log_space=False, s_floor=1e-3,
-    fit_s0=False, raw_signal=None,
+    fit_s0=False, raw_signal=None, s0_ref=None,
+    s0_posterior="fixed_sigma", a_bounds=(0.0, 2.0),
+    bretthorst_sigma_floor=1e-3,
     use_gpu=None,
     voxel_chunk=None, candidates=None,
 ):
     """Bayesian posterior-mean fit over the full candidate library.
 
-    Weights ``w_i ∝ exp(-r_i / (2 σ_m²))`` where ``r_i`` is the squared
-    residual of library entry ``i`` (fixed-S₀: ``||m - s_i||²``; free-S₀:
-    ``||m||² - (m·s_i)²/(s_i·s_i)`` with negative-S₀ candidates excluded).
-    Computed in log-space with a per-voxel max subtraction for stability.
+    Weights ``w_i ∝ π_i exp(-r_i / (2 σ_m²))`` in fixed-S₀ mode, where
+    ``r_i = ||m - s_i||²``.
+
+    In free-S₀ mode (``fit_s0=True``), the raw signal ``M`` is anchored on a
+    strictly candidate-independent per-voxel reference scale ``s0_ref``
+    (measured b=0 intensity when available, or robust positive voxel scale),
+    giving normalized data ``m = M / s0_ref`` and relative candidate amplitude
+    ``a_i = clip((m·s_i)/(s_i·s_i), a_min, a_max)`` (with ``a_unc <= 0``
+    excluded). Two posteriors are supported via ``s0_posterior``:
+
+    - ``"fixed_sigma"`` (default): bounded-amplitude profile likelihood on the
+      fixed ``s0_ref`` scale, ``log w_i = log π_i - ||m - a_i s_i||² / (2 σ_m²)``.
+    - ``"bretthorst"``: Student-t marginalization over unknown σ (Jeffreys
+      prior, B2) with a thermal variance floor ``σ̂_i² = max(Q_i/(N-1), σ_floor²)``,
+      ``log w_i = log π_i - 0.5 log(s_i·s_i) - ((N-1)/2) log(σ̂_i²)``.
 
     ``use_gpu`` : None (default) = use CUDA if available, else CPU. The
     GPU path (``fitters_gpu.bayes_fit_gpu``) is an exact reordering of this
-    function's math — same output to float64 precision — except that it does
-    not return the derived-quantity posterior means (see Returns).
-
-    ``voxel_chunk`` (CPU only; ``None`` = all voxels at once) evaluates the
-    posterior for that many voxels at a time, bounding the several
-    (chunk, n_lib) work matrices.  Voxels are independent given σ_m, so
-    chunking does not change the result.  ``candidates`` is an optional
-    ``prepare_bayes_candidates`` return, to skip rebuilding the candidate
-    matrix.
-
-    With ``include_free_water`` the free-water atom (k_io undefined, rho=V=0)
-    takes part in the posterior.  Moments of k_io and of everything built from
-    it are then conditional on the cellular atoms (NaN for a voxel that is
-    entirely free water); ``free_water_mass`` reports the atom's posterior
-    weight.  The GPU kernel has no such handling and refuses this combination.
-
-    Returns
-    -------
-    dict with keys kio_mean, rho_mean, V_mean, kio_std, rho_std, V_std,
-    residual (posterior-weighted mean residual), n_eff, and — when ``fit_s0``
-    — s0_fit (posterior-mean fitted S₀).  The CPU path also returns the
-    posterior mean/std of the derived quantities, ``vi_*``, ``kioV_*`` and
-    ``kioVrho_*`` (vi = rho·V·1e-6, kioV = k_io·V, kioVrho = k_io·V·rho),
-    which are E[product], not the product of the marginal means; and
-    ``free_water_mass`` when a free-water atom is in the candidate set.
+    function's math — same output to float64 precision, including derived
+    joint product moments (``vi_*``, ``kioV_*``, ``kioVrho_*``), free-water
+    support, and both ``fit_s0`` posterior modes.
     """
     if candidates is None:
         candidates = prepare_bayes_candidates(
@@ -259,32 +277,44 @@ def bayes_fit(
             include_free_water=include_free_water)
     lib_mat, kios_arr, rhos_arr, Vs_arr, quadrature_weights = candidates
 
-    if sigma_m <= 0:
-        raise ValueError(f"sigma_m must be > 0, got {sigma_m}")
+    if s0_posterior not in ("fixed_sigma", "bretthorst"):
+        raise ValueError(f"Unknown s0_posterior={s0_posterior!r}; expected 'fixed_sigma' or 'bretthorst'.")
+    if not (fit_s0 and s0_posterior == "bretthorst"):
+        if sigma_m is None or sigma_m <= 0:
+            raise ValueError(f"sigma_m must be > 0, got {sigma_m}")
+    else:
+        if bretthorst_sigma_floor <= 0:
+            raise ValueError(f"bretthorst_sigma_floor must be > 0, got {bretthorst_sigma_floor}")
 
     if use_gpu is None:
         use_gpu = fitters_gpu.HAS_CUDA
     if use_gpu and not fitters_gpu.HAS_CUDA:
         raise RuntimeError("use_gpu=True but CUDA is not available.")
-    if use_gpu and not np.all(np.isfinite(kios_arr)):
-        raise ValueError(
-            "The GPU Bayes kernel does not support the free-water atom (its "
-            "k_io is NaN and would poison every voxel's k_io moments); use "
-            "the CPU path (--device cpu) with --include-free-water.")
 
     if fit_s0:
         if raw_signal is None:
             raise ValueError("fit_s0=True requires raw_signal.")
         M = raw_signal.astype(np.float64)            # (n_vox, n_feat)
         R = lib_mat.astype(np.float64)               # (n_lib, n_feat)
+        if s0_posterior == "bretthorst" and M.shape[1] < 2:
+            raise ValueError("Bretthorst free-S0 posterior requires at least 2 features (N >= 2).")
+        s0_ref_arr = _resolve_s0_ref(M, fit_triples, measured_batch=measured_batch, s0_ref=s0_ref)
 
         if use_gpu:
-            return fitters_gpu.bayes_fit_gpu(M, R, kios_arr, rhos_arr,
-                                              Vs_arr, sigma_m, fit_s0=True,
-                                              quadrature_weights=quadrature_weights)
+            return fitters_gpu.bayes_fit_gpu(
+                M, R, kios_arr, rhos_arr, Vs_arr, sigma_m,
+                fit_s0=True, quadrature_weights=quadrature_weights,
+                s0_ref=s0_ref_arr, s0_posterior=s0_posterior,
+                a_bounds=a_bounds, bretthorst_sigma_floor=bretthorst_sigma_floor,
+            )
 
         rr = np.maximum(np.sum(R * R, axis=1), 1e-30)
+        log_rr = np.log(rr)
         n_vox = M.shape[0]
+        n_feat = M.shape[1]
+        a_min = float(a_bounds[0]) if (a_bounds is not None and a_bounds[0] is not None) else 0.0
+        a_max = float(a_bounds[1]) if (a_bounds is not None and a_bounds[1] is not None) else None
+        floor2 = float(bretthorst_sigma_floor) ** 2
     else:
         if log_space:
             lib_m = np.log(np.clip(lib_mat, s_floor, 1.0))
@@ -294,41 +324,40 @@ def bayes_fit(
         if use_gpu:
             measured = (np.log(np.clip(measured_batch, s_floor, 1.0))
                         if log_space else measured_batch.astype(np.float64))
-            return fitters_gpu.bayes_fit_gpu(measured, lib_m, kios_arr,
-                                              rhos_arr, Vs_arr, sigma_m,
-                                              fit_s0=False,
-                                              quadrature_weights=quadrature_weights)
+            return fitters_gpu.bayes_fit_gpu(
+                measured, lib_m, kios_arr, rhos_arr, Vs_arr, sigma_m,
+                fit_s0=False, quadrature_weights=quadrature_weights,
+            )
 
         l2 = np.sum(lib_m ** 2, axis=1, keepdims=True).T
         n_vox = measured_batch.shape[0]
 
+    log_quad = np.log(quadrature_weights)[None, :]
     parts = []
     for sl in _voxel_slices(n_vox, voxel_chunk):
         if fit_s0:
-            Mc = M[sl]
-            mm = np.sum(Mc * Mc, axis=1)
-            MR = Mc @ R.T                                # (n_chunk, n_lib)
-            S0_cand = MR / rr[None, :]
-            resid = mm[:, None] - (MR ** 2) / rr[None, :]
-            # Forbid negative S0 (flipped signal): give it zero posterior mass.
-            resid = np.where(S0_cand > 0, resid, np.inf)
+            s0r = s0_ref_arr[sl]                         # (n_chunk,)
+            mc = M[sl] / s0r[:, None]                    # candidate-independent normalized signal
+            mm_norm = np.sum(mc * mc, axis=1, keepdims=True)
+            mr_norm = mc @ R.T                           # (n_chunk, n_lib)
+            a_unc = mr_norm / rr[None, :]
+            pos = a_unc > 0.0
+            a = np.maximum(a_unc, a_min)
+            if a_max is not None:
+                a = np.minimum(a, a_max)
+            q_norm = np.maximum(mm_norm - 2.0 * a * mr_norm + (a * a) * rr[None, :], 0.0)
 
-            # `resid` is on raw (un-normalized) signal units -- it scales like
-            # S0_cand^2 -- but sigma_m is specified on the normalized S/S0
-            # scale (same convention as the fixed-S0 branch). Feeding the raw
-            # residual straight into `resid / (2 sigma_m^2)` made the
-            # exponent astronomically large relative to sigma_m (S0 ~
-            # thousands => resid ~ S0^2 ~ millions), so exp() underflowed to
-            # exactly 0 for every candidate except the single best one --
-            # collapsing the posterior to a one-hot MAP-equivalent pick
-            # (n_eff=1, std=0) regardless of sigma_m. Dividing by S0_cand^2
-            # converts it back to the same normalized-signal residual the
-            # fixed-S0 branch uses: resid/S0_cand^2 = ||M/S0_cand - s_i||^2.
-            # `resid` (raw units) is kept as-is for the reported `residual`
-            # output, matching the MAP free-S0 matcher's convention.
-            S0_safe = np.where(S0_cand > 0, S0_cand, 1.0)
-            weight_resid = resid / (S0_safe ** 2)
-            del MR, S0_safe
+            S0_cand = np.where(pos, a * s0r[:, None], 0.0)
+            resid = np.where(pos, q_norm * (s0r[:, None] ** 2), np.inf)
+
+            if s0_posterior == "bretthorst":
+                sig2 = np.maximum(q_norm / float(n_feat - 1), floor2)
+                log_lik = -0.5 * log_rr[None, :] - 0.5 * float(n_feat - 1) * np.log(sig2)
+                log_w = np.where(pos, log_quad + log_lik, -np.inf)
+                del sig2, log_lik
+            else:
+                log_w = np.where(pos, log_quad - q_norm / (2.0 * sigma_m ** 2), -np.inf)
+            del mc, mm_norm, mr_norm, a_unc, pos, a, q_norm
         else:
             if log_space:
                 measured = np.log(np.clip(measured_batch[sl], s_floor, 1.0))
@@ -337,12 +366,11 @@ def bayes_fit(
             m2 = np.sum(measured ** 2, axis=1, keepdims=True)
             resid = np.maximum(m2 + l2 - 2.0 * measured @ lib_m.T, 0.0)
             S0_cand = None
-            weight_resid = resid  # already on the normalized S/S0 scale
+            log_w = log_quad - resid / (2.0 * sigma_m ** 2)
 
         parts.append(_bayes_posterior(
-            weight_resid, resid, S0_cand, quadrature_weights, sigma_m,
-            kios_arr, rhos_arr, Vs_arr))
-        del resid, weight_resid, S0_cand
+            log_w, resid, S0_cand, kios_arr, rhos_arr, Vs_arr))
+        del resid, log_w, S0_cand
 
     return {key: np.concatenate([part[key] for part in parts])
             for key in parts[0]}
@@ -357,6 +385,10 @@ def calibrate_sigma_m(
     target_n_eff,
     fit_s0=False,
     raw_signal=None,
+    s0_ref=None,
+    s0_posterior="fixed_sigma",
+    a_bounds=(0.0, 2.0),
+    bretthorst_sigma_floor=1e-3,
     vi_min=0.5, vi_max=0.95, rho_max=None,
     sigma_lo=1e-5, sigma_hi=1.0,
     n_iter=25,
@@ -409,6 +441,7 @@ def calibrate_sigma_m(
     idx = rng.choice(n_vox, size=n_sample, replace=False)
     measured_sub = measured_batch[idx]
     raw_sub = raw_signal[idx] if fit_s0 else None
+    s0_ref_sub = np.asarray(s0_ref, dtype=np.float64)[idx] if (fit_s0 and s0_ref is not None) else None
 
     def median_n_eff(sigma_m):
         out = bayes_fit(
@@ -418,7 +451,9 @@ def calibrate_sigma_m(
             n_b=n_b, fit_triples=fit_triples,
             vi_min=vi_min, vi_max=vi_max, rho_max=rho_max,
             include_free_water=include_free_water,
-            fit_s0=fit_s0, raw_signal=raw_sub,
+            fit_s0=fit_s0, raw_signal=raw_sub, s0_ref=s0_ref_sub,
+            s0_posterior=s0_posterior, a_bounds=a_bounds,
+            bretthorst_sigma_floor=bretthorst_sigma_floor,
             use_gpu=use_gpu, voxel_chunk=voxel_chunk, candidates=candidates,
         )
         n_eff = out["n_eff"]

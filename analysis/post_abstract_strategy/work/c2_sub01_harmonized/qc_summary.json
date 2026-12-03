@@ -1,0 +1,129 @@
+{
+  "signal_treatment": "mag_none_upstream_mppca_rician_corrected_zero_b50_subtraction",
+  "registration": {
+    "method": "dipy_MI_rigid_then_affine_T1w_to_b0_only",
+    "elapsed_s": 64.88,
+    "translation_norm_mm": 1.204,
+    "mi_nats_in_brain": 0.1013,
+    "affine_matrix": [
+      [
+        1.0066797342881748,
+        0.0030204627556235653,
+        -4.135369158324255e-05,
+        0.4778346015363917
+      ],
+      [
+        0.0009728188204830565,
+        1.00404469868695,
+        0.036830233399429646,
+        1.1053903129971934
+      ],
+      [
+        -0.004927108830434305,
+        -0.034561229460148175,
+        1.0201579712384579,
+        0.020719849118934208
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "segmentation": {
+    "method": "2D_GMM_on_log_T1w_over_b0_and_b0_bc",
+    "bias_sigma_vox": 8.0,
+    "brain_voxels": 114221,
+    "csf_voxels": 12211,
+    "csf_fraction": 0.1069,
+    "cortical_gm_voxels": 42655,
+    "subcortical_gm_voxels": 6110,
+    "wm_voxels": 53245,
+    "deep_wm_voxels": 22302,
+    "class_t1_medians": {
+      "csf": 136.27,
+      "cortical_gm": 258.44,
+      "wm": 308.23
+    },
+    "class_b0_medians": {
+      "csf": 679.21,
+      "cortical_gm": 419.87,
+      "wm": 265.74
+    }
+  },
+  "b0_snr_median": {
+    "cortical_GM": 28.92,
+    "deep_WM": 39.54
+  },
+  "posthoc_adc1500_qc": {
+    "CSF_median_um2_per_ms": 1.6121,
+    "cortical_GM_median_um2_per_ms": 0.8566,
+    "deep_WM_median_um2_per_ms": 0.6819
+  },
+  "overlap_vs_old_circular_b4750_heuristic": {
+    "old_heuristic_voxels": 15644,
+    "t1w_cortical_gm_voxels": 42655,
+    "intersection_voxels": 9694,
+    "dice": 0.3326,
+    "jaccard": 0.1994,
+    "frac_old_in_t1w_cortical_gm": 0.6197,
+    "frac_t1w_cortical_gm_in_old": 0.2273
+  },
+  "shell_medians_cortical_GM_mag_none": {
+    "D13_b2400": 0.174628,
+    "D13_b3450": 0.111778,
+    "D13_b4750": 0.074512,
+    "D13_b6000": 0.057052,
+    "D13_b50": 0.89295,
+    "D13_b350": 0.644443,
+    "D13_b800": 0.441097,
+    "D13_b1500": 0.276697,
+    "D30_b4250": 0.07132,
+    "D30_b6750": 0.040743,
+    "D30_b9850": 0.032743,
+    "D30_b13500": 0.029678,
+    "D30_b17800": 0.028144,
+    "D30_b200": 0.754406,
+    "D30_b950": 0.392153,
+    "D30_b2300": 0.166894
+  },
+  "shell_medians_deep_WM_mag_none": {
+    "D13_b2400": 0.250629,
+    "D13_b3450": 0.185877,
+    "D13_b4750": 0.144625,
+    "D13_b6000": 0.122053,
+    "D13_b50": 0.934045,
+    "D13_b350": 0.727766,
+    "D13_b800": 0.532162,
+    "D13_b1500": 0.359546,
+    "D30_b4250": 0.150512,
+    "D30_b6750": 0.107738,
+    "D30_b9850": 0.085874,
+    "D30_b13500": 0.072836,
+    "D30_b17800": 0.063988,
+    "D30_b200": 0.827729,
+    "D30_b950": 0.484665,
+    "D30_b2300": 0.250941
+  },
+  "raw_b0_masked_M1_sensitivity": {
+    "D13_b2400": 0.172053,
+    "D13_b3450": 0.098211,
+    "D13_b4750": 0.039635,
+    "D13_b6000": 0.0,
+    "D13_b50": 0.896129,
+    "D13_b350": 0.65908,
+    "D13_b800": 0.454397,
+    "D13_b1500": 0.282268,
+    "D30_b4250": 0.034622,
+    "D30_b6750": 0.0,
+    "D30_b9850": 0.0,
+    "D30_b13500": 0.0,
+    "D30_b17800": 0.0,
+    "D30_b200": 0.766277,
+    "D30_b950": 0.404422,
+    "D30_b2300": 0.163863
+  },
+  "elapsed_total_s": 73.19
+}
