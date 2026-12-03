@@ -38,7 +38,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 ANALYSIS_DIR = Path(__file__).resolve().parent
 if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
@@ -46,7 +46,7 @@ if str(ANALYSIS_DIR) not in sys.path:
     sys.path.insert(0, str(ANALYSIS_DIR))
 
 from madi.fisher_crlb import derivative_variance as audited_derivative_variance  # noqa: E402
-from scripts.validate_v5_stencil_probe import ProbeDefinition, load_probe_definition  # noqa: E402
+from scripts.validation_v5.validate_v5_stencil_probe import ProbeDefinition, load_probe_definition  # noqa: E402
 from v5_crn_diagnostic import (  # noqa: E402
     Artifact,
     DiagnosticError,

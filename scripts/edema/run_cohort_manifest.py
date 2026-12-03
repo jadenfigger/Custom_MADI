@@ -29,7 +29,7 @@ SENTINEL = "default"
 TRUE_VALUES = {"true", "1", "yes"}
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_FIT_DATA_SCRIPT = os.path.join(SCRIPT_DIR, "fit_data.py")
+DEFAULT_FIT_DATA_SCRIPT = os.path.join(os.path.dirname(SCRIPT_DIR), "fit_data.py")
 
 
 def is_sentinel(value: str) -> bool:

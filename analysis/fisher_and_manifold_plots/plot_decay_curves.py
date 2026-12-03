@@ -33,7 +33,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(current_dir))
+sys.path.insert(0, os.path.dirname(os.path.dirname(current_dir)))
 from madi.library import load_library, load_library_meta
 
 PARAM_NAMES = ("kio", "rho", "V")

@@ -47,7 +47,7 @@ import matplotlib.pyplot as plt
 import nibabel as nib
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from madi.volume_pathology import apparent_diffusion_coefficient  # noqa: E402
 
 SURFACE = "#fcfcfb"

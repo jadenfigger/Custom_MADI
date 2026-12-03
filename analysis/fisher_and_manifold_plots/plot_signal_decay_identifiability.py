@@ -54,7 +54,7 @@ import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from scipy.spatial import cKDTree
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_LIBRARY = os.path.join(REPO_ROOT, "data/libraries/madi_dense_universal_remediated.npz")
 DEFAULT_OUTDIR = os.path.join(REPO_ROOT, "docs/figures/signal_decay_identifiability")
 

@@ -10,7 +10,7 @@ import numpy as np
 from .core import Evaluator, canonical, diagnostics, noise, replace_timing
 from .search import Design, ScoreStore, optimize
 from madi.fisher_crlb import amplitude_marginal_fisher, fisher_matrix, unpack_fisher
-from scripts.run_fisher_phase2 import pair_contributions, evaluate as phase2_evaluate
+from scripts.fisher.run_fisher_phase2 import pair_contributions, evaluate as phase2_evaluate
 
 
 def run_checks(source, config, single, output):

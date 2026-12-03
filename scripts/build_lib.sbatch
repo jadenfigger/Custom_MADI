@@ -54,7 +54,7 @@ cd "${SLURM_SUBMIT_DIR}"
 # Module-style invocation below places this repository root on Python's import
 # path.  This avoids inheriting or exporting PYTHONPATH while retaining the
 # clean ``--export=NONE`` Sol environment.
-mkdir -p logs libraries sol_outputs
+mkdir -p logs/slurm libraries logs/sol_benchmarks
 
 MODE="${1:-unset}"
 TASK_ID="${SLURM_ARRAY_TASK_ID:-0}"
@@ -65,8 +65,8 @@ case "${MODE}" in
       echo "golden mode is single-task; submit with --array=0-0" >&2
       exit 2
     fi
-    OUTPUT_DIR="sol_outputs/gpu_golden_${SLURM_JOB_ID}"
-    python -m scripts.run_gpu_golden_check \
+    OUTPUT_DIR="logs/sol_benchmarks/gpu_golden_${SLURM_JOB_ID}"
+    python -m scripts.validation_v5.run_gpu_golden_check \
       --golden tests/physics_audit/data/cpu_gpu_golden_v1.npz \
       --output-dir "${OUTPUT_DIR}"
     ;;
@@ -144,7 +144,7 @@ case "${MODE}" in
     # is resolved against the unchanged P0 64 x 64 masked grid by fit_data,
     # so neither coordinates nor quadrature weights can be altered here.  It
     # is intentionally distinct from the production artifact and W4.
-    python -m scripts.validate_v5_stencil_probe \
+    python -m scripts.validation_v5.validate_v5_stencil_probe \
       --declaration data/madi_v5_stencil_probe_entry_subset.json
     if [[ $? -ne 0 ]]; then
       echo "ERROR: stencil-probe declaration did not validate against the canonical P0 grid." >&2

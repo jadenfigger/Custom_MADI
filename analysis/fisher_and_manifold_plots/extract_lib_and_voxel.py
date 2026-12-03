@@ -15,7 +15,7 @@ import nibabel as nib
 # Make the `madi` package importable from this sibling folder (same
 # trick fit_data.py uses).
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(_HERE))
+sys.path.insert(0, os.path.dirname(os.path.dirname(_HERE)))
 
 from madi.library import load_library, load_library_meta
 

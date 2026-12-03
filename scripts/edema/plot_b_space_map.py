@@ -42,7 +42,7 @@ import nibabel as nib
 import matplotlib.pyplot as plt
 
 # Make `madi` importable when this script lives in scripts/
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from madi.library import load_library, load_library_meta
 
 

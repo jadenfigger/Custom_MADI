@@ -33,7 +33,7 @@ import numpy as np
 # Delta = 50 ms, small delta = 20 ms.
 DEFAULT_DELTA_MS = 50.0
 DEFAULT_SMALL_DELTA_MS = 20.0
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_LIBRARY = os.path.join(REPO_ROOT, "data/libraries/madi_dense_human.npz")
 
 # Sentinel written into manifest columns that should use fit_data.py's own

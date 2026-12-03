@@ -20,7 +20,7 @@ from madi.fisher_crlb import (
     nondimensionalized_fisher, pack_fisher, packed_amplitude_marginal,
     packed_inverse_diagonal, read_column_domain, require_columns, unpack_fisher,
 )
-from scripts.run_fisher_phase2 import build_node_table
+from scripts.fisher.run_fisher_phase2 import build_node_table
 
 SCHEMA = "adaptive-protocol-v1"
 AXES = {"log_rho": "rho", "log_V": "V", "k_io": "k_io"}
@@ -334,7 +334,7 @@ class Evaluator:
                              "noise": config["noise"], "evaluation": self.settings,
                              "design": config["design"],
                              "code": {str(p.relative_to(REPO)): hashlib.sha256(p.read_bytes()).hexdigest()
-                                      for p in (Path(__file__), REPO/"madi/fisher_crlb.py", REPO/"scripts/run_fisher_phase2.py")}}
+                                      for p in (Path(__file__), REPO/"madi/fisher_crlb.py", REPO/"scripts/fisher/run_fisher_phase2.py")}}
 
     def key(self, protocol):
         return digest({"protocol": canonical(protocol), **self.key_settings})

@@ -34,11 +34,11 @@ from madi.fisher_crlb import (PARAMETER_ORDER, canonical_grid, column_arrays, fi
                               packed_inverse_diagonal, read_column_domain, rho_V_profiled_block,
                               te_noise_sigma, unpack_fisher)
 from madi.library import make_remediation_log_grid
-from scripts.run_fisher_phase2 import (_score_block, build_node_table, greedy_b_subset,
+from scripts.fisher.run_fisher_phase2 import (_score_block, build_node_table, greedy_b_subset,
                                        pair_contributions, transposed_view)
 
 _LOG_GRID = make_remediation_log_grid()
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 RUNS = Path("/home/jaden/madi_fisher_runs/full_domain")
 
 # Authoritative artifact locations, from docs/fisher_phase2.md section 9,
@@ -550,7 +550,7 @@ def crlb_kappa(packed: np.ndarray, kio_ref) -> dict:
     for k_io; kappa_j = sqrt([F^-1]_jj F_jj).  NaN wherever F fails the strengthened
     positive-definiteness test -- no bound exists there.
     """
-    from scripts.run_fisher_phase3 import crlb_report
+    from scripts.fisher.run_fisher_phase3 import crlb_report
     report = crlb_report(np.atleast_2d(packed), np.atleast_1d(kio_ref))
     return {"relative": report["_relative"], "kappa": report["_kappa"], "positive": report["_positive"]}
 

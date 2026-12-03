@@ -36,7 +36,7 @@ if [[ -z "${SLURM_SUBMIT_DIR:-}" ]]; then
   exit 2
 fi
 cd "${SLURM_SUBMIT_DIR}"
-mkdir -p logs sol_outputs
+mkdir -p logs/slurm logs/sol_benchmarks
 
 case "${SLURM_ARRAY_TASK_ID}" in
   0) BENCHMARK_CASE="center-c1" ;;
@@ -49,12 +49,12 @@ case "${SLURM_ARRAY_TASK_ID}" in
     ;;
 esac
 
-OUTPUT_DIR="sol_outputs/v5_runtime_benchmark_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID}}"
+OUTPUT_DIR="logs/sol_benchmarks/v5_runtime_benchmark_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID}}"
 mkdir -p "${OUTPUT_DIR}"
 # Module execution keeps the repository root (which contains ``madi/``) on
-# sys.path.  Running ``analysis/v5_runtime_benchmark.py`` directly instead
+# sys.path.  Running ``analysis/v5_benchmarks/v5_runtime_benchmark.py`` directly instead
 # makes ``analysis/`` the import root and fails before the benchmark starts.
-python -m analysis.v5_runtime_benchmark \
+python -m analysis.v5_benchmarks.v5_runtime_benchmark \
   --case "${BENCHMARK_CASE}" \
   --output-dir "${OUTPUT_DIR}" \
   --geometry-reference data/geometry_reference_si_kappa_0p9.npz \

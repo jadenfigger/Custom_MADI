@@ -77,7 +77,7 @@ import numpy as np
 
 # Make sure we can import the user's madi package whether this file lives
 # at the repo root (alongside run_simulation.py) or one level above.
-_REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 

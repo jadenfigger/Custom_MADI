@@ -47,7 +47,7 @@ from matplotlib.lines import Line2D
 from madi.fisher_crlb import (CONSTANT_VI_DIRECTION, direction_angle_deg, fisher_spectrum,
                               gradient_strength_t_per_m, in_plane_direction_diagnostics,
                               nondimensionalized_fisher, pack_fisher, packed_inverse_diagonal)
-from scripts.fisher_viz_common import (AXIS_RULE, CATEGORICAL, DEFAULT_PATHS, DIVERGING, GRIDLINE, INK,
+from scripts.fisher.fisher_viz_common import (AXIS_RULE, CATEGORICAL, DEFAULT_PATHS, DIVERGING, GRIDLINE, INK,
                                        INK_2, INK_MUTED, NEUTRAL, PARAM_LABELS, SEQ_BLUE, SEQ_ORANGE,
                                        SURFACE, UNDEFINED_NO_STENCIL, UNDEFINED_NOT_PD, FisherData,
                                        band_pairs, crlb_kappa, despine, draw_cells, draw_marked_cells,

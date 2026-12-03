@@ -24,7 +24,7 @@ from madi.ensemble import Ensemble, GeometryStats, PopulationCertificate
 from madi.walker_gpu import WalkRandomStream, _membrane_transition_counts, run_walk_Y
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_GOLDEN = ROOT / "tests/physics_audit/data/cpu_gpu_golden_v1.npz"
 
 
@@ -199,7 +199,7 @@ def _near_facet_checks(ensemble: Ensemble, cfg: SimConfig) -> dict[str, int]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--golden", type=Path, default=DEFAULT_GOLDEN)
-    parser.add_argument("--output", type=Path, default=ROOT / "sol_outputs/cache_cpu_validation.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "logs/sol_benchmarks/cache_cpu_validation.json")
     parser.add_argument("--stress-walkers", type=int, default=8)
     args = parser.parse_args()
     data = np.load(args.golden, allow_pickle=False)

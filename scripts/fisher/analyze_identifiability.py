@@ -40,7 +40,7 @@ import sys
 import numpy as np
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(current_dir))
+sys.path.insert(0, os.path.dirname(os.path.dirname(current_dir)))
 
 from madi.config import D0_MOUSE
 from madi.library import load_library, load_library_meta

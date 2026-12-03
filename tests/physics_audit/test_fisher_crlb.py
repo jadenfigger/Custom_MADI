@@ -166,7 +166,7 @@ def test_richardson_reports_truncation_bias_relative_to_J(tmp_path) -> None:
     beta is a squared relative quantity, so an absolute bias RMS cannot be read
     against it; this pins the relative form that can be.
     """
-    from scripts.run_fisher_phase1 import _write_richardson
+    from scripts.fisher.run_fisher_phase1 import _write_richardson
 
     rng = np.random.default_rng(11)
     rows, columns = 6, 8
@@ -196,7 +196,7 @@ def test_richardson_reports_truncation_bias_relative_to_J(tmp_path) -> None:
 
 def test_richardson_tolerates_an_empty_k1_k2_overlap(tmp_path) -> None:
     """`--smoke-nodes` can leave an axis with no overlap; that must not raise."""
-    from scripts.run_fisher_phase1 import _write_richardson
+    from scripts.fisher.run_fisher_phase1 import _write_richardson
 
     np.save(tmp_path / "J_V_k1.npy", np.zeros((2, 4), dtype=np.float32))
     np.save(tmp_path / "J_V_k2.npy", np.zeros((1, 4), dtype=np.float32))
@@ -219,10 +219,10 @@ def _load_analysis_module(name: str):
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[2]
-    for entry in (str(root), str(root / "analysis")):
+    for entry in (str(root), str(root / "analysis" / "v5_benchmarks")):
         if entry not in sys.path:
             sys.path.insert(0, entry)
-    spec = importlib.util.spec_from_file_location(name, root / "analysis" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, root / "analysis" / "v5_benchmarks" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules.setdefault(name, module)
     spec.loader.exec_module(module)
@@ -432,7 +432,7 @@ def _write_v5_stub(path, *, n_b: int = 5, n_pairs: int = 4,
 
 def _run_phase1(artifact, output_dir, extra):
     import sys
-    from scripts import run_fisher_phase1
+    from scripts.fisher import run_fisher_phase1
 
     argv = sys.argv
     sys.argv = ["run_fisher_phase1", "--artifact", str(artifact),
@@ -790,7 +790,7 @@ def test_phase3_accumulation_matches_the_audited_fisher_primitives() -> None:
     to the audited single-node primitives here.
     """
     from madi.fisher_crlb import derivative_variance, unpack_fisher
-    from scripts.run_fisher_phase3 import Domain, MODEL_LAYER, accumulate
+    from scripts.fisher.run_fisher_phase3 import Domain, MODEL_LAYER, accumulate
 
     rng = np.random.default_rng(5)
     n_entries, n_b, n_pairs, n_ensembles = 12, 4, 3, 8
@@ -841,7 +841,7 @@ def test_phase3_domains_apply_masks_without_changing_the_shared_substrate() -> N
     condition, and the unmasked one must be the one that keeps every column.
     """
     from madi.fisher_crlb import unpack_fisher
-    from scripts.run_fisher_phase3 import Domain, MODEL_LAYER, accumulate
+    from scripts.fisher.run_fisher_phase3 import Domain, MODEL_LAYER, accumulate
 
     rng = np.random.default_rng(11)
     n_entries, n_b, n_pairs, n_ensembles = 10, 4, 2, 8

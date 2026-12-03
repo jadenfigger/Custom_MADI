@@ -83,7 +83,7 @@ for (( i=START; i<END; i++ )); do
     fi
 
     echo "[$(date +%T)] row ${i} -> run_id ${RUN_ID}"
-    python scripts/run_cohort_manifest.py \
+    python scripts/edema/run_cohort_manifest.py \
         --manifest "${MANIFEST}" \
         --run-id "${RUN_ID}"
     rc=$?

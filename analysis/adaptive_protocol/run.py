@@ -65,7 +65,7 @@ def sweeps(protocol, design, evaluator, store, meta):
 def source_hashes():
     directory = Path(__file__).parent
     files = sorted(directory.glob("*.py"))
-    files += [REPO/"madi/fisher_crlb.py", REPO/"scripts/run_fisher_phase2.py"]
+    files += [REPO/"madi/fisher_crlb.py", REPO/"scripts/fisher/run_fisher_phase2.py"]
     return {str(p.relative_to(REPO)): hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 

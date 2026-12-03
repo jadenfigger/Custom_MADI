@@ -20,11 +20,17 @@ from madi.library import _grid_columns, load_library_meta
 
 from ._artifact import (
     metadata,
+    production_library_path,
     require_production_library,
     scan_signal_quality,
     shard_paths,
     triplet_keys,
     vectors_memmap,
+)
+
+pytestmark = pytest.mark.skipif(
+    not production_library_path().is_file(),
+    reason="Superseded v4 madi_dense_universal.npz not present; set MADI_PRODUCTION_LIBRARY to audit",
 )
 
 

@@ -12,7 +12,7 @@ from madi.library import (
     make_remediation_log_grid,
 )
 from madi import signal as sig
-from scripts.validate_remediation_pilot import (
+from scripts.validation_v5.validate_remediation_pilot import (
     PILOT_B_VALUES,
     PILOT_KIOS,
     PILOT_N_RHO,

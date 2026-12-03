@@ -6,7 +6,7 @@ import numpy as np
 
 from madi.identifiability import analyze_library, resolve_acquisition_columns
 from madi.library import LibraryEntry
-from scripts.analyze_identifiability import build_fit_triples
+from scripts.fisher.analyze_identifiability import build_fit_triples
 
 
 def test_identifiability_resolves_delta_delta_b_columns_and_runs_unchanged_fisher_core() -> None:

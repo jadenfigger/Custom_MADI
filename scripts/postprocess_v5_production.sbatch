@@ -64,7 +64,7 @@ if [[ $? -ne 0 ]]; then
   exit 2
 fi
 
-python -m scripts.validate_v5_production \
+python -m scripts.validation_v5.validate_v5_production \
   --artifact "${MERGED}" \
   --output "${VALIDATION}"
 if [[ $? -ne 0 ]]; then

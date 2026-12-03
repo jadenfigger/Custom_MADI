@@ -58,14 +58,14 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FuncFormatter, LogLocator, MaxNLocator, NullLocator
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from madi.fisher_crlb import (
     PARAMETER_ORDER, amplitude_prior_precision, column_arrays,
     gradient_strength_t_per_m, packed_amplitude_marginal,
     read_column_domain, require_columns, te_noise_sigma,
 )
-from scripts.run_fisher_phase2 import build_node_table, pair_contributions
+from scripts.fisher.run_fisher_phase2 import build_node_table, pair_contributions
 
 # ======================= USER-EDITABLE CONFIGURATION =======================
 LIBRARY = REPO / "data/libraries/madi_dense_universal_remediated.npz"

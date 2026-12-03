@@ -65,7 +65,7 @@ import matplotlib.gridspec as gridspec
 
 # Make the madi package importable whether this file is in the repo root
 # or one directory above.
-_HERE = os.path.dirname(os.path.abspath(__file__))
+_HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 

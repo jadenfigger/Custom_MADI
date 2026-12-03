@@ -34,10 +34,10 @@ if [[ -z "${SLURM_SUBMIT_DIR:-}" ]]; then
   exit 2
 fi
 cd "${SLURM_SUBMIT_DIR}"
-mkdir -p logs sol_outputs
+mkdir -p logs/slurm logs/sol_benchmarks
 
-OUTPUT_DIR="sol_outputs/exact_cache_gpu_golden_${SLURM_JOB_ID}"
-python -m scripts.run_gpu_golden_check \
+OUTPUT_DIR="logs/sol_benchmarks/exact_cache_gpu_golden_${SLURM_JOB_ID}"
+python -m scripts.validation_v5.run_gpu_golden_check \
   --golden tests/physics_audit/data/cpu_gpu_golden_v1.npz \
   --classifier exact_cached \
   --output-dir "${OUTPUT_DIR}"

@@ -36,7 +36,7 @@ if [[ -z "${SLURM_SUBMIT_DIR:-}" ]]; then
   exit 2
 fi
 cd "${SLURM_SUBMIT_DIR}"
-mkdir -p logs sol_outputs
+mkdir -p logs/slurm logs/sol_benchmarks
 
 case "${SLURM_ARRAY_TASK_ID}" in
   0) DENSITY="low" ;;
@@ -48,9 +48,9 @@ case "${SLURM_ARRAY_TASK_ID}" in
     ;;
 esac
 
-OUTPUT_DIR="sol_outputs/exact_cache_speed_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID}}"
+OUTPUT_DIR="logs/sol_benchmarks/exact_cache_speed_${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID}}"
 mkdir -p "${OUTPUT_DIR}"
-python -m analysis.v5_fast_cache_benchmark \
+python -m analysis.v5_benchmarks.v5_fast_cache_benchmark \
   --mode speed \
   --density "${DENSITY}" \
   --output-dir "${OUTPUT_DIR}" \

@@ -30,7 +30,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-from scripts.edema_figures import config, loaders, slicing, windowing
+from scripts.edema.edema_figures import config, loaders, slicing, windowing
 
 
 DEFAULT_ROI_ORDER = [

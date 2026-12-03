@@ -22,8 +22,8 @@ from madi.library import (
 )
 from madi.walker_gpu import ReducedResult, _merge_results
 from scripts.fit_data import load_remediation_entry_subset
-from scripts.validate_v5_stencil_probe import load_probe_definition
-from scripts.validate_remediation_pilot import PILOT_BIG_DELTAS, PILOT_SMALL_DELTAS
+from scripts.validation_v5.validate_v5_stencil_probe import load_probe_definition
+from scripts.validation_v5.validate_remediation_pilot import PILOT_BIG_DELTAS, PILOT_SMALL_DELTAS
 
 
 ROOT = Path(__file__).resolve().parents[2]

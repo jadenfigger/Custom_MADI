@@ -17,7 +17,7 @@ import pytest
 
 from madi.fisher_crlb import (amplitude_marginal_fisher, canonical_grid, derivative_variance,
                               fisher_matrix, pack_fisher, unpack_fisher)
-from scripts.run_fisher_phase4 import (acquisition_fisher, at_rows, condition_contrast, fisher_layer,
+from scripts.fisher.run_fisher_phase4 import (acquisition_fisher, at_rows, condition_contrast, fisher_layer,
                                        load_arm, node_rows, ridge_displacement)
 
 

@@ -59,7 +59,7 @@ from madi.volume_pathology import (FREE_WATER_ADC_UM2_PER_MS, THESIS_VOLUME_CUTO
                                    probability_of_superiority, reachable_volume_ceiling,
                                    stratified_comparison, validate_quality_flag)
 from scripts.fit_data import B0_THRESHOLD, load_dwi_and_average, save_map
-from scripts.run_fisher_phase2 import _summary, build_node_table, pair_contributions, transposed_view
+from scripts.fisher.run_fisher_phase2 import _summary, build_node_table, pair_contributions, transposed_view
 
 ARMS = ("baseline_map", "baseline_bayes", "fit_s0_map", "fit_s0_bayes",
         "trust_floor_column_map", "trust_floor_column_bayes",

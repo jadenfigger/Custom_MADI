@@ -28,7 +28,7 @@ from matplotlib import cm
 from mpl_toolkits.mplot3d import Axes3D
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(current_dir))
+sys.path.insert(0, os.path.dirname(os.path.dirname(current_dir)))
 from madi.library import load_library, load_library_meta, library_summary
 
 

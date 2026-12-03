@@ -47,7 +47,7 @@ import seaborn as sns
 from scipy.ndimage import uniform_filter
 
 from madi import fitters, library
-from scripts.edema_figures import config
+from scripts.edema.edema_figures import config
 from scripts.fit_data import estimate_sigma_m, parse_bvals, rician_correct_secondmoment
 
 

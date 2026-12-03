@@ -61,7 +61,7 @@ from madi.fisher_crlb import (CONSTANT_VI_DIRECTION, PARAMETER_ORDER, VI_CHANGIN
 # summary are Phase 2's, imported rather than reimplemented.  A script that
 # re-derives arithmetic already committed elsewhere is the exact pattern the
 # `Var(J_hat)` defect came from; see fisher_phase2.md section 1.2.
-from scripts.run_fisher_phase2 import (_summary, build_node_table, pair_contributions,
+from scripts.fisher.run_fisher_phase2 import (_summary, build_node_table, pair_contributions,
                                        transposed_view)
 
 MODEL_LAYER = "model_substrate_unconditional"

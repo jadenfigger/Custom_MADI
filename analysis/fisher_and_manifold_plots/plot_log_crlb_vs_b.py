@@ -57,7 +57,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from madi.fisher_crlb import (
     PARAMETER_ORDER, amplitude_prior_precision, column_arrays,
@@ -65,7 +65,7 @@ from madi.fisher_crlb import (
     packed_amplitude_marginal, packed_inverse_diagonal, read_column_domain,
     require_columns, te_noise_sigma,
 )
-from scripts.run_fisher_phase2 import build_node_table, pair_contributions
+from scripts.fisher.run_fisher_phase2 import build_node_table, pair_contributions
 
 # ======================= USER-EDITABLE CONFIGURATION =======================
 LIBRARY = REPO / "data/libraries/madi_dense_universal_remediated.npz"

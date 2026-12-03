@@ -140,14 +140,14 @@ directly under `Task002_Tumor/` and `Task003_InnerTumor/`.
 ```bash
 source /home/jaden/miniconda3/etc/profile.d/conda.sh
 conda activate nnUNet_v1.7
-cat > nnUNet_v1.7_path.sh <<EOF
+cat > scripts/edema/nnUNet_v1.7_path.sh <<EOF
 #!/usr/bin/env bash
 export nnUNet_raw_data_base=$NNUNET_ROOT/nnUNet_v1.7/nnUNet_raw_data_base
 export nnUNet_preprocessed=$NNUNET_ROOT/nnUNet_v1.7/nnUNet_preprocessed
 export RESULTS_FOLDER=$NNUNET_ROOT/nnUNet_v1.7/nnUNet_trained_models
 EOF
 mkdir -p "$CONDA_PREFIX/etc/conda/activate.d"
-cp nnUNet_v1.7_path.sh "$CONDA_PREFIX/etc/conda/activate.d/"
+cp scripts/edema/nnUNet_v1.7_path.sh "$CONDA_PREFIX/etc/conda/activate.d/"
 ```
 (Note: `mri_tumorsynth` actually recomputes these three vars itself from
 whatever you pass to `--nnUnet`, so this step mostly matters if you ever call

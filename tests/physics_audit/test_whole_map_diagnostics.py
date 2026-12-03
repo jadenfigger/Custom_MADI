@@ -15,7 +15,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MAP_ROOT = ROOT / "data" / "outputs" / "madi_output_glioma_v3.0"
+MAP_ROOT = ROOT / "data" / "outputs" / "_archive_pre_v5" / "madi_output_glioma_v3.0"
 
 
 def _load_triplet(subdir: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

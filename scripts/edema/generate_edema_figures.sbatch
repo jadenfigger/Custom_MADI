@@ -38,4 +38,4 @@ cd "${REPO_ROOT}"
 mkdir -p logs
 export PYTHONPATH="${REPO_ROOT}:${PYTHONPATH}"
 
-python -m scripts.edema_figures.run_all
+python -m scripts.edema.edema_figures.run_all

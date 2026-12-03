@@ -1,20 +1,30 @@
 # Generated data remain local, except the small certified SI geometry reference
-# required by the P0 library builder on Sol.
+# and entry-subset declarations required by the P0/v5 library builder on Sol.
 data/*
 !data/geometry_reference_si_kappa_0p9.npz
 !data/geometry_reference_si_kappa_0p9.npz.sha256
 !data/madi_v5_replicate_entry_subset.json
 !data/madi_v5_stencil_probe_entry_subset.json
 
-# Runtime products, temporary analysis results, and machine-local settings do
-# not belong in the source repository.  Keep validation records in docs/, not
-# their generated logs or numerical outputs.
+# Archived pre-v5 libraries/outputs and local scratch
+_archive_pre_v5/
+**/_archive_pre_v5/
+archive/
+
+# Runtime products, temporary analysis results, logs, and machine-local settings
 .claude/
 .vscode/
+.pytest_cache/
+**/.pytest_cache/
 logs/
 sol_outputs/
 libraries/
 __pycache__/
+**/__pycache__/
+.numba_cache/
+**/.numba_cache/
+numba_cache/
+**/numba_cache/
 *.py[cod]
 analysis_dense*/
 madi_analysis/
@@ -26,14 +36,15 @@ error_landscape_3d_out/
 error_landscape_out/
 decay_curves.png
 
-# Publisher copies and local spreadsheets are referenced from documentation,
-# but are not project source and should be retrieved from their primary hosts.
+# Publisher copies, local spreadsheets, and large binary artifacts
 docs/papers/
 docs/Literature_Parameter_Values.xlsx
 figures/
 *.nii
 *.nii.gz
 *.npz
+*.csv.gz
+*.zip
 
 # Retained provenance evidence is source, not generated output: the figures,
 # CSVs and JSON under docs/provenance/ are the only surviving record of the
