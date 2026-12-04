@@ -31,3 +31,16 @@
 - Rod with both wall and cap violation in one step: exit tried independently with p_n and p_cap (exit if either fires); otherwise only the non-violating components move. Entry p_ei uses p_cap when the start point already lies within the rod's transverse radius, else p_n.
 - Initial position r0 is uniform in the box; W/ΔY use the displacement from r0 (geometry uses r0 + r).
 - Equilibrium test uses ts = 2 us (test speed); production default stays 1 us. The explicit-3D kernel is ~2e7 walker-steps/s on the RTX 2060 (FP64-bound).
+
+## amendment 2026-12-04 (surrogate-training outputs)
+- **Seed design unchanged:** the brief's "independent stream per point, hashed from the point index" was already the
+  implementation (splitmix64-hashed `SEED·10⁶ + pid`); no CRN across θ.
+- **Noise floor:** per-ensemble means (15 dof at every point) are the primary noise estimate; the 64 replicate pairs
+  (1 dof each) cross-check that the ensemble SE is honest and that no component is shared between seeds.
+- **Score function:** covariance form Cov(cos φ, score) per ensemble (O(1/N) bias, removes the E[score] = 0 noise);
+  snapshot at each column's last gradient stride. Stored as mean/SE only (not per ensemble) to keep the merged
+  archive under 30 MB.
+- **Re-run required:** v1 shards lacked S_ens and the score, so the full array is re-run into `data/shards_v2/`; v1
+  shards (same seeds) are a bit-for-bit regression reference for S_mean.
+- **Structural NaN k_real:** k_se/k_ne are undefined for benchmark points with an empty compartment; run_shard no
+  longer exits 3 for them and the merger accepts them (counted as `k_real_structural_nan`).

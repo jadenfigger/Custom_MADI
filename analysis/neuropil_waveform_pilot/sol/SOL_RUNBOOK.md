@@ -72,9 +72,9 @@ Inspect the logs (`<jobID>` is the number sbatch printed):
 ls -l logs/neuropil_pilot_<jobID>_0.out logs/neuropil_pilot_<jobID>_0.err
 tail -n 60 logs/neuropil_pilot_<jobID>_0.out
 tail -n 20 logs/neuropil_pilot_<jobID>_0.err
-ls -l analysis/neuropil_waveform_pilot/data/smoke
+ls -l analysis/neuropil_waveform_pilot/data/smoke_v2
 ```
-Expected: the `python:` line ends in `/madiEnv/bin/python`, `nvidia-smi` lists an A30, and `data/smoke/shard_00.npz` plus `shard_00.json` exist. If the job fails, fix it before the full run.
+Expected: the `python:` line ends in `/madiEnv/bin/python`, `nvidia-smi` lists an A30, and `data/smoke_v2/shard_00.npz` plus `shard_00.json` exist. If the job fails, fix it before the full run.
 
 **Read the throughput.** Each point line prints `(<N> Msteps/s)`. Take the mean over the two smoke points as R and
 project the per-task walltime with `hours ≈ 4.9e12 / (R·1e6) / 3600` (68 points + twin + explicit-3D pair per task):
@@ -82,7 +82,7 @@ project the per-task walltime with `hours ≈ 4.9e12 / (R·1e6) / 3600` (68 poin
 - 340–600 Msteps/s → submit with `-t 0-04:00:00` (htc allows ≤ 4 h).
 - R < 340 → use `-G a100:1`, or `-p general -q public -t 0-08:00:00`.
 A task that times out is safe to resubmit with the same command: finished points are checkpointed in
-`data/shards/shard_KK_parts/` and are skipped on restart.
+`data/shards_v2/shard_KK_parts/` and are skipped on restart.
 
 ## 4. Full array (16 tasks)
 
@@ -97,7 +97,11 @@ squeue -u <asurite>
 thisjob <jobID>
 seff <jobID>
 ```
-Per-task logs: `logs/neuropil_pilot_<jobID>_<task>.out` and `.err`. Outputs: `analysis/neuropil_waveform_pilot/data/shards/shard_KK.npz` and `shard_KK.json`.
+Per-task logs: `logs/neuropil_pilot_<jobID>_<task>.out` and `.err`.
+
+Per-shard extras (output_version 2): besides the 68 manifest points, each shard runs 4 replicate points with independent seeds and 2 CRN kappa-stencil points run at kappa ± 0.005 with the base point's seed, about 8 extra point runs. That adds roughly 4 min per shard on an A30, so about 33 min per shard; the 2:30 limit is ample.
+
+Outputs: `analysis/neuropil_waveform_pilot/data/shards_v2/shard_KK.npz` and `shard_KK.json`.
 
 Resubmit a failed task `k` (the mode argument is required to be explicit if you want smoke; `full` is the default):
 ```bash
@@ -114,8 +118,9 @@ interactive -t 30 -p htc
 cd /scratch/<asurite>/madi/Custom_MADI
 module load mamba/latest
 source activate madiEnv
-python analysis/neuropil_waveform_pilot/sol/merge_neuropil_pilot.py --shard-dir analysis/neuropil_waveform_pilot/data/shards --out-dir analysis/neuropil_waveform_pilot/data
+python analysis/neuropil_waveform_pilot/sol/merge_neuropil_pilot.py --shard-dir analysis/neuropil_waveform_pilot/data/shards_v2 --out-dir analysis/neuropil_waveform_pilot/data --reference-dir analysis/neuropil_waveform_pilot/data/shards
 ```
+The `--reference-dir` option points at the old v1 shards (`data/shards`, if present). They are used only as a bit-for-bit regression reference: v2 must reproduce the v1 `S_mean` exactly for the same point ids, and the result is reported under `reference_match` in the QC file without affecting the status.
 Exit code 0 means all checks passed. Exit code 1 means a check failed or shards are missing; read `hard_errors`, `missing_or_partial_shards` and `incomplete_notes` in `analysis/neuropil_waveform_pilot/data/neuropil_pilot_sol_qc.json`. Add `--allow-incomplete` only to inspect a partial run. The QC file then says `"complete": false`.
 
 A task that ends `run_shard exit status: 3` with `nonfinite=['k_real']` (Slurm shows it as FAILED) has still written a complete shard. Each shard holds benchmark points with an empty compartment (free water, sticks, soma-only, corners), where k_se or k_ne is NaN by construction. The merger accepts NaN `k_real` only where θ makes that compartment empty, and counts it as `k_real_structural_nan` per shard. Any other NaN still fails the merge.

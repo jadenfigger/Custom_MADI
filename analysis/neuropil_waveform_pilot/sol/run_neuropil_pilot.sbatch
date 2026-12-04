@@ -17,10 +17,10 @@
 # Submit from the repository root on Sol, /scratch/<asurite>/madi/Custom_MADI:
 #   mkdir -p logs            (Slurm does not create the -o / -e directory)
 #   sbatch analysis/neuropil_waveform_pilot/sol/run_neuropil_pilot.sbatch
-#       full run, 16 tasks, writes data/shards/
+#       full run, 16 tasks, writes data/shards_v2/ (output_version 2)
 #   sbatch -q debug -t 0-00:15:00 --array=0-0 ... smoke
-#       task-0 smoke test: 2 points x 16 x 6250 walkers (fills an A30) + a small x3d pair;
-#       writes data/smoke/ and prints Msteps/s for the walltime projection
+#       task-0 smoke test: 2 points x 16 x 6250 walkers (fills an A30) + a small x3d pair,
+#       1 replicate and 1 kappa-stencil point; writes data/smoke_v2/ and prints Msteps/s for the walltime projection
 #
 # Mode is a positional argument (full or smoke); the default is full.  Any other
 # value exits 2.
@@ -47,7 +47,7 @@ if [[ -z "${SLURM_SUBMIT_DIR:-}" || -z "${SLURM_ARRAY_TASK_ID:-}" ]]; then
   exit 2
 fi
 cd "${SLURM_SUBMIT_DIR}" || exit 2
-mkdir -p logs analysis/neuropil_waveform_pilot/data/shards analysis/neuropil_waveform_pilot/data/smoke
+mkdir -p logs analysis/neuropil_waveform_pilot/data/shards_v2 analysis/neuropil_waveform_pilot/data/smoke_v2
 
 echo "job: ${SLURM_JOB_ID:-unset}  task: ${SLURM_ARRAY_TASK_ID}"
 echo "host: $(hostname)"
@@ -59,13 +59,13 @@ case "${MODE}" in
   full)
     "${PYTHON_BIN}" -m analysis.neuropil_waveform_pilot.sim.run_shard \
       --shard "${SLURM_ARRAY_TASK_ID}" --n-shards 16 \
-      --out-dir analysis/neuropil_waveform_pilot/data/shards --device gpu
+      --out-dir analysis/neuropil_waveform_pilot/data/shards_v2 --device gpu
     ;;
   smoke)
     "${PYTHON_BIN}" -m analysis.neuropil_waveform_pilot.sim.run_shard \
       --shard "${SLURM_ARRAY_TASK_ID}" --n-shards 16 \
-      --points-limit 2 --n-walkers 6250 --x3d-n-walkers 1000 \
-      --out-dir analysis/neuropil_waveform_pilot/data/smoke --device gpu
+      --points-limit 2 --n-walkers 6250 --x3d-n-walkers 1000 --n-rep 1 --n-stencil 1 \
+      --out-dir analysis/neuropil_waveform_pilot/data/smoke_v2 --device gpu
     ;;
   *)
     echo "ERROR: unknown mode '${MODE}'; expected full or smoke." >&2

@@ -199,12 +199,16 @@ def _place_neurite(st, sc, rn, sig, L, ax, ay, az):
 
 @njit
 def simulate_walker(wid, ens, base_seed, ipar, par, shapes, col_ng, term_shape, term_G, term_n,
-                    rot32, W, st, sc, out_sig, out_occ, out_cnt):
-    """Simulate one walker and write its signal row / occupancy / counters.
+                    rot32, W, st, sc, out_sig, out_occ, out_cnt, snap_at, out_snap):
+    """Simulate one walker and write its signal row / occupancy / counters / kappa-score snapshots.
 
     ipar = [n_sim, sps, axis_mode, n_shapes, C, n_rot]
-    par  = [R_s, r_n, sig_i, sig_e, p_s, p_n, h_s, h_n, f_s, f_n, f_e, ts, L_s, L_n]
+    par  = [R_s, r_n, sig_i, sig_e, p_s, p_n, h_s, h_n, f_s, f_n, f_e, ts, L_s, L_n, kappa, c_s, c_n, a_h]
+           c_s = dp_s/dkappa, c_n = dp_n/dkappa, a_h = d(h_s+h_n)/dkappa (all probabilities are linear in kappa)
     out_cnt = [exits_s, exits_n, entries_s, entries_n, steps_ecs, steps_soma, steps_neu, 0]
+    snap_at[m] = k >= 0: after stride m, write the likelihood-ratio score d log P(path)/dkappa to out_snap[k].
+    The score uses only the Bernoulli membrane / influx decisions (no extra random draws), so trajectories are
+    unchanged: accepted event +1/kappa, rejected wall hit -c/(1-p), ECS step without entry -a_h/(1-h_s-h_n).
     """
     n_sim = ipar[0]
     sps = ipar[1]
@@ -225,6 +229,11 @@ def simulate_walker(wid, ens, base_seed, ipar, par, shapes, col_ng, term_shape, 
     ts = par[11]
     L_s = par[12]
     L_n = par[13]
+    kap = par[14]
+    w_rs = par[15] / (1.0 - p_s)
+    w_rn = par[16] / (1.0 - p_n)
+    w_e = par[17] / (1.0 - (h_s + h_n))
+    inv_kap = 1.0 / kap if kap > 0.0 else 0.0
     R2 = R_s * R_s
     rn2 = r_n * r_n
     hsn = h_s + h_n
@@ -293,6 +302,8 @@ def simulate_walker(wid, ens, base_seed, ipar, par, shapes, col_ng, term_shape, 
     n_t0 = 0
     n_t1 = 0
     n_t2 = 0
+    n_rj_s = 0
+    n_rj_n = 0
     for m in range(n_sim + 1):
         if m % OCC_EVERY == 0:
             out_occ[comp, m // OCC_EVERY] += 1
@@ -349,6 +360,8 @@ def simulate_walker(wid, ens, base_seed, ipar, par, shapes, col_ng, term_shape, 
                     rx += dx
                     ry += dy
                     rz += dz
+                else:
+                    n_rj_s += 1
             else:
                 n_t2 += 1
                 nx, ny, nz = _randn3(st, sc)
@@ -376,6 +389,7 @@ def simulate_walker(wid, ens, base_seed, ipar, par, shapes, col_ng, term_shape, 
                     ry += dy
                     rz += dz
                 else:
+                    n_rj_n += 1
                     rx += da * ax
                     ry += da * ay
                     rz += da * az
@@ -391,6 +405,10 @@ def simulate_walker(wid, ens, base_seed, ipar, par, shapes, col_ng, term_shape, 
                 W[i, 0] += f * dyx
                 W[i, 1] += f * dyy
                 W[i, 2] += f * dyz
+        k_snap = snap_at[m]
+        if k_snap >= 0:
+            out_snap[k_snap] = ((n_ex_s + n_ex_n + n_en_s + n_en_n) * inv_kap - n_rj_s * w_rs - n_rj_n * w_rn
+                                - (n_t0 - n_en_s - n_en_n) * w_e)
     out_cnt[0] = n_ex_s
     out_cnt[1] = n_ex_n
     out_cnt[2] = n_en_s
@@ -448,26 +466,26 @@ def _quat_to_mat(w, x, y, z, sc, off):
 # ---------------------------------------------------------------- launchers
 @njit(parallel=True)
 def _cpu_launch(n_walkers, ens, base_seed, ipar, par, shapes, col_ng, term_shape, term_G, term_n,
-                rot32, out_sig, out_occ, out_cnt):
+                rot32, out_sig, out_occ, out_cnt, snap_at, out_snap):
     n_shapes = shapes.shape[0]
     for w in prange(n_walkers):
         st = np.empty(4, np.uint64)
         sc = np.empty(24, np.float64)
         W = np.empty((n_shapes, 3), np.float64)
         simulate_walker(w, ens, base_seed, ipar, par, shapes, col_ng, term_shape, term_G, term_n,
-                        rot32, W, st, sc, out_sig[w], out_occ[w], out_cnt[w])
+                        rot32, W, st, sc, out_sig[w], out_occ[w], out_cnt[w], snap_at, out_snap[w])
 
 
 @cuda.jit
 def _gpu_kernel(n_total, n_per_ens, ens, base_seed, ipar, par, shapes, col_ng, term_shape, term_G, term_n,
-                rot32, Wscr, out_sig, out_occ, out_cnt):
+                rot32, Wscr, out_sig, out_occ, out_cnt, snap_at, out_snap):
     w = cuda.grid(1)
     if w >= n_total:
         return
     st = cuda.local.array(4, np.uint64)
     sc = cuda.local.array(24, np.float64)
     simulate_walker(w % n_per_ens, ens + w // n_per_ens, base_seed, ipar, par, shapes, col_ng, term_shape, term_G, term_n,
-                    rot32, Wscr[w], st, sc, out_sig[w], out_occ[w], out_cnt[w])
+                    rot32, Wscr[w], st, sc, out_sig[w], out_occ[w], out_cnt[w], snap_at, out_snap[w])
 
 
 # ---------------------------------------------------------------- calibration / tissue
@@ -530,7 +548,35 @@ def tissue_params(theta, ts):
     cal = calibrate_membrane(R_s, R_N, D_i, ts, kappa, f_s, f_n, f_e)
     return dict(v_i=v_i, phi=phi, R_s=R_s, r_n=R_N, kappa=kappa, D_i=D_i, D_e=D_e, f_s=f_s, f_n=f_n, f_e=f_e,
                 sig_i=math.sqrt(2 * D_i * ts), sig_e=math.sqrt(2 * D_e * ts), p_s=cal['p_s'], p_n=cal['p_n'],
-                h_s=cal['h_s'], h_n=cal['h_n'], k_se_nom=cal['k_se_nom'], k_ne_nom=cal['k_ne_nom'], calibration=cal)
+                h_s=cal['h_s'], h_n=cal['h_n'], k_se_nom=cal['k_se_nom'], k_ne_nom=cal['k_ne_nom'], calibration=cal,
+                # kappa-derivatives of the (kappa-linear) transition probabilities, for the likelihood-ratio score
+                dps_dk=3.0 / R_s * ts / cal['I_sphere'], dpn_dk=2.0 / R_N * ts / cal['I_cyl'],
+                dh_dk=(f_s / f_e) * 3.0 / R_s * ts + (f_n / f_e) * 2.0 / R_N * ts)
+
+
+def column_end_strides(shapes, term_shape):
+    """Last stride (0-based) carrying gradient for each column; -1 for columns with no gradient terms (b=0)."""
+    shapes = np.asarray(shapes)
+    nz = shapes != 0.0
+    last = np.where(nz.any(axis=1), shapes.shape[1] - 1 - np.argmax(nz[:, ::-1], axis=1), -1)
+    ts_ = np.asarray(term_shape)
+    end = np.full(ts_.shape[0], -1, np.int64)
+    for c in range(ts_.shape[0]):
+        used = ts_[c][ts_[c] >= 0]
+        if used.size:
+            end[c] = int(last[used].max())
+    return end
+
+
+def score_snapshot_map(shapes, term_shape, n_sim):
+    """snap_at (n_sim,) int32: snapshot slot after stride m, or -1; col_k (C,) slot used by each column."""
+    end = column_end_strides(shapes, term_shape)
+    end = np.where(end < 0, 0, end)  # b=0 columns: any slot works (signal is constant, covariance exactly 0)
+    uniq = np.unique(end)
+    snap_at = -np.ones(max(int(n_sim), 1), np.int32)
+    snap_at[uniq] = np.arange(uniq.size, dtype=np.int32)
+    col_k = np.searchsorted(uniq, end).astype(np.int64)
+    return snap_at, col_k, uniq
 
 
 # ---------------------------------------------------------------- encodings
@@ -644,7 +690,11 @@ def _n_sim(shapes, T_max_ms, full_duration):
 
 def run_walkers(theta, enc, ens, n_walkers, seed, ts=1e-3, device='cpu', axis_mode='fresh', T_max_ms=340.0,
                 full_duration=False, n_batch=1):
-    """Run ONE ensemble (GPU: n_batch consecutive ensembles ens..ens+n_batch-1 in one launch, rows stacked); returns per-walker arrays (sig (n,C), occ (n,3,33) int32, cnt (n,8))."""
+    """Run ONE ensemble (GPU: n_batch consecutive ensembles ens..ens+n_batch-1 in one launch, rows stacked).
+
+    Returns (sig (n,C), occ (n,3,N_OCC) int32, cnt (n,8), tp, n_sim, snap (n,K), col_k (C,)): snap[:, col_k[c]] is
+    each walker's kappa score d log P/dkappa (ms/um) at the end of column c's gradient waveform.
+    """
     tp = tissue_params(theta, ts)
     shapes, ng, tsh, tG, tn = _prep_enc(enc)
     n_sim = _n_sim(shapes, T_max_ms, full_duration)
@@ -653,38 +703,50 @@ def run_walkers(theta, enc, ens, n_walkers, seed, ts=1e-3, device='cpu', axis_mo
     L_s = min(6 * tp['sig_i'], tp['R_s'])
     L_n = min(6 * tp['sig_i'], tp['r_n'])
     par = np.array([tp['R_s'], tp['r_n'], tp['sig_i'], tp['sig_e'], tp['p_s'], tp['p_n'], tp['h_s'], tp['h_n'],
-                    tp['f_s'], tp['f_n'], tp['f_e'], ts, L_s, L_n], np.float64)
+                    tp['f_s'], tp['f_n'], tp['f_e'], ts, L_s, L_n, tp['kappa'], tp['dps_dk'], tp['dpn_dk'],
+                    tp['dh_dk']], np.float64)
     ipar = np.array([n_sim, sps, 0 if axis_mode == 'fresh' else 1, shapes.shape[0], C, N_ROT], np.int64)
+    snap_at, col_k, uniq = score_snapshot_map(shapes, tsh, n_sim)
     n_tot = n_walkers * n_batch
     out_sig = np.zeros((n_tot, C))
     out_occ = np.zeros((n_tot, 3, N_OCC), np.int32)
     out_cnt = np.zeros((n_tot, 8))
+    out_snap = np.zeros((n_tot, uniq.size))
     if device == 'cpu':
-        _cpu_launch(n_walkers, ens, seed, ipar, par, shapes, ng, tsh, tG, tn, ROT32, out_sig, out_occ, out_cnt)
+        _cpu_launch(n_walkers, ens, seed, ipar, par, shapes, ng, tsh, tG, tn, ROT32, out_sig, out_occ, out_cnt,
+                    snap_at, out_snap)
     else:
         d = cuda.to_device
-        d_sig = d(out_sig); d_occ = d(out_occ); d_cnt = d(out_cnt)
+        d_sig = d(out_sig); d_occ = d(out_occ); d_cnt = d(out_cnt); d_snap = d(out_snap)
         d_W = cuda.device_array((n_tot, shapes.shape[0], 3), np.float64)
         bs = 128
         _gpu_kernel[(n_tot + bs - 1) // bs, bs](n_tot, n_walkers, ens, seed, d(ipar), d(par), d(shapes), d(ng), d(tsh),
-                                                     d(tG), d(tn), d(ROT32), d_W, d_sig, d_occ, d_cnt)
+                                                     d(tG), d(tn), d(ROT32), d_W, d_sig, d_occ, d_cnt, d(snap_at),
+                                                     d_snap)
         out_sig = d_sig.copy_to_host(); out_occ = d_occ.copy_to_host(); out_cnt = d_cnt.copy_to_host()
-    return out_sig, out_occ, out_cnt, tp, n_sim
+        out_snap = d_snap.copy_to_host()
+    return out_sig, out_occ, out_cnt, tp, n_sim, out_snap, col_k
 
 
 def run_point(theta, enc, n_ens, n_walkers, seed, ts=1e-3, device='gpu', axis_mode='fresh', T_max_ms=340.0,
               full_duration=False, max_threads=200000):
     t_start = time.time()
     S_ens, occ_ens, kr_ens, ent_tot, ex_tot = [], [], [], np.zeros(2), np.zeros(2)
+    dk_ens, score_ens = [], []
     # GPU: batch ensembles into one launch so small per-ensemble walker counts still fill the device
     nb = max(1, min(n_ens, max_threads // max(n_walkers, 1))) if device == 'gpu' else 1
     for e0 in range(0, n_ens, nb):
         b = min(nb, n_ens - e0)
-        sig_all, occ_all, cnt_all, tp, n_sim = run_walkers(theta, enc, e0, n_walkers, seed, ts, device, axis_mode,
-                                                           T_max_ms, full_duration, n_batch=b)
+        sig_all, occ_all, cnt_all, tp, n_sim, snap_all, col_k = run_walkers(
+            theta, enc, e0, n_walkers, seed, ts, device, axis_mode, T_max_ms, full_duration, n_batch=b)
         for j in range(b):
             sl = slice(j * n_walkers, (j + 1) * n_walkers)
             sig, occ, cnt = sig_all[sl], occ_all[sl], cnt_all[sl]
+            # likelihood-ratio dS/dkappa = Cov(cos phi, score) per ensemble (E[score] = 0; centring removes its noise)
+            snap = snap_all[sl]
+            scol = snap[:, col_k]
+            dk_ens.append((sig * scol).mean(0) - sig.mean(0) * scol.mean(0))
+            score_ens.append(snap.mean(0))
             S_ens.append(sig.sum(0) / n_walkers)
             o = occ.sum(0).astype(np.float64) / n_walkers
             o[:, n_sim // OCC_EVERY + 1:] = np.nan
@@ -698,9 +760,13 @@ def run_point(theta, enc, n_ens, n_walkers, seed, ts=1e-3, device='gpu', axis_mo
     S_ens = np.array(S_ens)
     occ_ens = np.array(occ_ens)
     kr_ens = np.array(kr_ens)
+    dk_ens = np.array(dk_ens)
+    score_ens = np.array(score_ens)
     nE = max(n_ens, 1)
     sd = lambda a: (a.std(axis=0, ddof=1) / math.sqrt(nE)) if n_ens > 1 else np.full(a.shape[1:], np.nan)
     return dict(S_mean=S_ens.mean(0), S_se=sd(S_ens).astype(np.float32), S_ens=S_ens,
+                dSdk_mean=dk_ens.mean(0), dSdk_se=sd(dk_ens), dSdk_ens=dk_ens,
+                score_mean=score_ens.mean(0), score_se=sd(score_ens),
                 occ_mean=occ_ens.mean(0), occ_se=sd(occ_ens), occ_ens=occ_ens,
                 k_real=np.nanmean(kr_ens, axis=0) if np.any(np.isfinite(kr_ens)) else np.full(2, np.nan),
                 k_real_se=sd(kr_ens), k_real_ens=kr_ens, entries=ent_tot, exits=ex_tot,

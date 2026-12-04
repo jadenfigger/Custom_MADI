@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -51,7 +52,7 @@ def _load_faker():
     return module
 
 
-def _run_merger(shard_dir, out_dir, n_shards, expect, allow=False):
+def _run_merger(shard_dir, out_dir, n_shards, expect, allow=False, extra=()):
     cmd = [
         sys.executable,
         str(MERGER),
@@ -66,6 +67,7 @@ def _run_merger(shard_dir, out_dir, n_shards, expect, allow=False):
     ]
     if allow:
         cmd.append("--allow-incomplete")
+    cmd.extend(extra)
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
@@ -260,3 +262,82 @@ def test_equilibrium_flag_is_not_fatal(tmp_path):
     assert eq["flag"] is True
     assert eq["fatal"] is False
     assert len(eq["flagged_point_ids_gt_4"]) >= 1
+
+
+# (d) output_version 2 ------------------------------------------------------
+
+def test_v1_shard_fails_merge(tmp_path):
+    shard_dir = tmp_path / "shards"
+    out_dir = tmp_path / "out"
+    _load_faker().write_fake_shards(shard_dir, n_shards=2, points_per_shard=3)
+    meta_path = shard_dir / "shard_01.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    del meta["output_version"]
+    meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+
+    result = _run_merger(shard_dir, out_dir, n_shards=2, expect=6)
+    assert result.returncode != 0
+    qc = _qc(out_dir)
+    assert qc["status"] == "FAIL"
+    assert any("v1 format" in msg for msg in qc["hard_errors"])
+    assert not (out_dir / "neuropil_pilot_merged.npz").exists()
+
+
+def test_v2_replicate_stencil_arrays_merged(tmp_path):
+    shard_dir = tmp_path / "shards"
+    out_dir = tmp_path / "out"
+    _load_faker().write_fake_shards(shard_dir, n_shards=2, points_per_shard=3, n_ens=4, n_rep=2, n_stencil=1)
+    result = _run_merger(shard_dir, out_dir, n_shards=2, expect=6)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+    with np.load(out_dir / "neuropil_pilot_merged.npz", allow_pickle=False) as merged:
+        assert merged["S_ens"].shape == (6, 4, 12)
+        assert merged["dSdk_mean"].shape == (6, 12)
+        assert merged["dSdk_se"].shape == (6, 12)
+        assert merged["score_absz_max"].shape == (6,)
+        assert merged["rep_point_id"].shape == (4,)
+        assert merged["rep_S_ens"].shape == (4, 4, 12)
+        assert merged["rep_S_mean"].shape == (4, 12)
+        assert np.all(np.diff(merged["rep_point_id"]) >= 0)
+        assert merged["sten_point_id"].shape == (2,)
+        assert merged["sten_S_plus_ens"].shape == (2, 4, 12)
+        assert merged["sten_S_minus_ens"].shape == (2, 4, 12)
+        assert np.all(np.diff(merged["sten_point_id"]) >= 0)
+        # the rep/sten points are the base points drawn from each shard's own ids
+        assert set(merged["rep_point_id"].tolist()) <= set(merged["point_id"].tolist())
+        assert set(merged["sten_point_id"].tolist()) <= set(merged["point_id"].tolist())
+
+
+def test_v2_qc_sections_present(tmp_path):
+    shard_dir = tmp_path / "shards"
+    out_dir = tmp_path / "out"
+    _load_faker().write_fake_shards(shard_dir, n_shards=2, points_per_shard=3)
+    result = _run_merger(shard_dir, out_dir, n_shards=2, expect=6)
+    assert result.returncode == 0, result.stdout + result.stderr
+    qc = _qc(out_dir)
+
+    assert set(qc["score_check"]) >= {"max_score_absz", "n_points_gt_5"}
+    assert set(qc["replicates"]) >= {"n", "z_mean", "z_std"}
+    assert qc["replicates"]["n"] == 4
+    assert qc["replicates"]["z_std"] is not None
+    assert set(qc["stencil"]) >= {"n", "per_point", "max_abs_z"}
+    assert qc["stencil"]["n"] == 2
+    assert len(qc["stencil"]["per_point"]) == 2
+    for entry in qc["stencil"]["per_point"]:
+        assert set(entry) >= {"point_id", "dkappa", "max_abs_z", "median_abs_z", "frac_abs_z_gt_3"}
+    assert qc["status"] == "PASS"
+
+
+def test_reference_dir_bit_identical(tmp_path):
+    shard_dir = tmp_path / "shards"
+    ref_dir = tmp_path / "reference"
+    out_dir = tmp_path / "out"
+    _load_faker().write_fake_shards(shard_dir, n_shards=2, points_per_shard=3)
+    shutil.copytree(shard_dir, ref_dir)
+
+    result = _run_merger(shard_dir, out_dir, n_shards=2, expect=6, extra=("--reference-dir", str(ref_dir)))
+    assert result.returncode == 0, result.stdout + result.stderr
+    ref = _qc(out_dir)["reference_match"]
+    assert ref["n_points_compared"] == 6
+    assert ref["n_bit_identical"] == 6
+    assert ref["max_abs_dS"] == 0.0

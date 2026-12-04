@@ -114,4 +114,7 @@ def test_cpu_gpu_parity(enc):
         assert mism < 0.02 * n
     else:
         assert np.allclose(c[0], g[0], rtol=1e-10, atol=1e-12)
+        # kappa likelihood-ratio score snapshots are integer counters x fixed weights: identical on both devices
+        assert np.allclose(c[5], g[5], rtol=1e-12, atol=1e-9)
+        assert np.array_equal(c[6], g[6])
     assert np.array_equal(c[1], g[1]) or mism

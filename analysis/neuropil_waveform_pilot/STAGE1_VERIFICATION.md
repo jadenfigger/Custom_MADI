@@ -49,3 +49,17 @@ Msteps/s decides `-t` (rule in `sol/SOL_RUNBOOK.md` step 3); timed-out tasks res
 - Initial compartments are drawn i.i.d., so the walker-fraction fluctuation adds a common-mode signal error
   (≈ 0.001 at 200k walkers) shared by all columns of a point; it is inside S_se and cancels in LTE−STE contrasts.
 - Production uses `axis_mode='fresh'` (new random neurite axis on re-entry), which differs from SMEX by up to 0.013.
+
+## Amendment 2026-12-04: surrogate-training outputs (OUTPUT_VERSION 2; SPEC 6.2)
+| check | result |
+|---|---|
+| Score adds no random draws | S_ens and occupancies bit-identical to the pre-change kernel (GPU and CPU, GM point, 152 columns) |
+| CPU vs GPU incl. score snapshots | 0/1000 walkers diverged; snapshots identical |
+| E[score] = 0 (18 snapshot slots) | max\|z\| 2.34 / 2.31 / 1.03 (GM-like / soma-rich / SMEX point) |
+| b = 0 column | dS/dκ = 1e-16 (exact zero by construction) |
+| Score vs CRN central FD (Δκ 0.005, 16 × 2500) | GM-like (0.70,0.25,6,0.02,2.0): max\|z\| 1.91 over 151 columns, 0 > 3; soma-rich (0.80,0.80,4,0.03,2.0): max\|z\| 2.14, 0 > 3 (Bonferroni bound 3.4) |
+| Score vs analytic SMEX ∂S/∂κ (φ=0, κ 0.01, axis memory, 59 PGSE columns) | max\|z\| 2.50 (bound 3.19), median relative difference 5% (noise level) |
+| Precision | median SE of ∂S/∂κ 0.14–0.24 per µm/ms at 40k walkers → ≈ 0.07–0.11 at the production 200k |
+| Mini shard v2 → merge | S_ens, dSdk_*, rep_*, sten_* written and merged; resume bit-for-bit; v1 shards rejected; Sol package tests 14/14 |
+Numbers: `outputs/diag_score_kappa.json` (`python -m analysis.neuropil_waveform_pilot.sim.diag_score_kappa`; the same
+computation backs `tests/test_score_kappa.py`).

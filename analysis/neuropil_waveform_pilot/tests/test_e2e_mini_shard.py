@@ -26,14 +26,14 @@ def test_two_mini_shards_and_merge(tmp_path):
     t0 = time.time()
     for k in (0, 1):
         rc = run_shard.main(["--shard", str(k), "--out-dir", str(shard_dir), "--points-limit", "4", "--n-ens", "4",
-                             "--n-walkers", "500", "--device", DEV])
+                             "--n-walkers", "500", "--n-rep", "1", "--n-stencil", "1", "--device", DEV])
         assert rc == 0
     t_sim = time.time() - t0
     # resume path: a second invocation must reuse every checkpoint and reproduce the shard bit-for-bit
     before = np.load(shard_dir / "shard_00.npz")["S_mean"].copy()
     t1 = time.time()
     assert run_shard.main(["--shard", "0", "--out-dir", str(shard_dir), "--points-limit", "4", "--n-ens", "4",
-                           "--n-walkers", "500", "--device", DEV]) == 0
+                           "--n-walkers", "500", "--n-rep", "1", "--n-stencil", "1", "--device", DEV]) == 0
     t_resume = time.time() - t1
     assert np.array_equal(before, np.load(shard_dir / "shard_00.npz")["S_mean"])
 
@@ -51,6 +51,10 @@ def test_two_mini_shards_and_merge(tmp_path):
         assert m["S_mean"].shape == (8, C) and m["S_se"].dtype == np.float32
         assert m["occ_mean"].shape == (8, 3, 35)
         assert m["x3d_S_mean"].shape == (2, C) and m["twin_S_mean"].shape == (2, C)
+        assert m["S_ens"].shape == (8, 4, C)
+        assert m["dSdk_mean"].shape == (8, C)
+        assert m["rep_S_ens"].shape[1:] == (4, C)
+        assert m["sten_S_plus_ens"].shape[1:] == (4, C)
         assert np.all(np.abs(m["S_mean"][:, 0] - 1.0) < 1e-12)  # b=0 column
         size = (out_dir / "neuropil_pilot_merged.npz").stat().st_size
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Merge Sol neuropil-pilot shards into one archive plus a QC report.
+"""Merge Sol neuropil-pilot shards (output_version 2) into one archive plus a QC report.
 
 Inputs (written by sim/run_shard.py): shard_KK.npz and shard_KK.json for
-KK = 00 .. n_shards-1.
+KK = 00 .. n_shards-1.  Only output_version 2 shards are accepted; a v1 shard fails the merge.
+
+Per-point arrays (sorted by point_id): S_mean, S_se (likelihood-ratio signal over the ensemble),
+S_ens (n, n_ens, C) per-ensemble signals, dSdk_mean / dSdk_se (kappa score derivative),
+score_absz_max, occ_mean / occ_se, k_real, theta, runtime_s.
+Replicates (rep_*, sorted by rep_point_id): points re-simulated with an independent seed; rep_point_id
+is the base point they replicate.
+Stencil (sten_*, sorted by sten_point_id): points run at kappa +- dkappa with the base point's seed
+(common random numbers) for a wide-stencil finite-difference check of dS/dkappa.
 
 Outputs in --out-dir:
-  neuropil_pilot_merged.npz    arrays sorted by point_id; cross-check arrays stacked per shard
+  neuropil_pilot_merged.npz    arrays sorted by point_id; cross-check and replicate/stencil arrays stacked per shard
   neuropil_pilot_sol_qc.json   QC report, written on every run
 
 The merged archive is written only when no hard check fails and either every
@@ -16,6 +24,14 @@ sqrt(occ_se[..., t]^2 + occ_se[..., 0]^2) for t >= 1; per-point max |z| is
 reported.  Components with zero denominator and equal means are skipped.
 Points with max |z| > 4 are flagged in the QC report and on stdout; the flag
 is diagnostic and does not change the exit code.
+
+QC diagnostics (never change the status or exit code):
+  score_check   max and count (> 5) of the per-point score_absz_max
+  replicates    z = (S_mean[base] - rep_S_mean) / sqrt(S_se^2 + rep_S_se^2) over columns with both SEs > 0;
+                z_std should be about 1
+  stencil       fd = (S_plus_ens - S_minus_ens) / (2 dkappa) per ensemble, compared with the base point's
+                dSdk_mean / dSdk_se (z over columns with a positive denominator)
+  reference_match (--reference-dir)  bit-for-bit comparison of S_mean with old v1 shards for matching point ids
 
 Non-finite values fail the merge. The exception is k_real (k_se, k_ne), which is NaN by construction where
 theta leaves the soma (v_i*phi = 0) or neurite (v_i*(1-phi) = 0) compartment empty. That NaN is accepted and
@@ -41,6 +57,7 @@ QC_NAME = "neuropil_pilot_sol_qc.json"
 MAX_MERGED_BYTES = 30_000_000
 N_PARAMS = 5
 N_K_REAL = 2
+OUTPUT_VERSION = 2
 
 REQUIRED_JSON_KEYS = (
     "shard",
@@ -59,10 +76,28 @@ PER_POINT = (
     "theta",
     "S_mean",
     "S_se",
+    "S_ens",
+    "dSdk_mean",
+    "dSdk_se",
+    "score_absz_max",
     "occ_mean",
     "occ_se",
     "k_real",
     "runtime_s",
+)
+REPLICATE = (
+    "rep_point_id",
+    "rep_S_mean",
+    "rep_S_se",
+    "rep_S_ens",
+    "rep_dSdk_mean",
+    "rep_dSdk_se",
+)
+STENCIL = (
+    "sten_point_id",
+    "sten_dkappa",
+    "sten_S_plus_ens",
+    "sten_S_minus_ens",
 )
 CROSS = (
     "x3d_id",
@@ -79,15 +114,27 @@ CROSS = (
     "twin_occ_se",
 )
 GLOBAL = ("column_labels", "encoding_sha256")
-REQUIRED_NPZ = PER_POINT + CROSS + GLOBAL
+REQUIRED_NPZ = PER_POINT + REPLICATE + STENCIL + CROSS + GLOBAL
 FLOAT_ARRAYS = (
     "theta",
     "S_mean",
     "S_se",
+    "S_ens",
+    "dSdk_mean",
+    "dSdk_se",
+    "score_absz_max",
     "occ_mean",
     "occ_se",
     "k_real",
     "runtime_s",
+    "rep_S_mean",
+    "rep_S_se",
+    "rep_S_ens",
+    "rep_dSdk_mean",
+    "rep_dSdk_se",
+    "sten_dkappa",
+    "sten_S_plus_ens",
+    "sten_S_minus_ens",
     "x3d_theta_realised",
     "x3d_S_mean",
     "x3d_S_se",
@@ -145,7 +192,12 @@ def jsonable(value):
     return value
 
 
-def check_shapes(data: dict, n_points: int) -> list[str]:
+def _lead(arr: np.ndarray) -> int:
+    """Length of a 1-D array, or -1 so that a wrongly shaped array fails the shape comparison."""
+    return int(arr.shape[0]) if arr.ndim == 1 else -1
+
+
+def check_shapes(data: dict, n_points: int, n_ens: int) -> list[str]:
     """Return a list of shape problems for one shard (empty when consistent)."""
     point_id = data["point_id"]
     if point_id.ndim != 1:
@@ -156,20 +208,39 @@ def check_shapes(data: dict, n_points: int) -> list[str]:
     problems: list[str] = []
     if n_points != n:
         problems.append(f"json n_points={n_points} but point_id has {n} entries")
+    for name in ("rep_point_id", "sten_point_id"):
+        if not np.issubdtype(data[name].dtype, np.integer):
+            problems.append(f"{name} must be an integer array")
     if data["S_mean"].ndim != 2:
         return problems + ["S_mean must be 2-D"]
     if data["occ_mean"].ndim != 3:
         return problems + ["occ_mean must be 3-D"]
     n_cols = data["S_mean"].shape[1]
     occ_tail = data["occ_mean"].shape[1:]
+    n_rep = _lead(data["rep_point_id"])
+    n_sten = _lead(data["sten_point_id"])
     expected = {
         "theta": (n, N_PARAMS),
         "S_mean": (n, n_cols),
         "S_se": (n, n_cols),
+        "S_ens": (n, n_ens, n_cols),
+        "dSdk_mean": (n, n_cols),
+        "dSdk_se": (n, n_cols),
+        "score_absz_max": (n,),
         "occ_mean": (n,) + occ_tail,
         "occ_se": (n,) + occ_tail,
         "k_real": (n, N_K_REAL),
         "runtime_s": (n,),
+        "rep_point_id": (n_rep,),
+        "rep_S_mean": (n_rep, n_cols),
+        "rep_S_se": (n_rep, n_cols),
+        "rep_S_ens": (n_rep, n_ens, n_cols),
+        "rep_dSdk_mean": (n_rep, n_cols),
+        "rep_dSdk_se": (n_rep, n_cols),
+        "sten_point_id": (n_sten,),
+        "sten_dkappa": (n_sten,),
+        "sten_S_plus_ens": (n_sten, n_ens, n_cols),
+        "sten_S_minus_ens": (n_sten, n_ens, n_cols),
         "column_labels": (n_cols,),
         "encoding_sha256": (),
         "x3d_id": (1,),
@@ -229,6 +300,12 @@ def load_shard(shard_dir: Path, index: int, report: Report):
     if not isinstance(meta, dict):
         report.fail(f"shard {index:02d} json is not an object")
         return None, record
+    if meta.get("output_version") != OUTPUT_VERSION:
+        report.fail(
+            f"shard {index:02d} is from the old v1 format (json output_version="
+            f"{meta.get('output_version', 'absent')}, need {OUTPUT_VERSION}); re-run sim/run_shard.py"
+        )
+        return None, record
     absent_keys = [key for key in REQUIRED_JSON_KEYS if key not in meta]
     if absent_keys:
         report.fail(f"shard {index:02d} json missing keys {absent_keys}")
@@ -239,8 +316,9 @@ def load_shard(shard_dir: Path, index: int, report: Report):
     try:
         runtime_total = float(meta["runtime_total_s"])
         n_points_json = int(meta["n_points"])
+        n_ens_json = int(meta["n_ens"])
     except (TypeError, ValueError):
-        report.fail(f"shard {index:02d} json runtime_total_s or n_points is not numeric")
+        report.fail(f"shard {index:02d} json runtime_total_s, n_points or n_ens is not numeric")
         return None, record
     record.update(
         n_points=n_points_json,
@@ -251,6 +329,10 @@ def load_shard(shard_dir: Path, index: int, report: Report):
         npz_sha256_json=meta["npz_sha256"],
         n_ens=meta.get("n_ens"),
         n_walkers=meta.get("n_walkers"),
+        n_rep=meta.get("n_rep"),
+        n_stencil=meta.get("n_stencil"),
+        stencil_dk=meta.get("stencil_dk"),
+        score_absz_max=meta.get("score_absz_max"),
     )
 
     file_sha = sha256_file(npz_path)
@@ -274,7 +356,7 @@ def load_shard(shard_dir: Path, index: int, report: Report):
         report.fail(f"shard {index:02d} npz missing arrays {absent_arrays}")
         return None, record
 
-    shape_problems = check_shapes(data, n_points_json)
+    shape_problems = check_shapes(data, n_points_json, n_ens_json)
     for problem in shape_problems:
         report.fail(f"shard {index:02d} {problem}")
     if shape_problems:
@@ -355,6 +437,141 @@ def equilibrium_summary(point_ids: np.ndarray, max_abs_z: np.ndarray):
     }
 
 
+def merge_sorted(loaded: list, names: tuple, key: str) -> dict:
+    """Concatenate ``names`` over shards along axis 0, ordered by the integer array ``key``."""
+    keys = np.concatenate([np.asarray(d[key]) for _, d, _ in loaded]).astype(np.int64)
+    order = np.argsort(keys, kind="stable")
+    return {
+        name: np.concatenate([np.asarray(d[name]) for _, d, _ in loaded], axis=0)[order]
+        for name in names
+    }
+
+
+def score_check(merged: dict) -> dict:
+    """Diagnostic: largest per-point |score| z (kappa score dS/dkappa / SE) over the merged points."""
+    values = merged.get("score_absz_max")
+    if values is None or values.size == 0:
+        return {"max_score_absz": None, "n_points_gt_5": 0}
+    values = values.astype(np.float64)
+    return {"max_score_absz": float(values.max()), "n_points_gt_5": int((values > 5.0).sum())}
+
+
+def replicate_check(merged: dict) -> dict:
+    """Diagnostic: replicate-vs-base z over columns where both standard errors are positive."""
+    rep_ids = merged.get("rep_point_id", np.zeros(0, dtype=np.int64))
+    n_total = int(rep_ids.size)
+    empty = {"n": n_total, "n_with_base_present": 0, "n_columns_used": 0, "z_mean": None, "z_std": None}
+    if n_total == 0 or "point_id" not in merged or merged["point_id"].size == 0:
+        return empty
+    pid = merged["point_id"]
+    present = np.isin(rep_ids, pid)
+    base_rows = np.searchsorted(pid, rep_ids[present])
+    base_mean = merged["S_mean"][base_rows].astype(np.float64)
+    base_se = merged["S_se"][base_rows].astype(np.float64)
+    rep_mean = merged["rep_S_mean"][present].astype(np.float64)
+    rep_se = merged["rep_S_se"][present].astype(np.float64)
+    use = (base_se > 0) & (rep_se > 0)
+    denom = np.sqrt(base_se ** 2 + rep_se ** 2)
+    z = (base_mean - rep_mean)[use] / denom[use]
+    return {
+        "n": n_total,
+        "n_with_base_present": int(present.sum()),
+        "n_columns_used": int(use.sum()),
+        "z_mean": float(z.mean()) if z.size else None,
+        "z_std": float(z.std()) if z.size else None,
+    }
+
+
+def stencil_check(merged: dict) -> dict:
+    """Diagnostic: CRN kappa-stencil finite difference vs the base point's dSdk_mean, per stencil point."""
+    sten_ids = merged.get("sten_point_id", np.zeros(0, dtype=np.int64))
+    n_total = int(sten_ids.size)
+    per_point: list[dict] = []
+    if n_total and "point_id" in merged and merged["point_id"].size:
+        pid = merged["point_id"]
+        for i, point in enumerate(sten_ids.tolist()):
+            pos = int(np.searchsorted(pid, point))
+            if pos >= pid.size or int(pid[pos]) != point:
+                continue  # base point not in this (possibly incomplete) merge
+            dk = float(merged["sten_dkappa"][i])
+            plus = merged["sten_S_plus_ens"][i].astype(np.float64)
+            minus = merged["sten_S_minus_ens"][i].astype(np.float64)
+            n_ens = plus.shape[0]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                fd_ens = (plus - minus) / (2.0 * dk)
+                fd = fd_ens.mean(axis=0)
+                if n_ens > 1:
+                    fd_se = fd_ens.std(axis=0, ddof=1) / math.sqrt(n_ens)
+                else:
+                    fd_se = np.full(fd.shape, np.nan)
+                score = merged["dSdk_mean"][pos].astype(np.float64)
+                score_se = merged["dSdk_se"][pos].astype(np.float64)
+                denom = np.sqrt(fd_se ** 2 + score_se ** 2)
+                use = np.isfinite(denom) & (denom > 0)
+                z = np.abs(fd - score)[use] / denom[use]
+            if z.size == 0:
+                per_point.append({"point_id": point, "dkappa": dk, "max_abs_z": None,
+                                  "median_abs_z": None, "frac_abs_z_gt_3": None})
+            else:
+                per_point.append({
+                    "point_id": point,
+                    "dkappa": dk,
+                    "max_abs_z": float(z.max()),
+                    "median_abs_z": float(np.median(z)),
+                    "frac_abs_z_gt_3": float((z > 3.0).mean()),
+                })
+    values = [p["max_abs_z"] for p in per_point if p["max_abs_z"] is not None]
+    return {
+        "n": n_total,
+        "n_with_base_present": len(per_point),
+        "per_point": per_point,
+        "max_abs_z": max(values) if values else None,
+    }
+
+
+def reference_check(reference_dir: Path, merged: dict, n_shards: int) -> dict:
+    """Diagnostic: bit-for-bit comparison of S_mean with old (v1) shards for the same point ids."""
+    info: dict = {
+        "reference_dir": str(reference_dir),
+        "n_reference_shards": 0,
+        "n_points_compared": 0,
+        "max_abs_dS": None,
+        "n_bit_identical": 0,
+    }
+    ref_rows: dict[int, np.ndarray] = {}
+    for k in range(n_shards):
+        path = reference_dir / f"shard_{k:02d}.npz"
+        if not path.exists():
+            continue
+        try:
+            with np.load(path, allow_pickle=False) as archive:
+                pids = np.asarray(archive["point_id"])
+                s_mean = np.asarray(archive["S_mean"])
+        except Exception as exc:
+            info.setdefault("errors", []).append(f"shard {k:02d} unreadable: {exc}")
+            continue
+        info["n_reference_shards"] += 1
+        for i, p in enumerate(pids.tolist()):
+            ref_rows[int(p)] = s_mean[i]
+    if not ref_rows or "point_id" not in merged:
+        return info
+    max_abs = 0.0
+    for j, p in enumerate(merged["point_id"].tolist()):
+        ref = ref_rows.get(int(p))
+        if ref is None:
+            continue
+        row = merged["S_mean"][j]
+        if ref.shape != row.shape:
+            continue
+        info["n_points_compared"] += 1
+        if np.array_equal(row, ref):
+            info["n_bit_identical"] += 1
+        max_abs = max(max_abs, float(np.max(np.abs(row.astype(np.float64) - ref.astype(np.float64)))))
+    if info["n_points_compared"]:
+        info["max_abs_dS"] = max_abs
+    return info
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Merge Sol neuropil pilot shards.")
     parser.add_argument("--shard-dir", required=True, help="directory holding shard_KK.npz/json")
@@ -365,6 +582,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--allow-incomplete",
         action="store_true",
         help="write outputs and exit 0 when shards or points are missing (hard checks still apply)",
+    )
+    parser.add_argument(
+        "--reference-dir",
+        default=None,
+        help="optional directory of old v1 shards; S_mean is compared bit-for-bit (diagnostic only)",
     )
     return parser
 
@@ -467,6 +689,8 @@ def main(argv=None) -> int:
                 f"WARNING: equilibrium gate flagged {len(equilibrium['flagged_point_ids_gt_4'])} "
                 "point(s) with max|z| > 4 (diagnostic, not fatal)"
             )
+        merged.update(merge_sorted(loaded, REPLICATE, "rep_point_id"))
+        merged.update(merge_sorted(loaded, STENCIL, "sten_point_id"))
         for name in CROSS:
             parts = [np.asarray(d[name]) for _, d, _ in loaded]
             merged[name] = np.stack(parts, axis=0) if parts[0].ndim == 0 else np.concatenate(parts, axis=0)
@@ -482,6 +706,18 @@ def main(argv=None) -> int:
             "per_point_median_s": float(np.median(per_point_rt)) if per_point_rt.size else None,
             "per_point_max_s": float(per_point_rt.max()) if per_point_rt.size else None,
         }
+
+    diag_score = score_check(merged)
+    diag_rep = replicate_check(merged)
+    diag_sten = stencil_check(merged)
+    print(f"replicates: n={diag_rep['n']} z_mean={diag_rep['z_mean']} z_std={diag_rep['z_std']}")
+    print(f"stencil: n={diag_sten['n']} with base={diag_sten['n_with_base_present']} "
+          f"max_abs_z={diag_sten['max_abs_z']}")
+    reference_info = None
+    if args.reference_dir is not None:
+        reference_info = reference_check(Path(args.reference_dir), merged, args.n_shards)
+        print(f"reference_match: compared={reference_info['n_points_compared']} "
+              f"bit_identical={reference_info['n_bit_identical']} max_abs_dS={reference_info['max_abs_dS']}")
 
     merged_info = None
     write_allowed = bool(loaded) and not report.hard_errors and (
@@ -519,6 +755,7 @@ def main(argv=None) -> int:
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "status": status,
         "complete": not report.incomplete,
+        "output_version": OUTPUT_VERSION,
         "n_shards_expected": args.n_shards,
         "n_shards_loaded": len(loaded),
         "missing_or_partial_shards": [
@@ -536,6 +773,10 @@ def main(argv=None) -> int:
         "column_labels_consistent": labels_consistent,
         "encoding_sha256": encoding_sha,
         "equilibrium": equilibrium,
+        "score_check": diag_score,
+        "replicates": diag_rep,
+        "stencil": diag_sten,
+        "reference_match": reference_info,
         "runtimes": runtimes,
         "merged_file": merged_info,
         "hard_errors": report.hard_errors,

@@ -135,3 +135,25 @@ Merge (`sol/merge_neuropil_pilot.py`) → `neuropil_pilot_merged.npz` (< 30 MB) 
 - GPU batches ensembles into one launch up to `max_threads = 200,000` walkers (all 16 × 12,500 on an A30).
 - Merge equilibrium gate: z = (occ(t) − f_target(θ)) / SE(t) over all 3 classes × 35 times; reported per point
   (diagnostic; > 4 flagged). Cross-check arrays are concatenated to (16, …).
+
+### 6.2 Amendment 2026-12-04 — surrogate-training outputs (`OUTPUT_VERSION = 2`)
+- **Seeds.** Every point already has an independent stream: `base_seed = SEED·10⁶ + pid` is hashed through splitmix64
+  before the ensemble and walker indices are mixed in (`_seed_state`), so no common random numbers exist across θ.
+  The only θ-shared structure is the fixed ROT32 powder set and the per-walker start axis, both under a per-walker Haar
+  rotation (randomised, unbiased).
+- **Per-ensemble means.** `S_ens (n,16,C) f4` is stored for every point (noise covariance for whitened PCA; one
+  point's covariance has rank ≤ 15, so Stage 2 must pool across points or shrink).
+- **κ likelihood-ratio derivative.** All κ-dependent transition probabilities are linear in κ (p_s = κ·c_s,
+  p_n = κ·c_n, h_s + h_n = κ·a_h; c and a from the calibration), and nothing else depends on κ, so the path score is
+  `score = N_accepted/κ − N_rej,s·c_s/(1−p_s) − N_rej,n·c_n/(1−p_n) − N_ECS,no-entry·a_h/(1−h_s−h_n)` (ms/µm).
+  The kernel counts rejected wall hits and snapshots the score after the last gradient stride of each column (later
+  events add only variance). Per ensemble, `dS/dκ = Cov_walkers(cos φ, score)`; stored as `dSdk_mean`, `dSdk_se`
+  (n,C) f4 in S per µm/ms, plus `score_absz_max` (max |E[score]|/SE over snapshot slots; must be O(1)). No random
+  draws are added: S, occupancies and counters are bit-identical to v1 for the same seed.
+- **Replicates.** Per shard, Sobol points at shard positions 0, 16, 32, 48 (ids k, k+256, k+512, k+768; 64 total) are
+  re-simulated with seed `SEED·10⁶ + 300000 + pid`: `rep_point_id, rep_S_mean, rep_S_se, rep_S_ens, rep_dSdk_*`.
+- **CRN κ stencil.** Per shard, the first Sobol points at/after shard positions 8 and 40 with κ ∈ [2Δκ, 0.06 − 2Δκ]
+  (32 total) are re-run at κ ± Δκ, Δκ = 0.005 µm/ms, with the base point's own seed:
+  `sten_point_id, sten_dkappa, sten_S_plus_ens, sten_S_minus_ens (s,16,C) f8`.
+- Stage 2 must report: replicate- and ensemble-based noise variance per PC, the truncation rank chosen by that
+  criterion, and surrogate-Jacobian vs score-function vs CRN-stencil ∂S/∂κ agreement in σ units.
