@@ -118,6 +118,8 @@ python analysis/neuropil_waveform_pilot/sol/merge_neuropil_pilot.py --shard-dir 
 ```
 Exit code 0 means all checks passed. Exit code 1 means a check failed or shards are missing; read `hard_errors`, `missing_or_partial_shards` and `incomplete_notes` in `analysis/neuropil_waveform_pilot/data/neuropil_pilot_sol_qc.json`. Add `--allow-incomplete` only to inspect a partial run. The QC file then says `"complete": false`.
 
+A task that ends `run_shard exit status: 3` with `nonfinite=['k_real']` (Slurm shows it as FAILED) has still written a complete shard. Each shard holds benchmark points with an empty compartment (free water, sticks, soma-only, corners), where k_se or k_ne is NaN by construction. The merger accepts NaN `k_real` only where θ makes that compartment empty, and counts it as `k_real_structural_nan` per shard. Any other NaN still fails the merge.
+
 The equilibrium gate reports points with max |z| > 4 under `equilibrium.flagged_point_ids_gt_4`. It is diagnostic and does not change the exit code.
 
 ## 6. Download and verify

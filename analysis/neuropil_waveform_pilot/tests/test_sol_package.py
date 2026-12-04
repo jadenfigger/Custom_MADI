@@ -192,6 +192,37 @@ def test_merger_detects_nan(tmp_path):
     assert qc["sha_checks"]["all_passed"] is True
 
 
+def test_merger_k_real_structural_nan(tmp_path):
+    """k_real is NaN by construction for an empty compartment (free water, sticks, soma-only): allowed.
+    A NaN k_real for an occupied compartment is still a hard failure."""
+    shard_dir = tmp_path / "shards"
+    _load_faker().write_fake_shards(shard_dir, n_shards=2, points_per_shard=3)
+
+    def empty_compartments(arrays):
+        arrays["theta"][0, :2] = (0.0, 0.5)  # free water: both k undefined
+        arrays["k_real"][0, :] = np.nan
+        arrays["theta"][1, 1] = 0.0  # sticks: no soma
+        arrays["k_real"][1, 0] = np.nan
+
+    _rewrite_npz(shard_dir, 1, empty_compartments, update_json=True)
+    out_ok = tmp_path / "out_ok"
+    result = _run_merger(shard_dir, out_ok, n_shards=2, expect=6)
+    assert result.returncode == 0, result.stdout
+    qc = _qc(out_ok)
+    assert qc["status"] == "PASS"
+    assert qc["shards"][1]["k_real_structural_nan"] == 3
+    assert qc["nonfinite_counts"]["nan_total"] == 0
+
+    def bad_nan(arrays):
+        arrays["k_real"][2, 1] = np.nan  # theta[2] has v_i, 1-phi > 0: genuinely bad
+
+    _rewrite_npz(shard_dir, 1, bad_nan, update_json=True)
+    out_bad = tmp_path / "out_bad"
+    result = _run_merger(shard_dir, out_bad, n_shards=2, expect=6)
+    assert result.returncode != 0
+    assert _qc(out_bad)["shards"][1]["nonfinite"]["k_real"]["nan"] == 1
+
+
 def test_missing_shard_incomplete_and_allowed(tmp_path):
     shard_dir = tmp_path / "shards"
     out_dir = tmp_path / "out"

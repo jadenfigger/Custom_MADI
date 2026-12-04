@@ -17,6 +17,10 @@ reported.  Components with zero denominator and equal means are skipped.
 Points with max |z| > 4 are flagged in the QC report and on stdout; the flag
 is diagnostic and does not change the exit code.
 
+Non-finite values fail the merge. The exception is k_real (k_se, k_ne), which is NaN by construction where
+theta leaves the soma (v_i*phi = 0) or neurite (v_i*(1-phi) = 0) compartment empty. That NaN is accepted and
+counted per shard as k_real_structural_nan.
+
 Exit codes: 0 pass, 1 a check failed, 2 the shard directory does not exist.
 """
 
@@ -277,8 +281,16 @@ def load_shard(shard_dir: Path, index: int, report: Report):
         return None, record
 
     nonfinite = {}
+    # k_real = (k_se, k_ne) is undefined (NaN by construction) when theta leaves that compartment empty
+    # (free water, sticks, soma-only and corner benchmarks): f_s = v_i*phi = 0 -> col 0, f_n = v_i*(1-phi) = 0 -> col 1.
+    theta_pts = np.asarray(data["theta"], np.float64)
+    k_structural = np.stack([theta_pts[:, 0] * theta_pts[:, 1] == 0.0,
+                             theta_pts[:, 0] * (1.0 - theta_pts[:, 1]) == 0.0], axis=1)
+    record["k_real_structural_nan"] = int((np.isnan(data["k_real"]) & k_structural).sum())
     for name in FLOAT_ARRAYS:
         arr = data[name]
+        if name == "k_real":
+            arr = np.where(k_structural, 0.0, arr)
         n_nan = int(np.isnan(arr).sum())
         n_inf = int(np.isinf(arr).sum())
         if n_nan or n_inf:
