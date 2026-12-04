@@ -1,0 +1,43 @@
+{
+  "consistency_checks": [
+    {
+      "quantity": "inputs.csv total existing files",
+      "readme_value": 260,
+      "recomputed_value": 260,
+      "match": true
+    },
+    {
+      "quantity": "universal_archive_bytes",
+      "readme_value": 15242165309,
+      "recomputed_value": 15242165309,
+      "match": true
+    },
+    {
+      "quantity": "c2_cortical_gm_voxels_qc (label 2)",
+      "readme_value": 42655,
+      "recomputed_value": 42655,
+      "match": true
+    },
+    {
+      "quantity": "c2_deep_wm_voxels_qc (label 5)",
+      "readme_value": 22302,
+      "recomputed_value": 22302,
+      "match": true
+    },
+    {
+      "quantity": "cdmd_sessions_with_part_real_nifti (inputs.csv distinct sub/ses)",
+      "readme_value": 21,
+      "recomputed_value": 21,
+      "match": true
+    }
+  ],
+  "unit_checks": {
+    "gpu_total_mib_positive": true,
+    "ram_total_gb_plausible": true,
+    "universal_archive_gb_plausible": true,
+    "all_inputs_exist": true,
+    "size_mismatches_count": 0
+  },
+  "missing_files": [],
+  "size_mismatches": []
+}

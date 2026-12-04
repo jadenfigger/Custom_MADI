@@ -1,0 +1,78 @@
+{
+  "consistency_checks": [
+    {
+      "quantity": "thermal_proxy_median_sigma (NPZ diagonal SDs vs metrics.json & README 0.00721)",
+      "readme_value": 0.007212833722083594,
+      "recomputed_value": 0.007212833722083594,
+      "match": true
+    },
+    {
+      "quantity": "CDMD canonical cortical_GM T0 median k_io (s^-1)",
+      "readme_value": 69.39296997335867,
+      "recomputed_value": 69.39296997335867,
+      "match": true
+    },
+    {
+      "quantity": "CDMD canonical cortical_GM T2 k_io 90%-width ratio vs T0",
+      "readme_value": 1.3021739130434784,
+      "recomputed_value": 1.3021739130434784,
+      "match": true
+    },
+    {
+      "quantity": "C2 cortical_GM fixed bayes_V median (pL) from NPZ vs c2_full_fit_summary.csv",
+      "readme_value": 0.3948552472168694,
+      "recomputed_value": 0.3948552472168694,
+      "match": true
+    },
+    {
+      "quantity": "C2 cortical_GM free bayes_kio median (s^-1) from NPZ vs c2_full_fit_summary.csv",
+      "readme_value": 78.2337373411805,
+      "recomputed_value": 78.2337373411805,
+      "match": true
+    },
+    {
+      "quantity": "C2 deep_WM fixed bayes_V median (pL) from NPZ vs c2_full_fit_summary.csv",
+      "readme_value": 0.2902587242839312,
+      "recomputed_value": 0.2902587242839312,
+      "match": true
+    },
+    {
+      "quantity": "C2 cortical_GM free map_amp lower-bound fraction (amp==0.5)",
+      "readme_value": 0.0909858164341812,
+      "recomputed_value": 0.09098581643418122,
+      "match": true
+    },
+    {
+      "quantity": "c2_full_fit_summary.csv vs c2_full_block_bootstrap.csv max CI diff",
+      "readme_value": 0.0,
+      "recomputed_value": 4.440892098500626e-16,
+      "match": true
+    }
+  ],
+  "unit_checks": {
+    "sigma_m_exact": true,
+    "thermal_proxy_median_sigma_plausible_0.004_0.01": true,
+    "thermal_proxy_median_sigma": 0.007212833722083594,
+    "thermal_cov_shape_14_6_9_9": true,
+    "c2_delta_ms_in_13_30": true,
+    "c2_b_s_mm2_range": [
+      50.0,
+      9850.0
+    ],
+    "c2_fit_fractions_in_0_1": true,
+    "c2_chi2_positive": true,
+    "cdmd_kio_range_s-1": [
+      21.989115833071747,
+      69.87870728149827
+    ],
+    "cdmd_V_range_pL": [
+      0.5084244833848741,
+      0.7911228680554997
+    ],
+    "superseded_refs_in_metrics_json": [],
+    "npz_keys_sample": [
+      "ras_flat",
+      "summary"
+    ]
+  }
+}

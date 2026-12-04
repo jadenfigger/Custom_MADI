@@ -1,0 +1,171 @@
+
+START run_points.py 1796343703.7707665
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\run_points.py:12: RuntimeWarning: divide by zero encountered in log
+  ir=np.rint(np.log(r/ru[0])/np.log(ru[1]/ru[0])).astype(int); iv=np.rint(np.log(v/vu[0])/np.log(vu[1]/vu[0])).astype(int)
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\run_points.py:12: RuntimeWarning: invalid value encountered in cast
+  ir=np.rint(np.log(r/ru[0])/np.log(ru[1]/ru[0])).astype(int); iv=np.rint(np.log(v/vu[0])/np.log(vu[1]/vu[0])).astype(int)
+geometry 0 seconds 103.84894660000009
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 79 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 72 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+
+START run_points.py 1796344336.7815273
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\run_points.py:12: RuntimeWarning: divide by zero encountered in log
+  ir=np.rint(np.log(r/ru[0])/np.log(ru[1]/ru[0])).astype(int); iv=np.rint(np.log(v/vu[0])/np.log(vu[1]/vu[0])).astype(int)
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\run_points.py:12: RuntimeWarning: invalid value encountered in cast
+  ir=np.rint(np.log(r/ru[0])/np.log(ru[1]/ru[0])).astype(int); iv=np.rint(np.log(v/vu[0])/np.log(vu[1]/vu[0])).astype(int)
+geometry 0 seconds 80.45919520000098
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 79 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 72 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+point 0 1 seconds 103.99890149999919 n_eff 300000 escaped 0
+cooldown 78
+point 0 2 seconds 99.43603839999923 n_eff 300000 escaped 0
+cooldown 80
+point 0 3 seconds 100.14790419999918 n_eff 300000 escaped 0
+cooldown 82
+point 0 4 seconds 100.65126210000017 n_eff 300000 escaped 0
+cooldown 82
+geometry 1 seconds 48.3454813999997
+point 1 0 seconds 92.43914790000053 n_eff 300000 escaped 0
+cooldown 81
+point 1 1 seconds 93.1245813000005 n_eff 300000 escaped 0
+cooldown 81
+point 1 2 seconds 93.42393190000075 n_eff 300000 escaped 0
+cooldown 82
+point 1 3 seconds 93.51383800000076 n_eff 300000 escaped 0
+cooldown 82
+point 1 4 seconds 93.43052420000095 n_eff 300000 escaped 0
+cooldown 82
+geometry 2 seconds 58.58903420000024
+point 2 0 seconds 93.41393489999973 n_eff 300000 escaped 0
+cooldown 81
+point 2 1 seconds 94.29476799999975 n_eff 300000 escaped 0
+cooldown 82
+point 2 2 seconds 94.31168780000007 n_eff 300000 escaped 0
+cooldown 83
+point 2 3 seconds 94.92949779999981 n_eff 300000 escaped 0
+cooldown 83
+point 2 4 seconds 94.16268929999933 n_eff 300000 escaped 0
+cooldown 83
+geometry 3 seconds 63.12822729999971
+point 3 0 seconds 93.43037889999869 n_eff 300000 escaped 0
+cooldown 80
+point 3 1 seconds 94.45925179999904 n_eff 300000 escaped 0
+cooldown 81
+point 3 2 seconds 94.24117169999954 n_eff 300000 escaped 0
+cooldown 81
+point 3 3 seconds 93.61953580000045 n_eff 300000 escaped 0
+cooldown 79
+point 3 4 seconds 93.14414310000029 n_eff 300000 escaped 0
+cooldown 78
+geometry 4 seconds 63.0612353000015
+point 4 0 seconds 93.92045379999945 n_eff 300000 escaped 0
+point 4 1 seconds 94.85546780000004 n_eff 300000 escaped 0
+cooldown 77
+point 4 2 seconds 94.77995270000065 n_eff 300000 escaped 0
+cooldown 77
+point 4 3 seconds 94.76631129999987 n_eff 300000 escaped 0
+cooldown 77
+point 4 4 seconds 94.95523630000025 n_eff 300000 escaped 0
+cooldown 77
+geometry 5 seconds 42.00174580000021
+point 5 0 seconds 88.6600623000013 n_eff 300000 escaped 0
+point 5 1 seconds 89.35449060000064 n_eff 300000 escaped 0
+cooldown 77
+point 5 2 seconds 89.51985369999966 n_eff 300000 escaped 0
+cooldown 77
+point 5 3 seconds 90.18817889999991 n_eff 300000 escaped 0
+cooldown 83
+point 5 4 seconds 90.79473739999958 n_eff 300000 escaped 0
+cooldown 85
+geometry 6 seconds 47.29498899999999
+point 6 0 seconds 89.40885510000044 n_eff 300000 escaped 0
+cooldown 81
+point 6 1 seconds 88.81978449999951 n_eff 300000 escaped 0
+cooldown 78
+point 6 2 seconds 88.50376789999973 n_eff 300000 escaped 0
+cooldown 78
+point 6 3 seconds 88.41812819999905 n_eff 300000 escaped 0
+cooldown 78
+point 6 4 seconds 88.57871030000024 n_eff 300000 escaped 0
+cooldown 78
+geometry 7 seconds 55.05496040000071
+point 7 0 seconds 89.30549460000111 n_eff 300000 escaped 0
+cooldown 76
+point 7 1 seconds 90.0692909999998 n_eff 300000 escaped 0
+cooldown 78
+point 7 2 seconds 90.39505459999964 n_eff 300000 escaped 0
+cooldown 78
+point 7 3 seconds 90.1506303999995 n_eff 300000 escaped 0
+cooldown 80
+point 7 4 seconds 90.52004029999989 n_eff 300000 escaped 0
+cooldown 79
+geometry 8 seconds 35.80142809999961
+point 8 0 seconds 84.5975096000002 n_eff 300000 escaped 0
+cooldown 76
+point 8 1 seconds 85.10309889999917 n_eff 300000 escaped 0
+cooldown 78
+point 8 2 seconds 85.44631490000029 n_eff 300000 escaped 0
+cooldown 78
+point 8 3 seconds 86.16966250000041 n_eff 300000 escaped 0
+cooldown 83
+point 8 4 seconds 86.62162349999926 n_eff 300000 escaped 0
+cooldown 84
+geometry 9 seconds 41.16232619999937
+point 9 0 seconds 86.32233900000028 n_eff 300000 escaped 0
+cooldown 83
+point 9 1 seconds 87.5628682000006 n_eff 300000 escaped 0
+cooldown 85
+point 9 2 seconds 92.93567830000029 n_eff 300000 escaped 0
+cooldown 86
+cooldown 78
+point 9 3 seconds 93.95569050000086 n_eff 300000 escaped 0
+cooldown 86
+cooldown 76
+point 9 4 seconds 86.39435180000146 n_eff 300000 escaped 0
+cooldown 83
+END run_points.py status=0 1796350117.6037803
+
+START compare_points.py 1796350117.6037803
+points 50 rows 900
+Traceback (most recent call last):
+  File "C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\compare_points.py", line 24, in <module>
+    runpy.run_path(str(out/'compare_c2.py'),run_name='__main__')
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\compare_c2.py", line 11, in <module>
+    kgrid=np.unique(kk[cell]); pair_idx=[int(np.flatnonzero((pd==6)&(pD==D))[0]) for D in [13,30]]
+                    ^^
+NameError: name 'kk' is not defined
+END compare_points.py status=1 1796350119.437282
+
+START run_points.py 1796350156.0689707
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\run_points.py:12: RuntimeWarning: divide by zero encountered in log
+  ir=np.rint(np.log(r/ru[0])/np.log(ru[1]/ru[0])).astype(int); iv=np.rint(np.log(v/vu[0])/np.log(vu[1]/vu[0])).astype(int)
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\priority1_audits\p1_3_gm_mc_and_microphysics\run_points.py:12: RuntimeWarning: invalid value encountered in cast
+  ir=np.rint(np.log(r/ru[0])/np.log(ru[1]/ru[0])).astype(int); iv=np.rint(np.log(v/vu[0])/np.log(vu[1]/vu[0])).astype(int)
+END run_points.py status=0 1796350159.4396143
+
+START compare_points.py 1796350159.4396143
+points 50 rows 900
+C2 points 50 rows 1600 acquired b targets [200, 350, 500, 800, 950, 1500, 2300, 2400, 3000, 3450, 4250, 4750, 6000, 6750, 9850, 10000]
+END compare_points.py status=0 1796350165.8129435
+
+START run_cleft.py 1796350165.8129435
+geometry 0.92 0.4 74.00530869999966
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 79 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 72 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+cleft 0.92 0.4 0.001 25.0 seconds 98.40729680000004
+cooldown 77
+cleft 0.92 0.4 0.001 70.0 seconds 95.24557230000028
+cooldown 79
+cleft 0.92 0.4 0.0005 25.0 seconds 133.48569230000066
+cooldown 82
+cleft 0.92 0.4 0.0005 70.0 seconds 134.41653600000063
+cooldown 84

@@ -1,0 +1,108 @@
+{
+  "consistency_checks": [
+    {
+      "quantity": "surface.csv rows & finite teff-derivative fraction",
+      "readme_value": 0.9006211180124224,
+      "recomputed_value": 0.9006211180124224,
+      "match": true
+    },
+    {
+      "quantity": "surface.csv (delta=6, Delta=13) V_median (pL)",
+      "readme_value": 0.1693947477403519,
+      "recomputed_value": 0.1693947477403519,
+      "match": true
+    },
+    {
+      "quantity": "Full-ROI cortical_GM median beta",
+      "readme_value": 0.1,
+      "recomputed_value": 0.1,
+      "match": true
+    },
+    {
+      "quantity": "Full-ROI cortical_GM median delta_chi2(beta=0)",
+      "readme_value": 0.2753326296806335,
+      "recomputed_value": 0.27533262968063366,
+      "match": true
+    },
+    {
+      "quantity": "Full-ROI cerebral_WM median delta_chi2(beta=0)",
+      "readme_value": 1.5480449199676514,
+      "recomputed_value": 1.5480449199676511,
+      "match": true
+    },
+    {
+      "quantity": "Replicated noisy closed-cell fraction inside full-ROI GM beta range",
+      "readme_value": 0.95,
+      "recomputed_value": 0.95,
+      "match": true
+    },
+    {
+      "quantity": "Replicated noisy sticks fraction inside full-ROI WM beta range",
+      "readme_value": 0.88,
+      "recomputed_value": 0.88,
+      "match": true
+    },
+    {
+      "quantity": "Phase proxy (delta=6, Delta=13, b<=1000)",
+      "readme_value": 0.8563581764480198,
+      "recomputed_value": 0.8563581764480198,
+      "match": true
+    }
+  ],
+  "unit_checks": {
+    "delta_ms_range": [
+      1.0,
+      20.0
+    ],
+    "Delta_ms_range": [
+      10.0,
+      60.0
+    ],
+    "no_invalid_delta_gt_Delta": true,
+    "b_s_mm2_used": [
+      1500,
+      2500,
+      3500,
+      4500,
+      6000,
+      7000,
+      8500,
+      10000
+    ],
+    "noise_sd_exact_sigma_m": true,
+    "D_0_1000_um2_per_ms_plausible": true,
+    "D_0_1000_range_um2_per_ms": [
+      0.1793091435150214,
+      0.8073617225046588
+    ],
+    "fractions_in_0_1": true,
+    "physics_guard_C2_b6000_check": {
+      "G_mT_m": 460.11694266270814,
+      "lg_um": 2.8993306110145793,
+      "R_um_at_0.815pL": 5.79514274565321,
+      "lg_lt_R": true
+    },
+    "expected_na_derivatives_match_metrics": {
+      "teff_na": 5760,
+      "delta_na": 10656,
+      "teff_frac_match": true,
+      "delta_frac_match": true
+    }
+  },
+  "gm_full_recomputed": {
+    "n": 14,
+    "median_beta": 0.1,
+    "min_beta": -0.1999999999999999,
+    "max_beta": 0.2000000000000001,
+    "median_dchi2_zero": 0.27533262968063366,
+    "median_width": 0.4
+  },
+  "wm_full_recomputed": {
+    "n": 14,
+    "median_beta": -0.3999999999999999,
+    "min_beta": -1.0,
+    "max_beta": -0.1999999999999999,
+    "median_dchi2_zero": 1.5480449199676511,
+    "median_width": 0.6000000000000001
+  }
+}

@@ -1,0 +1,10 @@
+import os,json
+from pathlib import Path
+os.environ['MPLBACKEND']='Agg'
+import pandas as pd,numpy as np,matplotlib.pyplot as plt
+O=Path('analysis/priority1_audits/p1_2_scaling_and_kurtosis');D=pd.read_csv(O/'replicated_profiles.csv');C=pd.read_csv(O/'replicated_cases.csv');B=D.loc[D.groupby('case').chi2.idxmin()].merge(C,on='case');B.to_csv(O/'replicated_best.csv',index=False);j=json.loads((O/'metrics.json').read_text());summary={};human=B[B.type=='human']; gm=human[human.detail=='cortical_GM'].beta;wm=human[human.detail=='cerebral_WM'].beta
+for name,g in B[B.type!='human'].groupby('type'):
+ x=g.beta.to_numpy();summary[name]={'n':len(x),'median_beta':float(np.median(x)),'quantiles_2_5_97_5':np.quantile(x,[.025,.975]).tolist(),'fraction_within_full_human_gm_range':float(np.mean((x>=gm.min()-1e-9)&(x<=gm.max()+1e-9))),'fraction_within_full_human_wm_range':float(np.mean((x>=wm.min()-1e-9)&(x<=wm.max()+1e-9))),'fraction_at_beta_boundary':float(np.mean((x<=-1+1e-9)|(x>=6-1e-9)))}
+j['noisy_replication']={'seed':20261205,'draws_per_class':100,'noise_sd':0.010934,'note':'Fixed parameter exemplar per class. Independent shell noise; not a population simulation. Human ranges are descriptive extrema of 14 regional mean profiles, not confidence intervals.','classes':summary};(O/'metrics.json').write_text(json.dumps(j,indent=2),encoding='utf8')
+fig,ax=plt.subplots(figsize=(7,3.8)); labels=['closed','sticks','smex_tex20','smex_tex30','smex_tex50'];data=[B[B.type==x].beta for x in labels];ax.boxplot(data,vert=False,labels=['Closed cells','Sticks','SMEX: 20 ms','SMEX: 30 ms','SMEX: 50 ms'],showfliers=False);ax.axvspan(gm.min(),gm.max(),alpha=.18,color='tab:orange',label='Human GM range');ax.axvspan(wm.min(),wm.max(),alpha=.13,color='tab:blue',label='Human WM range');ax.set(xlabel='Best β, noisy draws',title='100 draws per fixed tissue example');ax.legend(frameon=False,loc='lower right');fig.tight_layout();fig.savefig(O/'replicate_overlap.png',dpi=160)
+print(json.dumps(summary,indent=2))

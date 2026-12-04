@@ -1,0 +1,9 @@
+arm,method,n_subjects,n_kio_GM_lt_WM,subjects_kio_GM_lt_WM,n_kio_GM_ge_WM,interpretation
+A2,Bayes,14,0,,14,Comparisons use each subject regional median; exploratory sampled cohort.
+A2,MAP,14,0,,14,Comparisons use each subject regional median; exploratory sampled cohort.
+A8,Bayes,14,0,,14,Comparisons use each subject regional median; exploratory sampled cohort.
+A8,MAP,14,0,,14,Comparisons use each subject regional median; exploratory sampled cohort.
+L2s,Bayes,14,0,,14,Comparisons use each subject regional median; exploratory sampled cohort.
+L2s,MAP,14,14,sub-001;sub-002;sub-003;sub-004;sub-005;sub-006;sub-007;sub-008;sub-009;sub-010;sub-011;sub-012;sub-013;sub-014,0,Comparisons use each subject regional median; exploratory sampled cohort.
+L8,Bayes,14,0,,14,Comparisons use each subject regional median; exploratory sampled cohort.
+L8,MAP,14,0,,14,Comparisons use each subject regional median; exploratory sampled cohort.

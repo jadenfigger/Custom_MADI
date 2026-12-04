@@ -1,0 +1,55 @@
+geometry 0.92 0.4 77.18045069999994
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 79 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 72 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+cleft 0.92 0.4 0.00025 25.0 seconds 215.22648170000002
+cooldown 80
+cleft 0.92 0.4 0.00025 70.0 seconds 203.88240990000008
+cooldown 81
+geometry 0.92 0.8 51.904714600000034
+cleft 0.92 0.8 0.001 25.0 seconds 91.36547109999992
+cooldown 78
+cleft 0.92 0.8 0.001 70.0 seconds 91.88668440000015
+cooldown 78
+cleft 0.92 0.8 0.0005 25.0 seconds 126.53055059999997
+cooldown 80
+cleft 0.92 0.8 0.0005 70.0 seconds 126.93220080000015
+cooldown 80
+cleft 0.92 0.8 0.00025 25.0 seconds 189.4636117
+cooldown 81
+cleft 0.92 0.8 0.00025 70.0 seconds 193.4174221999997
+cooldown 81
+geometry 0.96 0.4 76.3342504000002
+cleft 0.96 0.4 0.001 25.0 seconds 95.08724389999998
+cooldown 80
+cleft 0.96 0.4 0.001 70.0 seconds 96.76834210000015
+cooldown 80
+cleft 0.96 0.4 0.0005 25.0 seconds 132.16098899999997
+cooldown 81
+cleft 0.96 0.4 0.0005 70.0 seconds 133.8200311999999
+cooldown 81
+cleft 0.96 0.4 0.00025 25.0 seconds 199.37944519999974
+cooldown 82
+cleft 0.96 0.4 0.00025 70.0 seconds 202.8891008999999
+cooldown 85
+cooldown 76
+geometry 0.96 0.8 91.53331779999962
+cleft 0.96 0.8 0.001 25.0 seconds 94.46650769999997
+cooldown 84
+cooldown 76
+cleft 0.96 0.8 0.001 70.0 seconds 94.88574329999983
+cooldown 85
+cleft 0.96 0.8 0.0005 25.0 seconds 128.0597198999999
+cooldown 85
+cooldown 76
+cleft 0.96 0.8 0.0005 70.0 seconds 129.06020360000002
+cooldown 86
+cooldown 76
+cleft 0.96 0.8 0.00025 25.0 seconds 189.98759390000032
+cooldown 85
+cooldown 76
+cleft 0.96 0.8 0.00025 70.0 seconds 190.2368894000001
+cooldown 86
+cooldown 77
+cleft rows 1152 max absolute 0.040817639295358366

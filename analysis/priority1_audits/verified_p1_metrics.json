@@ -1,0 +1,581 @@
+{
+  "audit_phase": "Phase 3 Independent Verification (Complete: Preflight + P1.1 + P1.2 + P1.3 + P1.4)",
+  "overall_signoff": "PASS",
+  "signoff_notes": [
+    "All 5 workstreams passed NaN/Inf, unit sanity, internal consistency (36/36 exact checks), and independent CPU reproducibility checks with zero numerical defects.",
+    "Two task.txt sub-bullets are honestly documented PARTIAL items: (1) P1.1 LOSO uses b0-propagated thermal proxy on 100 sampled voxels/ROI/subject rather than ses-01/ses-02 rescan variance on all voxels; (2) P1.2 phase kurtosis uses a finite-window ensemble cumulant proxy K(0..1000/1500/2000) on k_io=0 row 12904 because raw walker phase moments are not stored and GPU was reserved for P1.3.",
+    "All other deliverables across preflight, P1.1, P1.2, P1.3, and P1.4 are DONE and numerically verified."
+  ],
+  "issues_found": [],
+  "workstreams": {
+    "preflight": {
+      "verdict": "PASS",
+      "nan_inf_clean": true,
+      "unit_check_pass": true,
+      "consistency_checks_passed": "5/5",
+      "reproducibility_summary": {
+        "method": "Re-verified all 260 file paths and byte sizes in inputs.csv plus C2 NIfTI label-2/5 voxel counts",
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "CUDA availability check (fitters_gpu, walker_gpu)",
+          "status": "DONE",
+          "note": "Both True on RTX 2060 Max-Q.",
+          "file": "analysis/priority1_audits/preflight/metrics.json"
+        },
+        {
+          "item": "Priority 0 outputs exist (--fit-s0, harmonized C2 maps & T1w masks)",
+          "status": "DONE",
+          "note": "All paths present; --fit-s0 numerical correctness later verified in P1.1 fit_s0_check.json.",
+          "file": "analysis/priority1_audits/preflight/inputs.csv"
+        },
+        {
+          "item": "Key library & 21 CDMD part-real sessions exist",
+          "status": "DONE",
+          "note": "260/260 inventoried files exist with exact byte sizes.",
+          "file": "analysis/priority1_audits/preflight/inputs.csv"
+        }
+      ],
+      "caveats": [
+        "Preflight checked file presence and CUDA flags only; --fit-s0 numerical correctness was verified in P1.1 fit_s0_check.json."
+      ],
+      "locked_metrics": {
+        "c2_cortical_gm_voxels": {
+          "value": 42655,
+          "source": "analysis/priority1_audits/preflight/metrics.json"
+        },
+        "c2_deep_wm_voxels": {
+          "value": 22302,
+          "source": "analysis/priority1_audits/preflight/metrics.json"
+        },
+        "cdmd_part_real_sessions": {
+          "value": 21,
+          "source": "analysis/priority1_audits/preflight/metrics.json"
+        }
+      }
+    },
+    "p1_1": {
+      "verdict": "PASS",
+      "nan_inf_clean": true,
+      "unit_check_pass": true,
+      "consistency_checks_passed": "8/8",
+      "reproducibility_summary": {
+        "method": "Re-ran verify_c2_full_subset logic on 64 voxels x 4 region/mode combos from c2pre_sub-01_maps.npz and lib_d6_D13-30_allb_rhoV2x.npz",
+        "max_abs_diff_vs_worker_repro_json": 1.0444978215673473e-12,
+        "max_abs_diff_params_vs_saved_npz": 9.947598300641403e-14,
+        "max_abs_diff_chi2_vs_saved_npz": 0.0003672525043021402,
+        "details": [
+          {
+            "region": "cortical_GM",
+            "mode": "fixed",
+            "max_abs_diff_vs_npz_params": 4.263256414560601e-14,
+            "max_abs_diff_vs_npz_chi2": 0.00028091306524746784,
+            "max_abs_diff_vs_worker_json": 5.400124791776761e-13
+          },
+          {
+            "region": "cortical_GM",
+            "mode": "free",
+            "max_abs_diff_vs_npz_params": 2.842170943040401e-14,
+            "max_abs_diff_vs_npz_chi2": 0.00031966928552196183,
+            "max_abs_diff_vs_worker_json": 1.0444978215673473e-12
+          },
+          {
+            "region": "deep_WM",
+            "mode": "fixed",
+            "max_abs_diff_vs_npz_params": 2.842170943040401e-14,
+            "max_abs_diff_vs_npz_chi2": 0.0003333610591513825,
+            "max_abs_diff_vs_worker_json": 4.973799150320701e-13
+          },
+          {
+            "region": "deep_WM",
+            "mode": "free",
+            "max_abs_diff_vs_npz_params": 9.947598300641403e-14,
+            "max_abs_diff_vs_npz_chi2": 0.0003672525043021402,
+            "max_abs_diff_vs_worker_json": 1.2789769243681803e-13
+          }
+        ],
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "14-subject LOSO thermal variance & structured discrepancy (T0/T1/T2) across 6 ROIs",
+          "status": "PARTIAL",
+          "note": "Honestly documented deviations: uses b0-propagated thermal proxy (not ses-01/ses-02 rescan variance), 100 sampled voxels/ROI/subject (not all voxels), and plug-in PSD-projected residual second moment.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        {
+          "item": "Tabulate T0/T1/T2 estimates & CI width ratios for canonical and _rhoV2x",
+          "status": "DONE",
+          "note": "All 36 rows (2 libraries x 6 ROIs x 3 tiers) complete and finite.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        {
+          "item": "Independent harmonized C2 cortical GM & WM fits (MAP/Bayes, fixed/free S0, medians/IQRs/bootstrap CIs)",
+          "status": "DONE",
+          "note": "Full masks (42,655 GM / 22,302 WM), 500 spatial block-bootstrap replicates; fits in sigma_m units, residuals in sigma_m and b0-thermal proxy units.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        {
+          "item": "Frozen CDMD -> C2 posterior-predictive transfer residuals & excess chi2",
+          "status": "DONE",
+          "note": "All 14 in-support shells evaluated (9 fit + 5 held-out low-b incl. b=50); b=13500/17800 excluded rather than extrapolated.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_transfer_residuals.csv"
+        }
+      ],
+      "caveats": [
+        "T1/T2 use b0-propagated temporal SD proxy (median 0.007213 normalized) rather than calibrated scanner thermal noise or ses-01/ses-02 rescan variance.",
+        "CDMD LOSO uses 100 sampled voxels/subject/ROI and a plug-in PSD-projected residual second moment from in-sample fitted residuals.",
+        "C2 b=13500 and 17800 s/mm^2 are outside universal library b support [0,12000] and excluded rather than extrapolated."
+      ],
+      "locked_metrics": {
+        "thermal_proxy_median_sigma": {
+          "value": 0.007212833722083594,
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/metrics.json"
+        },
+        "cdmd_gm_canonical_T0": {
+          "kio_s-1": 69.39296997335867,
+          "rho_1e6_per_uL": 1.1683677568555164,
+          "V_pL": 0.7538890740457596,
+          "width_ratio_vs_T0": {
+            "kio": 1.0,
+            "rho": 1.0,
+            "V": 1.0
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "cdmd_gm_canonical_T1": {
+          "kio_s-1": 64.3777628099785,
+          "rho_1e6_per_uL": 1.1013056446459435,
+          "V_pL": 0.7754128234052968,
+          "width_ratio_vs_T0": {
+            "kio": 0.3875,
+            "rho": 0.4429136667041771,
+            "V": 0.42106681425671
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "cdmd_gm_canonical_T2": {
+          "kio_s-1": 67.0800140226871,
+          "rho_1e6_per_uL": 1.1515738818915735,
+          "V_pL": 0.7543877645280745,
+          "width_ratio_vs_T0": {
+            "kio": 1.3021739130434784,
+            "rho": 0.7514886978866356,
+            "V": 0.7191679288556712
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "cdmd_gm_rhoV2x_T2": {
+          "kio_s-1": 67.75868162985117,
+          "rho_1e6_per_uL": 1.1324921065566498,
+          "V_pL": 0.7657240312156539,
+          "width_ratio_vs_T0": {
+            "kio": 1.190909090909091,
+            "rho": 0.744672921710654,
+            "V": 0.6599658959531038
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "c2_gm_fixed_bayes_V_pL": {
+          "median": 0.3948552472168694,
+          "iqr": [
+            0.3463007373214662,
+            0.4557304385300629
+          ],
+          "block_boot_95ci": [
+            0.3919167863815982,
+            0.3978941419838964
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_fixed_bayes_kio_s-1": {
+          "median": 72.66310169326482,
+          "iqr": [
+            56.17428405659277,
+            89.09560852654553
+          ],
+          "block_boot_95ci": [
+            71.58752908977645,
+            73.7087809987224
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_free_bayes_V_pL": {
+          "median": 0.3776883639441261,
+          "iqr": [
+            0.3338298592120655,
+            0.4208463514215048
+          ],
+          "block_boot_95ci": [
+            0.3749474693365777,
+            0.3802492066148488
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_free_bayes_kio_s-1": {
+          "median": 78.2337373411805,
+          "iqr": [
+            60.919967931713614,
+            90.20913398927866
+          ],
+          "block_boot_95ci": [
+            77.24914723177451,
+            79.18025949192781
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_free_map_amp": {
+          "median": 0.925634367552592,
+          "iqr": [
+            0.7301645727964339,
+            1.0543114065947037
+          ],
+          "block_boot_95ci": [
+            0.9168204122485236,
+            0.9332847479149896
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_wm_fixed_bayes_V_pL": {
+          "median": 0.2902587242839312,
+          "iqr": [
+            0.2546336659716702,
+            0.3266025380265148
+          ],
+          "block_boot_95ci": [
+            0.2867819419025552,
+            0.2932738277210132
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_wm_fixed_bayes_kio_s-1": {
+          "median": 41.31591425315642,
+          "iqr": [
+            32.91277898577116,
+            54.90756419006672
+          ],
+          "block_boot_95ci": [
+            40.32536245720232,
+            42.26976968575693
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_transfer_gm_fixed_excess_chi2_sigma_m": {
+          "value": 99.10970167560504,
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_transfer_residuals.csv"
+        },
+        "c2_transfer_wm_fixed_excess_chi2_sigma_m": {
+          "value": 414.8500284424958,
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_transfer_residuals.csv"
+        }
+      }
+    },
+    "p1_2": {
+      "verdict": "PASS",
+      "nan_inf_clean": true,
+      "unit_check_pass": true,
+      "consistency_checks_passed": "8/8",
+      "reproducibility_summary": {
+        "method": "Re-extracted row 12904 from madi_dense_universal_remediated.npz at 4 protocol (delta,Delta) pairs; recomputed MC SE and quadratic cumulant proxy K(0..1000/1500/2000)",
+        "max_abs_diff_signal": 0.0,
+        "max_abs_diff_mc_se": 9.655948566764105e-12,
+        "max_abs_diff_phase_proxy_K": 0.0,
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "Within-CDMD beta-profile across 14 subjects (GM & WM) vs closed-cell, sticks, and exchanging SMEX controls",
+          "status": "DONE",
+          "note": "Full-ROI + 100-voxel + coarse-grid sensitivity + 100-draw noisy replication completed; honestly documents sigma_m as working scale on ROI means.",
+          "file": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/beta_full_profiles.csv"
+        },
+        {
+          "item": "Exact library effective-volume surface V_fit(delta, Delta) & local log-derivatives across l_g/R crossover",
+          "status": "DONE",
+          "note": "72 SMEX tissues x 805 stored timing pairs (57,960 rows); 215 absent/invalid pairs not extrapolated.",
+          "file": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/surface.csv"
+        },
+        {
+          "item": "Single-cell/ensemble walker phase kurtosis kappa_4(delta, Delta) to pinpoint Gaussian-phase breakdown",
+          "status": "PARTIAL",
+          "note": "Honestly documented deviation: raw phase moments unavailable and GPU reserved for P1.3, so finite-window ensemble cumulant proxy K(0..1000/1500/2000) computed on k_io=0 row 12904; strongly window-dependent and cannot pinpoint single-cell breakdown.",
+          "file": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/phase_proxy.csv"
+        }
+      ],
+      "caveats": [
+        "Within-CDMD beta profiles use sigma_m as a working scale on ROI means (descriptive loss profiles, not calibrated p-values/CIs).",
+        "Phase kurtosis deliverable is a finite-b ensemble cumulant proxy K(0..1000/1500/2000) on k_io=0 row 12904 (includes ECS walkers; strongly window-dependent).",
+        "surface.csv has 16,416 expected non-extrapolated derivative boundary blanks matching metrics.json finite fractions exactly."
+      ],
+      "locked_metrics": {
+        "human_full_roi_gm": {
+          "median_beta": 0.1,
+          "beta_range": [
+            -0.1999999999999999,
+            0.2000000000000001
+          ],
+          "median_delta_chi2_zero": 0.2753326296806335,
+          "median_delta_chi2_le_1_width": 0.4,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "human_full_roi_wm": {
+          "median_beta": -0.3999999999999999,
+          "beta_range": [
+            -1.0,
+            -0.1999999999999999
+          ],
+          "median_delta_chi2_zero": 1.5480449199676514,
+          "median_delta_chi2_le_1_width": 0.6000000000000001,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "replicated_closed_in_gm_range_frac": {
+          "value": 0.95,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "replicated_sticks_in_wm_range_frac": {
+          "value": 0.88,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "surface_V_median_pL_C2_d6_D13": {
+          "value": 0.1693947477403519,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        }
+      }
+    },
+    "p1_3": {
+      "verdict": "PASS",
+      "nan_inf_clean": true,
+      "unit_check_pass": true,
+      "consistency_checks_passed": "9/9",
+      "reproducibility_summary": {
+        "cleft_24_npz_to_csv": {
+          "method": "Recomputed all 1,152 rows of cleft_comparison.csv directly from the 24 cleft_*.npz files",
+          "max_abs_diff_signal_difference": 9.974659986866641e-17,
+          "max_abs_diff_paired_ensemble_se": 9.985502008591496e-17,
+          "passed": true
+        },
+        "acquired_shell_summaries": {
+          "method": "Recomputed CDMD (450 rows) and C2 (450 fitted + 200 held-out rows) error quantiles/max from interpolation CSVs",
+          "max_abs_diff_vs_metrics_json": 1.0436096431476471e-14,
+          "passed": true
+        },
+        "db_testc_and_gate_formulas": {
+          "method": "Recomputed 13-shell Test C chi2_med_fixed from residuals, verified identical GM target signal across all 5 (D_i,D_e) pairs in db_signal_grid.csv, and verified p_ie/p_ei=sqrt(D_e/D_i) & binomial z-scores",
+          "max_abs_diff_chi2": 2.8421709430404007e-13,
+          "max_abs_diff_detailed_balance_ratio": 1.4210854715202004e-14,
+          "max_abs_diff_binomial_z": 2.220446049250313e-16,
+          "target_signal_consistency_std": 8.599750569898517e-17,
+          "passed": true
+        }
+      },
+      "spec_coverage": [
+        {
+          "item": "50 off-grid GPU MC ground-truth points in GM regime (CDMD 2x + C2 Clough-Tocher/RBF)",
+          "status": "DONE",
+          "note": "50 points (10 geometries x 5 k_io, 300k axis walks/pt); raw errors are upper bounds because median MC SE (~0.0012-0.0014) >= median |dS| (~0.0009-0.0010); C2 b=50 not simulated.",
+          "file": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/interpolation_acquired_shells.csv"
+        },
+        {
+          "item": "20-PC delta=8 ms -> delta=6 ms PCA generalization check",
+          "status": "DONE",
+          "note": "Entry-held-out (414/104) and geometry-held-out (11/3) both <= 0.0101 sigma_m worst-column error; tests library nodes, not off-grid points.",
+          "file": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/pca.json"
+        },
+        {
+          "item": "ECS cleft-tunneling step-size audit (ts = 1.0 vs 0.5 vs 0.25 us)",
+          "status": "DONE",
+          "note": "24 matched-geometry NPZs (8 cells x 3 ts) across CDMD & C2 shells; non-coupled Brownian paths across ts.",
+          "file": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/cleft_comparison.csv"
+        },
+        {
+          "item": "Detailed-balance Di < De prototype, b=0 equilibrium gate, and Test C L8_noB50 comparison",
+          "status": "DONE",
+          "note": "Equilibrium gate passed (<=1.48 SE vs +27.94 SE naive drift); 13-shell L8_noB50 Test C evaluated at fixed geometry (V=0.75 pL, vi=0.88) and k_io in {20,35,50,70} (all pairs hit k_io=70 ceiling).",
+          "file": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/db_testc_comparison.csv"
+        }
+      ],
+      "caveats": [
+        "Off-grid interpolation errors include MC noise from both library and new walks; median MC SE (~0.0012-0.0014) >= median |dS| (~0.0009-0.0010), so reported errors are upper bounds.",
+        "C2 thermal scale uses P1.1 cortical-GM voxelwise b0-propagated thermal proxy; held-out b=50 was not simulated.",
+        "PCA generalization evaluates library-node reconstruction (not off-grid points); geometry-held-out uses 3 test geometries.",
+        "Cleft runs share exact geometries across ts but use independent Brownian trajectories (paired SEs reflect geometry-paired variance only).",
+        "Detailed-balance Test C evaluates one fixed geometry (V=0.75 pL, vi=0.88) and k_io<=70 s^-1 (all pairs hit grid ceiling), not a full 3-D library refit."
+      ],
+      "locked_metrics": {
+        "cdmd_offgrid_acquired_9shells": {
+          "abs_error_sigma_m": {
+            "median": 0.09120863463168716,
+            "p95": 0.28582484395666446,
+            "p99": 0.3679100680940983,
+            "max": 0.487776283081146
+          },
+          "abs_error_sigma_thermal": {
+            "median": 0.1523211599764971,
+            "p95": 0.5135134315957919,
+            "p99": 0.7083948568519164,
+            "max": 0.9447039691172632
+          },
+          "abs_error_raw_median": 0.0009972752110628674,
+          "mc_se_raw_median": 0.0013843238132725995,
+          "units": "dimensionless multiples of sigma_m=0.010934 or P1.1 b0-thermal proxy; raw in normalized signal",
+          "source": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/acquired_shell_metrics.json"
+        },
+        "c2_offgrid_fitted_9shells": {
+          "abs_error_sigma_m": {
+            "median": 0.09161739698741442,
+            "p95": 0.21951847026852717,
+            "p99": 0.29746161916754177,
+            "max": 0.5056433590701654
+          },
+          "abs_error_sigma_thermal": {
+            "median": 0.2311573785838727,
+            "p95": 0.5877588750055494,
+            "p99": 0.7588618582417085,
+            "max": 1.3744184535111557
+          },
+          "heldout_low_b_4shells_sigma_thermal": {
+            "median": 0.11877930501465209,
+            "p95": 0.3277478388717191,
+            "p99": 0.4301888430567535,
+            "max": 0.5060053298752315
+          },
+          "units": "dimensionless multiples of sigma_m=0.010934 or P1.1 b0-thermal proxy",
+          "source": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/c2_acquired_shell_metrics.json"
+        },
+        "pca_20pc_delta8_to_delta6": {
+          "entry_heldout_delta6_max_sigma_m": 0.010090511622185785,
+          "geometry_heldout_delta6_max_sigma_m": 0.009925784570521168,
+          "units": "multiples of sigma_m=0.010934",
+          "source": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/pca.json"
+        },
+        "cleft_timestep_bias": {
+          "ts_1.0_vs_0.25_us_overall_max_dS": 0.040817639295358366,
+          "ts_1.0_vs_0.25_us_overall_max_sigma_m": 3.7330930396340194,
+          "ts_1.0_vs_0.25_us_cdmd_max_sigma_th": 7.160087236707235,
+          "ts_1.0_vs_0.25_us_c2_max_sigma_th": 7.391044857478809,
+          "ts_0.5_vs_0.25_us_overall_max_dS": 0.013328134856912255,
+          "ts_0.5_vs_0.25_us_overall_max_sigma_m": 1.2189623977421122,
+          "ts_0.5_vs_0.25_us_cdmd_max_sigma_th": 2.335289556522746,
+          "ts_0.5_vs_0.25_us_c2_max_sigma_th": 2.4337910924421595,
+          "widest_cell_vi0.92_V0.8_ts1.0_max_sigma_m": 0.9991109019103492,
+          "worst_location": "vi=0.96, V=0.4, kio=25, ts=1.0us, d8_D49_b3450",
+          "units": "normalized signal / sigma_m / b0-thermal proxy; ts in us",
+          "source": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/cleft_metrics.json"
+        },
+        "detailed_balance_unequal_D": {
+          "equilibrium_gate_passed": true,
+          "db_max_abs_z_t64": 1.482852218106713,
+          "db_flux_ratio_range": [
+            0.9998078508113246,
+            1.0000657055129452
+          ],
+          "negctrl_Di1.5_De3.0_z_t64": 27.943719511886776,
+          "equal_D_vs_canonical_max_abs_dS": 0.002362317724246721,
+          "testc_fixed_S0_gm_median_chi2": {
+            "Di3.0_De3.0": 15.25992835092342,
+            "Di2.0_De3.0": 17.310033799317985,
+            "Di2.0_De2.2": 40.22421729783691,
+            "Di1.5_De3.0": 50.72904078461582,
+            "Di1.5_De2.2": 119.75600879798687
+          },
+          "testc_fixed_S0_voxel_median_chi2": {
+            "Di3.0_De3.0": 94.10781339957184,
+            "Di2.0_De3.0": 114.98796671474834,
+            "Di2.0_De2.2": 143.48166806425652,
+            "Di1.5_De3.0": 150.462317257027,
+            "Di1.5_De2.2": 206.76791617924965
+          },
+          "canonical_full_library_voxel_median_chi2": 22.019363694423856,
+          "all_pairs_best_kio_s_inv": 70.0,
+          "units": "D in um^2/ms, k_io in s^-1, chi2 at sigma_m=0.010934 over 13 L8_noB50 shells",
+          "source": "analysis/priority1_audits/p1_3_gm_mc_and_microphysics/db_testc_comparison.csv"
+        }
+      }
+    },
+    "p1_4": {
+      "verdict": "PASS",
+      "nan_inf_clean": true,
+      "unit_check_pass": true,
+      "consistency_checks_passed": "6/6",
+      "reproducibility_summary": {
+        "method": "Recomputed provenance_reconciliation.json relSD% from raw pi_update CSVs and all 48 rows of cohort_subject_median_summary.csv from cohort_2000.csv",
+        "max_abs_diff_relsd_percent": 0.0,
+        "max_abs_diff_cohort_summary": 7.105427357601002e-15,
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "Forward-library equivalence check at MADI I Fig 4a & MADI II Fig 2a",
+          "status": "DONE",
+          "note": "Exact parameter interpolation + digitized comparison completed; delta=1 ms honestly labeled finite-pulse proxy.",
+          "file": "analysis/priority1_audits/p1_4_springer_reconciliation/paper_II_exact_param_interpolation.csv"
+        },
+        {
+          "item": "14-subject L2s_D49 MAP vs Bayes vs A8 table + 15-point weighting check",
+          "status": "DONE",
+          "note": "Up to 2,000 sampled voxels/ROI/subject (28,000 pooled cortical voxels); paired 4-shell baseline exact match (0.0 diff). A8 V>=3 pL is 0.04% MAP / 0.15% Bayes (near 0%).",
+          "file": "analysis/priority1_audits/p1_4_springer_reconciliation/cohort_subject_median_summary.csv"
+        },
+        {
+          "item": "Resolve TODO_ANALYSES.md item 2 & lines 64-85 number discrepancies (_rhoV2x vs canonical)",
+          "status": "DONE",
+          "note": "Reconciled wCV (4.6/5.1% rhoV2x vs 4.5/5.2% canonical) and flagged unverified items (amplitude 1.11+/-0.06, prior-free sets).",
+          "file": "analysis/priority1_audits/p1_4_springer_reconciliation/provenance_reconciliation.json"
+        }
+      ],
+      "caveats": [
+        "14-subject cohort uses up to 2,000 sampled voxels/ROI/subject (28,000 pooled cortical voxels).",
+        "15-point weighting sensitivity treats correlated interpolated shells as independent (exploratory only).",
+        "Paper II delta=1 ms curve is a finite-pulse proxy, not an exact narrow-pulse limit; digitized points have pixel uncertainty.",
+        "Provenance audit flags amplitude 1.11+/-0.06 and pre-refit prior-free sets as unverified; manuscript all-9 wCV uses _rhoV2x (4.6%/5.1%)."
+      ],
+      "locked_metrics": {
+        "pooled_cortical_V_ge3_frac_L2s_MAP": {
+          "value": 0.49989285714285714,
+          "count": 13997,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/metrics.json"
+        },
+        "pooled_cortical_V_ge3_frac_L2s_Bayes": {
+          "value": 0.15164285714285713,
+          "count": 4246,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/rare_tail_pooled_counts.csv"
+        },
+        "pooled_cortical_V_ge3_frac_A8_MAP": {
+          "value": 0.00042857142857142855,
+          "count": 12,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/rare_tail_pooled_counts.csv"
+        },
+        "pooled_cortical_V_ge3_frac_A8_Bayes": {
+          "value": 0.0014642857142857142,
+          "count": 41,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/rare_tail_pooled_counts.csv"
+        },
+        "subjects_kio_GM_lt_WM_L2s_MAP": {
+          "value": "14/14",
+          "other_arms": "0/14",
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/kio_GM_lt_WM_counts.csv"
+        },
+        "all9_wcv_percent_rhoV2x": {
+          "rho": 4.6,
+          "kio": 5.1,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/provenance_reconciliation.json"
+        },
+        "all9_wcv_percent_canonical": {
+          "rho": 4.5,
+          "kio": 5.2,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/provenance_reconciliation.json"
+        },
+        "paper_I_fig4a_median_abs_diff": {
+          "value": 0.0023628057425174502,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/metrics.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "methods": "Raw section B recomputed from median of per-subject/region voxelwise-SD-to-mean regional medians; 14 part-real subjects, 5 GM regions, fixed sigma_m. Section C CSV is 7-pair regional median wCV, median across 5 GM regions. Rounded values copied from source tables; section B raw recomputed from input CSV.",
+  "files": {
+    "canonical": "table1_relsd.csv",
+    "rhoV2x": "table1_relsd_rhoV2x.csv"
+  },
+  "underlying_relsd": "analysis/cdmd_cohort/pi_update/sd_region_medians_allrois[_rhoV2x].csv",
+  "underlying_retest": "analysis/cdmd_cohort/abstract/table1_retest_medians[_rhoV2x].csv",
+  "rows_tables": {
+    "canonical": {
+      "A:Cortex  k_{io} (s^{-1})": {
+        "Δ19 (3)": "60 ± 2",
+        "Δ19 (5)": "61 ± 4",
+        "Δ49 (3)": "62 ± 3",
+        "Δ49 (4)": "60 ± 2",
+        "Mixed A (3)": "69 ± 3",
+        "Mixed B (3)": "62 ± 1",
+        "All 9": "69 ± 5"
+      },
+      "A:Cortex  ρ (10^6/µL)": {
+        "Δ19 (3)": "1.28 ± 0.11",
+        "Δ19 (5)": "1.16 ± 0.14",
+        "Δ49 (3)": "2.54 ± 0.07",
+        "Δ49 (4)": "2.59 ± 0.05",
+        "Mixed A (3)": "1.29 ± 0.06",
+        "Mixed B (3)": "1.09 ± 0.03",
+        "All 9": "1.15 ± 0.05"
+      },
+      "A:Cortex  V (pL)": {
+        "Δ19 (3)": "0.96 ± 0.07",
+        "Δ19 (5)": "1.01 ± 0.11",
+        "Δ49 (3)": "1.10 ± 0.02",
+        "Δ49 (4)": "1.00 ± 0.04",
+        "Mixed A (3)": "0.68 ± 0.02",
+        "Mixed B (3)": "0.85 ± 0.03",
+        "All 9": "0.76 ± 0.02"
+      },
+      "A:Putamen  k_{io} (s^{-1})": {
+        "Δ19 (3)": "72 ± 1",
+        "Δ19 (5)": "78 ± 3",
+        "Δ49 (3)": "47 ± 3",
+        "Δ49 (4)": "46 ± 3",
+        "Mixed A (3)": "56 ± 5",
+        "Mixed B (3)": "47 ± 6",
+        "All 9": "45 ± 6"
+      },
+      "A:Putamen  ρ (10^6/µL)": {
+        "Δ19 (3)": "2.72 ± 0.25",
+        "Δ19 (5)": "2.86 ± 0.26",
+        "Δ49 (3)": "2.63 ± 0.06",
+        "Δ49 (4)": "3.09 ± 0.21",
+        "Mixed A (3)": "1.41 ± 0.06",
+        "Mixed B (3)": "1.18 ± 0.06",
+        "All 9": "1.17 ± 0.06"
+      },
+      "A:Putamen  V (pL)": {
+        "Δ19 (3)": "0.48 ± 0.05",
+        "Δ19 (5)": "0.46 ± 0.05",
+        "Δ49 (3)": "0.83 ± 0.08",
+        "Δ49 (4)": "0.50 ± 0.08",
+        "Mixed A (3)": "0.58 ± 0.03",
+        "Mixed B (3)": "0.71 ± 0.03",
+        "All 9": "0.69 ± 0.03"
+      },
+      "A:Hippocampus  k_{io} (s^{-1})": {
+        "Δ19 (3)": "76 ± 1",
+        "Δ19 (5)": "82 ± 2",
+        "Δ49 (3)": "50 ± 2",
+        "Δ49 (4)": "50 ± 1",
+        "Mixed A (3)": "60 ± 3",
+        "Mixed B (3)": "52 ± 3",
+        "All 9": "44 ± 3"
+      },
+      "A:Hippocampus  ρ (10^6/µL)": {
+        "Δ19 (3)": "2.32 ± 0.14",
+        "Δ19 (5)": "2.33 ± 0.15",
+        "Δ49 (3)": "2.39 ± 0.04",
+        "Δ49 (4)": "2.79 ± 0.09",
+        "Mixed A (3)": "1.23 ± 0.07",
+        "Mixed B (3)": "1.03 ± 0.07",
+        "All 9": "0.96 ± 0.05"
+      },
+      "A:Hippocampus  V (pL)": {
+        "Δ19 (3)": "0.51 ± 0.04",
+        "Δ19 (5)": "0.49 ± 0.03",
+        "Δ49 (3)": "0.95 ± 0.05",
+        "Δ49 (4)": "0.56 ± 0.06",
+        "Mixed A (3)": "0.63 ± 0.02",
+        "Mixed B (3)": "0.76 ± 0.03",
+        "All 9": "0.76 ± 0.03"
+      },
+      "B:k_{io}": {
+        "Δ19 (3)": "50",
+        "Δ19 (5)": "44",
+        "Δ49 (3)": "43",
+        "Δ49 (4)": "30",
+        "Mixed A (3)": "35",
+        "Mixed B (3)": "35",
+        "All 9": "19"
+      },
+      "B:ρ": {
+        "Δ19 (3)": "81",
+        "Δ19 (5)": "72",
+        "Δ49 (3)": "97",
+        "Δ49 (4)": "86",
+        "Mixed A (3)": "41",
+        "Mixed B (3)": "40",
+        "All 9": "13"
+      },
+      "B:V": {
+        "Δ19 (3)": "62",
+        "Δ19 (5)": "62",
+        "Δ49 (3)": "113",
+        "Δ49 (4)": "108",
+        "Mixed A (3)": "28",
+        "Mixed B (3)": "26",
+        "All 9": "13"
+      },
+      "C:k_{io}": {
+        "Δ19 (3)": "1.1",
+        "Δ19 (5)": "3.2",
+        "Δ49 (3)": "2.5",
+        "Δ49 (4)": "1.8",
+        "Mixed A (3)": "4.4",
+        "Mixed B (3)": "2.9",
+        "All 9": "5.2"
+      },
+      "C:ρ": {
+        "Δ19 (3)": "2.4",
+        "Δ19 (5)": "3.8",
+        "Δ49 (3)": "1.0",
+        "Δ49 (4)": "1.5",
+        "Mixed A (3)": "4.9",
+        "Mixed B (3)": "2.9",
+        "All 9": "4.5"
+      },
+      "C:V": {
+        "Δ19 (3)": "3.1",
+        "Δ19 (5)": "4.2",
+        "Δ49 (3)": "1.7",
+        "Δ49 (4)": "5.6",
+        "Mixed A (3)": "3.0",
+        "Mixed B (3)": "2.5",
+        "All 9": "2.9"
+      }
+    },
+    "rhoV2x": {
+      "A:Cortex  k_{io} (s^{-1})": {
+        "Δ19 (3)": "60 ± 2",
+        "Δ19 (5)": "61 ± 4",
+        "Δ49 (3)": "62 ± 3",
+        "Δ49 (4)": "60 ± 2",
+        "Mixed A (3)": "69 ± 3",
+        "Mixed B (3)": "62 ± 1",
+        "All 9": "69 ± 5"
+      },
+      "A:Cortex  ρ (10^6/µL)": {
+        "Δ19 (3)": "1.29 ± 0.11",
+        "Δ19 (5)": "1.17 ± 0.13",
+        "Δ49 (3)": "2.54 ± 0.06",
+        "Δ49 (4)": "2.60 ± 0.05",
+        "Mixed A (3)": "1.28 ± 0.06",
+        "Mixed B (3)": "1.09 ± 0.03",
+        "All 9": "1.14 ± 0.05"
+      },
+      "A:Cortex  V (pL)": {
+        "Δ19 (3)": "0.96 ± 0.07",
+        "Δ19 (5)": "1.01 ± 0.11",
+        "Δ49 (3)": "1.11 ± 0.03",
+        "Δ49 (4)": "1.01 ± 0.04",
+        "Mixed A (3)": "0.68 ± 0.02",
+        "Mixed B (3)": "0.86 ± 0.03",
+        "All 9": "0.76 ± 0.02"
+      },
+      "A:Putamen  k_{io} (s^{-1})": {
+        "Δ19 (3)": "72 ± 1",
+        "Δ19 (5)": "78 ± 3",
+        "Δ49 (3)": "47 ± 3",
+        "Δ49 (4)": "46 ± 3",
+        "Mixed A (3)": "57 ± 5",
+        "Mixed B (3)": "48 ± 6",
+        "All 9": "45 ± 6"
+      },
+      "A:Putamen  ρ (10^6/µL)": {
+        "Δ19 (3)": "2.71 ± 0.25",
+        "Δ19 (5)": "2.85 ± 0.27",
+        "Δ49 (3)": "2.63 ± 0.06",
+        "Δ49 (4)": "3.08 ± 0.21",
+        "Mixed A (3)": "1.42 ± 0.07",
+        "Mixed B (3)": "1.18 ± 0.06",
+        "All 9": "1.17 ± 0.06"
+      },
+      "A:Putamen  V (pL)": {
+        "Δ19 (3)": "0.48 ± 0.05",
+        "Δ19 (5)": "0.46 ± 0.05",
+        "Δ49 (3)": "0.83 ± 0.08",
+        "Δ49 (4)": "0.51 ± 0.09",
+        "Mixed A (3)": "0.57 ± 0.03",
+        "Mixed B (3)": "0.71 ± 0.03",
+        "All 9": "0.69 ± 0.03"
+      },
+      "A:Hippocampus  k_{io} (s^{-1})": {
+        "Δ19 (3)": "76 ± 1",
+        "Δ19 (5)": "82 ± 2",
+        "Δ49 (3)": "50 ± 2",
+        "Δ49 (4)": "50 ± 1",
+        "Mixed A (3)": "60 ± 3",
+        "Mixed B (3)": "52 ± 3",
+        "All 9": "44 ± 3"
+      },
+      "A:Hippocampus  ρ (10^6/µL)": {
+        "Δ19 (3)": "2.32 ± 0.13",
+        "Δ19 (5)": "2.34 ± 0.15",
+        "Δ49 (3)": "2.40 ± 0.04",
+        "Δ49 (4)": "2.79 ± 0.09",
+        "Mixed A (3)": "1.22 ± 0.07",
+        "Mixed B (3)": "1.03 ± 0.07",
+        "All 9": "0.96 ± 0.05"
+      },
+      "A:Hippocampus  V (pL)": {
+        "Δ19 (3)": "0.51 ± 0.04",
+        "Δ19 (5)": "0.49 ± 0.03",
+        "Δ49 (3)": "0.95 ± 0.05",
+        "Δ49 (4)": "0.56 ± 0.06",
+        "Mixed A (3)": "0.64 ± 0.03",
+        "Mixed B (3)": "0.76 ± 0.03",
+        "All 9": "0.76 ± 0.03"
+      },
+      "B:k_{io}": {
+        "Δ19 (3)": "50",
+        "Δ19 (5)": "44",
+        "Δ49 (3)": "43",
+        "Δ49 (4)": "30",
+        "Mixed A (3)": "36",
+        "Mixed B (3)": "38",
+        "All 9": "20"
+      },
+      "B:ρ": {
+        "Δ19 (3)": "81",
+        "Δ19 (5)": "73",
+        "Δ49 (3)": "96",
+        "Δ49 (4)": "86",
+        "Mixed A (3)": "41",
+        "Mixed B (3)": "41",
+        "All 9": "13"
+      },
+      "B:V": {
+        "Δ19 (3)": "62",
+        "Δ19 (5)": "62",
+        "Δ49 (3)": "115",
+        "Δ49 (4)": "110",
+        "Mixed A (3)": "29",
+        "Mixed B (3)": "26",
+        "All 9": "13"
+      },
+      "C:k_{io}": {
+        "Δ19 (3)": "1.0",
+        "Δ19 (5)": "3.0",
+        "Δ49 (3)": "2.4",
+        "Δ49 (4)": "1.7",
+        "Mixed A (3)": "4.2",
+        "Mixed B (3)": "2.8",
+        "All 9": "5.1"
+      },
+      "C:ρ": {
+        "Δ19 (3)": "2.4",
+        "Δ19 (5)": "3.8",
+        "Δ49 (3)": "1.0",
+        "Δ49 (4)": "1.5",
+        "Mixed A (3)": "4.8",
+        "Mixed B (3)": "2.9",
+        "All 9": "4.6"
+      },
+      "C:V": {
+        "Δ19 (3)": "3.0",
+        "Δ19 (5)": "4.2",
+        "Δ49 (3)": "1.7",
+        "Δ49 (4)": "5.7",
+        "Mixed A (3)": "3.1",
+        "Mixed B (3)": "2.5",
+        "All 9": "3.4"
+      }
+    }
+  },
+  "recomputed_relsd_percent": {
+    "canonical": {
+      "A1_D19": {
+        "kio": 50.4837,
+        "rho": 81.15259999999999,
+        "V": 61.746750000000006
+      },
+      "A2_D49": {
+        "kio": 43.024499999999996,
+        "rho": 96.85815,
+        "V": 113.185
+      },
+      "A3_mixA": {
+        "kio": 34.7602,
+        "rho": 40.6216,
+        "V": 28.191900000000004
+      },
+      "A4_mixB": {
+        "kio": 35.33475000000001,
+        "rho": 40.368550000000006,
+        "V": 25.8511
+      },
+      "A6_D19_all": {
+        "kio": 44.11895,
+        "rho": 72.3781,
+        "V": 61.964949999999995
+      },
+      "A7_D49_all": {
+        "kio": 30.218350000000004,
+        "rho": 85.99465,
+        "V": 108.48849999999999
+      },
+      "A8_all": {
+        "kio": 18.888650000000002,
+        "rho": 13.164900000000001,
+        "V": 12.61565
+      }
+    },
+    "rhoV2x": {
+      "A1_D19": {
+        "kio": 50.40025,
+        "rho": 81.00775,
+        "V": 61.8529
+      },
+      "A2_D49": {
+        "kio": 43.4226,
+        "rho": 96.43260000000001,
+        "V": 114.55700000000002
+      },
+      "A3_mixA": {
+        "kio": 36.0978,
+        "rho": 40.882949999999994,
+        "V": 28.5821
+      },
+      "A4_mixB": {
+        "kio": 37.6037,
+        "rho": 40.824549999999995,
+        "V": 25.92705
+      },
+      "A6_D19_all": {
+        "kio": 44.23185,
+        "rho": 72.57445,
+        "V": 62.15325000000001
+      },
+      "A7_D49_all": {
+        "kio": 30.433750000000003,
+        "rho": 85.9152,
+        "V": 109.7575
+      },
+      "A8_all": {
+        "kio": 20.14825,
+        "rho": 13.338650000000001,
+        "V": 13.152799999999997
+      }
+    }
+  },
+  "comparisons": {
+    "all9_rho_wcv_percent": {
+      "canonical": 4.5,
+      "rhoV2x": 4.6
+    },
+    "all9_kio_wcv_percent": {
+      "canonical": 5.2,
+      "rhoV2x": 5.1
+    },
+    "abstract_source": "analysis/cdmd_cohort/abstract/ISMRM Abstract 10-26-2026 (final v2).docx",
+    "published_or_submitted_numbers_note": "abstract 4.6-5.1% corresponds to rhoV2x; 4.5/5.2% is canonical. Values represent different model grids; retain matching provenance."
+  },
+  "reconciled_discrepancies": {
+    "single_delta_SD_mean_range_percent": {
+      "final_abstract": "69-101",
+      "audit_reanalysis": "68-102",
+      "decision": "Keep 69-101% when reporting the submitted abstract result; label 68-102% as the later audit range. These are distinct analysis snapshots, not rounding of one source.",
+      "source": "analysis/post_abstract_strategy/paper/RESULTS_A_draft.md:24; analysis/two_delta_hypotheses/FINDINGS.md:10"
+    },
+    "mixed_rho_ratio": {
+      "abstract": "0.94-1.28",
+      "audit_exact": "0.9323-1.283",
+      "audit_rounded": "0.93-1.28",
+      "decision": "Report abstract range for abstract reproduction; report exact cohort-median ratio only when explicitly labeled audit-derived.",
+      "source": "analysis/post_abstract_strategy/paper/RESULTS_A_draft.md:99-100 (audit_values.csv line 173)"
+    },
+    "all9_wCV_percent": {
+      "canonical": {
+        "rho": 4.5,
+        "kio": 5.2
+      },
+      "rhoV2x_final_v2": {
+        "rho": 4.6,
+        "kio": 5.1
+      },
+      "decision": "Use rhoV2x values 4.6/5.1% for final-v2 manuscript; retain canonical values only with explicit grid provenance.",
+      "source": "analysis/cdmd_cohort/abstract/table1_relsd_rhoV2x.csv"
+    },
+    "mixed_ln_rho_over_V_SD_prior": {
+      "FINDINGS_prose_max": 0.19,
+      "source_csv_max_exact": 0.184,
+      "table2_rounded": 0.18,
+      "decision": "Use exact 0.184 for audit precision and 0.18 when matching Table 2; 0.19 is coarse prose rounding, not a separate result.",
+      "source": "analysis/post_abstract_strategy/paper/RESULTS_A_draft.md:41-44"
+    },
+    "chi2_4_4_df2": {
+      "p_value": 0.11080315836233387,
+      "decision": "Do not describe as rejection at alpha=.05 under the stated chi-square reference; p is about 0.111.",
+      "source": "analysis/post_abstract_strategy/paper/RESULTS_A_draft.md:99-103"
+    },
+    "thermal_plus_discrepancy_width_ratio": {
+      "matched_shell_subset": {
+        "rho": [
+          2.8,
+          5.6
+        ],
+        "V": [
+          2.5,
+          5.9
+        ]
+      },
+      "all_four_ratios": {
+        "rho": [
+          2.79,
+          7.78
+        ],
+        "V": [
+          2.45,
+          6.92
+        ]
+      },
+      "decision": "Use all-four-ratio range when summarizing X2; use matched-shell subset only when explicitly naming that restricted comparison.",
+      "source": "analysis/post_abstract_strategy/paper/RESULTS_A_draft.md:104"
+    },
+    "signal_ratio_at_b4250": {
+      "library_at_kio_about_62": 0.9,
+      "measured_range": [
+        0.88,
+        0.92
+      ],
+      "decision": "Keep model prediction and observed band separate; 0.90 is not the measured point estimate.",
+      "source": "analysis/post_abstract_strategy/paper/RESULTS_A_draft.md:7,83"
+    },
+    "restriction_offset_arithmetic": {
+      "predicted_ratio_kio0": 2.01,
+      "rate_for_ratio1_s-1": 50,
+      "fitted_kio_s-1": 62,
+      "remaining_s-1": 12,
+      "fraction_offset": 0.8064516129032258,
+      "decision": "Arithmetic reproduced from draft values; derivation is approximate because rates are rounded.",
+      "source": "analysis/post_abstract_strategy/paper/RESULTS_A_draft.md:83"
+    }
+  },
+  "unverified_items": {
+    "amplitude_1.11_plusminus_0.06": "No backing 14-subject source output located in the named audit files; do not quote as verified.",
+    "prior_free_sets": "Pre-refit 2-Nov inputs only; not verified against rhoV2x; do not mix into final-v2 table."
+  }
+}

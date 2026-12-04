@@ -1,0 +1,246 @@
+{
+  "nan_scan": {
+    "all_json_valid_and_finite": true,
+    "json_files_checked": 8,
+    "final_csvs_checked": 6,
+    "unexpected_na_count": 0,
+    "total_inf_count": 0,
+    "json_details": {
+      "metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "cleft_metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "db_metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "acquired_shell_metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "c2_acquired_shell_metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "pca.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "pca_geometry_heldout.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "db_equilibrium_gate.json": {
+        "valid": true,
+        "nonfinite": []
+      }
+    },
+    "csv_details": {
+      "interpolation_acquired_shells.csv": {
+        "rows": 450,
+        "cols": 12,
+        "total_na": 0,
+        "total_inf": 0,
+        "empty_str": 0
+      },
+      "interpolation_c2_acquired_shells.csv": {
+        "rows": 650,
+        "cols": 14,
+        "total_na": 0,
+        "total_inf": 0,
+        "empty_str": 0
+      },
+      "cleft_comparison.csv": {
+        "rows": 1152,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "empty_str": 0
+      },
+      "db_equilibrium_gate.csv": {
+        "rows": 7,
+        "cols": 28,
+        "total_na": 0,
+        "total_inf": 0,
+        "empty_str": 0
+      },
+      "db_signal_grid.csv": {
+        "rows": 20,
+        "cols": 36,
+        "total_na": 0,
+        "total_inf": 0,
+        "empty_str": 0
+      },
+      "db_testc_comparison.csv": {
+        "rows": 5,
+        "cols": 35,
+        "total_na": 0,
+        "total_inf": 0,
+        "empty_str": 0
+      }
+    }
+  },
+  "unit_checks": {
+    "sigma_m_exact": true,
+    "cdmd_b_s_mm2_range": [
+      1500.0,
+      9850.0
+    ],
+    "c2_b_s_mm2_range": [
+      200.0,
+      9850.0
+    ],
+    "delta_ms_set": [
+      6,
+      8
+    ],
+    "Delta_ms_set": [
+      13,
+      19,
+      30,
+      49
+    ],
+    "cleft_vi_in_0_1": true,
+    "cleft_V_pL_set": [
+      0.4,
+      0.8
+    ],
+    "cleft_kio_s_inv_set": [
+      25,
+      70
+    ],
+    "cleft_ts_us_set": [
+      0.5,
+      1.0
+    ],
+    "db_D_um2_ms_range": [
+      1.5,
+      3.0
+    ],
+    "db_geometric_vi_in_0_1": true,
+    "db_detailed_balance_ratio_max_diff": 1.4210854715202004e-14,
+    "db_binomial_se_max_diff": 9.606031248221569e-17,
+    "db_z_score_max_diff": 2.220446049250313e-16,
+    "db_chi2_formula_max_diff": 2.8421709430404007e-13,
+    "db_lowb_plus_highb_chi2_diff": 4.263256414560601e-14,
+    "db_target_signal_consistency_std_across_5_pairs": 8.599750569898517e-17,
+    "all_thermal_sigmas_plausible": true
+  },
+  "consistency_checks": [
+    {
+      "quantity": "D1 CDMD acquired (9 shells) median |dS|/sigma_m",
+      "readme_value": 0.09120863463168716,
+      "recomputed_value": 0.09120863463168558,
+      "match": true
+    },
+    {
+      "quantity": "D1 CDMD acquired max |dS|/sigma_m & max |dS|/sigma_th",
+      "readme_value": [
+        0.487776283081146,
+        0.9447039691172632
+      ],
+      "recomputed_value": [
+        0.4877762830811414,
+        0.9447039691172707
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D1 C2 fitted (9 shells) max |dS|/sigma_m & max |dS|/sigma_th",
+      "readme_value": [
+        0.5056433590701654,
+        1.3744184535111557
+      ],
+      "recomputed_value": [
+        0.5056433590701573,
+        1.3744184535111452
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D1 C2 held-out low-b (4 shells) max |dS|/sigma_th",
+      "readme_value": 0.5060053298752315,
+      "recomputed_value": 0.5060053298752211,
+      "match": true
+    },
+    {
+      "quantity": "D2 PCA delta=6 worst-column max (entry-heldout & geometry-heldout, sigma_m)",
+      "readme_value": [
+        0.010090511622185785,
+        0.009925784570521168
+      ],
+      "recomputed_value": [
+        0.010090511622185785,
+        0.009925784570521168
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D3 Cleft ts=1.0us vs 0.25us overall max |dS| & paired z-score",
+      "readme_value": [
+        0.040817639295358366,
+        19.55
+      ],
+      "recomputed_value": [
+        0.0408176392953583,
+        19.55
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D3 Cleft ts=0.5us vs 0.25us overall max |dS|",
+      "readme_value": 0.013328134856912255,
+      "recomputed_value": 0.0133281348569122,
+      "match": true
+    },
+    {
+      "quantity": "D4 DB equilibrium gate max |z_t64| (DB cases) & negctrl (1.5,3.0) z_t64",
+      "readme_value": [
+        1.482852218106713,
+        27.943719511886776
+      ],
+      "recomputed_value": [
+        1.482852218106713,
+        27.943719511886776
+      ],
+      "match": true
+    },
+    {
+      "quantity": "D4 Test C L8_noB50 fixed-S0 GM-median chi2 (Di3.0_De3.0=15.26 -> Di1.5_De2.2=119.76)",
+      "readme_value": [
+        15.25992835092342,
+        119.75600879798687
+      ],
+      "recomputed_value": [
+        15.259928350923273,
+        119.7560087979866
+      ],
+      "match": true
+    }
+  ],
+  "reproducibility": {
+    "cleft_24_npz_to_csv": {
+      "method": "Recomputed all 1,152 rows of cleft_comparison.csv directly from the 24 cleft_*.npz files",
+      "max_abs_diff_signal_difference": 9.974659986866641e-17,
+      "max_abs_diff_paired_ensemble_se": 9.985502008591496e-17,
+      "passed": true
+    },
+    "acquired_shell_summaries": {
+      "method": "Recomputed CDMD (450 rows) and C2 (450 fitted + 200 held-out rows) error quantiles/max from interpolation CSVs",
+      "max_abs_diff_vs_metrics_json": 1.0436096431476471e-14,
+      "passed": true
+    },
+    "db_testc_and_gate_formulas": {
+      "method": "Recomputed 13-shell Test C chi2_med_fixed from residuals, verified identical GM target signal across all 5 (D_i,D_e) pairs in db_signal_grid.csv, and verified p_ie/p_ei=sqrt(D_e/D_i) & binomial z-scores",
+      "max_abs_diff_chi2": 2.8421709430404007e-13,
+      "max_abs_diff_detailed_balance_ratio": 1.4210854715202004e-14,
+      "max_abs_diff_binomial_z": 2.220446049250313e-16,
+      "target_signal_consistency_std": 8.599750569898517e-17,
+      "passed": true
+    }
+  }
+}

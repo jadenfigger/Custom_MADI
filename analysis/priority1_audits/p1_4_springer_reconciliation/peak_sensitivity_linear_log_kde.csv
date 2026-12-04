@@ -1,0 +1,9 @@
+arm,method,n,high_branch_KDE_mode_linear_measure_pL,high_branch_KDE_mode_log_measure_pL,KDE_note
+A2,Bayes,28000,3.6936764835384923,3.6505995138273404,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+A2,MAP,28000,3.9665551839464883,3.817966070665869,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+A8,Bayes,28000,,,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+A8,MAP,28000,,,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+L2s,Bayes,28000,3.7959866220735785,3.6290059777482453,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+L2s,MAP,28000,5.842809364548495,6.262745731531787,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+L8,Bayes,28000,8.34448160535117,8.385326367265336,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+L8,MAP,28000,8.68561872909699,8.123482185328992,"Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."

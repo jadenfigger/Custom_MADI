@@ -1,0 +1,89 @@
+You are the **Lead Scientific Orchestrator (`Astra 6.2`)** executing the **Priority 1 Decisive In-Repo Analyses** for `Custom_MADI`.
+
+## 0. Strict Token-Efficiency, Scope & Delegation Rules (READ CAREFULLY)
+
+1. **Strict Workspace Boundary:** Confine ALL file reads, writes, and commands strictly within `C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI`. Never access or modify anything outside `Custom_MADI`.
+2. **Protect Core Package (`madi/` is Read-Only):** Do **NOT** modify any file inside `madi/` or `data/subjects/`. Write all new scripts, intermediate caches, CSVs, figures, and JSON summaries exclusively under `analysis/priority1_audits/`.
+3. **Aggressive Quota Conservation (`Astra 6.2` Orchestrator Rules):**
+   - **Keep your own context tiny.** Do **NOT** read long markdown docs, legacy probes, CSVs, or verbose command logs yourself.
+   - Delegate **all** codebase scouting, script authoring, script execution, debugging, and numerical cross-checking to **cheaper/lightweight subagents**, giving each worker an isolated subdirectory under `analysis/priority1_audits/` so workers can run **in parallel** with zero file collisions.
+   - Instruct every subagent to write detailed outputs to disk (`README.md` + `metrics.json` + `.csv`s in its subfolder) and return **at most 35 lines** of concise bullet points + exact metrics in its reply to you.
+   - Reserve **GPU-heavy execution (`P1.3`)** so only one subagent uses the local RTX 2060 GPU (`6 GB VRAM`, `65W Max-Q`) at a time while CPU-bound cohorts (`P1.1`, `P1.2`, `P1.4`) run in parallel on CPU.
+
+---
+
+## Phase 1: Fast Pre-Flight Gate (Single Cheap Subagent, ≤ 2 Minutes)
+
+Spawn **one cheap subagent** to verify Priority 0 prerequisites and hardware state, returning a 15-line checklist:
+1. Check `python -c "import madi.fitters_gpu as fg, madi.walker_gpu as wg; print(fg.HAS_CUDA, wg.HAS_CUDA)"` (`True, True` expected on the RTX 2060).
+2. Confirm Priority 0 outputs exist:
+   - Corrected `--fit-s0` in `madi/fitters.py` & `madi/fitters_gpu.py`;
+   - Harmonized Connectome 2.0 (`C2 sub-01`) `mag none` prep and `T1w`-derived anatomical cortical GM + deep WM masks in `analysis/post_abstract_strategy/work/c2_sub01_harmonized/`. *(If P0.2 used a slightly different path name, return its exact path; if missing, STOP and notify the user before running P1.1.)*
+3. Confirm paths of key inputs:
+   - `data/libraries/madi_dense_universal_remediated.npz` (`15.2 GB`), `data/libraries/madi_cdmd_d8_D19-49.npz`, `data/libraries/madi_cdmd_d8_D19-49_rhoV2x.npz`;
+   - 14 part-real CDMD subjects (`sub-001`..`sub-014`, `ses-01`, plus `sub-001`..`sub-007` `ses-02` rescans) under `data/subjects/cdmd/derivatives/madi-prep/`.
+
+---
+
+## Phase 2: Four Parallel Delegated Workstreams
+
+Once Phase 1 passes, launch **four cheap worker subagents** (`P1.1`, `P1.2`, `P1.4` on CPU in parallel; `P1.3` owning the RTX 2060 GPU). Give each worker the exact mathematical specification below so it never improvises physics:
+
+### Workstream P1.1 — 14-Subject Structured Discrepancy (`T0/T1/T2`) & Harmonized Voxelwise `CDMD → C2` Transfer
+* **Output sandbox:** `analysis/priority1_audits/p1_1_discrepancy_and_transfer/`
+* **Reference scripts to inspect (by the worker, not Astra):** `analysis/post_abstract_strategy/probes/cdmd_one_subject.py`, `cdmd_extract_one.py`, `cdmd_maps_prep.py`, `pas.py`, and `analysis/post_abstract_strategy/paper/TODO_ANALYSES.md` (items 1, 3, 5, 7).
+* **Deliverables:**
+  1. **14-subject leave-one-subject-out (LOSO) discrepancy & nuisance tiers (`T0/T1/T2`):** Across all 14 part-real CDMD subjects (`ses-01`, FreeSurfer anatomical ROIs: cortical GM, cerebral WM, thalamus, caudate, putamen, hippocampus):
+     - Estimate per-shell thermal variance $\sigma_{\text{thermal},s}^2$ (from `ses-01` vs. `ses-02` rescans where available and/or `b=0` propagated direction-averaged noise) and structured model discrepancy $\delta(q_s, \Delta_s) = m_s - s_s(\hat{\theta})$ using LOSO cross-fitting across the 14 subjects (fitting $\hat{\Sigma}_{\text{disc}}$ on 13 subjects and evaluating posterior/profile calibration on the held-out 14th subject).
+     - Tabulate parameter estimates and credible-interval width inflation ratios across `T0` (homoscedastic $\sigma_m$), `T1` (per-shell $\sigma_{\text{thermal},s}$), and `T2` ($\Sigma_{\text{thermal}} + \hat{\Sigma}_{\text{disc}}^{\text{LOSO}}$) for both the `18,819` canonical library and `_rhoV2x`.
+  2. **Voxelwise harmonized `CDMD → C2` posterior-predictive transfer:**
+     - Using the 14-subject CDMD real cortical GM fits and P0.2's harmonized `C2 sub-01` `mag none` DWI + `T1w` anatomical cortical ribbon mask (plus deep WM control), compute:
+       (a) Independent harmonized `C2` cortical GM & WM fits (`MAP` and `Bayes`, fixed `S0` and corrected `--fit-s0` bounded amplitude `amp`), reporting voxelwise medians, IQRs, and bootstrap CIs in both $\sigma_m$ units and true thermal-noise units;
+       (b) Frozen-parameter / posterior-predictive transfer (`CDMD` cortical posterior projected through the universal library onto `C2`'s `(δ=6, Δ=13)` and `(δ=6, Δ=30)` shells), quantifying per-shell signed residuals $(m_{\text{C2}} - \hat{s}_{\text{C2}})/\sigma$ and excess $\chi^2$ now that the `b=50` `2nd-moment` artifact and circular `b=4750` mask are removed.
+
+---
+
+### Workstream P1.2 — Within-CDMD `β`-Profile & Exact Library Scaling / Phase-Kurtosis Surface
+* **Output sandbox:** `analysis/priority1_audits/p1_2_scaling_and_kurtosis/`
+* **Reference scripts to inspect:** `analysis/two_delta_hypotheses/s8_scaling_collapse.py` and `analysis/post_abstract_strategy/probes/time_dependence.py`.
+* **Physics guard (CRITICAL):** At `C2` high-`b` short-`Δ` (`b = 6000, δ = 6, Δ = 13 ms`, $G \approx 460\text{ mT/m}$), $l_g = (D_0/\gamma G)^{1/3} = 2.90\,\mu\text{m} < l_\delta = \sqrt{D_0\delta} = 4.24\,\mu\text{m} < R = 5.79\,\mu\text{m}$ (`V = 0.815 pL`), violating Gaussian-phase motional narrowing ($l_g, l_\delta \gg R$). Do **NOT** assume an analytic $(\delta t)^{3/4}$ law; extract the **exact numerical surface** directly from `madi_dense_universal_remediated.npz`!
+* **Deliverables:**
+  1. **Scanner-confound-free within-CDMD `β`-profile (`δ = 8 ms` fixed across `Δ = 19` vs. `49 ms`):**
+     - Parameterize $V(\Delta) = V_{19} \cdot (t_{\text{eff}}(\Delta)/t_{\text{eff}}(19))^\beta$ (with $t_{\text{eff}} = \Delta - \delta/3 = 16.33\text{ vs. }46.33\text{ ms}$) while holding `(v_i, k_io)` shared across the two `Δ`s, and profile $\Delta\chi^2(\beta)$ over $\beta \in [-1, 6]$ across all 14 real CDMD subjects (`sub-001`..`sub-014` cortical GM and WM), comparing human data directly against synthetic noiseless/noisy draws from: (i) true MADI closed cells (`β = 0`), (ii) impermeable sticks (`SMEX` `t_ex = ∞`), and (iii) exchanging `SMEX` (`t_ex = 20–50 ms`).
+  2. **Exact library effective-volume & non-Gaussian phase surface:**
+     - From `madi_dense_universal_remediated.npz`, map $V_{\text{fit}}(\delta, \Delta)$ when synthetic `SMEX` neurite signals (from the Nov 18 72-tissue grid) are matched to MADI across the stored `(δ = 1..20 ms, Δ = 10..60 ms)` grid, empirically measuring the local log-derivatives $\partial \ln V_{\text{fit}} / \partial \ln \delta$ and $\partial \ln V_{\text{fit}} / \partial \ln t_{\text{eff}}$ across the $l_g / R$ localization crossover.
+     - Quantify single-cell / ensemble walker phase kurtosis $\kappa_4(\delta, \Delta) = \langle \Delta\phi^4 \rangle / \langle \Delta\phi^2 \rangle^2 - 3$ (either from the library's low-`b` vs. high-`b` cumulant departure $\ln S(b) + b D_{\text{ap}}$ at `k_io = 0` or a small 5-point `run_walk_Y` probe) to pinpoint exactly where Gaussian-phase scaling breaks down between CDMD and C2.
+
+---
+
+### Workstream P1.3 — Targeted GM GPU Monte Carlo Audits (`2×` Interpolation, Multi-`δ` PCA, Cleft Step `t_s`, and Detailed-Balance `D_i < D_e`)
+* **Output sandbox:** `analysis/priority1_audits/p1_3_gm_mc_and_microphysics/` (SOLE GPU USER)
+* **Reference scripts to inspect:** `analysis/method_probes/interp_to_equation_probe.py`, `docs/method_reviews/interpolation_to_equation_review.md`, `analysis/post_abstract_strategy/probes/d0_probe2.py`, and `madi/walker_gpu.py` (read-only!).
+* **RTX 2060 Max-Q Compute Budget:** Use `n_walkers = 10_000`, `n_ensembles = 10` (with common random numbers where appropriate, harvesting 3 axes = `300,000` walks/point, `T_max_ms = 64.0` ms since max `Δ + δ = 57 ms` for CDMD/C2—halving walk steps from `128,000` to `64,000` for an immediate `2×` speedup with zero physics change!). Verify GPU temperature/runtime on 1 point first (`~2–5 s/point` expected).
+* **Deliverables:**
+  1. **50 off-grid GPU MC ground-truth points in the GM regime (`v_i ∈ [0.85, 0.98]`, `V ∈ [0.25, 1.5] pL`, `k_io ∈ [10, 110] s⁻¹`):**
+     - Simulate exact midpoint `(ρ, V, k_io)` entries (halfway between canonical `64 × 64 × 51` library nodes) at both CDMD `(δ=8, Δ=19/49)` and C2 `(δ=6, Δ=13/30)` shells.
+     - Measure true off-grid interpolation error (`median`, `p95`, `p99`, `max` in units of $\sigma_m$ and $\sigma_{\text{thermal}}$) for the `2×` interpolated library (`refine_lib.py` / `madi_cdmd_d8_D19-49_rhoV2x.npz` vs. Clough–Tocher / log-spline), AND test whether 20-PC compression trained on `δ = 8 ms` generalizes or degrades on `δ = 6 ms` (`C2`).
+  2. **ECS cleft-tunneling step-size audit (`t_s = 1.0 µs` vs. `0.5 µs` vs. `0.25 µs`):**
+     - At tight packing (`v_i = 0.92` and `0.96`, `V = 0.4` and `0.8 pL`, `k_io = 25` and `70 s⁻¹`, where `134 nm` steps rival `60–120 nm` ECS clefts and trigger `m = 2` `pp²` jumps), run matched geometry ensembles at `t_s = 1.0, 0.5, 0.25 µs` (adjusting `n_steps` so `T_max = 64 ms` stays fixed; Eq. 5 adjusts `pp ∝ √t_s` automatically). Report max $|\Delta S/S_0|$ across CDMD and C2 shells.
+  3. **Detailed-balance `D_i < D_e` prototype against low-`b` `Test C` misfit:**
+     - Write a **standalone** Numba/CPU-or-CUDA random-walk prototype in `p1_3_gm_mc_and_microphysics/detailed_balance_walk.py` (do NOT edit `madi/walker_gpu.py`) implementing compartment-specific step sizes $\sigma_i = \sqrt{2 D_i t_s}$, $\sigma_e = \sqrt{2 D_e t_s}$ with **Fieremans et al. (2010) detailed balance**:
+       $$\frac{p_{i \to e}}{p_{e \to i}} = \sqrt{\frac{D_e}{D_i}}$$
+       First verify on an unpulsed (`b = 0`) 64 ms walk that equilibrium intracellular occupancy stays equal to geometric $v_i$ within binomial SE! Then simulate a small grid (`D_i ∈ {1.5, 2.0}`, `D_e ∈ {2.2, 3.0} µm²/ms` around `V = 0.75 pL, v_i = 0.88, k_io = 20..70 s⁻¹`) on CDMD's 14-shell `L8_noB50` (`b = 200..9850`) protocol to test whether hindered `D_i < D_e < 3.0` resolves the `χ² = 22.0` low-`b` failure from `springer_discrepancy` Test C and whether it shrinks or leaves intact the `k_io ≈ 50 s⁻¹` offset.
+
+---
+
+### Workstream P1.4 — 14-Subject Springer Reconciliation & `_rhoV2x` Consistency Check
+* **Output sandbox:** `analysis/priority1_audits/p1_4_springer_reconciliation/`
+* **Reference files to inspect:** `analysis/cdmd_cohort/springer_discrepancy/`, `docs/papers/` (MADI I Fig. 4a, MADI II Fig. 2a & Table 2), and `analysis/post_abstract_strategy/paper/TODO_ANALYSES.md` (item 2).
+* **Deliverables:**
+  1. **Forward-library equivalence check:** Extract `madi_dense_universal_remediated.npz` decays at Springer's published curve coordinates—MADI I Fig. 4a (`ρ = 1.8e5, V = 5.0 pL, v_i = 0.90, k_io = 3..48`, `δ = 20, Δ = 50 ms`) and MADI II Fig. 2a (`ρ = 1.2e6, V = 0.66 pL, k_io = 12..71`, `t_D = 36 ms`)—comparing finite-lobe vs. narrow-pulse `S(b)` in a clean CSV + plot.
+  2. **14-subject single-`Δ` `b ≤ 5000` (`L2s_D49`) `MAP` vs. `Bayes` vs. `A8` table:** Extend `sub-001` `L2s_D49` (`Δ = 49, b = 200, 950, 2300, 4250`, plus a 15-point `b = 333..5000` linearly-interpolated weighting check) across all **14 part-real CDMD subjects**, tabulating regional `MAP` vs. `Bayes` medians and fraction of cortical voxels in the `V ≥ 3 pL` mode—proving across the full cohort how unweighted single-`Δ` `b ≤ 5000` `MAP` produces Springer's bimodal cortical `V` histogram and `k_io(GM) < k_io(WM)` ordering while multi-`Δ` + `b > 5000` (`A8`/`L8`) eliminates the `V ≥ 3 pL` mode (`0%`).
+  3. **Resolve the `TODO_ANALYSES.md` item 2 & lines 64–85 number discrepancies:** Reconcile the exact `_rhoV2x` vs. canonical abstract/audit numbers into a single provenance-verified JSON table.
+
+---
+
+## Phase 3: Independent Cross-Check & Synthesis (Single Cheap Auditor + Final Astra Report)
+
+1. Once all four workers finish, spawn **one cheap verification subagent** to independently re-read the generated `metrics.json` and `.csv` files across `p1_1`..`p1_4`, check for `NaN`s, unit errors, or script non-reproducibility, and compile `analysis/priority1_audits/verified_p1_metrics.json`.
+2. Only **after** the verifier signs off, read `verified_p1_metrics.json` yourself and write `analysis/priority1_audits/SUMMARY_REPORT.md` (~800–1,200 words) synthesizing what passed, what changed after P0's magnitude/mask/`fit-s0` fixes, and which exact numbers are now locked for the manuscript.

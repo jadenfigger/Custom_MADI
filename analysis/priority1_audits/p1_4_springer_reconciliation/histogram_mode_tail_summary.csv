@@ -1,0 +1,9 @@
+arm,method,n,median_V_pL,frac_V_ge3,frac_V_ge4,frac_V_2to4,scope
+A2,Bayes,28000,1.102376317738878,0.004821428571428571,0.0018214285714285715,0.024285714285714285,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+A2,MAP,28000,0.5954424423700576,0.2080357142857143,0.1452857142857143,0.13607142857142857,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+A8,Bayes,28000,0.7572604358409711,0.0014642857142857142,0.0008571428571428571,0.0045,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+A8,MAP,28000,0.6968608943644361,0.00042857142857142855,7.142857142857143e-05,0.003785714285714286,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+L2s,Bayes,28000,1.0191903015622963,0.15164285714285713,0.06182142857142857,0.1957142857142857,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+L2s,MAP,28000,2.872693288473436,0.49989285714285714,0.43325,0.13692857142857143,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+L8,Bayes,28000,0.7153286207441756,0.0069642857142857145,0.0059642857142857145,0.0064285714285714285,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+L8,MAP,28000,0.6967485358628612,0.006285714285714286,0.00575,0.010571428571428572,"pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"

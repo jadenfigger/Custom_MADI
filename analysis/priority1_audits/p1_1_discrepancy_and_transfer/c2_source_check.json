@@ -1,0 +1,7 @@
+{
+  "n_vox": 11,
+  "b0_volumes": 22,
+  "shell_volumes": 32,
+  "max_absolute_difference": 1.7881393432617188e-07,
+  "method": "arithmetic mean of original preprocessed b50 volumes divided by mean block b0; no second moment"
+}

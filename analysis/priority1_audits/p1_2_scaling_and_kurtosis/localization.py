@@ -1,0 +1,4 @@
+from pathlib import Path
+import pandas as pd,numpy as np,json
+O=Path('analysis/priority1_audits/p1_2_scaling_and_kurtosis');f=O/'surface.csv';d=pd.read_csv(f);g=np.sqrt(6e9/((267.52218744e6)**2*(d.delta_ms/1000)**2*(d.teff_ms/1000)));lg=(3e-9/(267.52218744e6*g))**(1/3)*1e6;r=(3*d.V_fit_pL*1000/(4*np.pi))**(1/3);d['G_mTm_at_b6000']=g*1000;d['lg_um_at_b6000']=lg;d['sphere_equiv_radius_um']=r;d['lg_over_R_b6000']=lg/r;d.to_csv(f,index=False)
+j=json.loads((O/'metrics.json').read_text());j['surface']['lg_over_R_b6000_median']=float(d.lg_over_R_b6000.median());j['surface']['lg_over_R_b6000_range']=[float(d.lg_over_R_b6000.min()),float(d.lg_over_R_b6000.max())];j['surface']['lg_over_R_warning']='Radius is spherical-equivalent fitted volume; cells are not spheres. This labels a dimensionless regime, not a demonstrated transition.';(O/'metrics.json').write_text(json.dumps(j,indent=2),encoding='utf8')

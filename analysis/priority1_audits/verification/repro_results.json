@@ -1,0 +1,57 @@
+{
+  "preflight": {
+    "method": "Re-verified all 260 file paths and byte sizes in inputs.csv plus C2 NIfTI label-2/5 voxel counts",
+    "max_abs_diff": 0.0,
+    "passed": true
+  },
+  "p1_1": {
+    "method": "Re-ran verify_c2_full_subset logic on 64 voxels x 4 region/mode combos from c2pre_sub-01_maps.npz and lib_d6_D13-30_allb_rhoV2x.npz",
+    "max_abs_diff_vs_worker_repro_json": 1.0444978215673473e-12,
+    "max_abs_diff_params_vs_saved_npz": 9.947598300641403e-14,
+    "max_abs_diff_chi2_vs_saved_npz": 0.0003672525043021402,
+    "details": [
+      {
+        "region": "cortical_GM",
+        "mode": "fixed",
+        "max_abs_diff_vs_npz_params": 4.263256414560601e-14,
+        "max_abs_diff_vs_npz_chi2": 0.00028091306524746784,
+        "max_abs_diff_vs_worker_json": 5.400124791776761e-13
+      },
+      {
+        "region": "cortical_GM",
+        "mode": "free",
+        "max_abs_diff_vs_npz_params": 2.842170943040401e-14,
+        "max_abs_diff_vs_npz_chi2": 0.00031966928552196183,
+        "max_abs_diff_vs_worker_json": 1.0444978215673473e-12
+      },
+      {
+        "region": "deep_WM",
+        "mode": "fixed",
+        "max_abs_diff_vs_npz_params": 2.842170943040401e-14,
+        "max_abs_diff_vs_npz_chi2": 0.0003333610591513825,
+        "max_abs_diff_vs_worker_json": 4.973799150320701e-13
+      },
+      {
+        "region": "deep_WM",
+        "mode": "free",
+        "max_abs_diff_vs_npz_params": 9.947598300641403e-14,
+        "max_abs_diff_vs_npz_chi2": 0.0003672525043021402,
+        "max_abs_diff_vs_worker_json": 1.2789769243681803e-13
+      }
+    ],
+    "passed": true
+  },
+  "p1_2": {
+    "method": "Re-extracted row 12904 from madi_dense_universal_remediated.npz at 4 protocol (delta,Delta) pairs; recomputed MC SE and quadratic cumulant proxy K(0..1000/1500/2000)",
+    "max_abs_diff_signal": 0.0,
+    "max_abs_diff_mc_se": 9.655948566764105e-12,
+    "max_abs_diff_phase_proxy_K": 0.0,
+    "passed": true
+  },
+  "p1_4": {
+    "method": "Recomputed provenance_reconciliation.json relSD% from raw pi_update CSVs and all 48 rows of cohort_subject_median_summary.csv from cohort_2000.csv",
+    "max_abs_diff_relsd_percent": 0.0,
+    "max_abs_diff_cohort_summary": 7.105427357601002e-15,
+    "passed": true
+  }
+}

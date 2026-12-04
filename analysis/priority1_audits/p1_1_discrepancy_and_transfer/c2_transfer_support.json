@@ -1,0 +1,166 @@
+{
+  "fit_shells": [
+    [
+      13.0,
+      1500.0
+    ],
+    [
+      13.0,
+      2400.0
+    ],
+    [
+      13.0,
+      3450.0
+    ],
+    [
+      13.0,
+      4750.0
+    ],
+    [
+      13.0,
+      6000.0
+    ],
+    [
+      30.0,
+      2300.0
+    ],
+    [
+      30.0,
+      4250.0
+    ],
+    [
+      30.0,
+      6750.0
+    ],
+    [
+      30.0,
+      9850.0
+    ]
+  ],
+  "fit_timing_shell_pairs": [
+    [
+      13.0,
+      1500.0
+    ],
+    [
+      13.0,
+      2400.0
+    ],
+    [
+      13.0,
+      3450.0
+    ],
+    [
+      13.0,
+      4750.0
+    ],
+    [
+      13.0,
+      6000.0
+    ],
+    [
+      30.0,
+      2300.0
+    ],
+    [
+      30.0,
+      4250.0
+    ],
+    [
+      30.0,
+      6750.0
+    ],
+    [
+      30.0,
+      9850.0
+    ]
+  ],
+  "c2_library_delta_support_ms": [
+    13.0,
+    30.0
+  ],
+  "c2_library_b_support_s_per_mm2": [
+    0.0,
+    12000.0
+  ],
+  "evaluated_shells_within_support": [
+    [
+      13.0,
+      2400.0
+    ],
+    [
+      13.0,
+      3450.0
+    ],
+    [
+      13.0,
+      4750.0
+    ],
+    [
+      13.0,
+      6000.0
+    ],
+    [
+      13.0,
+      50.0
+    ],
+    [
+      13.0,
+      350.0
+    ],
+    [
+      13.0,
+      800.0
+    ],
+    [
+      13.0,
+      1500.0
+    ],
+    [
+      30.0,
+      4250.0
+    ],
+    [
+      30.0,
+      6750.0
+    ],
+    [
+      30.0,
+      9850.0
+    ],
+    [
+      30.0,
+      200.0
+    ],
+    [
+      30.0,
+      950.0
+    ],
+    [
+      30.0,
+      2300.0
+    ]
+  ],
+  "excluded_out_of_support_shells": [
+    [
+      30.0,
+      13500.0
+    ],
+    [
+      30.0,
+      17800.0
+    ]
+  ],
+  "observed_b50_held_out": true,
+  "mask_shape": [
+    110,
+    110,
+    66
+  ],
+  "n_voxels": {
+    "cortical_GM": 42655,
+    "deep_WM": 22302
+  },
+  "noise_units": "sigma_m=0.010934 normalized signal; per-voxel b0 temporal SD / sqrt(shell direction count)",
+  "note": "Frozen waveform is equal-subject average CDMD posterior prediction. Independent residuals use unweighted min-SSE parameter candidate on 9 fit shells; amplitude fixed at 1 or bounded-profile [0.5,1.5]. Low-b rows are held out from candidate fits. Shell timing uses exact (Delta,b) tuples from C2 maps; out-of-support b-values are excluded, never extrapolated."
+}

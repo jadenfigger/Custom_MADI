@@ -1,0 +1,313 @@
+[
+  {
+    "arm": "A2",
+    "method": "Bayes",
+    "n": 28000,
+    "median_V_pL": 1.102376317738878,
+    "frac_V_ge3": 0.004821428571428571,
+    "frac_V_ge4": 0.0018214285714285715,
+    "frac_V_2to4": 0.024285714285714285,
+    "histogram_peaks_bin025_pL": [],
+    "top_bins_bin025_pL": [
+      {
+        "center": 1.125,
+        "count": 9919
+      },
+      {
+        "center": 0.875,
+        "count": 6523
+      },
+      {
+        "center": 1.375,
+        "count": 4985
+      },
+      {
+        "center": 0.625,
+        "count": 2577
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  },
+  {
+    "arm": "A2",
+    "method": "MAP",
+    "n": 28000,
+    "median_V_pL": 0.5954424423700576,
+    "frac_V_ge3": 0.2080357142857143,
+    "frac_V_ge4": 0.1452857142857143,
+    "frac_V_2to4": 0.13607142857142857,
+    "histogram_peaks_bin025_pL": [
+      {
+        "center": 1.625,
+        "count": 600
+      },
+      {
+        "center": 2.375,
+        "count": 654
+      },
+      {
+        "center": 3.375,
+        "count": 883
+      },
+      {
+        "center": 4.625,
+        "count": 580
+      },
+      {
+        "center": 5.375,
+        "count": 602
+      },
+      {
+        "center": 6.375,
+        "count": 606
+      },
+      {
+        "center": 7.375,
+        "count": 626
+      },
+      {
+        "center": 8.625,
+        "count": 1002
+      },
+      {
+        "center": 10.125,
+        "count": 279
+      }
+    ],
+    "top_bins_bin025_pL": [
+      {
+        "center": 0.125,
+        "count": 6889
+      },
+      {
+        "center": 0.375,
+        "count": 5127
+      },
+      {
+        "center": 0.625,
+        "count": 4180
+      },
+      {
+        "center": 0.875,
+        "count": 1806
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  },
+  {
+    "arm": "A8",
+    "method": "Bayes",
+    "n": 28000,
+    "median_V_pL": 0.7572604358409711,
+    "frac_V_ge3": 0.0014642857142857142,
+    "frac_V_ge4": 0.0008571428571428571,
+    "frac_V_2to4": 0.0045,
+    "histogram_peaks_bin025_pL": [],
+    "top_bins_bin025_pL": [
+      {
+        "center": 0.625,
+        "count": 12354
+      },
+      {
+        "center": 0.875,
+        "count": 10649
+      },
+      {
+        "center": 1.125,
+        "count": 2532
+      },
+      {
+        "center": 0.375,
+        "count": 927
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  },
+  {
+    "arm": "A8",
+    "method": "MAP",
+    "n": 28000,
+    "median_V_pL": 0.6968608943644361,
+    "frac_V_ge3": 0.00042857142857142855,
+    "frac_V_ge4": 7.142857142857143e-05,
+    "frac_V_2to4": 0.003785714285714286,
+    "histogram_peaks_bin025_pL": [],
+    "top_bins_bin025_pL": [
+      {
+        "center": 0.625,
+        "count": 12902
+      },
+      {
+        "center": 0.875,
+        "count": 10764
+      },
+      {
+        "center": 1.125,
+        "count": 1804
+      },
+      {
+        "center": 1.375,
+        "count": 848
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  },
+  {
+    "arm": "L2s",
+    "method": "Bayes",
+    "n": 28000,
+    "median_V_pL": 1.0191903015622963,
+    "frac_V_ge3": 0.15164285714285713,
+    "frac_V_ge4": 0.06182142857142857,
+    "frac_V_2to4": 0.1957142857142857,
+    "histogram_peaks_bin025_pL": [],
+    "top_bins_bin025_pL": [
+      {
+        "center": 0.625,
+        "count": 6604
+      },
+      {
+        "center": 0.875,
+        "count": 4629
+      },
+      {
+        "center": 1.125,
+        "count": 2839
+      },
+      {
+        "center": 0.375,
+        "count": 1936
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  },
+  {
+    "arm": "L2s",
+    "method": "MAP",
+    "n": 28000,
+    "median_V_pL": 2.872693288473436,
+    "frac_V_ge3": 0.49989285714285714,
+    "frac_V_ge4": 0.43325,
+    "frac_V_2to4": 0.13692857142857143,
+    "histogram_peaks_bin025_pL": [
+      {
+        "center": 2.125,
+        "count": 943
+      },
+      {
+        "center": 2.875,
+        "count": 557
+      },
+      {
+        "center": 3.875,
+        "count": 1059
+      },
+      {
+        "center": 4.625,
+        "count": 1916
+      },
+      {
+        "center": 5.375,
+        "count": 2291
+      },
+      {
+        "center": 6.375,
+        "count": 4220
+      },
+      {
+        "center": 7.375,
+        "count": 1426
+      },
+      {
+        "center": 8.625,
+        "count": 1827
+      },
+      {
+        "center": 10.125,
+        "count": 55
+      }
+    ],
+    "top_bins_bin025_pL": [
+      {
+        "center": 0.125,
+        "count": 4347
+      },
+      {
+        "center": 6.375,
+        "count": 4220
+      },
+      {
+        "center": 0.375,
+        "count": 2756
+      },
+      {
+        "center": 5.375,
+        "count": 2291
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  },
+  {
+    "arm": "L8",
+    "method": "Bayes",
+    "n": 28000,
+    "median_V_pL": 0.7153286207441756,
+    "frac_V_ge3": 0.0069642857142857145,
+    "frac_V_ge4": 0.0059642857142857145,
+    "frac_V_2to4": 0.0064285714285714285,
+    "histogram_peaks_bin025_pL": [],
+    "top_bins_bin025_pL": [
+      {
+        "center": 0.625,
+        "count": 11834
+      },
+      {
+        "center": 0.875,
+        "count": 8968
+      },
+      {
+        "center": 0.375,
+        "count": 2902
+      },
+      {
+        "center": 1.125,
+        "count": 1816
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  },
+  {
+    "arm": "L8",
+    "method": "MAP",
+    "n": 28000,
+    "median_V_pL": 0.6967485358628612,
+    "frac_V_ge3": 0.006285714285714286,
+    "frac_V_ge4": 0.00575,
+    "frac_V_2to4": 0.010571428571428572,
+    "histogram_peaks_bin025_pL": [
+      {
+        "center": 2.125,
+        "count": 266
+      }
+    ],
+    "top_bins_bin025_pL": [
+      {
+        "center": 0.625,
+        "count": 12029
+      },
+      {
+        "center": 0.875,
+        "count": 8853
+      },
+      {
+        "center": 0.375,
+        "count": 2922
+      },
+      {
+        "center": 0.125,
+        "count": 1467
+      }
+    ],
+    "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+  }
+]

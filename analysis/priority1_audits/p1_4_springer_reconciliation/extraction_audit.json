@@ -1,0 +1,12 @@
+{
+  "sub001_max_normalized_abs_error_b200_b950": [
+    5.8871768349177955e-08,
+    3.8859247930567165e-08
+  ],
+  "selection_per_roi": "up to 2000 without replacement; seed 1404; paired arms use identical sampled voxels",
+  "source": "raw part-real volumes; float64 arithmetic mean",
+  "b0": "prepared common mean of 50 raw b0 volumes",
+  "n_directions_lowb": 32,
+  "scope": "6 ROI and 14 subjects",
+  "weight15_sensitivity": "15 points 333-5000 s/mm2: linear extrapolation from four shells; five-shell interpolation anchored at b6750; and flat extension after b4250"
+}

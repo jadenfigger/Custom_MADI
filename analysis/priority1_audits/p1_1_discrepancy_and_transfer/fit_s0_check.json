@@ -1,0 +1,8 @@
+{
+  "max_absolute_s0_difference": 5.684341886080801e-13,
+  "case": "two positive synthetic voxels, three candidates, bounded profile likelihood",
+  "bounds": [
+    0.5,
+    1.5
+  ]
+}

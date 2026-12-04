@@ -1,0 +1,396 @@
+{
+  "cohort_fit": {
+    "subjects": 14,
+    "voxels_per_roi": 2000,
+    "raw_low_b_shells": "32 directions each at delta=49 ms, b=200 and 950; b0 denominator is prepared common mean of 50 raw b0s.",
+    "sub001_raw_extraction_validation_max_normalized_abs_error": [
+      5.8871768349177955e-08,
+      3.8859247930567165e-08
+    ],
+    "model_noise_sigma_m": 0.010934,
+    "models": [
+      "L2s (four measured D49 shells)",
+      "A2 (three D49 shells)",
+      "L8 (14 multi-delta shells)",
+      "A8 (nine multi-delta shells)"
+    ],
+    "subject_summary_csv": "cohort_subject_median_summary.csv"
+  },
+  "cortical_histogram_mode_and_tail": [
+    {
+      "arm": "A2",
+      "method": "Bayes",
+      "n": 28000,
+      "median_V_pL": 1.102376317738878,
+      "frac_V_ge3": 0.004821428571428571,
+      "frac_V_ge4": 0.0018214285714285715,
+      "frac_V_2to4": 0.024285714285714285,
+      "histogram_peaks_bin025_pL": [],
+      "top_bins_bin025_pL": [
+        {
+          "center": 1.125,
+          "count": 9919
+        },
+        {
+          "center": 0.875,
+          "count": 6523
+        },
+        {
+          "center": 1.375,
+          "count": 4985
+        },
+        {
+          "center": 0.625,
+          "count": 2577
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    },
+    {
+      "arm": "A2",
+      "method": "MAP",
+      "n": 28000,
+      "median_V_pL": 0.5954424423700576,
+      "frac_V_ge3": 0.2080357142857143,
+      "frac_V_ge4": 0.1452857142857143,
+      "frac_V_2to4": 0.13607142857142857,
+      "histogram_peaks_bin025_pL": [
+        {
+          "center": 1.625,
+          "count": 600
+        },
+        {
+          "center": 2.375,
+          "count": 654
+        },
+        {
+          "center": 3.375,
+          "count": 883
+        },
+        {
+          "center": 4.625,
+          "count": 580
+        },
+        {
+          "center": 5.375,
+          "count": 602
+        },
+        {
+          "center": 6.375,
+          "count": 606
+        },
+        {
+          "center": 7.375,
+          "count": 626
+        },
+        {
+          "center": 8.625,
+          "count": 1002
+        },
+        {
+          "center": 10.125,
+          "count": 279
+        }
+      ],
+      "top_bins_bin025_pL": [
+        {
+          "center": 0.125,
+          "count": 6889
+        },
+        {
+          "center": 0.375,
+          "count": 5127
+        },
+        {
+          "center": 0.625,
+          "count": 4180
+        },
+        {
+          "center": 0.875,
+          "count": 1806
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    },
+    {
+      "arm": "A8",
+      "method": "Bayes",
+      "n": 28000,
+      "median_V_pL": 0.7572604358409711,
+      "frac_V_ge3": 0.0014642857142857142,
+      "frac_V_ge4": 0.0008571428571428571,
+      "frac_V_2to4": 0.0045,
+      "histogram_peaks_bin025_pL": [],
+      "top_bins_bin025_pL": [
+        {
+          "center": 0.625,
+          "count": 12354
+        },
+        {
+          "center": 0.875,
+          "count": 10649
+        },
+        {
+          "center": 1.125,
+          "count": 2532
+        },
+        {
+          "center": 0.375,
+          "count": 927
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    },
+    {
+      "arm": "A8",
+      "method": "MAP",
+      "n": 28000,
+      "median_V_pL": 0.6968608943644361,
+      "frac_V_ge3": 0.00042857142857142855,
+      "frac_V_ge4": 7.142857142857143e-05,
+      "frac_V_2to4": 0.003785714285714286,
+      "histogram_peaks_bin025_pL": [],
+      "top_bins_bin025_pL": [
+        {
+          "center": 0.625,
+          "count": 12902
+        },
+        {
+          "center": 0.875,
+          "count": 10764
+        },
+        {
+          "center": 1.125,
+          "count": 1804
+        },
+        {
+          "center": 1.375,
+          "count": 848
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    },
+    {
+      "arm": "L2s",
+      "method": "Bayes",
+      "n": 28000,
+      "median_V_pL": 1.0191903015622963,
+      "frac_V_ge3": 0.15164285714285713,
+      "frac_V_ge4": 0.06182142857142857,
+      "frac_V_2to4": 0.1957142857142857,
+      "histogram_peaks_bin025_pL": [],
+      "top_bins_bin025_pL": [
+        {
+          "center": 0.625,
+          "count": 6604
+        },
+        {
+          "center": 0.875,
+          "count": 4629
+        },
+        {
+          "center": 1.125,
+          "count": 2839
+        },
+        {
+          "center": 0.375,
+          "count": 1936
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    },
+    {
+      "arm": "L2s",
+      "method": "MAP",
+      "n": 28000,
+      "median_V_pL": 2.872693288473436,
+      "frac_V_ge3": 0.49989285714285714,
+      "frac_V_ge4": 0.43325,
+      "frac_V_2to4": 0.13692857142857143,
+      "histogram_peaks_bin025_pL": [
+        {
+          "center": 2.125,
+          "count": 943
+        },
+        {
+          "center": 2.875,
+          "count": 557
+        },
+        {
+          "center": 3.875,
+          "count": 1059
+        },
+        {
+          "center": 4.625,
+          "count": 1916
+        },
+        {
+          "center": 5.375,
+          "count": 2291
+        },
+        {
+          "center": 6.375,
+          "count": 4220
+        },
+        {
+          "center": 7.375,
+          "count": 1426
+        },
+        {
+          "center": 8.625,
+          "count": 1827
+        },
+        {
+          "center": 10.125,
+          "count": 55
+        }
+      ],
+      "top_bins_bin025_pL": [
+        {
+          "center": 0.125,
+          "count": 4347
+        },
+        {
+          "center": 6.375,
+          "count": 4220
+        },
+        {
+          "center": 0.375,
+          "count": 2756
+        },
+        {
+          "center": 5.375,
+          "count": 2291
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    },
+    {
+      "arm": "L8",
+      "method": "Bayes",
+      "n": 28000,
+      "median_V_pL": 0.7153286207441756,
+      "frac_V_ge3": 0.0069642857142857145,
+      "frac_V_ge4": 0.0059642857142857145,
+      "frac_V_2to4": 0.0064285714285714285,
+      "histogram_peaks_bin025_pL": [],
+      "top_bins_bin025_pL": [
+        {
+          "center": 0.625,
+          "count": 11834
+        },
+        {
+          "center": 0.875,
+          "count": 8968
+        },
+        {
+          "center": 0.375,
+          "count": 2902
+        },
+        {
+          "center": 1.125,
+          "count": 1816
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    },
+    {
+      "arm": "L8",
+      "method": "MAP",
+      "n": 28000,
+      "median_V_pL": 0.6967485358628612,
+      "frac_V_ge3": 0.006285714285714286,
+      "frac_V_ge4": 0.00575,
+      "frac_V_2to4": 0.010571428571428572,
+      "histogram_peaks_bin025_pL": [
+        {
+          "center": 2.125,
+          "count": 266
+        }
+      ],
+      "top_bins_bin025_pL": [
+        {
+          "center": 0.625,
+          "count": 12029
+        },
+        {
+          "center": 0.875,
+          "count": 8853
+        },
+        {
+          "center": 0.375,
+          "count": 2922
+        },
+        {
+          "center": 0.125,
+          "count": 1467
+        }
+      ],
+      "scope": "pooled cortical sample; peaks are descriptive histogram modes, not latent-component inference"
+    }
+  ],
+  "weighting_15_point": {
+    "scope": "14 subjects; up to 2,000 sampled voxels/ROI; same voxel sample for four-shell baseline and all weighting variants.",
+    "four-shell versus 15-point summary": "weight15_subject_summary.csv",
+    "variants": [
+      "four_measured_baseline",
+      "15_linear_extrapolated",
+      "15_anchor_6750",
+      "15_flat_after_4250"
+    ],
+    "status": "Exploratory only. Interpolated channels are correlated; treating them as independent artificially changes likelihood weight and is not a primary fit."
+  },
+  "paired_baseline_equivalence": {
+    "baseline_match_verified": true,
+    "n_rows_compared": 168,
+    "max_abs_parameter_or_tail_fraction_delta": 0.0,
+    "comparison": "same subject, ROI voxel draw, and four measured b values from the single paired cohort run"
+  },
+  "rare_tail_pooled_counts": "rare_tail_pooled_counts.csv; exact sampled voxel counts for V>=3,5,10 pL.",
+  "kio_ordering": "kio_GM_lt_WM_counts.csv; subject-level regional median counts for kio(GM)<kio(WM).",
+  "peak_sensitivity": "peak_sensitivity_linear_log_kde.json; compares linear and log bins and KDE modes; mode depends on density measure and binning.",
+  "springer_forward_digitization": {
+    "paper_I_points": "paper_I_fig4a_digitized_approx.csv",
+    "paper_II_points": "paper_II_fig2a_digitized_approx.csv",
+    "paper_II_exact_parameter_interpolation": "paper_II_exact_param_interpolation.csv",
+    "qualification": "Digitized figure pixels have finite visual resolution. The universal-library delta=1 ms curve is a finite-pulse proxy, not an exact narrow-pulse limit.",
+    "error_summary_vs_digitized_pixels": {
+      "paper_I_Fig4a": {
+        "n": 8,
+        "median_abs_signal_difference": 0.0023628057425174502,
+        "max_abs_signal_difference": 0.0075390324931525
+      },
+      "paper_II_Fig2a_exact_parameter_interpolation": {
+        "by_delta_ms": {
+          "1": {
+            "n": 16,
+            "median_abs_signal_difference": 0.0212598235341714,
+            "max_abs_signal_difference": 0.1115421813785142
+          },
+          "8": {
+            "n": 16,
+            "median_abs_signal_difference": 0.02054851165658285,
+            "max_abs_signal_difference": 0.0462121298153148
+          }
+        }
+      }
+    }
+  },
+  "provenance": "provenance_reconciliation.json; distinguishes canonical and rhoV2x grids and analysis snapshots.",
+  "library_V_grid_spacing": {
+    "rounded_unique_V_nodes": 206,
+    "support_pL": [
+      0.041,
+      91.605
+    ],
+    "adjacent_step_quantiles_pL": {
+      "0": 0.0009999999999976694,
+      "25": 0.0010000000000012221,
+      "50": 0.007999999999999119,
+      "75": 0.027000000000001023,
+      "100": 13.230000000000004
+    },
+    "max_to_min_adjacent_step_ratio": 13230.000000030837,
+    "note": "Unique Vs rounded to 0.001 pL across retained library; coarse diagnostic only. KDE and log-bin mode comparisons are reported separately."
+  }
+}

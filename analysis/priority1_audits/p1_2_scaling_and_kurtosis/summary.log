@@ -1,0 +1,155 @@
+{
+  "protocol_coordinates": [
+    {
+      "delta_ms": 6,
+      "Delta_ms": 13,
+      "V_median": 0.1693947477403519,
+      "V_iqr": [
+        0.1057226131902258,
+        0.3176323487554094
+      ],
+      "chi2_median": 1.9389200789275467,
+      "phase_proxy_0_1000": 0.8563581764480198,
+      "phase_proxy_0_1500": 0.7348399025064042,
+      "phase_proxy_0_2000": 0.6479920093295216,
+      "derivative_teff_finite": 72,
+      "derivative_delta_finite": 72
+    },
+    {
+      "delta_ms": 6,
+      "Delta_ms": 30,
+      "V_median": 0.1447973843861791,
+      "V_iqr": [
+        0.1057158631176497,
+        0.20673632782744122
+      ],
+      "chi2_median": 0.6566103738615529,
+      "phase_proxy_0_1000": 2.8668389330337423,
+      "phase_proxy_0_1500": 2.334227399739903,
+      "phase_proxy_0_2000": 1.942061848317121,
+      "derivative_teff_finite": 72,
+      "derivative_delta_finite": 72
+    },
+    {
+      "delta_ms": 8,
+      "Delta_ms": 19,
+      "V_median": 0.1237072880069857,
+      "V_iqr": [
+        0.0903253208225142,
+        0.24184175766604743
+      ],
+      "chi2_median": 0.968213626453406,
+      "phase_proxy_0_1000": 1.725424704272551,
+      "phase_proxy_0_1500": 1.4217132579496026,
+      "phase_proxy_0_2000": 1.2001676508394628,
+      "derivative_teff_finite": 72,
+      "derivative_delta_finite": 72
+    },
+    {
+      "delta_ms": 8,
+      "Delta_ms": 49,
+      "V_median": 0.15706341674801583,
+      "V_iqr": [
+        0.1057158631176497,
+        0.3717251988246765
+      ],
+      "chi2_median": 0.5753442455855975,
+      "phase_proxy_0_1000": 5.750161711719213,
+      "phase_proxy_0_1500": 4.763224410438489,
+      "phase_proxy_0_2000": 4.043724902986179,
+      "derivative_teff_finite": 72,
+      "derivative_delta_finite": 72
+    }
+  ],
+  "beta_by_group": {
+    "('closed_noiseless',)": {
+      "n": 3,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "median_min_chi2": 0.0
+    },
+    "('closed_noisy',)": {
+      "n": 3,
+      "median": 0.0,
+      "min": -0.1999999999999999,
+      "max": 0.0,
+      "median_min_chi2": 4.9497551918029785
+    },
+    "('human',)": {
+      "n": 28,
+      "median": -0.1499999999999999,
+      "min": -0.9,
+      "max": 0.1,
+      "median_min_chi2": 1.4940752387046814
+    },
+    "('smex_noiseless',)": {
+      "n": 56,
+      "median": 0.1,
+      "min": -0.7,
+      "max": 1.1,
+      "median_min_chi2": 1.7227920293807983
+    },
+    "('smex_noisy',)": {
+      "n": 56,
+      "median": 0.25000000000000006,
+      "min": -0.9,
+      "max": 1.2000000000000002,
+      "median_min_chi2": 5.695608854293823
+    },
+    "('sticks_noiseless',)": {
+      "n": 18,
+      "median": -0.04999999999999995,
+      "min": -0.6,
+      "max": 0.4000000000000001,
+      "median_min_chi2": 4.256500244140625
+    },
+    "('sticks_noisy',)": {
+      "n": 18,
+      "median": 0.0,
+      "min": -0.8,
+      "max": 0.3,
+      "median_min_chi2": 7.487950563430786
+    },
+    "cerebral_WM": {
+      "n": 14,
+      "median": -0.3999999999999999,
+      "min": -0.9,
+      "max": -0.0999999999999999
+    },
+    "cortical_GM": {
+      "n": 14,
+      "median": 0.1,
+      "min": -0.2999999999999999,
+      "max": 0.1
+    }
+  },
+  "surface": {
+    "rows": 57960,
+    "tissues": 72,
+    "timing_pairs": 805,
+    "global_boundary_fraction": 0.0,
+    "derivative_teff_fraction": 0.9006211180124224,
+    "derivative_delta_at_teff_fraction": 0.8161490683229814,
+    "single_node_delta_chi2_median": 0.2208643853664398,
+    "finite_0_to_1000_phase_proxy_ensemble_median": 3.7423541464564543,
+    "phase_proxy_window_difference_median_abs": 1.1758123444160349
+  },
+  "numerical_validation": {
+    "max_abs_score_difference_float32_vs_direct_float64": 0.0006065709211131587,
+    "max_smex_quadrature_difference_32x8_vs_64x16": 2.0853228469702723e-07
+  },
+  "phase_probe": {
+    "library_row": 12904,
+    "V_pL": 0.8152316332441548,
+    "vi": 0.9103060000000001,
+    "kio_s": 0.0
+  },
+  "limitations": [
+    "Finite-b ensemble cumulant proxy is not exact phase kurtosis or single-cell phase kurtosis.",
+    "ROI means; sigma_m is a working scale, not their standard error; do not interpret chi-square intervals as calibrated.",
+    "Timing derivatives require stored immediate neighbors and no boundary extrapolation; fitted volume is discrete and derivatives are quantized.",
+    "All MADI candidates are retained irrespective of fit quality; a best match is not evidence of a good match.",
+    "72 grid has tex=10,30,70,1000000 ms, so 20 and 50 ms requested synthetic endpoints are not separately sampled."
+  ]
+}

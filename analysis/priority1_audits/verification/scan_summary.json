@@ -1,0 +1,3272 @@
+{
+  "preflight": {
+    "json_files": {
+      "metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      }
+    },
+    "csv_files": {
+      "inputs.csv": {
+        "rows": 260,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "kind": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "path": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "exists": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "bytes": {
+            "na": 0,
+            "inf": 0,
+            "min": 59604.0,
+            "max": 15242165309.0
+          }
+        }
+      }
+    }
+  },
+  "p1_1_discrepancy_and_transfer": {
+    "json_files": {
+      "c2_full_subset_reproduction.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "c2_source_check.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "c2_transfer_support.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "fit_s0_check.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      }
+    },
+    "csv_files": {
+      "c2_frozen_posterior_spread.csv": {
+        "rows": 9,
+        "cols": 5,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "delta": {
+            "na": 0,
+            "inf": 0,
+            "min": 13.0,
+            "max": 30.0
+          },
+          "b": {
+            "na": 0,
+            "inf": 0,
+            "min": 1500.0,
+            "max": 9850.0
+          },
+          "mean": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0299519711918481,
+            "max": 0.2763237489631726
+          },
+          "posterior_mixture_sd": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0366227186681277,
+            "max": 0.0613407066280393
+          },
+          "between_subject_mean_sd": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0052309840010949,
+            "max": 0.0117449331230799
+          }
+        }
+      },
+      "c2_full_block_bootstrap.csv": {
+        "rows": 40,
+        "cols": 8,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "mode": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "parameter": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_vox": {
+            "na": 0,
+            "inf": 0,
+            "min": 22302.0,
+            "max": 42655.0
+          },
+          "n_blocks": {
+            "na": 0,
+            "inf": 0,
+            "min": 693.0,
+            "max": 1418.0
+          },
+          "median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2828103909621681,
+            "max": 78.2337373411805
+          },
+          "block_bootstrap_lo": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2794428975450274,
+            "max": 77.24914723177451
+          },
+          "block_bootstrap_hi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2861733694976274,
+            "max": 79.18025949192781
+          }
+        }
+      },
+      "c2_full_fit_summary.csv": {
+        "rows": 40,
+        "cols": 13,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "mode": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "parameter": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_voxels": {
+            "na": 0,
+            "inf": 0,
+            "min": 22302.0,
+            "max": 42655.0
+          },
+          "median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2828103909621681,
+            "max": 78.2337373411805
+          },
+          "q25": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2494222295411505,
+            "max": 60.919967931713614
+          },
+          "q75": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.3176362971298277,
+            "max": 90.20913398927866
+          },
+          "block_bootstrap_lo": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2794428975450274,
+            "max": 77.24914723177451
+          },
+          "block_bootstrap_hi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2861733694976274,
+            "max": 79.18025949192781
+          },
+          "block_size_voxels": {
+            "na": 0,
+            "inf": 0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "n_blocks": {
+            "na": 0,
+            "inf": 0,
+            "min": 693.0,
+            "max": 1418.0
+          },
+          "amp_lower_bound_fraction": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.0909858164341812
+          },
+          "amp_upper_bound_fraction": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.0073984396018294
+          }
+        }
+      },
+      "c2_full_transfer_block_bootstrap.csv": {
+        "rows": 168,
+        "cols": 11,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "prediction": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 13.0,
+            "max": 30.0
+          },
+          "b_s_mm2": {
+            "na": 0,
+            "inf": 0,
+            "min": 50.0,
+            "max": 9850.0
+          },
+          "status": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "unit": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_voxels": {
+            "na": 0,
+            "inf": 0,
+            "min": 22302.0,
+            "max": 42655.0
+          },
+          "n_spatial_blocks": {
+            "na": 0,
+            "inf": 0,
+            "min": 693.0,
+            "max": 1418.0
+          },
+          "median_signed_residual": {
+            "na": 0,
+            "inf": 0,
+            "min": -19.657613395916293,
+            "max": 30.45583869375436
+          },
+          "block_bootstrap_lo": {
+            "na": 0,
+            "inf": 0,
+            "min": -21.51272035226743,
+            "max": 29.6070984252283
+          },
+          "block_bootstrap_hi": {
+            "na": 0,
+            "inf": 0,
+            "min": -17.8924900185406,
+            "max": 31.37899090682845
+          }
+        }
+      },
+      "c2_full_transfer_residuals.csv": {
+        "rows": 56,
+        "cols": 11,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "mode": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 13.0,
+            "max": 30.0
+          },
+          "b_s_mm2": {
+            "na": 0,
+            "inf": 0,
+            "min": 50.0,
+            "max": 9850.0
+          },
+          "status": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_voxels": {
+            "na": 0,
+            "inf": 0,
+            "min": 22302.0,
+            "max": 42655.0
+          },
+          "frozen_median_residual_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": -6.899346235432508,
+            "max": 8.235659002394183
+          },
+          "frozen_median_residual_b0_thermal": {
+            "na": 0,
+            "inf": 0,
+            "min": -12.738687109454212,
+            "max": 30.45583869375436
+          },
+          "independent_median_residual_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": -7.668038419882276,
+            "max": 1.6363579966181845
+          },
+          "independent_median_residual_b0_thermal": {
+            "na": 0,
+            "inf": 0,
+            "min": -19.657613395916293,
+            "max": 3.876591451008181
+          },
+          "frozen_median_excess_chi2_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": 99.10970167560504,
+            "max": 416.3250636027921
+          }
+        }
+      },
+      "c2_profiled_transfer.csv": {
+        "rows": 2,
+        "cols": 5,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 2000.0,
+            "max": 2000.0
+          },
+          "median_frozen_amp": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.9724304735689048,
+            "max": 1.4420882098511072
+          },
+          "median_chi2_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": 27.71596130161484,
+            "max": 132.60471514483947
+          },
+          "median_excess_chi2_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": 26.374298643873164,
+            "max": 130.8696612477628
+          }
+        }
+      },
+      "c2_sampled_fit_summary.csv": {
+        "rows": 40,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "mode": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "parameter": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 2000.0,
+            "max": 2000.0
+          },
+          "median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2847701470469835,
+            "max": 77.84672458673276
+          },
+          "q25": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2504202952238089,
+            "max": 60.165157197994105
+          },
+          "q75": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.3176362971298277,
+            "max": 90.4181065117683
+          },
+          "bootstrap_lo": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2813300280692797,
+            "max": 76.6983310061873
+          },
+          "bootstrap_hi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2881570622473035,
+            "max": 78.87310849245348
+          }
+        }
+      },
+      "c2_sampled_transfer.csv": {
+        "rows": 18,
+        "cols": 8,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "delta": {
+            "na": 0,
+            "inf": 0,
+            "min": 13.0,
+            "max": 30.0
+          },
+          "b": {
+            "na": 0,
+            "inf": 0,
+            "min": 1500.0,
+            "max": 9850.0
+          },
+          "frozen_prediction": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0299519711918481,
+            "max": 0.2763237489631726
+          },
+          "median_residual_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": -3.009012150494568,
+            "max": 8.145675558993215
+          },
+          "b0_proxy_sigma": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0029261955060064,
+            "max": 0.0056773622527016
+          },
+          "median_residual_b0_proxy": {
+            "na": 0,
+            "inf": 0,
+            "min": -5.795039560466933,
+            "max": 30.43706969654357
+          },
+          "median_excess_chi2_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": 98.50009594190584,
+            "max": 411.3786764442364
+          }
+        }
+      },
+      "canonical_loso_residual_diagnostic.csv": {
+        "rows": 84,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "median_heldout_mahalanobis": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.8238752931495874,
+            "max": 9.857230317911537
+          }
+        }
+      },
+      "canonical_sampled_map.csv": {
+        "rows": 8400,
+        "cols": 5,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "region": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "kio_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "rho_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0894201652120592,
+            "max": 9.999558125000007
+          },
+          "V_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0481506776580689,
+            "max": 4.608570382560915
+          }
+        }
+      },
+      "subject_tier_summary.csv": {
+        "rows": 36,
+        "cols": 16,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "library": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "tier": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subjects": {
+            "na": 0,
+            "inf": 0,
+            "min": 14.0,
+            "max": 14.0
+          },
+          "n_vox_per_subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "median_kio_mean_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 21.989115833071747,
+            "max": 69.87870728149827
+          },
+          "median_rho_mean_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.9318456173234032,
+            "max": 1.244591063345882
+          },
+          "median_V_mean_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.5084244833848741,
+            "max": 0.7911228680554997
+          },
+          "kio_width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 2.0,
+            "max": 65.0
+          },
+          "rho_width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1224484104965834,
+            "max": 0.5459137813693375
+          },
+          "V_width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0739330694735977,
+            "max": 0.3801732864074429
+          },
+          "kio_width_ratio_vs_T0": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.3333333333333333,
+            "max": 1.3021739130434784
+          },
+          "rho_width_ratio_vs_T0": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.4429136667041771,
+            "max": 1.0
+          },
+          "V_width_ratio_vs_T0": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.42106681425671,
+            "max": 1.0
+          },
+          "profile_mahalanobis_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.005044094005996,
+            "max": 17.756582835259678
+          },
+          "negative_disc_eigenvalues_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 6.0
+          }
+        }
+      },
+      "subject_tiers_canonical.csv": {
+        "rows": 252,
+        "cols": 13,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "region_id": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "tier": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_vox": {
+            "na": 0,
+            "inf": 0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "kio_mean_median_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 20.47280161763181,
+            "max": 76.64659724760861
+          },
+          "rho_mean_median_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.8407551349010105,
+            "max": 1.3518628213809245
+          },
+          "V_mean_median_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.5004539591955321,
+            "max": 0.831236722012524
+          },
+          "kio_90width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 70.0
+          },
+          "rho_90width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.5500028635937413
+          },
+          "V_90width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.3596646048458914
+          },
+          "profile_mahalanobis_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 2.4172281788843293,
+            "max": 26.527970989736787
+          },
+          "negative_disc_eigenvalues": {
+            "na": 0,
+            "inf": 0,
+            "min": 2.0,
+            "max": 5.0
+          }
+        }
+      },
+      "subject_tiers_rhoV2x.csv": {
+        "rows": 252,
+        "cols": 13,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "region_id": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "tier": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_vox": {
+            "na": 0,
+            "inf": 0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "kio_mean_median_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 20.367471060919403,
+            "max": 79.5875558467909
+          },
+          "rho_mean_median_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.8464117021959061,
+            "max": 1.3644551101293287
+          },
+          "V_mean_median_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.4901122200666733,
+            "max": 0.8388706879333394
+          },
+          "kio_90width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 75.0
+          },
+          "rho_90width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1100839434303414,
+            "max": 0.614499658161135
+          },
+          "V_90width_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0507717674319819,
+            "max": 0.3986254451168015
+          },
+          "profile_mahalanobis_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 2.143746374665397,
+            "max": 23.61626829919624
+          },
+          "negative_disc_eigenvalues": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 6.0
+          }
+        }
+      },
+      "thermal_proxy_by_subject_region.csv": {
+        "rows": 84,
+        "cols": 12,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "region_id": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "thermal_proxy_sigma_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0046689410719232,
+            "max": 0.00957968545423
+          },
+          "sigma_shell_1": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0067598376860927,
+            "max": 0.0138968473158927
+          },
+          "sigma_shell_2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0047737081116815,
+            "max": 0.0097870384861771
+          },
+          "sigma_shell_3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0046975652391425,
+            "max": 0.0096381706085152
+          },
+          "sigma_shell_4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.004659560880175,
+            "max": 0.0095731653299101
+          },
+          "sigma_shell_5": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0046436121663664,
+            "max": 0.0095482286387789
+          },
+          "sigma_shell_6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0066413415315171,
+            "max": 0.0136525617445262
+          },
+          "sigma_shell_7": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0046689410719232,
+            "max": 0.00957968545423
+          },
+          "sigma_shell_8": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0046406000806413,
+            "max": 0.0095391321158403
+          },
+          "sigma_shell_9": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0046285019111447,
+            "max": 0.0095337980769994
+          }
+        }
+      },
+      "tiers_canonical.csv": {
+        "rows": 23400,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "region": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "tier": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "kio_mean_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 129.99999988179167
+          },
+          "rho_mean_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1010696466342372,
+            "max": 9.99955810973985
+          },
+          "V_mean_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.048150677721484,
+            "max": 8.593871075220054
+          },
+          "kio_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 118.0
+          },
+          "rho_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 7.005947733219009
+          },
+          "V_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 24.922211562291796
+          }
+        }
+      },
+      "tiers_rhoV2x.csv": {
+        "rows": 23400,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "region": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "tier": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "kio_mean_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 129.72305499777488
+          },
+          "rho_mean_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.096740721493588,
+            "max": 9.999651637208848
+          },
+          "V_mean_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0488555063704932,
+            "max": 9.045178852429986
+          },
+          "kio_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 98.0
+          },
+          "rho_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 6.556740325231012
+          },
+          "V_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 17.17050532969059
+          }
+        }
+      },
+      "tiers_sub002_canonical.csv": {
+        "rows": 1800,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 2.0,
+            "max": 2.0
+          },
+          "region": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "tier": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "kio_mean_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 12.0000349458107,
+            "max": 129.18675923000805
+          },
+          "rho_mean_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2832748565381099,
+            "max": 3.309283047346188
+          },
+          "V_mean_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.3148394502673284,
+            "max": 2.1407600802836395
+          },
+          "kio_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 101.0
+          },
+          "rho_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.26603398521266
+          },
+          "V_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 2.0536227581141206
+          }
+        }
+      },
+      "tiers_sub002_rhoV2x.csv": {
+        "rows": 1800,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 2.0,
+            "max": 2.0
+          },
+          "region": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5.0
+          },
+          "tier": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "kio_mean_s-1": {
+            "na": 0,
+            "inf": 0,
+            "min": 12.338878273960784,
+            "max": 124.79435860871908
+          },
+          "rho_mean_1e6_per_uL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2875720580797759,
+            "max": 3.323811686435715
+          },
+          "V_mean_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.3256257812444845,
+            "max": 1.85030784629037
+          },
+          "kio_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 90.0
+          },
+          "rho_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 4.048434656668464
+          },
+          "V_90width": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 1.6693653606908172
+          }
+        }
+      }
+    }
+  },
+  "p1_2_scaling_and_kurtosis": {
+    "json_files": {
+      "metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      }
+    },
+    "csv_files": {
+      "beta_best.csv": {
+        "rows": 182,
+        "cols": 19,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 181.0
+          },
+          "beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.9,
+            "max": 1.2000000000000002
+          },
+          "chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 34.52414321899414
+          },
+          "V19_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1143288299007469,
+            "max": 3.1037284676942023
+          },
+          "V49_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0928094106108117,
+            "max": 9.77201920619897
+          },
+          "vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.5856707795602797,
+            "max": 0.98665475
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "row": {
+            "na": 0,
+            "inf": 0,
+            "min": 830.0,
+            "max": 74606.0
+          },
+          "valid_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 60996.0,
+            "max": 74613.0
+          },
+          "delta_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "type": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subject_or_tissue": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "detail": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "coarse_beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.9,
+            "max": 1.2000000000000002
+          },
+          "coarse_minus_refined_beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.5000000000000001,
+            "max": 0.6000000000000001
+          },
+          "delta_chi2_beta_zero": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 34.996286392211914
+          },
+          "near_min_beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -1.0,
+            "max": 1.1
+          },
+          "near_max_beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.7,
+            "max": 1.3000000000000005
+          },
+          "near_count": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 11.0
+          }
+        }
+      },
+      "beta_cases.csv": {
+        "rows": 182,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 181.0
+          },
+          "type": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subject_or_tissue": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "detail": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "beta_coarse_cases.csv": {
+        "rows": 182,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 181.0
+          },
+          "type": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subject_or_tissue": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "detail": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "beta_coarse_profiles.csv": {
+        "rows": 12922,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 181.0
+          },
+          "beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -1.0,
+            "max": 6.0
+          },
+          "chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 15349.783203125
+          },
+          "V19_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.041156393598142,
+            "max": 2.872693288473436
+          },
+          "V49_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0661774689342635,
+            "max": 89.1205348907865
+          },
+          "vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.400993,
+            "max": 0.9828155000000002
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "row": {
+            "na": 0,
+            "inf": 0,
+            "min": 8977.0,
+            "max": 18768.0
+          },
+          "valid_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 1683.0,
+            "max": 18819.0
+          },
+          "delta_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 15344.825470924376
+          }
+        }
+      },
+      "beta_full_cases.csv": {
+        "rows": 182,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 181.0
+          },
+          "type": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subject_or_tissue": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "detail": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "beta_full_profiles.csv": {
+        "rows": 12922,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 181.0
+          },
+          "beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -1.0,
+            "max": 6.0
+          },
+          "chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 15484.6015625
+          },
+          "V19_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.041156393598142,
+            "max": 3.1037284676942023
+          },
+          "V49_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.059525065717479,
+            "max": 93.7529823898167
+          },
+          "vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.4004750375720518,
+            "max": 0.9886404069632232
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "row": {
+            "na": 0,
+            "inf": 0,
+            "min": 700.0,
+            "max": 74662.0
+          },
+          "valid_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 6987.0,
+            "max": 74613.0
+          },
+          "delta_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 15479.651807308195
+          }
+        }
+      },
+      "beta_profiles.csv": {
+        "rows": 12922,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 181.0
+          },
+          "beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -1.0,
+            "max": 6.0
+          },
+          "chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 15484.6015625
+          },
+          "V19_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.041156393598142,
+            "max": 3.1037284676942023
+          },
+          "V49_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.059525065717479,
+            "max": 93.7529823898167
+          },
+          "vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.4004750375720518,
+            "max": 0.9886404069632232
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "row": {
+            "na": 0,
+            "inf": 0,
+            "min": 700.0,
+            "max": 74662.0
+          },
+          "valid_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 6987.0,
+            "max": 74613.0
+          },
+          "delta_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 15479.651807308195
+          }
+        }
+      },
+      "numerical_checks.csv": {
+        "rows": 12,
+        "cols": 7,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "delta": {
+            "na": 0,
+            "inf": 0,
+            "min": 6.0,
+            "max": 8.0
+          },
+          "Delta": {
+            "na": 0,
+            "inf": 0,
+            "min": 13.0,
+            "max": 49.0
+          },
+          "tissue_id": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 71.0
+          },
+          "recorded_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.3235688174913803,
+            "max": 2.28990998264701
+          },
+          "direct_float64_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.3229622465702671,
+            "max": 2.289981834704081
+          },
+          "difference": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.0006065709211131,
+            "max": 0.0003693818767014
+          },
+          "quadrature_max_abs_diff": {
+            "na": 0,
+            "inf": 0,
+            "min": 5.799249969129505e-13,
+            "max": 2.0853228469702725e-07
+          }
+        }
+      },
+      "phase_proxy.csv": {
+        "rows": 805,
+        "cols": 8,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "Delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 10.0,
+            "max": 60.0
+          },
+          "D_0_1000": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1793091435150214,
+            "max": 0.8073617225046588
+          },
+          "K_0_1000": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2653507821679229,
+            "max": 9.708726861278755
+          },
+          "D_0_1500": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1672156791865929,
+            "max": 0.8054542003870861
+          },
+          "K_0_1500": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2470072776783153,
+            "max": 8.28042477009355
+          },
+          "D_0_2000": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.154842580108207,
+            "max": 0.8044579696262663
+          },
+          "K_0_2000": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.240514486304928,
+            "max": 7.274833255612625
+          }
+        }
+      },
+      "replicated_best.csv": {
+        "rows": 528,
+        "cols": 13,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 527.0
+          },
+          "beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -1.0,
+            "max": 1.1
+          },
+          "chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.8201397657394409,
+            "max": 28.18065071105957
+          },
+          "V19_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.05632969607912,
+            "max": 1.209146744222286
+          },
+          "V49_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0507522775133656,
+            "max": 3.4300285193244444
+          },
+          "vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.533189490399933,
+            "max": 0.9755540106877298
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "row": {
+            "na": 0,
+            "inf": 0,
+            "min": 991.0,
+            "max": 74376.0
+          },
+          "valid_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 62118.0,
+            "max": 74613.0
+          },
+          "delta_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "type": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subject_or_tissue": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "detail": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "replicated_cases.csv": {
+        "rows": 528,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 527.0
+          },
+          "type": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subject_or_tissue": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "detail": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "replicated_profiles.csv": {
+        "rows": 37488,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 527.0
+          },
+          "beta": {
+            "na": 0,
+            "inf": 0,
+            "min": -1.0,
+            "max": 6.0
+          },
+          "chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.8201397657394409,
+            "max": 10067.138671875
+          },
+          "V19_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.041156393598142,
+            "max": 2.6528558513126246
+          },
+          "V49_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0507522775133656,
+            "max": 88.55937658206429
+          },
+          "vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.4018434586536622,
+            "max": 0.9886404069632232
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "row": {
+            "na": 0,
+            "inf": 0,
+            "min": 756.0,
+            "max": 74660.0
+          },
+          "valid_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 6987.0,
+            "max": 74613.0
+          },
+          "delta_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 10051.471758842468
+          }
+        }
+      },
+      "roi_mean_sensitivity.csv": {
+        "rows": 28,
+        "cols": 15,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 27.0
+          },
+          "beta_sample": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.9,
+            "max": 0.1
+          },
+          "chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.6561117768287659,
+            "max": 6.1567816734313965
+          },
+          "V19_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.4017171287448727,
+            "max": 1.0327044384358517
+          },
+          "V49_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.157175011836603,
+            "max": 1.1461934322322826
+          },
+          "vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.618691828280776,
+            "max": 0.9322170186256368
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 26.0,
+            "max": 65.0
+          },
+          "row": {
+            "na": 0,
+            "inf": 0,
+            "min": 39074.0,
+            "max": 55170.0
+          },
+          "valid_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 64566.0,
+            "max": 74613.0
+          },
+          "delta_chi2": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "type": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subject_or_tissue": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "detail": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "beta_full": {
+            "na": 0,
+            "inf": 0,
+            "min": -1.0,
+            "max": 0.2000000000000001
+          },
+          "full_minus_sample": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.5000000000000001,
+            "max": 0.5000000000000001
+          }
+        }
+      },
+      "surface.csv": {
+        "rows": 57960,
+        "cols": 17,
+        "total_na": 16416,
+        "total_inf": 0,
+        "columns": {
+          "tissue_id": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 71.0
+          },
+          "delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "Delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 10.0,
+            "max": 60.0
+          },
+          "V_fit_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0563338017498647,
+            "max": 11.83395911082761
+          },
+          "vi_fit": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.529357625,
+            "max": 0.98665475
+          },
+          "kio_fit_s": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 130.0
+          },
+          "chi2_sigma_m": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0014956956124408,
+            "max": 15.73870636451139
+          },
+          "delta_chi2_second_node": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 4.4222731590271
+          },
+          "library_row": {
+            "na": 0,
+            "inf": 0,
+            "min": 5254.0,
+            "max": 18765.0
+          },
+          "teff_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 6.666666666666666,
+            "max": 59.66666666666666
+          },
+          "dlnV_dlnteff": {
+            "na": 5760,
+            "inf": 0,
+            "min": -106.425673811147,
+            "max": 108.49422328366066
+          },
+          "dlnV_dlndelta_at_teff": {
+            "na": 10656,
+            "inf": 0,
+            "min": -40.94677087660282,
+            "max": 41.47742854397125
+          },
+          "global_volume_boundary": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "G_mTm_at_b6000": {
+            "na": 0,
+            "inf": 0,
+            "min": 62.68829509705516,
+            "max": 2944.94675263162
+          },
+          "lg_um_at_b6000": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.56156955673984,
+            "max": 5.634538227695685
+          },
+          "sphere_equiv_radius_um": {
+            "na": 0,
+            "inf": 0,
+            "min": 2.3780819537918743,
+            "max": 14.13667102663192
+          },
+          "lg_over_R_b6000": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.163761190512386,
+            "max": 2.330806295202818
+          }
+        }
+      }
+    }
+  },
+  "p1_4_springer_reconciliation": {
+    "json_files": {
+      "cohort_weight15_exploratory.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "extraction_audit.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "histogram_mode_tail_summary.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "metrics.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "peak_sensitivity_linear_log_kde.json": {
+        "valid": true,
+        "nonfinite": []
+      },
+      "provenance_reconciliation.json": {
+        "valid": true,
+        "nonfinite": []
+      }
+    },
+    "csv_files": {
+      "cohort_2000.csv": {
+        "rows": 672,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 618.0,
+            "max": 2000.0
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 90.0
+          },
+          "rho_1e6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1243089385361435,
+            "max": 3.4210200652973657
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.169468028887818,
+            "max": 4.604842835445536
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.3952702702702703
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.6711711711711712
+          }
+        }
+      },
+      "cohort_2000_cortex_V.csv": {
+        "rows": 224000,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.041156393598142,
+            "max": 78.37498600398688
+          }
+        }
+      },
+      "cohort_2000_partial.csv": {
+        "rows": 672,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 618.0,
+            "max": 2000.0
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 90.0
+          },
+          "rho_1e6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1243089385361435,
+            "max": 3.4210200652973657
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.169468028887818,
+            "max": 4.604842835445536
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.3952702702702703
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.6711711711711712
+          }
+        }
+      },
+      "cohort_sampled_A2_A8.csv": {
+        "rows": 336,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 20.5,
+            "max": 76.64659724761022
+          },
+          "rho_1e6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.8031076503737122,
+            "max": 4.160070365956199
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1446017908549804,
+            "max": 1.1421589385799034
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.21
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.33
+          }
+        }
+      },
+      "cohort_subject_median_summary.csv": {
+        "rows": 48,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subjects": {
+            "na": 0,
+            "inf": 0,
+            "min": 14.0,
+            "max": 14.0
+          },
+          "median_of_subject_median_kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 16.0,
+            "max": 76.40566788643402
+          },
+          "median_of_subject_median_rho_1e6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2278886596245418,
+            "max": 3.129034353693829
+          },
+          "median_of_subject_median_V_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1983303630178711,
+            "max": 2.872226937866172
+          },
+          "median_subject_frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.495
+          },
+          "median_subject_frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.2215570648121788
+          },
+          "interpretation": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "cohort_weight15_exploratory.csv": {
+        "rows": 336,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "kio_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 86.12315711356939
+          },
+          "rho_1e6_median": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1389205036907673,
+            "max": 3.525723159820375
+          },
+          "V_median_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1983303630178711,
+            "max": 4.608570382560915
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.69
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.36
+          }
+        }
+      },
+      "cohort_weight15_paired_2000.csv": {
+        "rows": 672,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 618.0,
+            "max": 2000.0
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 82.92339521076372
+          },
+          "rho_1e6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1243089385361435,
+            "max": 3.606403608654393
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2318023676916382,
+            "max": 4.604842835445536
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0045,
+            "max": 0.3952702702702703
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0005,
+            "max": 0.6711711711711712
+          }
+        }
+      },
+      "cohort_weight15_paired_2000_cortex_V.csv": {
+        "rows": 224000,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.041156393598142,
+            "max": 78.37498600398688
+          }
+        }
+      },
+      "cohort_weight15_paired_2000_partial.csv": {
+        "rows": 672,
+        "cols": 10,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 618.0,
+            "max": 2000.0
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 82.92339521076372
+          },
+          "rho_1e6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1243089385361435,
+            "max": 3.606403608654393
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.2318023676916382,
+            "max": 4.604842835445536
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0045,
+            "max": 0.3952702702702703
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0005,
+            "max": 0.6711711711711712
+          }
+        }
+      },
+      "forward_nearest_curves.csv": {
+        "rows": 111,
+        "cols": 14,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 20.0
+          },
+          "Delta_target_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 36.333333333333336,
+            "max": 50.0
+          },
+          "target_kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 71.0
+          },
+          "target_rho": {
+            "na": 0,
+            "inf": 0,
+            "min": 180000.0,
+            "max": 1200000.0
+          },
+          "target_V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.66,
+            "max": 5.0
+          },
+          "entry": {
+            "na": 0,
+            "inf": 0,
+            "min": 7909.0,
+            "max": 13197.0
+          },
+          "actual_kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 70.0
+          },
+          "actual_rho": {
+            "na": 0,
+            "inf": 0,
+            "min": 172931.1001451355,
+            "max": 1245402.0695070464
+          },
+          "actual_V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.6968608943644361,
+            "max": 5.383928912836389
+          },
+          "actual_vi": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.8678720000000001,
+            "max": 0.93104875
+          },
+          "b": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 5000.0
+          },
+          "signal": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0261927852417782,
+            "max": 1.0
+          },
+          "Delta_interpolated": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "histogram_mode_tail_summary.csv": {
+        "rows": 8,
+        "cols": 8,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 28000.0,
+            "max": 28000.0
+          },
+          "median_V_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.5954424423700576,
+            "max": 2.872693288473436
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0004285714285714,
+            "max": 0.4998928571428571
+          },
+          "frac_V_ge4": {
+            "na": 0,
+            "inf": 0,
+            "min": 7.142857142857143e-05,
+            "max": 0.43325
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0037857142857142,
+            "max": 0.1957142857142857
+          },
+          "scope": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "kio_GM_lt_WM_counts.csv": {
+        "rows": 8,
+        "cols": 7,
+        "total_na": 7,
+        "total_inf": 0,
+        "columns": {
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_subjects": {
+            "na": 0,
+            "inf": 0,
+            "min": 14.0,
+            "max": 14.0
+          },
+          "n_kio_GM_lt_WM": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 14.0
+          },
+          "subjects_kio_GM_lt_WM": {
+            "na": 7,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_kio_GM_ge_WM": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 14.0
+          },
+          "interpretation": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "paper_II_exact_param_interpolation.csv": {
+        "rows": 32,
+        "cols": 8,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "k_target": {
+            "na": 0,
+            "inf": 0,
+            "min": 12.0,
+            "max": 71.0
+          },
+          "delta": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 8.0
+          },
+          "b": {
+            "na": 0,
+            "inf": 0,
+            "min": 1000.0,
+            "max": 5000.0
+          },
+          "digitized": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0953539839752231,
+            "max": 0.581383644359305
+          },
+          "library_interpolated": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0809931468586405,
+            "max": 0.6275957741746199
+          },
+          "difference": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.1115421813785142,
+            "max": 0.0462121298153148
+          },
+          "library_nearest": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0889437155594101,
+            "max": 0.6810412115643445
+          },
+          "n_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 6.0
+          }
+        }
+      },
+      "paper_II_fig2a_digitized_approx.csv": {
+        "rows": 32,
+        "cols": 12,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "k_target": {
+            "na": 0,
+            "inf": 0,
+            "min": 12.0,
+            "max": 71.0
+          },
+          "color": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "b": {
+            "na": 0,
+            "inf": 0,
+            "min": 1000.0,
+            "max": 5000.0
+          },
+          "digitized_S": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0953539839752231,
+            "max": 0.581383644359305
+          },
+          "library_delta_ms": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 8.0
+          },
+          "library_S": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0889437155594101,
+            "max": 0.6810412115643445
+          },
+          "difference": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.0901852891715215,
+            "max": 0.0996575672050394
+          },
+          "entry_kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 12.0,
+            "max": 70.0
+          },
+          "entry_rho": {
+            "na": 0,
+            "inf": 0,
+            "min": 1245402.0695070464,
+            "max": 1245402.0695070464
+          },
+          "entry_V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.6968608943644361,
+            "max": 0.6968608943644361
+          },
+          "pixel_x": {
+            "na": 0,
+            "inf": 0,
+            "min": 193.0,
+            "max": 360.0
+          },
+          "pixel_y": {
+            "na": 0,
+            "inf": 0,
+            "min": 501.5,
+            "max": 596.5
+          }
+        }
+      },
+      "paper_I_fig4a_digitized_approx.csv": {
+        "rows": 8,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "case": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "k_target": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 24.0
+          },
+          "b": {
+            "na": 0,
+            "inf": 0,
+            "min": 1000.0,
+            "max": 3000.0
+          },
+          "digitized": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.1015163390876226,
+            "max": 0.5817091329374359
+          },
+          "library": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0997767778101219,
+            "max": 0.5741701004442833
+          },
+          "difference": {
+            "na": 0,
+            "inf": 0,
+            "min": -0.0075390324931525,
+            "max": -0.0001343337626193
+          },
+          "pixel_x": {
+            "na": 0,
+            "inf": 0,
+            "min": 220.0,
+            "max": 307.0
+          },
+          "pixel_y": {
+            "na": 0,
+            "inf": 0,
+            "min": 832.0,
+            "max": 948.0
+          },
+          "n_nodes": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.0,
+            "max": 3.0
+          }
+        }
+      },
+      "peak_sensitivity_linear_log_kde.csv": {
+        "rows": 8,
+        "cols": 6,
+        "total_na": 4,
+        "total_inf": 0,
+        "columns": {
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 28000.0,
+            "max": 28000.0
+          },
+          "high_branch_KDE_mode_linear_measure_pL": {
+            "na": 2,
+            "inf": 0,
+            "min": 3.693676483538492,
+            "max": 8.68561872909699
+          },
+          "high_branch_KDE_mode_log_measure_pL": {
+            "na": 2,
+            "inf": 0,
+            "min": 3.629005977748245,
+            "max": 8.385326367265336
+          },
+          "KDE_note": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      },
+      "rare_tail_pooled_counts.csv": {
+        "rows": 8,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n_total": {
+            "na": 0,
+            "inf": 0,
+            "min": 28000.0,
+            "max": 28000.0
+          },
+          "V_ge_3_count": {
+            "na": 0,
+            "inf": 0,
+            "min": 12.0,
+            "max": 13997.0
+          },
+          "V_ge_5_count": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 10215.0
+          },
+          "V_ge_10_count": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 652.0
+          },
+          "V_ge_3_fraction": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0004285714285714,
+            "max": 0.4998928571428571
+          },
+          "V_ge_5_fraction": {
+            "na": 0,
+            "inf": 0,
+            "min": 3.571428571428572e-05,
+            "max": 0.3648214285714286
+          },
+          "V_ge_10_fraction": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0,
+            "max": 0.0232857142857142
+          }
+        }
+      },
+      "sampled_cortical_V.csv": {
+        "rows": 5600,
+        "cols": 4,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "subject": {
+            "na": 0,
+            "inf": 0,
+            "min": 1.0,
+            "max": 14.0
+          },
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0481388502579329,
+            "max": 19.004164337565637
+          }
+        }
+      },
+      "sub001_L2s_sensitivity.csv": {
+        "rows": 24,
+        "cols": 9,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "n": {
+            "na": 0,
+            "inf": 0,
+            "min": 100.0,
+            "max": 100.0
+          },
+          "kio": {
+            "na": 0,
+            "inf": 0,
+            "min": 9.5,
+            "max": 51.1555423990029
+          },
+          "rho_1e6": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.192987773009745,
+            "max": 2.98823209274826
+          },
+          "V": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.435008532883483,
+            "max": 3.3579726089800017
+          },
+          "frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.02,
+            "max": 0.32
+          },
+          "frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.01,
+            "max": 0.52
+          }
+        }
+      },
+      "weight15_subject_summary.csv": {
+        "rows": 48,
+        "cols": 8,
+        "total_na": 0,
+        "total_inf": 0,
+        "columns": {
+          "arm": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "method": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "region": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          },
+          "subjects": {
+            "na": 0,
+            "inf": 0,
+            "min": 14.0,
+            "max": 14.0
+          },
+          "median_subject_median_V_pL": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.31756988000117,
+            "max": 2.872226937866172
+          },
+          "median_subject_frac_V_ge3": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.0049999999999999,
+            "max": 0.495
+          },
+          "median_subject_frac_V_2to4": {
+            "na": 0,
+            "inf": 0,
+            "min": 0.012,
+            "max": 0.2550329986158397
+          },
+          "interpretation": {
+            "na": 0,
+            "empty_str": 0,
+            "dtype": "object"
+          }
+        }
+      }
+    }
+  }
+}

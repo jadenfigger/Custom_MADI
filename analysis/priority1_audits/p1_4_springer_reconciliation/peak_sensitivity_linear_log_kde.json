@@ -1,0 +1,225 @@
+[
+  {
+    "arm": "A2",
+    "method": "Bayes",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      1.125
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      1.1544336980734289
+    ],
+    "linear_KDE_modes_pL": [
+      1.0949011281107683
+    ],
+    "logV_KDE_modes_pL": [
+      1.1166994979608234
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": 3.6936764835384923,
+    "high_branch_KDE_mode_log_measure_pL": 3.6505995138273404,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  },
+  {
+    "arm": "A2",
+    "method": "MAP",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      1.625,
+      2.375,
+      3.375,
+      4.625,
+      5.375,
+      6.375,
+      7.375,
+      8.625,
+      10.125
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      0.0635684054640382,
+      0.14151822173824705,
+      0.22874678020162548,
+      0.4339221559802515,
+      0.7013817360015928,
+      1.561440708069707,
+      3.4761342642256805,
+      9.082006250854555
+    ],
+    "linear_KDE_modes_pL": [
+      0.4098196392785571,
+      8.605711422845692
+    ],
+    "logV_KDE_modes_pL": [
+      0.46095824163665267,
+      3.5068757501393186
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": 3.9665551839464883,
+    "high_branch_KDE_mode_log_measure_pL": 3.817966070665869,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  },
+  {
+    "arm": "A8",
+    "method": "Bayes",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      0.625
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      0.6862839939928554
+    ],
+    "linear_KDE_modes_pL": [
+      0.7244845695237788
+    ],
+    "logV_KDE_modes_pL": [
+      0.7236790583254272
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": null,
+    "high_branch_KDE_mode_log_measure_pL": null,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  },
+  {
+    "arm": "A8",
+    "method": "MAP",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      0.625
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      0.19763736371710894,
+      0.3068151125641198,
+      0.4267097035606514,
+      0.6624303384129283,
+      0.9212892121625519,
+      1.1478888396586402,
+      1.596451043098323
+    ],
+    "linear_KDE_modes_pL": [
+      0.6978125463237415,
+      0.8102319883303674,
+      0.9557159721036479,
+      1.1144257725835902,
+      1.3062001148301874,
+      1.5310389988434392
+    ],
+    "logV_KDE_modes_pL": [
+      0.3173014415326385,
+      0.6965153863504696,
+      0.8137876154594491,
+      0.9508049585884499
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": null,
+    "high_branch_KDE_mode_log_measure_pL": null,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  },
+  {
+    "arm": "L2s",
+    "method": "Bayes",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      0.625
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      0.1469563238643892,
+      0.7054458901187105,
+      3.3864068642912772
+    ],
+    "linear_KDE_modes_pL": [
+      0.8544493226402305
+    ],
+    "logV_KDE_modes_pL": [
+      0.1465582858875568,
+      0.7359592590972812,
+      3.285809289778109
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": 3.7959866220735785,
+    "high_branch_KDE_mode_log_measure_pL": 3.6290059777482453,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  },
+  {
+    "arm": "L2s",
+    "method": "MAP",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      2.125,
+      2.875,
+      3.875,
+      4.625,
+      5.375,
+      6.375,
+      7.375,
+      8.625,
+      10.125
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      0.08977062215267889,
+      0.1752296694034908,
+      0.34204326875482605,
+      0.6676586111173448,
+      1.5404450566237777,
+      2.152201432511461,
+      5.86939078587066,
+      8.200299778952482,
+      43.6529145752657
+    ],
+    "linear_KDE_modes_pL": [
+      0.5297595190380762,
+      5.887074148296593
+    ],
+    "logV_KDE_modes_pL": [
+      0.66882516566235,
+      5.947857273256263
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": 5.842809364548495,
+    "high_branch_KDE_mode_log_measure_pL": 6.262745731531787,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  },
+  {
+    "arm": "L8",
+    "method": "Bayes",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      0.625
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      0.11809964379085224,
+      0.18873614827578575,
+      0.30162100851940543,
+      0.6588791344984564
+    ],
+    "linear_KDE_modes_pL": [
+      0.7407589203061248
+    ],
+    "logV_KDE_modes_pL": [
+      0.7180044492864412
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": 8.34448160535117,
+    "high_branch_KDE_mode_log_measure_pL": 8.385326367265336,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  },
+  {
+    "arm": "L8",
+    "method": "MAP",
+    "n": 28000,
+    "linear_025pL_histogram_modes": [
+      0.625,
+      2.125
+    ],
+    "log_histogram_modes_V_per_log_unit": [
+      0.11594068151358398,
+      0.21373898161867846,
+      0.33815798815251774,
+      0.4591383767707942,
+      0.7264061454611906,
+      2.1186699743696207
+    ],
+    "linear_KDE_modes_pL": [
+      0.7357700170230139
+    ],
+    "logV_KDE_modes_pL": [
+      0.28914801924516315,
+      0.7155771742496738
+    ],
+    "high_branch_KDE_mode_linear_measure_pL": 8.68561872909699,
+    "high_branch_KDE_mode_log_measure_pL": 8.123482185328992,
+    "KDE_note": "Scott-bandwidth KDE on deterministic 5000-voxel subsample; logV modes describe density per logV, linear modes density per pL."
+  }
+]

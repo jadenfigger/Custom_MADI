@@ -1,0 +1,19 @@
+{
+  "train_geometries": 11,
+  "test_geometries": 3,
+  "train_entries": 407,
+  "test_entries": 111,
+  "delta8_sigma_m": {
+    "median": 0.003347563010757984,
+    "p95": 0.006070556982084788,
+    "p99": 0.007303401279919432,
+    "max": 0.007849390872685194
+  },
+  "delta6_sigma_m": {
+    "median": 0.004049366698640768,
+    "p95": 0.007958792985792886,
+    "p99": 0.009742877853748328,
+    "max": 0.009925784570521168
+  },
+  "note": "geometry-held-out on nominal rho,V across all k; matched Delta 13,19,30,49 and b=0..12000 step500, 20 PCs trained exclusively on delta8."
+}

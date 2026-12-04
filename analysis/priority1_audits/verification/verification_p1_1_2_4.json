@@ -1,0 +1,925 @@
+{
+  "audit_scope": [
+    "preflight",
+    "p1_1_discrepancy_and_transfer",
+    "p1_2_scaling_and_kurtosis",
+    "p1_4_springer_reconciliation"
+  ],
+  "deferred_workstreams": [
+    "p1_3_gm_mc_and_microphysics"
+  ],
+  "overall_status": "PASS_WITH_DOCUMENTED_CAVEATS",
+  "workstreams": {
+    "preflight": {
+      "status": "PASS",
+      "nan_scan": {
+        "all_json_valid_and_finite": true,
+        "final_csvs_checked": 1,
+        "unexpected_na_count": 0,
+        "total_inf_count": 0,
+        "csv_details": {
+          "inputs.csv": {
+            "rows": 260,
+            "cols": 4,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          }
+        }
+      },
+      "unit_checks": {
+        "gpu_total_mib_positive": true,
+        "ram_total_gb_plausible": true,
+        "universal_archive_gb_plausible": true,
+        "all_inputs_exist": true,
+        "size_mismatches_count": 0
+      },
+      "consistency_checks": [
+        {
+          "quantity": "inputs.csv total existing files",
+          "readme_value": 260,
+          "recomputed_value": 260,
+          "match": true
+        },
+        {
+          "quantity": "universal_archive_bytes",
+          "readme_value": 15242165309,
+          "recomputed_value": 15242165309,
+          "match": true
+        },
+        {
+          "quantity": "c2_cortical_gm_voxels_qc (label 2)",
+          "readme_value": 42655,
+          "recomputed_value": 42655,
+          "match": true
+        },
+        {
+          "quantity": "c2_deep_wm_voxels_qc (label 5)",
+          "readme_value": 22302,
+          "recomputed_value": 22302,
+          "match": true
+        },
+        {
+          "quantity": "cdmd_sessions_with_part_real_nifti (inputs.csv distinct sub/ses)",
+          "readme_value": 21,
+          "recomputed_value": 21,
+          "match": true
+        }
+      ],
+      "reproducibility": {
+        "method": "Re-verified all 260 file paths and byte sizes in inputs.csv plus C2 NIfTI label-2/5 voxel counts",
+        "max_abs_diff": 0.0,
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "CUDA availability check (fitters_gpu, walker_gpu)",
+          "status": "DONE",
+          "note": "Both True on RTX 2060 Max-Q.",
+          "file": "analysis/priority1_audits/preflight/metrics.json"
+        },
+        {
+          "item": "Priority 0 outputs exist (--fit-s0, harmonized C2 maps & T1w masks)",
+          "status": "DONE",
+          "note": "All paths present; --fit-s0 numerical correctness later verified in P1.1 fit_s0_check.json.",
+          "file": "analysis/priority1_audits/preflight/inputs.csv"
+        },
+        {
+          "item": "Key library & 21 CDMD part-real sessions exist",
+          "status": "DONE",
+          "note": "260/260 inventoried files exist with exact byte sizes.",
+          "file": "analysis/priority1_audits/preflight/inputs.csv"
+        }
+      ],
+      "issues": [],
+      "key_locked_metrics": {
+        "c2_cortical_gm_voxels": {
+          "value": 42655,
+          "source": "analysis/priority1_audits/preflight/metrics.json"
+        },
+        "c2_deep_wm_voxels": {
+          "value": 22302,
+          "source": "analysis/priority1_audits/preflight/metrics.json"
+        },
+        "cdmd_part_real_sessions": {
+          "value": 21,
+          "source": "analysis/priority1_audits/preflight/metrics.json"
+        }
+      }
+    },
+    "p1_1_discrepancy_and_transfer": {
+      "status": "PASS",
+      "nan_scan": {
+        "all_json_valid_and_finite": true,
+        "final_csvs_checked": 8,
+        "unexpected_na_count": 0,
+        "total_inf_count": 0,
+        "csv_details": {
+          "subject_tiers_canonical.csv": {
+            "rows": 252,
+            "cols": 13,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "subject_tiers_rhoV2x.csv": {
+            "rows": 252,
+            "cols": 13,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "subject_tier_summary.csv": {
+            "rows": 36,
+            "cols": 16,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "thermal_proxy_by_subject_region.csv": {
+            "rows": 84,
+            "cols": 12,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "c2_full_fit_summary.csv": {
+            "rows": 40,
+            "cols": 13,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "c2_full_block_bootstrap.csv": {
+            "rows": 40,
+            "cols": 8,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "c2_full_transfer_residuals.csv": {
+            "rows": 56,
+            "cols": 11,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "c2_full_transfer_block_bootstrap.csv": {
+            "rows": 168,
+            "cols": 11,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          }
+        }
+      },
+      "unit_checks": {
+        "sigma_m_exact": true,
+        "thermal_proxy_median_sigma_plausible_0.004_0.01": true,
+        "thermal_proxy_median_sigma": 0.007212833722083594,
+        "thermal_cov_shape_14_6_9_9": true,
+        "c2_delta_ms_in_13_30": true,
+        "c2_b_s_mm2_range": [
+          50.0,
+          9850.0
+        ],
+        "c2_fit_fractions_in_0_1": true,
+        "c2_chi2_positive": true,
+        "cdmd_kio_range_s-1": [
+          21.989115833071747,
+          69.87870728149827
+        ],
+        "cdmd_V_range_pL": [
+          0.5084244833848741,
+          0.7911228680554997
+        ],
+        "superseded_refs_in_metrics_json": [],
+        "npz_keys_sample": [
+          "ras_flat",
+          "summary"
+        ]
+      },
+      "consistency_checks": [
+        {
+          "quantity": "thermal_proxy_median_sigma (NPZ diagonal SDs vs metrics.json & README 0.00721)",
+          "readme_value": 0.007212833722083594,
+          "recomputed_value": 0.007212833722083594,
+          "match": true
+        },
+        {
+          "quantity": "CDMD canonical cortical_GM T0 median k_io (s^-1)",
+          "readme_value": 69.39296997335867,
+          "recomputed_value": 69.39296997335867,
+          "match": true
+        },
+        {
+          "quantity": "CDMD canonical cortical_GM T2 k_io 90%-width ratio vs T0",
+          "readme_value": 1.3021739130434784,
+          "recomputed_value": 1.3021739130434784,
+          "match": true
+        },
+        {
+          "quantity": "C2 cortical_GM fixed bayes_V median (pL) from NPZ vs c2_full_fit_summary.csv",
+          "readme_value": 0.3948552472168694,
+          "recomputed_value": 0.3948552472168694,
+          "match": true
+        },
+        {
+          "quantity": "C2 cortical_GM free bayes_kio median (s^-1) from NPZ vs c2_full_fit_summary.csv",
+          "readme_value": 78.2337373411805,
+          "recomputed_value": 78.2337373411805,
+          "match": true
+        },
+        {
+          "quantity": "C2 deep_WM fixed bayes_V median (pL) from NPZ vs c2_full_fit_summary.csv",
+          "readme_value": 0.2902587242839312,
+          "recomputed_value": 0.2902587242839312,
+          "match": true
+        },
+        {
+          "quantity": "C2 cortical_GM free map_amp lower-bound fraction (amp==0.5)",
+          "readme_value": 0.0909858164341812,
+          "recomputed_value": 0.09098581643418122,
+          "match": true
+        },
+        {
+          "quantity": "c2_full_fit_summary.csv vs c2_full_block_bootstrap.csv max CI diff",
+          "readme_value": 0.0,
+          "recomputed_value": 4.440892098500626e-16,
+          "match": true
+        }
+      ],
+      "reproducibility": {
+        "method": "Re-ran verify_c2_full_subset logic on 64 voxels x 4 region/mode combos from c2pre_sub-01_maps.npz and lib_d6_D13-30_allb_rhoV2x.npz",
+        "max_abs_diff_vs_worker_repro_json": 1.0444978215673473e-12,
+        "max_abs_diff_params_vs_saved_npz": 9.947598300641403e-14,
+        "max_abs_diff_chi2_vs_saved_npz": 0.0003672525043021402,
+        "details": [
+          {
+            "region": "cortical_GM",
+            "mode": "fixed",
+            "max_abs_diff_vs_npz_params": 4.263256414560601e-14,
+            "max_abs_diff_vs_npz_chi2": 0.00028091306524746784,
+            "max_abs_diff_vs_worker_json": 5.400124791776761e-13
+          },
+          {
+            "region": "cortical_GM",
+            "mode": "free",
+            "max_abs_diff_vs_npz_params": 2.842170943040401e-14,
+            "max_abs_diff_vs_npz_chi2": 0.00031966928552196183,
+            "max_abs_diff_vs_worker_json": 1.0444978215673473e-12
+          },
+          {
+            "region": "deep_WM",
+            "mode": "fixed",
+            "max_abs_diff_vs_npz_params": 2.842170943040401e-14,
+            "max_abs_diff_vs_npz_chi2": 0.0003333610591513825,
+            "max_abs_diff_vs_worker_json": 4.973799150320701e-13
+          },
+          {
+            "region": "deep_WM",
+            "mode": "free",
+            "max_abs_diff_vs_npz_params": 9.947598300641403e-14,
+            "max_abs_diff_vs_npz_chi2": 0.0003672525043021402,
+            "max_abs_diff_vs_worker_json": 1.2789769243681803e-13
+          }
+        ],
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "14-subject LOSO thermal variance & structured discrepancy (T0/T1/T2) across 6 ROIs",
+          "status": "PARTIAL",
+          "note": "Honestly documented deviations: uses b0-propagated thermal proxy (not ses-01/ses-02 rescan variance), 100 sampled voxels/ROI/subject (not all voxels), and plug-in PSD-projected residual second moment.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        {
+          "item": "Tabulate T0/T1/T2 estimates & CI width ratios for canonical and _rhoV2x",
+          "status": "DONE",
+          "note": "All 36 rows (2 libraries x 6 ROIs x 3 tiers) complete and finite.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        {
+          "item": "Independent harmonized C2 cortical GM & WM fits (MAP/Bayes, fixed/free S0, medians/IQRs/bootstrap CIs)",
+          "status": "DONE",
+          "note": "Full masks (42,655 GM / 22,302 WM), 500 spatial block-bootstrap replicates; fits in sigma_m units, residuals in sigma_m and b0-thermal proxy units.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        {
+          "item": "Frozen CDMD -> C2 posterior-predictive transfer residuals & excess chi2",
+          "status": "DONE",
+          "note": "All 14 in-support shells evaluated (9 fit + 5 held-out low-b incl. b=50); b=13500/17800 excluded rather than extrapolated.",
+          "file": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_transfer_residuals.csv"
+        }
+      ],
+      "issues": [
+        "No numerical or unit errors. Note documented methodological caveats: T1/T2 use b0-propagated thermal proxy (0.00721 normalized) rather than ses-01/ses-02 rescan variance, and 100 voxels/subject/ROI rather than full ROIs."
+      ],
+      "key_locked_metrics": {
+        "thermal_proxy_median_sigma": {
+          "value": 0.007212833722083594,
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/metrics.json"
+        },
+        "cdmd_gm_canonical_T0": {
+          "kio_s-1": 69.39296997335867,
+          "rho_1e6_per_uL": 1.1683677568555164,
+          "V_pL": 0.7538890740457596,
+          "width_ratio_vs_T0": {
+            "kio": 1.0,
+            "rho": 1.0,
+            "V": 1.0
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "cdmd_gm_canonical_T1": {
+          "kio_s-1": 64.3777628099785,
+          "rho_1e6_per_uL": 1.1013056446459435,
+          "V_pL": 0.7754128234052968,
+          "width_ratio_vs_T0": {
+            "kio": 0.3875,
+            "rho": 0.4429136667041771,
+            "V": 0.42106681425671
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "cdmd_gm_canonical_T2": {
+          "kio_s-1": 67.0800140226871,
+          "rho_1e6_per_uL": 1.1515738818915735,
+          "V_pL": 0.7543877645280745,
+          "width_ratio_vs_T0": {
+            "kio": 1.3021739130434784,
+            "rho": 0.7514886978866356,
+            "V": 0.7191679288556712
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "cdmd_gm_rhoV2x_T2": {
+          "kio_s-1": 67.75868162985117,
+          "rho_1e6_per_uL": 1.1324921065566498,
+          "V_pL": 0.7657240312156539,
+          "width_ratio_vs_T0": {
+            "kio": 1.190909090909091,
+            "rho": 0.744672921710654,
+            "V": 0.6599658959531038
+          },
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/subject_tier_summary.csv"
+        },
+        "c2_gm_fixed_bayes_V_pL": {
+          "median": 0.3948552472168694,
+          "iqr": [
+            0.3463007373214662,
+            0.4557304385300629
+          ],
+          "block_boot_95ci": [
+            0.3919167863815982,
+            0.3978941419838964
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_fixed_bayes_kio_s-1": {
+          "median": 72.66310169326482,
+          "iqr": [
+            56.17428405659277,
+            89.09560852654553
+          ],
+          "block_boot_95ci": [
+            71.58752908977645,
+            73.7087809987224
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_free_bayes_V_pL": {
+          "median": 0.3776883639441261,
+          "iqr": [
+            0.3338298592120655,
+            0.4208463514215048
+          ],
+          "block_boot_95ci": [
+            0.3749474693365777,
+            0.3802492066148488
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_free_bayes_kio_s-1": {
+          "median": 78.2337373411805,
+          "iqr": [
+            60.919967931713614,
+            90.20913398927866
+          ],
+          "block_boot_95ci": [
+            77.24914723177451,
+            79.18025949192781
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_gm_free_map_amp": {
+          "median": 0.925634367552592,
+          "iqr": [
+            0.7301645727964339,
+            1.0543114065947037
+          ],
+          "block_boot_95ci": [
+            0.9168204122485236,
+            0.9332847479149896
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_wm_fixed_bayes_V_pL": {
+          "median": 0.2902587242839312,
+          "iqr": [
+            0.2546336659716702,
+            0.3266025380265148
+          ],
+          "block_boot_95ci": [
+            0.2867819419025552,
+            0.2932738277210132
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_wm_fixed_bayes_kio_s-1": {
+          "median": 41.31591425315642,
+          "iqr": [
+            32.91277898577116,
+            54.90756419006672
+          ],
+          "block_boot_95ci": [
+            40.32536245720232,
+            42.26976968575693
+          ],
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_fit_summary.csv"
+        },
+        "c2_transfer_gm_fixed_excess_chi2_sigma_m": {
+          "value": 99.10970167560504,
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_transfer_residuals.csv"
+        },
+        "c2_transfer_wm_fixed_excess_chi2_sigma_m": {
+          "value": 414.8500284424958,
+          "source": "analysis/priority1_audits/p1_1_discrepancy_and_transfer/c2_full_transfer_residuals.csv"
+        }
+      }
+    },
+    "p1_2_scaling_and_kurtosis": {
+      "status": "PASS",
+      "nan_scan": {
+        "all_json_valid_and_finite": true,
+        "final_csvs_checked": 8,
+        "unexpected_na_count": 0,
+        "total_inf_count": 0,
+        "csv_details": {
+          "surface.csv": {
+            "rows": 57960,
+            "cols": 17,
+            "total_na": 16416,
+            "total_inf": 0,
+            "expected_na_note": "Expected boundary blanks documented in README: dlnV_dlnteff has 5,760 NAs (90.06% finite) and dlnV_dlndelta_at_teff has 10,656 NAs (81.61% finite) where stored neighbor timing pairs are absent (no extrapolation)."
+          },
+          "beta_best.csv": {
+            "rows": 182,
+            "cols": 19,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "beta_full_profiles.csv": {
+            "rows": 12922,
+            "cols": 10,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "beta_full_cases.csv": {
+            "rows": 182,
+            "cols": 4,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "roi_mean_sensitivity.csv": {
+            "rows": 28,
+            "cols": 15,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "phase_proxy.csv": {
+            "rows": 805,
+            "cols": 8,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "replicated_best.csv": {
+            "rows": 528,
+            "cols": 13,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "numerical_checks.csv": {
+            "rows": 12,
+            "cols": 7,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          }
+        }
+      },
+      "unit_checks": {
+        "delta_ms_range": [
+          1.0,
+          20.0
+        ],
+        "Delta_ms_range": [
+          10.0,
+          60.0
+        ],
+        "no_invalid_delta_gt_Delta": true,
+        "b_s_mm2_used": [
+          1500,
+          2500,
+          3500,
+          4500,
+          6000,
+          7000,
+          8500,
+          10000
+        ],
+        "noise_sd_exact_sigma_m": true,
+        "D_0_1000_um2_per_ms_plausible": true,
+        "D_0_1000_range_um2_per_ms": [
+          0.1793091435150214,
+          0.8073617225046588
+        ],
+        "fractions_in_0_1": true,
+        "physics_guard_C2_b6000_check": {
+          "G_mT_m": 460.11694266270814,
+          "lg_um": 2.8993306110145793,
+          "R_um_at_0.815pL": 5.79514274565321,
+          "lg_lt_R": true
+        },
+        "expected_na_derivatives_match_metrics": {
+          "teff_na": 5760,
+          "delta_na": 10656,
+          "teff_frac_match": true,
+          "delta_frac_match": true
+        }
+      },
+      "consistency_checks": [
+        {
+          "quantity": "surface.csv rows & finite teff-derivative fraction",
+          "readme_value": 0.9006211180124224,
+          "recomputed_value": 0.9006211180124224,
+          "match": true
+        },
+        {
+          "quantity": "surface.csv (delta=6, Delta=13) V_median (pL)",
+          "readme_value": 0.1693947477403519,
+          "recomputed_value": 0.1693947477403519,
+          "match": true
+        },
+        {
+          "quantity": "Full-ROI cortical_GM median beta",
+          "readme_value": 0.1,
+          "recomputed_value": 0.1,
+          "match": true
+        },
+        {
+          "quantity": "Full-ROI cortical_GM median delta_chi2(beta=0)",
+          "readme_value": 0.2753326296806335,
+          "recomputed_value": 0.27533262968063366,
+          "match": true
+        },
+        {
+          "quantity": "Full-ROI cerebral_WM median delta_chi2(beta=0)",
+          "readme_value": 1.5480449199676514,
+          "recomputed_value": 1.5480449199676511,
+          "match": true
+        },
+        {
+          "quantity": "Replicated noisy closed-cell fraction inside full-ROI GM beta range",
+          "readme_value": 0.95,
+          "recomputed_value": 0.95,
+          "match": true
+        },
+        {
+          "quantity": "Replicated noisy sticks fraction inside full-ROI WM beta range",
+          "readme_value": 0.88,
+          "recomputed_value": 0.88,
+          "match": true
+        },
+        {
+          "quantity": "Phase proxy (delta=6, Delta=13, b<=1000)",
+          "readme_value": 0.8563581764480198,
+          "recomputed_value": 0.8563581764480198,
+          "match": true
+        }
+      ],
+      "reproducibility": {
+        "method": "Re-extracted row 12904 from madi_dense_universal_remediated.npz at 4 protocol (delta,Delta) pairs; recomputed MC SE and quadratic cumulant proxy K(0..1000/1500/2000)",
+        "max_abs_diff_signal": 0.0,
+        "max_abs_diff_mc_se": 9.655948566764105e-12,
+        "max_abs_diff_phase_proxy_K": 0.0,
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "Within-CDMD beta-profile across 14 subjects (GM & WM) vs closed-cell, sticks, and exchanging SMEX controls",
+          "status": "DONE",
+          "note": "Full-ROI + 100-voxel + coarse-grid sensitivity + 100-draw noisy replication completed; honestly documents sigma_m as working scale on ROI means.",
+          "file": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/beta_full_profiles.csv"
+        },
+        {
+          "item": "Exact library effective-volume surface V_fit(delta, Delta) & local log-derivatives across l_g/R crossover",
+          "status": "DONE",
+          "note": "72 SMEX tissues x 805 stored timing pairs (57,960 rows); 215 absent/invalid pairs not extrapolated.",
+          "file": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/surface.csv"
+        },
+        {
+          "item": "Single-cell/ensemble walker phase kurtosis kappa_4(delta, Delta) to pinpoint Gaussian-phase breakdown",
+          "status": "PARTIAL",
+          "note": "Honestly documented deviation: raw phase moments unavailable and GPU reserved for P1.3, so finite-window ensemble cumulant proxy K(0..1000/1500/2000) computed on k_io=0 row 12904; strongly window-dependent and cannot pinpoint single-cell breakdown.",
+          "file": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/phase_proxy.csv"
+        }
+      ],
+      "issues": [
+        "No numerical or unit errors. Phase-kurtosis deliverable is a finite-b ensemble cumulant proxy (honestly documented); exact single-cell phase kurtosis would require raw walker phase moments."
+      ],
+      "key_locked_metrics": {
+        "human_full_roi_gm": {
+          "median_beta": 0.1,
+          "beta_range": [
+            -0.1999999999999999,
+            0.2000000000000001
+          ],
+          "median_delta_chi2_zero": 0.2753326296806335,
+          "median_delta_chi2_le_1_width": 0.4,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "human_full_roi_wm": {
+          "median_beta": -0.3999999999999999,
+          "beta_range": [
+            -1.0,
+            -0.1999999999999999
+          ],
+          "median_delta_chi2_zero": 1.5480449199676514,
+          "median_delta_chi2_le_1_width": 0.6000000000000001,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "replicated_closed_in_gm_range_frac": {
+          "value": 0.95,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "replicated_sticks_in_wm_range_frac": {
+          "value": 0.88,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        },
+        "surface_V_median_pL_C2_d6_D13": {
+          "value": 0.1693947477403519,
+          "source": "analysis/priority1_audits/p1_2_scaling_and_kurtosis/metrics.json"
+        }
+      }
+    },
+    "p1_4_springer_reconciliation": {
+      "status": "PASS",
+      "nan_scan": {
+        "all_json_valid_and_finite": true,
+        "final_csvs_checked": 13,
+        "unexpected_na_count": 0,
+        "total_inf_count": 0,
+        "csv_details": {
+          "cohort_2000.csv": {
+            "rows": 672,
+            "cols": 10,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "cohort_subject_median_summary.csv": {
+            "rows": 48,
+            "cols": 10,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "cohort_2000_cortex_V.csv": {
+            "rows": 224000,
+            "cols": 4,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "cohort_weight15_paired_2000.csv": {
+            "rows": 672,
+            "cols": 10,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "weight15_subject_summary.csv": {
+            "rows": 48,
+            "cols": 8,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "histogram_mode_tail_summary.csv": {
+            "rows": 8,
+            "cols": 8,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "kio_GM_lt_WM_counts.csv": {
+            "rows": 8,
+            "cols": 7,
+            "total_na": 7,
+            "total_inf": 0,
+            "expected_na_note": "Expected blank subject list (7 NAs) for the 7 arm/method rows where n_kio_GM_lt_WM == 0."
+          },
+          "peak_sensitivity_linear_log_kde.csv": {
+            "rows": 8,
+            "cols": 6,
+            "total_na": 4,
+            "total_inf": 0,
+            "expected_na_note": "Expected blank KDE modes (2 NAs each) for A8 Bayes and A8 MAP which have no secondary high-volume branch (0.15% / 0.04% V>=3 pL)."
+          },
+          "rare_tail_pooled_counts.csv": {
+            "rows": 8,
+            "cols": 9,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "forward_nearest_curves.csv": {
+            "rows": 111,
+            "cols": 14,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "paper_I_fig4a_digitized_approx.csv": {
+            "rows": 8,
+            "cols": 9,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "paper_II_fig2a_digitized_approx.csv": {
+            "rows": 32,
+            "cols": 12,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          },
+          "paper_II_exact_param_interpolation.csv": {
+            "rows": 32,
+            "cols": 8,
+            "total_na": 0,
+            "total_inf": 0,
+            "expected_na_note": null
+          }
+        }
+      },
+      "unit_checks": {
+        "sigma_m_exact": true,
+        "n_subjects": true,
+        "fractions_in_0_1": true,
+        "V_positive_pL": true,
+        "kio_nonneg_s-1": true,
+        "wcv_percentages_in_0_100": true,
+        "retest_csv_check_canonical": [],
+        "retest_csv_check_rhoV2x": []
+      },
+      "consistency_checks": [
+        {
+          "quantity": "Pooled L2s MAP cortical V>=3 pL voxel count (of 28,000)",
+          "readme_value": 13997,
+          "recomputed_value": 13997,
+          "match": true
+        },
+        {
+          "quantity": "Pooled A8 MAP / Bayes cortical V>=3 pL voxel counts",
+          "readme_value": [
+            12,
+            41
+          ],
+          "recomputed_value": [
+            12,
+            41
+          ],
+          "match": true
+        },
+        {
+          "quantity": "k_io(GM) < k_io(WM) subject counts (L2s MAP=14/14, all others=0/14)",
+          "readme_value": {
+            "L2s_MAP": 14,
+            "others_max": 0
+          },
+          "recomputed_value": {
+            "L2s_MAP": 14,
+            "others_max": 0
+          },
+          "match": true
+        },
+        {
+          "quantity": "Paired 4-shell baseline equivalence max abs diff (168 rows)",
+          "readme_value": 0.0,
+          "recomputed_value": 0.0,
+          "match": true
+        },
+        {
+          "quantity": "15-pt weighting cortical MAP: baseline V=2.872 pL, frac_ge3=49.5%; anchor_6750 frac_ge3=42.4%",
+          "readme_value": [
+            2.872,
+            0.495,
+            0.424
+          ],
+          "recomputed_value": [
+            2.872,
+            0.495,
+            0.424
+          ],
+          "match": true
+        },
+        {
+          "quantity": "Paper I Fig 4a median abs signal difference vs digitized pixels",
+          "readme_value": 0.0023628057425174502,
+          "recomputed_value": 0.002362805742517529,
+          "match": true
+        }
+      ],
+      "reproducibility": {
+        "method": "Recomputed provenance_reconciliation.json relSD% from raw pi_update CSVs and all 48 rows of cohort_subject_median_summary.csv from cohort_2000.csv",
+        "max_abs_diff_relsd_percent": 0.0,
+        "max_abs_diff_cohort_summary": 7.105427357601002e-15,
+        "passed": true
+      },
+      "spec_coverage": [
+        {
+          "item": "Forward-library equivalence check at MADI I Fig 4a & MADI II Fig 2a",
+          "status": "DONE",
+          "note": "Exact parameter interpolation + digitized comparison completed; delta=1 ms honestly labeled finite-pulse proxy.",
+          "file": "analysis/priority1_audits/p1_4_springer_reconciliation/paper_II_exact_param_interpolation.csv"
+        },
+        {
+          "item": "14-subject L2s_D49 MAP vs Bayes vs A8 table + 15-point weighting check",
+          "status": "DONE",
+          "note": "Up to 2,000 sampled voxels/ROI/subject (28,000 pooled cortical voxels); paired 4-shell baseline exact match (0.0 diff). A8 V>=3 pL is 0.04% MAP / 0.15% Bayes (near 0%).",
+          "file": "analysis/priority1_audits/p1_4_springer_reconciliation/cohort_subject_median_summary.csv"
+        },
+        {
+          "item": "Resolve TODO_ANALYSES.md item 2 & lines 64-85 number discrepancies (_rhoV2x vs canonical)",
+          "status": "DONE",
+          "note": "Reconciled wCV (4.6/5.1% rhoV2x vs 4.5/5.2% canonical) and flagged unverified items (amplitude 1.11+/-0.06, prior-free sets).",
+          "file": "analysis/priority1_audits/p1_4_springer_reconciliation/provenance_reconciliation.json"
+        }
+      ],
+      "issues": [],
+      "key_locked_metrics": {
+        "pooled_cortical_V_ge3_frac_L2s_MAP": {
+          "value": 0.49989285714285714,
+          "count": 13997,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/metrics.json"
+        },
+        "pooled_cortical_V_ge3_frac_L2s_Bayes": {
+          "value": 0.15164285714285713,
+          "count": 4246,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/rare_tail_pooled_counts.csv"
+        },
+        "pooled_cortical_V_ge3_frac_A8_MAP": {
+          "value": 0.00042857142857142855,
+          "count": 12,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/rare_tail_pooled_counts.csv"
+        },
+        "pooled_cortical_V_ge3_frac_A8_Bayes": {
+          "value": 0.0014642857142857142,
+          "count": 41,
+          "n": 28000,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/rare_tail_pooled_counts.csv"
+        },
+        "subjects_kio_GM_lt_WM_L2s_MAP": {
+          "value": "14/14",
+          "other_arms": "0/14",
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/kio_GM_lt_WM_counts.csv"
+        },
+        "all9_wcv_percent_rhoV2x": {
+          "rho": 4.6,
+          "kio": 5.1,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/provenance_reconciliation.json"
+        },
+        "all9_wcv_percent_canonical": {
+          "rho": 4.5,
+          "kio": 5.2,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/provenance_reconciliation.json"
+        },
+        "paper_I_fig4a_median_abs_diff": {
+          "value": 0.0023628057425174502,
+          "source": "analysis/priority1_audits/p1_4_springer_reconciliation/metrics.json"
+        }
+      }
+    }
+  }
+}

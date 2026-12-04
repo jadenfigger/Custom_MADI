@@ -1,0 +1,70 @@
+{
+  "consistency_checks": [
+    {
+      "quantity": "Pooled L2s MAP cortical V>=3 pL voxel count (of 28,000)",
+      "readme_value": 13997,
+      "recomputed_value": 13997,
+      "match": true
+    },
+    {
+      "quantity": "Pooled A8 MAP / Bayes cortical V>=3 pL voxel counts",
+      "readme_value": [
+        12,
+        41
+      ],
+      "recomputed_value": [
+        12,
+        41
+      ],
+      "match": true
+    },
+    {
+      "quantity": "k_io(GM) < k_io(WM) subject counts (L2s MAP=14/14, all others=0/14)",
+      "readme_value": {
+        "L2s_MAP": 14,
+        "others_max": 0
+      },
+      "recomputed_value": {
+        "L2s_MAP": 14,
+        "others_max": 0
+      },
+      "match": true
+    },
+    {
+      "quantity": "Paired 4-shell baseline equivalence max abs diff (168 rows)",
+      "readme_value": 0.0,
+      "recomputed_value": 0.0,
+      "match": true
+    },
+    {
+      "quantity": "15-pt weighting cortical MAP: baseline V=2.872 pL, frac_ge3=49.5%; anchor_6750 frac_ge3=42.4%",
+      "readme_value": [
+        2.872,
+        0.495,
+        0.424
+      ],
+      "recomputed_value": [
+        2.872,
+        0.495,
+        0.424
+      ],
+      "match": true
+    },
+    {
+      "quantity": "Paper I Fig 4a median abs signal difference vs digitized pixels",
+      "readme_value": 0.0023628057425174502,
+      "recomputed_value": 0.002362805742517529,
+      "match": true
+    }
+  ],
+  "unit_checks": {
+    "sigma_m_exact": true,
+    "n_subjects": true,
+    "fractions_in_0_1": true,
+    "V_positive_pL": true,
+    "kio_nonneg_s-1": true,
+    "wcv_percentages_in_0_100": true,
+    "retest_csv_check_canonical": [],
+    "retest_csv_check_rhoV2x": []
+  }
+}
