@@ -44,3 +44,17 @@
   shards (same seeds) are a bit-for-bit regression reference for S_mean.
 - **Structural NaN k_real:** k_se/k_ne are undefined for benchmark points with an empty compartment; run_shard no
   longer exits 3 for them and the merger accepts them (counted as `k_real_structural_nan`).
+
+## Stage 2 analysis choices (2026-12-04)
+
+- **PCA rank: 35, not the brief's 20–25.** The amendment's noise criterion (signal variance ≥ replicate/ensemble noise variance per PC) selects 35. Truncation residual at 35 is 0.006 σ_vol median.
+- **Design points for protocol (d): the first 256 Sobol points.** A stride-4 subsequence is not a balanced net and biased the CRLB medians. The other 768 points are held out and reported (`median_relCRLB_pct_heldout`).
+- **Posterior sampler: per-realisation adaptive importance sampling.**
+  - Setup: prior bank, then two t₅ stages combined by deterministic mixture.
+  - It replaced single-stage prior-bank IS (n_eff 2–50) and shared-box iterated IS (n_eff ~12 at κ = 0).
+  - Kish n_eff is now 41–839 (median per cell).
+- **T2-mismatch stress test.** The perturbation comes from an exact no-exchange compartment model (stage2/compartments.py) and is added to the MC truth. It is exact at κ = 0 and an upper bound for κ > 0.
+- **Go/No-Go encoding.**
+  - C1 = max(median relCRLB κ_m, φ_soma) at SNR 50 ≤ 30 %, with Clinical80_PGSE ≥ 60 %.
+  - C2 = median over the 4 archetypes of the posterior-mean-κ suppression ratio vs Clinical80_PGSE ≥ 3×, clean and under T2 mismatch.
+  - GO requires one protocol to pass both; CONDITIONAL means one passes.

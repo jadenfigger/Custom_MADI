@@ -1,0 +1,3411 @@
+{
+  "data": {
+    "n_points": 1088,
+    "n_sobol_points": 1024,
+    "n_columns": 152,
+    "n_volumes_per_protocol": 180,
+    "encoding_sha256": "fc00757d73a6e32f95131ab7858cfcfa1fc775458741db05cba633241c178235",
+    "noise_model": {
+      "T2": 75.0,
+      "T1": 1300.0,
+      "TE_ref": 70.0,
+      "SNR_ref": 50.0,
+      "total_volumes": 180,
+      "spin_echo": "sigma = 1/(SNR sqrt(N)) exp((TE-70)/T2)",
+      "stimulated_echo": "sigma = 2/(SNR sqrt(N)) exp((TE-70)/T2) exp(t_m/T1), TE = filter + readout transverse time"
+    },
+    "design_d_family_volumes": {
+      "b0": 4,
+      "PGSE_Clinical80": 106,
+      "LTE": 0,
+      "STE": 59,
+      "FEXI_bf0": 0,
+      "FEXI_filtered": 11
+    },
+    "recovery_settings": {
+      "n_realisations": 250,
+      "prior_bank": 524288,
+      "snr": 50.0,
+      "kappa_fp": 0.01125,
+      "kappa_detect": 0.0025,
+      "t2_compartments": {
+        "soma": 80.0,
+        "neurite": 65.0,
+        "ecs": 100.0
+      },
+      "truth": "Sol MC S_mean at the benchmark point (archetype or archetype_kappa0)"
+    }
+  },
+  "surrogate": {
+    "cv": {
+      "median_abs_dS": 0.0007392159130740917,
+      "p95_abs_dS": 0.0031796925844686024,
+      "max_abs_dS": 0.03104110729459332,
+      "median_abs_dS_over_sigma_vol": 0.017144209197922033,
+      "p95_abs_dS_over_sigma_vol": 0.10738051557715435,
+      "max_abs_dS_over_sigma_vol": 1.2387034465653348,
+      "mc_se_over_sigma_vol_median": 0.01743185997515178,
+      "z_vs_mc_se_median": 1.1293460001465465,
+      "per_family": {
+        "PGSE_Connectome": {
+          "median": 0.039750138594674383,
+          "p95": 0.15361311187708987
+        },
+        "PGSE_Clinical80": {
+          "median": 0.03094307317756142,
+          "p95": 0.12583744733049904
+        },
+        "BTensor_Clinical80": {
+          "median": 0.026318312764600237,
+          "p95": 0.10991053592739759
+        },
+        "FEXI_DDE_Clinical80": {
+          "median": 0.009175686482548916,
+          "p95": 0.043569359797096044
+        }
+      },
+      "note": "5-fold CV on the 1024 Sobol points; GP hyperparameters from the full fit, weights refit per fold; |dS| in units of the per-volume clinical noise sd at SNR_b0 50 (T2 75 ms, stimulated-echo factor)"
+    },
+    "benchmarks": {
+      "n": 60,
+      "excluded": [
+        "free_water",
+        "free_water",
+        "free_water",
+        "free_water"
+      ],
+      "median_abs_dS_over_sigma_vol": 0.03665060832314361,
+      "p95_abs_dS_over_sigma_vol": 0.3428831431864576,
+      "max_abs_dS_over_sigma_vol": 1.1882883552396566
+    },
+    "pca_rank": 35,
+    "replicate_over_ensemble_ratio_mean_all": 0.9744730716016798,
+    "qc_status": "PASS",
+    "pca": {
+      "whitening": "pooled MC covariance of the point mean (16 ensembles) over the 1024 Sobol points; eigenvalue floor 1e-6",
+      "replicate_over_ensemble_ratio_mean_first_rank": 1.0211504372907743,
+      "replicate_over_ensemble_ratio_mean_all": 0.9744730716016798,
+      "rank_rule": "number of leading PCs with (lambda - nu_ens)/nu_ens >= 1 (signal variance >= MC noise variance)",
+      "rank": 35,
+      "truncation_residual_in_sigma_vol": {
+        "10": {
+          "median": 0.02885332558957801,
+          "p95": 0.19311332021077804,
+          "max": 1.1011855426868165
+        },
+        "15": {
+          "median": 0.013076022805917515,
+          "p95": 0.07216797950906716,
+          "max": 0.4345361733126335
+        },
+        "20": {
+          "median": 0.009111197342617191,
+          "p95": 0.049850102988188455,
+          "max": 0.28194815437293175
+        },
+        "25": {
+          "median": 0.006958932147454752,
+          "p95": 0.04198526933085115,
+          "max": 0.1955637864350141
+        },
+        "30": {
+          "median": 0.006314570003075253,
+          "p95": 0.037746248719471666,
+          "max": 0.16768421596844169
+        },
+        "35": {
+          "median": 0.005827021591425641,
+          "p95": 0.03632185669932034,
+          "max": 0.17353419295458983
+        },
+        "40": {
+          "median": 0.005505537089392939,
+          "p95": 0.03499615174935846,
+          "max": 0.17672977103843254
+        },
+        "50": {
+          "median": 0.004910278283490244,
+          "p95": 0.03162045359391307,
+          "max": 0.13825096442668844
+        }
+      }
+    },
+    "jacobian": {
+      "own_fd": {
+        "max_rel_err": 5.597119827234413e-05,
+        "per_param_max_rel_err": [
+          1.0671053758711436e-05,
+          1.0090452597316851e-05,
+          4.5396450022799174e-05,
+          2.3244066911033944e-05,
+          5.597119827234413e-05
+        ]
+      },
+      "vs_score": {
+        "n_points": 990,
+        "median_abs_z": 1.5403782203678404,
+        "mean_z": 0.10402616848569123,
+        "frac_abs_z_gt_3": 0.23580841527861396,
+        "p99_abs_z": 13.109057720277445,
+        "median_score_se": 0.05922968499362469,
+        "fisher_kappa_ratio_median": 1.0003835679973232,
+        "fisher_kappa_ratio_iqr": [
+          0.9320231951665636,
+          1.0834755709658903
+        ],
+        "note": "z = (dS_hat/dkappa - score estimate) / score MC SE (sigma_m), Sobol points with kappa > 0.002"
+      },
+      "crn_stencil": {
+        "n": 32,
+        "score_vs_fd_median_of_median_abs_z": 0.7408502894618958,
+        "score_vs_fd_max_abs_z": 5.796867780167139,
+        "surrogate_vs_fd_median_of_median_abs_z": 1.1553910363825772,
+        "note": "z in MC sigma units: score vs FD uses both SEs; surrogate vs FD uses the FD SE"
+      }
+    },
+    "audit": {
+      "equilibrium_binomial": {
+        "max_abs_z": 4.083600266790464,
+        "median_point_max_abs_z": 2.5514213050292103,
+        "n_points_over_bonferroni": 30,
+        "bonferroni_z": 3.4938040039432683,
+        "frac_values_over_2p5": 0.011910669975186104,
+        "max_abs_drift_per_100ms": 0.0014335917157619273,
+        "median_abs_drift_per_100ms": 0.000164320833292328
+      },
+      "mc_se": {
+        "median": 0.0006702662794850767,
+        "p95": 0.0010560407536104321,
+        "max": 0.001765975495800376,
+        "median_in_sigma_vol": 0.017426415718864136,
+        "p95_in_sigma_vol": 0.050409248193788274,
+        "per_family": {
+          "PGSE_Connectome": 0.0007326609920710325,
+          "PGSE_Clinical80": 0.0007841750048100948,
+          "BTensor_Clinical80": 0.0006771552143618464,
+          "FEXI_DDE_Clinical80": 0.0005980765563435853
+        }
+      },
+      "replicate_qc": {
+        "n": 64,
+        "n_with_base_present": 64,
+        "n_columns_used": 9664,
+        "z_mean": 0.05955502405354621,
+        "z_std": 1.0441144670538627
+      },
+      "reference_match": {
+        "reference_dir": "analysis/neuropil_waveform_pilot/data/shards",
+        "n_reference_shards": 2,
+        "n_points_compared": 136,
+        "max_abs_dS": 0.0,
+        "n_bit_identical": 136
+      },
+      "runtime_gpu_hours": 4.700769503249062
+    }
+  },
+  "explicit3d": {
+    "bias": {
+      "Connectome_PGSE_A8": {
+        "v_i": {
+          "median_shift": 0.04642842506963868,
+          "mean_shift": 0.050333744606665176,
+          "median_rel_shift_pct": 9.555488116768421
+        },
+        "phi_soma": {
+          "median_shift": -0.006949965739946745,
+          "mean_shift": 0.027228718887341307,
+          "median_rel_shift_pct": null
+        },
+        "R_s": {
+          "median_shift": -0.1397377972073235,
+          "mean_shift": -0.21733310053781266,
+          "median_rel_shift_pct": -1.7941149417292244
+        },
+        "kappa_m": {
+          "median_shift": 0.0014861868708973026,
+          "mean_shift": 0.006293820184035197,
+          "median_rel_shift_pct": 4.9879410203738495
+        },
+        "D_i": {
+          "median_shift": -0.06306636312589631,
+          "mean_shift": -0.04274539713740029,
+          "median_rel_shift_pct": -2.8889154102040435
+        }
+      },
+      "Clinical80_PGSE": {
+        "v_i": {
+          "median_shift": 0.05655509457561425,
+          "mean_shift": 0.053994058485429486,
+          "median_rel_shift_pct": 10.931886635717305
+        },
+        "phi_soma": {
+          "median_shift": -0.008667029196022996,
+          "mean_shift": -0.017025626067078137,
+          "median_rel_shift_pct": null
+        },
+        "R_s": {
+          "median_shift": -0.010198164577320146,
+          "mean_shift": -0.12449843116973935,
+          "median_rel_shift_pct": -0.21919669778509931
+        },
+        "kappa_m": {
+          "median_shift": 0.002063498409638497,
+          "mean_shift": 0.0016232385092525606,
+          "median_rel_shift_pct": 6.947263879095024
+        },
+        "D_i": {
+          "median_shift": -0.08170349421407452,
+          "mean_shift": -0.11429047142543988,
+          "median_rel_shift_pct": -2.2091991074893875
+        }
+      },
+      "Clinical80_LTE_STE_FEXI": {
+        "v_i": {
+          "median_shift": 0.06474906852408624,
+          "mean_shift": 0.06804760574578644,
+          "median_rel_shift_pct": 12.451087928176971
+        },
+        "phi_soma": {
+          "median_shift": -0.027798661554507803,
+          "mean_shift": -0.03217712532117567,
+          "median_rel_shift_pct": null
+        },
+        "R_s": {
+          "median_shift": 0.12984166978938694,
+          "mean_shift": 0.03554650760816494,
+          "median_rel_shift_pct": 1.7427685238547923
+        },
+        "kappa_m": {
+          "median_shift": 0.0004316974749764531,
+          "mean_shift": -0.0005125275255322773,
+          "median_rel_shift_pct": 2.6451612980055295
+        },
+        "D_i": {
+          "median_shift": 0.07862881912787656,
+          "mean_shift": 0.10092178815350143,
+          "median_rel_shift_pct": 3.4821482094711276
+        }
+      },
+      "Clinical80_Optimized": {
+        "v_i": {
+          "median_shift": 0.0955834173763293,
+          "mean_shift": 0.09151754030254475,
+          "median_rel_shift_pct": 19.21890355894277
+        },
+        "phi_soma": {
+          "median_shift": -0.04466120517374507,
+          "mean_shift": -0.05557877384915513,
+          "median_rel_shift_pct": null
+        },
+        "R_s": {
+          "median_shift": 0.07252608416234363,
+          "mean_shift": -0.04398132351197642,
+          "median_rel_shift_pct": 0.990317831128577
+        },
+        "kappa_m": {
+          "median_shift": 0.0003224784377469812,
+          "mean_shift": -0.0008693367030187452,
+          "median_rel_shift_pct": 2.6273480562124454
+        },
+        "D_i": {
+          "median_shift": 0.40543983210791534,
+          "mean_shift": 0.4132648396532316,
+          "median_rel_shift_pct": 15.892154480265766
+        }
+      }
+    },
+    "vs_boundary_hit_twin": {
+      "PGSE_Connectome": {
+        "median_mean_abs_dS_over_sigma_vol": 0.7665585728856215,
+        "max_abs_dS": 0.04788297113546086,
+        "median_mean_dS": 0.01364834964865591
+      },
+      "PGSE_Clinical80": {
+        "median_mean_abs_dS_over_sigma_vol": 0.7572607865669575,
+        "max_abs_dS": 0.05075274424268067,
+        "median_mean_dS": 0.019516436405899583
+      },
+      "BTensor_Clinical80": {
+        "median_mean_abs_dS_over_sigma_vol": 0.743970441158135,
+        "max_abs_dS": 0.05047926578231515,
+        "median_mean_dS": 0.02092436347935304
+      },
+      "FEXI_DDE_Clinical80": {
+        "median_mean_abs_dS_over_sigma_vol": 0.12906384357027717,
+        "max_abs_dS": 0.04614606153209888,
+        "median_mean_dS": 0.009966272529748639
+      }
+    },
+    "overall_max_abs_dS_over_sigma_vol": 2.9198570243747555,
+    "note": "median_rel_shift_pct is null where a realised parameter is exactly 0 (undefined entry)"
+  },
+  "crlb": {
+    "Connectome_PGSE_A8": {
+      "summary": {
+        "name": "Connectome_PGSE_A8",
+        "n_rows": 19,
+        "n_volumes": 180.0,
+        "te_range": [
+          51.0,
+          73.5
+        ],
+        "note": "A8 delta 8 ms, Delta 19/49 ms, b 350-9850 (feasible <= 300 mT/m), equal volumes"
+      },
+      "by_snr": {
+        "30": {
+          "median_relCRLB_pct": {
+            "v_i": 29.77939768405373,
+            "phi_soma": 66.19496771781684,
+            "R_s": 19.94762589266739,
+            "kappa_m": 66.35839386255968,
+            "D_i": 119.65458219567088
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 34.41127400275734,
+            "phi_soma": 72.06234250270106,
+            "R_s": 18.84960553381276,
+            "kappa_m": 64.65611038272482,
+            "D_i": 132.38705732831025
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 29.755006806030465,
+            "phi_soma": 66.22023166599931,
+            "R_s": 20.291013762948133,
+            "kappa_m": 66.75261002202407,
+            "D_i": 120.76677547300332
+          },
+          "frac_kappa_below_30pct": 0.09375,
+          "frac_phi_below_30pct": 0.17578125,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 132.4312047025737,
+              "phi_soma": 177.7313835349404,
+              "R_s": 44.718807818533485,
+              "kappa_m": 58.479039278567555,
+              "D_i": 398.5714828516852
+            },
+            "deep_WM": {
+              "v_i": 28.16947902475088,
+              "phi_soma": 507.1262911483981,
+              "R_s": 115.48270326634622,
+              "kappa_m": 160.20573672294495,
+              "D_i": 68.53721909785739
+            },
+            "glioma_core": {
+              "v_i": 5.870675404044018,
+              "phi_soma": 29.311135395503417,
+              "R_s": 2.6621708446446344,
+              "kappa_m": 50.76943013217164,
+              "D_i": 35.22684029424498
+            },
+            "infiltrated_edema": {
+              "v_i": 57.509865344151294,
+              "phi_soma": 117.86497116289722,
+              "R_s": 36.947628567076535,
+              "kappa_m": 92.1586042553325,
+              "D_i": 218.0517989388489
+            }
+          }
+        },
+        "50": {
+          "median_relCRLB_pct": {
+            "v_i": 17.867638610432238,
+            "phi_soma": 39.716980630690095,
+            "R_s": 11.968575535600433,
+            "kappa_m": 39.81503631753581,
+            "D_i": 71.79274931740252
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 20.6467644016544,
+            "phi_soma": 43.23740550162063,
+            "R_s": 11.309763320287654,
+            "kappa_m": 38.79366622963489,
+            "D_i": 79.43223439698615
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 17.853004083618277,
+            "phi_soma": 39.732138999599584,
+            "R_s": 12.174608257768881,
+            "kappa_m": 40.05156601321445,
+            "D_i": 72.46006528380198
+          },
+          "frac_kappa_below_30pct": 0.3369140625,
+          "frac_phi_below_30pct": 0.37109375,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 79.45872282154421,
+              "phi_soma": 106.63883012096423,
+              "R_s": 26.83128469112009,
+              "kappa_m": 35.08742356714053,
+              "D_i": 239.1428897110111
+            },
+            "deep_WM": {
+              "v_i": 16.901687414850528,
+              "phi_soma": 304.2757746890388,
+              "R_s": 69.28962195980773,
+              "kappa_m": 96.12344203376696,
+              "D_i": 41.122331458714434
+            },
+            "glioma_core": {
+              "v_i": 3.522405242426411,
+              "phi_soma": 17.58668123730205,
+              "R_s": 1.5973025067867805,
+              "kappa_m": 30.461658079302985,
+              "D_i": 21.136104176546986
+            },
+            "infiltrated_edema": {
+              "v_i": 34.50591920649077,
+              "phi_soma": 70.71898269773833,
+              "R_s": 22.16857714024592,
+              "kappa_m": 55.2951625531995,
+              "D_i": 130.83107936330933
+            }
+          }
+        },
+        "80": {
+          "median_relCRLB_pct": {
+            "v_i": 11.167274131520148,
+            "phi_soma": 24.82311289418131,
+            "R_s": 7.480359709750271,
+            "kappa_m": 24.88439769845988,
+            "D_i": 44.870468323376585
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 12.904227751034,
+            "phi_soma": 27.023378438512893,
+            "R_s": 7.0686020751797844,
+            "kappa_m": 24.246041393521804,
+            "D_i": 49.64514649811634
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 11.158127552261423,
+            "phi_soma": 24.832586874749737,
+            "R_s": 7.609130161105551,
+            "kappa_m": 25.03222875825903,
+            "D_i": 45.28754080237624
+          },
+          "frac_kappa_below_30pct": 0.5986328125,
+          "frac_phi_below_30pct": 0.578125,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 49.66170176346513,
+              "phi_soma": 66.64926882560265,
+              "R_s": 16.769552931950056,
+              "kappa_m": 21.929639729462835,
+              "D_i": 149.46430606938193
+            },
+            "deep_WM": {
+              "v_i": 10.56355463428158,
+              "phi_soma": 190.17235918064927,
+              "R_s": 43.30601372487983,
+              "kappa_m": 60.077151271104356,
+              "D_i": 25.70145716169652
+            },
+            "glioma_core": {
+              "v_i": 2.201503276516507,
+              "phi_soma": 10.99167577331378,
+              "R_s": 0.9983140667417378,
+              "kappa_m": 19.038536299564367,
+              "D_i": 13.210065110341866
+            },
+            "infiltrated_edema": {
+              "v_i": 21.566199504056733,
+              "phi_soma": 44.199364186086456,
+              "R_s": 13.855360712653699,
+              "kappa_m": 34.559476595749686,
+              "D_i": 81.76942460206833
+            }
+          }
+        }
+      },
+      "corr_phi_kappa": {
+        "median": 0.6543162032283003,
+        "median_abs": 0.7733880981684998,
+        "archetypes": {
+          "cortical_GM": -0.6154859461380301,
+          "deep_WM": 0.9762751253621345,
+          "glioma_core": 0.869410127699193,
+          "infiltrated_edema": 0.8986749607333852
+        }
+      },
+      "median_sd_kappa_um_per_ms": 0.010962092712649377,
+      "median_sd_k_ne_per_s": 43.848370850597505
+    },
+    "Clinical80_PGSE": {
+      "summary": {
+        "name": "Clinical80_PGSE",
+        "n_rows": 31,
+        "n_volumes": 180.0,
+        "te_range": [
+          71.0,
+          109.5
+        ],
+        "note": "5 (delta, Delta) x 6 b <= 3000, each at its own minimum TE, equal volumes"
+      },
+      "by_snr": {
+        "30": {
+          "median_relCRLB_pct": {
+            "v_i": 64.08268869932161,
+            "phi_soma": 145.47924689003418,
+            "R_s": 65.96366684727626,
+            "kappa_m": 172.98072683739684,
+            "D_i": 258.89881643199715
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 72.34273025069842,
+            "phi_soma": 152.79942920905415,
+            "R_s": 61.21838885955967,
+            "kappa_m": 158.99828258075988,
+            "D_i": 282.23578115190986
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 63.69735756355072,
+            "phi_soma": 146.3003660643667,
+            "R_s": 66.1781858605425,
+            "kappa_m": 172.98072683739684,
+            "D_i": 259.0883379014189
+          },
+          "frac_kappa_below_30pct": 0.0029296875,
+          "frac_phi_below_30pct": 0.0009765625,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 254.56889277747123,
+              "phi_soma": 177.07558075318204,
+              "R_s": 75.72726046641829,
+              "kappa_m": 603.1730605186332,
+              "D_i": 811.9342631283187
+            },
+            "deep_WM": {
+              "v_i": 33.522044190663934,
+              "phi_soma": 1111.3154610710485,
+              "R_s": 268.890258925578,
+              "kappa_m": 268.2648278378433,
+              "D_i": 75.55798146804705
+            },
+            "glioma_core": {
+              "v_i": 16.778000671621484,
+              "phi_soma": 57.844997044833086,
+              "R_s": 12.439824905574685,
+              "kappa_m": 40.69098100982507,
+              "D_i": 137.22271551079476
+            },
+            "infiltrated_edema": {
+              "v_i": 273.32787138093687,
+              "phi_soma": 568.0979188762307,
+              "R_s": 201.4583399411517,
+              "kappa_m": 406.0716474041785,
+              "D_i": 1062.7652484370635
+            }
+          }
+        },
+        "50": {
+          "median_relCRLB_pct": {
+            "v_i": 38.44961321959297,
+            "phi_soma": 87.28754813402051,
+            "R_s": 39.57820010836575,
+            "kappa_m": 103.7884361024381,
+            "D_i": 155.3392898591983
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 43.40563815041905,
+            "phi_soma": 91.67965752543249,
+            "R_s": 36.7310333157358,
+            "kappa_m": 95.39896954845592,
+            "D_i": 169.3414686911459
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 38.21841453813043,
+            "phi_soma": 87.78021963862,
+            "R_s": 39.70691151632549,
+            "kappa_m": 103.7884361024381,
+            "D_i": 155.45300274085136
+          },
+          "frac_kappa_below_30pct": 0.0380859375,
+          "frac_phi_below_30pct": 0.0712890625,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 152.74133566648274,
+              "phi_soma": 106.24534845190922,
+              "R_s": 45.43635627985097,
+              "kappa_m": 361.9038363111799,
+              "D_i": 487.16055787699116
+            },
+            "deep_WM": {
+              "v_i": 20.11322651439836,
+              "phi_soma": 666.789276642629,
+              "R_s": 161.33415535534678,
+              "kappa_m": 160.95889670270597,
+              "D_i": 45.33478888082823
+            },
+            "glioma_core": {
+              "v_i": 10.06680040297289,
+              "phi_soma": 34.70699822689985,
+              "R_s": 7.463894943344811,
+              "kappa_m": 24.414588605895045,
+              "D_i": 82.33362930647685
+            },
+            "infiltrated_edema": {
+              "v_i": 163.99672282856213,
+              "phi_soma": 340.8587513257384,
+              "R_s": 120.87500396469102,
+              "kappa_m": 243.6429884425071,
+              "D_i": 637.659149062238
+            }
+          }
+        },
+        "80": {
+          "median_relCRLB_pct": {
+            "v_i": 24.031008262245606,
+            "phi_soma": 54.55471758376282,
+            "R_s": 24.736375067728595,
+            "kappa_m": 64.86777256402382,
+            "D_i": 97.08705616199893
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 27.12852384401191,
+            "phi_soma": 57.29978595339531,
+            "R_s": 22.956895822334875,
+            "kappa_m": 59.62435596778495,
+            "D_i": 105.83841793196619
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 23.886509086331518,
+            "phi_soma": 54.8626372741375,
+            "R_s": 24.816819697703433,
+            "kappa_m": 64.86777256402382,
+            "D_i": 97.15812671303209
+          },
+          "frac_kappa_below_30pct": 0.14453125,
+          "frac_phi_below_30pct": 0.244140625,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 95.46333479155172,
+              "phi_soma": 66.40334278244326,
+              "R_s": 28.397722674906856,
+              "kappa_m": 226.18989769448743,
+              "D_i": 304.47534867311947
+            },
+            "deep_WM": {
+              "v_i": 12.570766571498975,
+              "phi_soma": 416.74329790164313,
+              "R_s": 100.83384709709173,
+              "kappa_m": 100.59931043919123,
+              "D_i": 28.334243050517642
+            },
+            "glioma_core": {
+              "v_i": 6.291750251858056,
+              "phi_soma": 21.691873891812406,
+              "R_s": 4.6649343395905065,
+              "kappa_m": 15.259117878684403,
+              "D_i": 51.45851831654803
+            },
+            "infiltrated_edema": {
+              "v_i": 102.49795176785133,
+              "phi_soma": 213.0367195785865,
+              "R_s": 75.54687747793189,
+              "kappa_m": 152.27686777656692,
+              "D_i": 398.5369681638988
+            }
+          }
+        }
+      },
+      "corr_phi_kappa": {
+        "median": 0.7644108159165157,
+        "median_abs": 0.7818109404667035,
+        "archetypes": {
+          "cortical_GM": 0.4787444117284013,
+          "deep_WM": 0.9574606937360702,
+          "glioma_core": 0.7836337558313388,
+          "infiltrated_edema": 0.9419334274825837
+        }
+      },
+      "median_sd_kappa_um_per_ms": 0.023797324596278424,
+      "median_sd_k_ne_per_s": 95.1892983851137
+    },
+    "Clinical80_LTE_STE_FEXI": {
+      "summary": {
+        "name": "Clinical80_LTE_STE_FEXI",
+        "n_rows": 105,
+        "n_volumes": 180.0,
+        "te_range": [
+          88.0,
+          114.0
+        ],
+        "note": "LTE+STE at TE 88/104 (b 400-2500) and FEXI b_f 0/1500/2000, t_m 15-250, par+orth"
+      },
+      "by_snr": {
+        "30": {
+          "median_relCRLB_pct": {
+            "v_i": 46.69935603199975,
+            "phi_soma": 104.37592991789319,
+            "R_s": 36.849611433199605,
+            "kappa_m": 146.30490174361933,
+            "D_i": 175.76694924983656
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 61.02388786243912,
+            "phi_soma": 119.46608678249142,
+            "R_s": 37.517960415789446,
+            "kappa_m": 157.58669619181228,
+            "D_i": 208.85777373393142
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 46.69935603199975,
+            "phi_soma": 104.37592991789319,
+            "R_s": 36.43285322457767,
+            "kappa_m": 147.09913828086832,
+            "D_i": 179.63325738018426
+          },
+          "frac_kappa_below_30pct": 0.0,
+          "frac_phi_below_30pct": 0.076171875,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 114.2023271123581,
+              "phi_soma": 92.32273117584127,
+              "R_s": 19.9974927267892,
+              "kappa_m": 247.84807342533546,
+              "D_i": 353.29378731503436
+            },
+            "deep_WM": {
+              "v_i": 39.413900366521126,
+              "phi_soma": 279.7909499067793,
+              "R_s": 376.05044608780815,
+              "kappa_m": 127.21097291418185,
+              "D_i": 72.91977401397335
+            },
+            "glioma_core": {
+              "v_i": 14.636722062298613,
+              "phi_soma": 50.57019908445512,
+              "R_s": 9.39345221829586,
+              "kappa_m": 68.32354889004404,
+              "D_i": 122.43416736131678
+            },
+            "infiltrated_edema": {
+              "v_i": 96.20970711009448,
+              "phi_soma": 91.66488548190023,
+              "R_s": 39.554068019991114,
+              "kappa_m": 192.84649031496113,
+              "D_i": 393.1621149378171
+            }
+          }
+        },
+        "50": {
+          "median_relCRLB_pct": {
+            "v_i": 28.01961361919985,
+            "phi_soma": 62.62555795073591,
+            "R_s": 22.109766859919763,
+            "kappa_m": 87.7829410461716,
+            "D_i": 105.46016954990193
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 36.61433271746347,
+            "phi_soma": 71.67965206949485,
+            "R_s": 22.510776249473665,
+            "kappa_m": 94.55201771508736,
+            "D_i": 125.31466424035885
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 28.01961361919985,
+            "phi_soma": 62.62555795073591,
+            "R_s": 21.8597119347466,
+            "kappa_m": 88.25948296852098,
+            "D_i": 107.77995442811056
+          },
+          "frac_kappa_below_30pct": 0.0322265625,
+          "frac_phi_below_30pct": 0.2119140625,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 68.52139626741486,
+              "phi_soma": 55.393638705504756,
+              "R_s": 11.99849563607352,
+              "kappa_m": 148.70884405520127,
+              "D_i": 211.9762723890206
+            },
+            "deep_WM": {
+              "v_i": 23.648340219912676,
+              "phi_soma": 167.87456994406756,
+              "R_s": 225.6302676526849,
+              "kappa_m": 76.32658374850911,
+              "D_i": 43.75186440838401
+            },
+            "glioma_core": {
+              "v_i": 8.782033237379167,
+              "phi_soma": 30.34211945067307,
+              "R_s": 5.636071330977516,
+              "kappa_m": 40.99412933402642,
+              "D_i": 73.46050041679007
+            },
+            "infiltrated_edema": {
+              "v_i": 57.72582426605669,
+              "phi_soma": 54.99893128914014,
+              "R_s": 23.732440811994667,
+              "kappa_m": 115.70789418897668,
+              "D_i": 235.89726896269025
+            }
+          }
+        },
+        "80": {
+          "median_relCRLB_pct": {
+            "v_i": 17.512258511999903,
+            "phi_soma": 39.14097371920994,
+            "R_s": 13.818604287449851,
+            "kappa_m": 54.86433815385725,
+            "D_i": 65.91260596868871
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 22.88395794841467,
+            "phi_soma": 44.79978254343428,
+            "R_s": 14.06923515592104,
+            "kappa_m": 59.0950110719296,
+            "D_i": 78.32166515022428
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 17.512258511999903,
+            "phi_soma": 39.14097371920994,
+            "R_s": 13.662319959216624,
+            "kappa_m": 55.16217685532561,
+            "D_i": 67.36247151756909
+          },
+          "frac_kappa_below_30pct": 0.1328125,
+          "frac_phi_below_30pct": 0.3896484375,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 42.825872667134284,
+              "phi_soma": 34.621024190940474,
+              "R_s": 7.49905977254595,
+              "kappa_m": 92.9430275345008,
+              "D_i": 132.48517024313787
+            },
+            "deep_WM": {
+              "v_i": 14.780212637445423,
+              "phi_soma": 104.92160621504223,
+              "R_s": 141.01891728292804,
+              "kappa_m": 47.70411484281819,
+              "D_i": 27.344915255240004
+            },
+            "glioma_core": {
+              "v_i": 5.4887707733619795,
+              "phi_soma": 18.96382465667067,
+              "R_s": 3.5225445818609473,
+              "kappa_m": 25.62133083376651,
+              "D_i": 45.91281276049379
+            },
+            "infiltrated_edema": {
+              "v_i": 36.07864016628543,
+              "phi_soma": 34.374332055712586,
+              "R_s": 14.832775507496667,
+              "kappa_m": 72.31743386811043,
+              "D_i": 147.4357931016814
+            }
+          }
+        }
+      },
+      "corr_phi_kappa": {
+        "median": 0.4034113506796221,
+        "median_abs": 0.4872267088984059,
+        "archetypes": {
+          "cortical_GM": 0.04517001942985893,
+          "deep_WM": 0.3868600254914586,
+          "glioma_core": 0.59192253621928,
+          "infiltrated_edema": 0.21294153051252895
+        }
+      },
+      "median_sd_kappa_um_per_ms": 0.02233268982288588,
+      "median_sd_k_ne_per_s": 89.33075929154352
+    },
+    "Clinical80_Optimized": {
+      "summary": {
+        "name": "Clinical80_Optimized",
+        "n_rows": 16,
+        "n_volumes": 180.0,
+        "te_range": [
+          71.0,
+          114.0
+        ],
+        "note": "Ds-optimal (phi_soma, kappa_m) allocation over the 80 mT/m pool"
+      },
+      "by_snr": {
+        "30": {
+          "median_relCRLB_pct": {
+            "v_i": 27.36264563417904,
+            "phi_soma": 62.10153992721773,
+            "R_s": 21.6484787303931,
+            "kappa_m": 81.90683811137713,
+            "D_i": 99.74224168649718
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 33.12111056146372,
+            "phi_soma": 70.55274120471053,
+            "R_s": 20.56711818291024,
+            "kappa_m": 81.51820866225508,
+            "D_i": 115.44417749124023
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 27.132487861739193,
+            "phi_soma": 62.9862223612032,
+            "R_s": 21.23735551507504,
+            "kappa_m": 82.57628544366156,
+            "D_i": 98.57879285007029
+          },
+          "frac_kappa_below_30pct": 0.09765625,
+          "frac_phi_below_30pct": 0.1708984375,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 74.82466250070473,
+              "phi_soma": 36.78753796677352,
+              "R_s": 15.962531203940674,
+              "kappa_m": 178.03204825283922,
+              "D_i": 235.92627101558426
+            },
+            "deep_WM": {
+              "v_i": 22.693575527230028,
+              "phi_soma": 121.96026393191693,
+              "R_s": 139.02048324534874,
+              "kappa_m": 67.01456970251505,
+              "D_i": 46.34109210602912
+            },
+            "glioma_core": {
+              "v_i": 12.296165753389486,
+              "phi_soma": 37.1706550636035,
+              "R_s": 6.768652442869113,
+              "kappa_m": 20.180852011257432,
+              "D_i": 85.97681090085038
+            },
+            "infiltrated_edema": {
+              "v_i": 66.08427295777295,
+              "phi_soma": 51.56071034993724,
+              "R_s": 31.08647131052586,
+              "kappa_m": 127.32166704548156,
+              "D_i": 260.5040414011264
+            }
+          }
+        },
+        "50": {
+          "median_relCRLB_pct": {
+            "v_i": 16.417587380507424,
+            "phi_soma": 37.260923956330636,
+            "R_s": 12.98908723823586,
+            "kappa_m": 49.14410286682627,
+            "D_i": 59.84534501189832
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 19.872666336878233,
+            "phi_soma": 42.33164472282632,
+            "R_s": 12.340270909746142,
+            "kappa_m": 48.910925197353045,
+            "D_i": 69.26650649474414
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 16.279492717043517,
+            "phi_soma": 37.79173341672192,
+            "R_s": 12.742413309045023,
+            "kappa_m": 49.54577126619694,
+            "D_i": 59.14727571004217
+          },
+          "frac_kappa_below_30pct": 0.2392578125,
+          "frac_phi_below_30pct": 0.404296875,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 44.89479750042284,
+              "phi_soma": 22.072522780064112,
+              "R_s": 9.577518722364404,
+              "kappa_m": 106.81922895170352,
+              "D_i": 141.55576260935055
+            },
+            "deep_WM": {
+              "v_i": 13.616145316338017,
+              "phi_soma": 73.17615835915015,
+              "R_s": 83.41228994720925,
+              "kappa_m": 40.20874182150902,
+              "D_i": 27.804655263617473
+            },
+            "glioma_core": {
+              "v_i": 7.377699452033691,
+              "phi_soma": 22.302393038162098,
+              "R_s": 4.061191465721468,
+              "kappa_m": 12.108511206754459,
+              "D_i": 51.58608654051022
+            },
+            "infiltrated_edema": {
+              "v_i": 39.65056377466377,
+              "phi_soma": 30.93642620996234,
+              "R_s": 18.651882786315515,
+              "kappa_m": 76.39300022728894,
+              "D_i": 156.30242484067583
+            }
+          }
+        },
+        "80": {
+          "median_relCRLB_pct": {
+            "v_i": 10.260992112817139,
+            "phi_soma": 23.288077472706647,
+            "R_s": 8.118179523897414,
+            "kappa_m": 30.715064291766424,
+            "D_i": 37.403340632436446
+          },
+          "median_relCRLB_pct_relevant": {
+            "v_i": 12.420416460548896,
+            "phi_soma": 26.45727795176645,
+            "R_s": 7.712669318591338,
+            "kappa_m": 30.569328248345652,
+            "D_i": 43.291566559215084
+          },
+          "median_relCRLB_pct_heldout": {
+            "v_i": 10.174682948152197,
+            "phi_soma": 23.6198333854512,
+            "R_s": 7.96400831815314,
+            "kappa_m": 30.966107041373085,
+            "D_i": 36.96704731877636
+          },
+          "frac_kappa_below_30pct": 0.478515625,
+          "frac_phi_below_30pct": 0.6220703125,
+          "archetypes": {
+            "cortical_GM": {
+              "v_i": 28.059248437764275,
+              "phi_soma": 13.79532673754007,
+              "R_s": 5.9859492014777524,
+              "kappa_m": 66.7620180948147,
+              "D_i": 88.47235163084409
+            },
+            "deep_WM": {
+              "v_i": 8.51009082271126,
+              "phi_soma": 45.73509897446884,
+              "R_s": 52.13268121700578,
+              "kappa_m": 25.13046363844314,
+              "D_i": 17.37790953976092
+            },
+            "glioma_core": {
+              "v_i": 4.611062157521057,
+              "phi_soma": 13.93899564885131,
+              "R_s": 2.5382446660759173,
+              "kappa_m": 7.567819504221537,
+              "D_i": 32.24130408781889
+            },
+            "infiltrated_edema": {
+              "v_i": 24.781602359164857,
+              "phi_soma": 19.335266381226464,
+              "R_s": 11.657426741447196,
+              "kappa_m": 47.74562514205559,
+              "D_i": 97.68901552542239
+            }
+          }
+        }
+      },
+      "corr_phi_kappa": {
+        "median": 0.7424530147803351,
+        "median_abs": 0.7907228024595336,
+        "archetypes": {
+          "cortical_GM": 0.42929170857345667,
+          "deep_WM": 0.5872769562485838,
+          "glioma_core": 0.6905660712383221,
+          "infiltrated_edema": 0.05805324497148308
+        }
+      },
+      "median_sd_kappa_um_per_ms": 0.01068782656431038,
+      "median_sd_k_ne_per_s": 42.751306257241524
+    }
+  },
+  "recovery": {
+    "by_protocol": {
+      "Connectome_PGSE_A8": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "mean_of_post_mean": 0.7258792237932269,
+            "median_post_mean": 0.7239033967608388,
+            "median_map": 0.721445810601022,
+            "bias_post_mean": 0.025879223793226935,
+            "rmse_post_mean": 0.033110183284645406,
+            "rmse_map": 0.08045043390592284,
+            "rel_rmse_post_mean_pct": 4.730026183520772,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.1592973731547423
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "mean_of_post_mean": 0.35451901206070285,
+            "median_post_mean": 0.36165685978420503,
+            "median_map": 0.26767896683632386,
+            "bias_post_mean": 0.10451901206070285,
+            "rmse_post_mean": 0.12121696867537102,
+            "rmse_map": 0.17656768693185876,
+            "rel_rmse_post_mean_pct": 48.48678747014841,
+            "coverage_90": 0.908,
+            "median_ci90_width": 0.3454807220992086
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 5.812757339334069,
+            "median_post_mean": 5.7162575609569775,
+            "median_map": 5.942305147616761,
+            "bias_post_mean": -0.1872426606659312,
+            "rmse_post_mean": 0.3736877807248153,
+            "rmse_map": 0.5125226476415309,
+            "rel_rmse_post_mean_pct": 6.228129678746921,
+            "coverage_90": 0.872,
+            "median_ci90_width": 1.1905707987611578
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.035369321056077395,
+            "median_post_mean": 0.03671695357421059,
+            "median_map": 0.02632172492875971,
+            "bias_post_mean": 0.015369321056077394,
+            "rmse_post_mean": 0.01681936466173182,
+            "rmse_map": 0.01990032570021954,
+            "rel_rmse_post_mean_pct": 84.0968233086591,
+            "coverage_90": 0.664,
+            "median_ci90_width": 0.037647179955933516
+          },
+          "D_i": {
+            "truth": 2.0,
+            "mean_of_post_mean": 2.289881154689794,
+            "median_post_mean": 2.27378956251742,
+            "median_map": 2.3229506545498078,
+            "bias_post_mean": 0.28988115468979414,
+            "rmse_post_mean": 0.30491932769731717,
+            "rmse_map": 0.6144502160360196,
+            "rel_rmse_post_mean_pct": 15.245966384865858,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.3076643310420824
+          },
+          "n_eff_median": 150.7005745874829,
+          "n_eff_p10": 66.79273915692039,
+          "n_eff_stage1_median": 39.971109150147186
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "mean_of_post_mean": 0.7658512213850645,
+            "median_post_mean": 0.767336904392603,
+            "median_map": 0.7844085336878512,
+            "bias_post_mean": -0.03414877861493559,
+            "rmse_post_mean": 0.04787670560844836,
+            "rmse_map": 0.08752087802516068,
+            "rel_rmse_post_mean_pct": 5.984588201056044,
+            "coverage_90": 0.928,
+            "median_ci90_width": 0.16088686695103738
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.1881376812810399,
+            "median_post_mean": 0.16880577044827133,
+            "median_map": 0.05881164143869314,
+            "bias_post_mean": 0.1581376812810399,
+            "rmse_post_mean": 0.20268868106322088,
+            "rmse_map": 0.2611852127978396,
+            "rel_rmse_post_mean_pct": 675.628936877403,
+            "coverage_90": 0.704,
+            "median_ci90_width": 0.4012973181490729
+          },
+          "R_s": {
+            "truth": 4.0,
+            "mean_of_post_mean": 4.331027998478479,
+            "median_post_mean": 4.000397619223979,
+            "median_map": 3.8819778245974566,
+            "bias_post_mean": 0.3310279984784792,
+            "rmse_post_mean": 0.970270880876871,
+            "rmse_map": 1.9201907962963274,
+            "rel_rmse_post_mean_pct": 24.256772021921773,
+            "coverage_90": 0.924,
+            "median_ci90_width": 2.6580881144920534
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "mean_of_post_mean": 0.02591638855235658,
+            "median_post_mean": 0.024552328451639516,
+            "median_map": 0.012508131226592039,
+            "bias_post_mean": 0.01591638855235658,
+            "rmse_post_mean": 0.020032472348766758,
+            "rmse_map": 0.02407275646920375,
+            "rel_rmse_post_mean_pct": 200.3247234876676,
+            "coverage_90": 0.748,
+            "median_ci90_width": 0.04121093553318217
+          },
+          "D_i": {
+            "truth": 2.3,
+            "mean_of_post_mean": 2.3241405409300597,
+            "median_post_mean": 2.3313451624549097,
+            "median_map": 2.367775352460054,
+            "bias_post_mean": 0.024140540930059906,
+            "rmse_post_mean": 0.13488558371397075,
+            "rmse_map": 0.5278843902817721,
+            "rel_rmse_post_mean_pct": 5.864590596259598,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.1600717077996454
+          },
+          "n_eff_median": 40.72547128595465,
+          "n_eff_p10": 15.209884679495163,
+          "n_eff_stage1_median": 8.505899725301706
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "mean_of_post_mean": 0.8550540102632028,
+            "median_post_mean": 0.8556417243997105,
+            "median_map": 0.8702140825609197,
+            "bias_post_mean": 0.005054010263202846,
+            "rmse_post_mean": 0.008616141922076999,
+            "rmse_map": 0.02405536856799942,
+            "rel_rmse_post_mean_pct": 1.0136637555384704,
+            "coverage_90": 0.988,
+            "median_ci90_width": 0.04836718631280462
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "mean_of_post_mean": 0.8711927426387425,
+            "median_post_mean": 0.8805641468844683,
+            "median_map": 0.8467137644932861,
+            "bias_post_mean": -0.028807257361257554,
+            "rmse_post_mean": 0.051684653480823656,
+            "rmse_map": 0.10518097261215678,
+            "rel_rmse_post_mean_pct": 5.742739275647073,
+            "coverage_90": 0.964,
+            "median_ci90_width": 0.220967845674733
+          },
+          "R_s": {
+            "truth": 7.0,
+            "mean_of_post_mean": 7.084803082122812,
+            "median_post_mean": 7.073502608307718,
+            "median_map": 7.095437257292735,
+            "bias_post_mean": 0.08480308212281162,
+            "rmse_post_mean": 0.11210471761688025,
+            "rmse_map": 0.16368251694484995,
+            "rel_rmse_post_mean_pct": 1.6014959659554322,
+            "coverage_90": 0.844,
+            "median_ci90_width": 0.2876343122322873
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.028331620020029452,
+            "median_post_mean": 0.028862719899952573,
+            "median_map": 0.027064357896206793,
+            "bias_post_mean": -0.0016683799799705468,
+            "rmse_post_mean": 0.004239518084244629,
+            "rmse_map": 0.007333052440704695,
+            "rel_rmse_post_mean_pct": 14.131726947482097,
+            "coverage_90": 0.952,
+            "median_ci90_width": 0.01676932357491666
+          },
+          "D_i": {
+            "truth": 1.8,
+            "mean_of_post_mean": 1.9540597856369528,
+            "median_post_mean": 1.9364058396513921,
+            "median_map": 2.0191105868821975,
+            "bias_post_mean": 0.15405978563695277,
+            "rmse_post_mean": 0.2101610102280585,
+            "rmse_map": 0.3953121605746628,
+            "rel_rmse_post_mean_pct": 11.675611679336582,
+            "coverage_90": 0.96,
+            "median_ci90_width": 0.7487158417209898
+          },
+          "n_eff_median": 569.1273107318023,
+          "n_eff_p10": 329.83553254795254,
+          "n_eff_stage1_median": 51.99978077687892
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "mean_of_post_mean": 0.49747056330363704,
+            "median_post_mean": 0.4968971369038832,
+            "median_map": 0.49768412259883343,
+            "bias_post_mean": -0.0025294366963629633,
+            "rmse_post_mean": 0.01087181796672515,
+            "rmse_map": 0.0323913605852897,
+            "rel_rmse_post_mean_pct": 2.17436359334503,
+            "coverage_90": 0.992,
+            "median_ci90_width": 0.07790771249463099
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "mean_of_post_mean": 0.4835764984056244,
+            "median_post_mean": 0.4749712540756319,
+            "median_map": 0.42166243283492333,
+            "bias_post_mean": 0.1335764984056244,
+            "rmse_post_mean": 0.14958090895463425,
+            "rmse_map": 0.1745074978418613,
+            "rel_rmse_post_mean_pct": 42.73740255846693,
+            "coverage_90": 0.948,
+            "median_ci90_width": 0.41002992975935615
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 5.920333419821756,
+            "median_post_mean": 5.888056020801041,
+            "median_map": 5.914698378134322,
+            "bias_post_mean": -0.07966658017824368,
+            "rmse_post_mean": 0.22252022646691166,
+            "rmse_map": 0.39095265233013626,
+            "rel_rmse_post_mean_pct": 3.7086704411151943,
+            "coverage_90": 0.984,
+            "median_ci90_width": 0.809010893477911
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.03312015031954816,
+            "median_post_mean": 0.03264015829147682,
+            "median_map": 0.02848003797116566,
+            "bias_post_mean": 0.01312015031954816,
+            "rmse_post_mean": 0.014165854378037517,
+            "rmse_map": 0.01579403498707814,
+            "rel_rmse_post_mean_pct": 70.82927189018758,
+            "coverage_90": 0.9,
+            "median_ci90_width": 0.0361726852119732
+          },
+          "D_i": {
+            "truth": 2.2,
+            "mean_of_post_mean": 2.3093480409116074,
+            "median_post_mean": 2.3083137344217866,
+            "median_map": 2.3845499154494556,
+            "bias_post_mean": 0.10934804091160721,
+            "rmse_post_mean": 0.1406381118280002,
+            "rmse_map": 0.5811215913498524,
+            "rel_rmse_post_mean_pct": 6.392641446727281,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.2903274115244456
+          },
+          "n_eff_median": 323.53088266901955,
+          "n_eff_p10": 130.44144164056698,
+          "n_eff_stage1_median": 85.9737718809157
+        }
+      },
+      "Clinical80_PGSE": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "mean_of_post_mean": 0.729421278436033,
+            "median_post_mean": 0.7279031908275354,
+            "median_map": 0.6939225666900688,
+            "bias_post_mean": 0.029421278436033038,
+            "rmse_post_mean": 0.03600547574115404,
+            "rmse_map": 0.08372434498502482,
+            "rel_rmse_post_mean_pct": 5.143639391593435,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.17963337311263616
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "mean_of_post_mean": 0.3336730451263086,
+            "median_post_mean": 0.3345065048752994,
+            "median_map": 0.2885060671277497,
+            "bias_post_mean": 0.08367304512630858,
+            "rmse_post_mean": 0.11060031962279165,
+            "rmse_map": 0.19000729954586282,
+            "rel_rmse_post_mean_pct": 44.24012784911666,
+            "coverage_90": 0.98,
+            "median_ci90_width": 0.44426957499398245
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 6.330523721997548,
+            "median_post_mean": 6.317023824430759,
+            "median_map": 6.2937138577807765,
+            "bias_post_mean": 0.3305237219975483,
+            "rmse_post_mean": 0.6230680883448843,
+            "rmse_map": 1.598689055912465,
+            "rel_rmse_post_mean_pct": 10.384468139081404,
+            "coverage_90": 0.944,
+            "median_ci90_width": 2.684430548006886
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.031368582156978804,
+            "median_post_mean": 0.031338468019254204,
+            "median_map": 0.023745373282378412,
+            "bias_post_mean": 0.011368582156978804,
+            "rmse_post_mean": 0.013142249453809485,
+            "rmse_map": 0.01977207738653741,
+            "rel_rmse_post_mean_pct": 65.71124726904742,
+            "coverage_90": 0.984,
+            "median_ci90_width": 0.04329753488902201
+          },
+          "D_i": {
+            "truth": 2.0,
+            "mean_of_post_mean": 2.281644419689069,
+            "median_post_mean": 2.2834828525471758,
+            "median_map": 2.0500059014859575,
+            "bias_post_mean": 0.28164441968906884,
+            "rmse_post_mean": 0.2904748335227581,
+            "rmse_map": 0.6002312434016159,
+            "rel_rmse_post_mean_pct": 14.523741676137906,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.3079261051188955
+          },
+          "n_eff_median": 200.6536972420446,
+          "n_eff_p10": 110.38869384328062,
+          "n_eff_stage1_median": 67.41760391449928
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "mean_of_post_mean": 0.7445186710506707,
+            "median_post_mean": 0.7450076741939518,
+            "median_map": 0.7954249692574122,
+            "bias_post_mean": -0.055481328949329334,
+            "rmse_post_mean": 0.0611391219582836,
+            "rmse_map": 0.08872356915980212,
+            "rel_rmse_post_mean_pct": 7.64239024478545,
+            "coverage_90": 0.96,
+            "median_ci90_width": 0.19164733779808812
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.27916238128076265,
+            "median_post_mean": 0.27873570701015593,
+            "median_map": 0.17315998942815541,
+            "bias_post_mean": 0.24916238128076265,
+            "rmse_post_mean": 0.26006041116317363,
+            "rmse_map": 0.27074593297392413,
+            "rel_rmse_post_mean_pct": 866.8680372105788,
+            "coverage_90": 0.356,
+            "median_ci90_width": 0.47310009536563147
+          },
+          "R_s": {
+            "truth": 4.0,
+            "mean_of_post_mean": 4.474088795471841,
+            "median_post_mean": 4.3670963354660195,
+            "median_map": 4.189861621309872,
+            "bias_post_mean": 0.47408879547184135,
+            "rmse_post_mean": 0.7599478480517661,
+            "rmse_map": 1.8224264285664724,
+            "rel_rmse_post_mean_pct": 18.998696201294152,
+            "coverage_90": 0.964,
+            "median_ci90_width": 2.5486820284772933
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "mean_of_post_mean": 0.032830777489318425,
+            "median_post_mean": 0.032682052983264924,
+            "median_map": 0.022219287380301565,
+            "bias_post_mean": 0.022830777489318423,
+            "rmse_post_mean": 0.02369725933432431,
+            "rmse_map": 0.02477066306632289,
+            "rel_rmse_post_mean_pct": 236.97259334324306,
+            "coverage_90": 0.464,
+            "median_ci90_width": 0.04519310658939612
+          },
+          "D_i": {
+            "truth": 2.3,
+            "mean_of_post_mean": 2.336739809419846,
+            "median_post_mean": 2.335767272507349,
+            "median_map": 2.5903655630738043,
+            "bias_post_mean": 0.036739809419846114,
+            "rmse_post_mean": 0.08238410050228742,
+            "rmse_map": 0.4879631507546419,
+            "rel_rmse_post_mean_pct": 3.5819174131429317,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.2866488819629094
+          },
+          "n_eff_median": 168.6826899930561,
+          "n_eff_p10": 87.71840703302696,
+          "n_eff_stage1_median": 52.06666111708885
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "mean_of_post_mean": 0.8574240309344043,
+            "median_post_mean": 0.8577107367277349,
+            "median_map": 0.8652973983773606,
+            "bias_post_mean": 0.007424030934404358,
+            "rmse_post_mean": 0.009478350022386506,
+            "rmse_map": 0.02288150841848381,
+            "rel_rmse_post_mean_pct": 1.1151000026337066,
+            "coverage_90": 0.968,
+            "median_ci90_width": 0.04669944195794962
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "mean_of_post_mean": 0.844168914894259,
+            "median_post_mean": 0.8581909127740135,
+            "median_map": 0.907663307294114,
+            "bias_post_mean": -0.055831085105740974,
+            "rmse_post_mean": 0.0832648578100421,
+            "rmse_map": 0.14942546513700597,
+            "rel_rmse_post_mean_pct": 9.251650867782455,
+            "coverage_90": 0.98,
+            "median_ci90_width": 0.32029601556761816
+          },
+          "R_s": {
+            "truth": 7.0,
+            "mean_of_post_mean": 7.101476028028159,
+            "median_post_mean": 7.095479051128219,
+            "median_map": 7.085232874540177,
+            "bias_post_mean": 0.10147602802815925,
+            "rmse_post_mean": 0.17919027290492479,
+            "rmse_map": 0.30200109346440107,
+            "rel_rmse_post_mean_pct": 2.559861041498926,
+            "coverage_90": 0.944,
+            "median_ci90_width": 0.6991168116237105
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.027407133171375386,
+            "median_post_mean": 0.027940974012787573,
+            "median_map": 0.030288883237153688,
+            "bias_post_mean": -0.0025928668286246126,
+            "rmse_post_mean": 0.004580149629538428,
+            "rmse_map": 0.0076343930192102555,
+            "rel_rmse_post_mean_pct": 15.26716543179476,
+            "coverage_90": 0.968,
+            "median_ci90_width": 0.017975603325448192
+          },
+          "D_i": {
+            "truth": 1.8,
+            "mean_of_post_mean": 1.9673183082727528,
+            "median_post_mean": 1.951189602895096,
+            "median_map": 1.815237761787868,
+            "bias_post_mean": 0.16731830827275274,
+            "rmse_post_mean": 0.23775833001798338,
+            "rmse_map": 0.49035461208722864,
+            "rel_rmse_post_mean_pct": 13.20879611211019,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.0424678063647468
+          },
+          "n_eff_median": 619.242612902915,
+          "n_eff_p10": 460.8481086328475,
+          "n_eff_stage1_median": 99.67339208637418
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "mean_of_post_mean": 0.5028347453311007,
+            "median_post_mean": 0.5027830920157312,
+            "median_map": 0.5012586859791861,
+            "bias_post_mean": 0.00283474533110073,
+            "rmse_post_mean": 0.011301172209731637,
+            "rmse_map": 0.03611446730271612,
+            "rel_rmse_post_mean_pct": 2.260234441946327,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.09323142684024918
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "mean_of_post_mean": 0.4350589895754597,
+            "median_post_mean": 0.43339319683343347,
+            "median_map": 0.40222998358153045,
+            "bias_post_mean": 0.08505898957545971,
+            "rmse_post_mean": 0.12084830957084705,
+            "rmse_map": 0.2218008337072765,
+            "rel_rmse_post_mean_pct": 34.52808844881344,
+            "coverage_90": 0.996,
+            "median_ci90_width": 0.5760283399037107
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 6.282236691040127,
+            "median_post_mean": 6.280074145249799,
+            "median_map": 6.25986419078977,
+            "bias_post_mean": 0.2822366910401266,
+            "rmse_post_mean": 0.5726929895947475,
+            "rmse_map": 1.0873782001177548,
+            "rel_rmse_post_mean_pct": 9.544883159912457,
+            "coverage_90": 0.9,
+            "median_ci90_width": 2.150828307239679
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.02882498734687213,
+            "median_post_mean": 0.028559776904004623,
+            "median_map": 0.02548690364888291,
+            "bias_post_mean": 0.008824987346872131,
+            "rmse_post_mean": 0.011178233966216514,
+            "rmse_map": 0.018745010035157425,
+            "rel_rmse_post_mean_pct": 55.891169831082564,
+            "coverage_90": 0.996,
+            "median_ci90_width": 0.04549508447527242
+          },
+          "D_i": {
+            "truth": 2.2,
+            "mean_of_post_mean": 2.3040478113369107,
+            "median_post_mean": 2.302985464568548,
+            "median_map": 2.4496587526637907,
+            "bias_post_mean": 0.10404781133691055,
+            "rmse_post_mean": 0.11498814567045686,
+            "rmse_map": 0.5668996998957021,
+            "rel_rmse_post_mean_pct": 5.226733894111675,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.3125740023701178
+          },
+          "n_eff_median": 248.7955295942702,
+          "n_eff_p10": 126.75514725408198,
+          "n_eff_stage1_median": 77.20242164098542
+        }
+      },
+      "Clinical80_LTE_STE_FEXI": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "mean_of_post_mean": 0.7210724155881096,
+            "median_post_mean": 0.724008891587107,
+            "median_map": 0.6972683422894472,
+            "bias_post_mean": 0.021072415588109683,
+            "rmse_post_mean": 0.03623909833134175,
+            "rmse_map": 0.08072866427745629,
+            "rel_rmse_post_mean_pct": 5.177014047334536,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.19228165086849552
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "mean_of_post_mean": 0.3577347463187626,
+            "median_post_mean": 0.36438658189580053,
+            "median_map": 0.28486487275513617,
+            "bias_post_mean": 0.10773474631876262,
+            "rmse_post_mean": 0.13539381457752253,
+            "rmse_map": 0.19478545200512049,
+            "rel_rmse_post_mean_pct": 54.15752583100901,
+            "coverage_90": 0.972,
+            "median_ci90_width": 0.4597582918306049
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 5.664701149060109,
+            "median_post_mean": 5.654309903466061,
+            "median_map": 5.84520509911783,
+            "bias_post_mean": -0.33529885093989087,
+            "rmse_post_mean": 0.8006491874520629,
+            "rmse_map": 1.0708576384206152,
+            "rel_rmse_post_mean_pct": 13.34415312420105,
+            "coverage_90": 0.884,
+            "median_ci90_width": 2.617082997993061
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.03444325124681139,
+            "median_post_mean": 0.03589850579057076,
+            "median_map": 0.024790279104397614,
+            "bias_post_mean": 0.014443251246811391,
+            "rmse_post_mean": 0.015587008861407839,
+            "rmse_map": 0.017271764461067447,
+            "rel_rmse_post_mean_pct": 77.93504430703919,
+            "coverage_90": 0.884,
+            "median_ci90_width": 0.04185762667621857
+          },
+          "D_i": {
+            "truth": 2.0,
+            "mean_of_post_mean": 2.2602665340917163,
+            "median_post_mean": 2.2619800206881777,
+            "median_map": 2.0118291806747326,
+            "bias_post_mean": 0.2602665340917163,
+            "rmse_post_mean": 0.2667343795965525,
+            "rmse_map": 0.5333046113656269,
+            "rel_rmse_post_mean_pct": 13.336718979827625,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.3191417830754704
+          },
+          "n_eff_median": 355.10219467892256,
+          "n_eff_p10": 160.17693420224077,
+          "n_eff_stage1_median": 131.71536378579398
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "mean_of_post_mean": 0.7694502420663567,
+            "median_post_mean": 0.7729776053190318,
+            "median_map": 0.776968212402009,
+            "bias_post_mean": -0.03054975793364334,
+            "rmse_post_mean": 0.040657180422423236,
+            "rmse_map": 0.07649323536093636,
+            "rel_rmse_post_mean_pct": 5.082147552802905,
+            "coverage_90": 0.988,
+            "median_ci90_width": 0.1874290911265417
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.131651997117311,
+            "median_post_mean": 0.103643282131933,
+            "median_map": 0.040695071639357885,
+            "bias_post_mean": 0.10165199711731099,
+            "rmse_post_mean": 0.13331621878337685,
+            "rmse_map": 0.09082372018742213,
+            "rel_rmse_post_mean_pct": 444.3873959445895,
+            "coverage_90": 0.772,
+            "median_ci90_width": 0.24893683440962244
+          },
+          "R_s": {
+            "truth": 4.0,
+            "mean_of_post_mean": 6.622924058603397,
+            "median_post_mean": 6.687037933365777,
+            "median_map": 6.409220457942673,
+            "bias_post_mean": 2.622924058603397,
+            "rmse_post_mean": 2.761665152907548,
+            "rmse_map": 3.249358002515925,
+            "rel_rmse_post_mean_pct": 69.04162882268871,
+            "coverage_90": 0.616,
+            "median_ci90_width": 5.071900275735432
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "mean_of_post_mean": 0.016553777945773628,
+            "median_post_mean": 0.014330717981945223,
+            "median_map": 0.010115683752129376,
+            "bias_post_mean": 0.006553777945773628,
+            "rmse_post_mean": 0.009307121872691079,
+            "rmse_map": 0.00530121033005716,
+            "rel_rmse_post_mean_pct": 93.07121872691079,
+            "coverage_90": 0.884,
+            "median_ci90_width": 0.019792298996759994
+          },
+          "D_i": {
+            "truth": 2.3,
+            "mean_of_post_mean": 2.2423101219071713,
+            "median_post_mean": 2.2436398010020877,
+            "median_map": 2.224597733113673,
+            "bias_post_mean": -0.05768987809282855,
+            "rmse_post_mean": 0.11143355384632245,
+            "rmse_map": 0.4346395686577734,
+            "rel_rmse_post_mean_pct": 4.84493712375315,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.1482339508452992
+          },
+          "n_eff_median": 256.8059034140075,
+          "n_eff_p10": 120.77031718358222,
+          "n_eff_stage1_median": 83.65253417967283
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "mean_of_post_mean": 0.8509939343363041,
+            "median_post_mean": 0.8543772728656223,
+            "median_map": 0.8611128173360072,
+            "bias_post_mean": 0.0009939343363041253,
+            "rmse_post_mean": 0.01092171639808618,
+            "rmse_map": 0.026571695771401196,
+            "rel_rmse_post_mean_pct": 1.2849078115395507,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.05805896407184252
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "mean_of_post_mean": 0.8344459762903761,
+            "median_post_mean": 0.8391476951980621,
+            "median_map": 0.8809682933838958,
+            "bias_post_mean": -0.06555402370962393,
+            "rmse_post_mean": 0.07686525378549883,
+            "rmse_map": 0.1669172073050128,
+            "rel_rmse_post_mean_pct": 8.540583753944313,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.336645755748253
+          },
+          "R_s": {
+            "truth": 7.0,
+            "mean_of_post_mean": 7.07791814163311,
+            "median_post_mean": 7.092554228123758,
+            "median_map": 7.107660220409099,
+            "bias_post_mean": 0.07791814163311006,
+            "rmse_post_mean": 0.17108849388030528,
+            "rmse_map": 0.2801948358719495,
+            "rel_rmse_post_mean_pct": 2.4441213411472185,
+            "coverage_90": 0.948,
+            "median_ci90_width": 0.6478339695767699
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.02585478292952235,
+            "median_post_mean": 0.02541502484189283,
+            "median_map": 0.025917924468128673,
+            "bias_post_mean": -0.004145217070477648,
+            "rmse_post_mean": 0.005718631749155631,
+            "rmse_map": 0.012081771546103123,
+            "rel_rmse_post_mean_pct": 19.062105830518767,
+            "coverage_90": 0.996,
+            "median_ci90_width": 0.027221924289774956
+          },
+          "D_i": {
+            "truth": 1.8,
+            "mean_of_post_mean": 1.945140116853925,
+            "median_post_mean": 1.9300393425213422,
+            "median_map": 1.5457126561367716,
+            "bias_post_mean": 0.14514011685392503,
+            "rmse_post_mean": 0.2079950100507572,
+            "rmse_map": 0.3939416391422325,
+            "rel_rmse_post_mean_pct": 11.55527833615318,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.0222166800738042
+          },
+          "n_eff_median": 666.3393569636348,
+          "n_eff_p10": 440.163711369713,
+          "n_eff_stage1_median": 168.22251017692082
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "mean_of_post_mean": 0.5025779823700093,
+            "median_post_mean": 0.5024210596168803,
+            "median_map": 0.5021620669152108,
+            "bias_post_mean": 0.0025779823700092797,
+            "rmse_post_mean": 0.015653894112790338,
+            "rmse_map": 0.041027913646379484,
+            "rel_rmse_post_mean_pct": 3.1307788225580677,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.09856565965589376
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "mean_of_post_mean": 0.4359712177987451,
+            "median_post_mean": 0.4405508019911604,
+            "median_map": 0.34723880471231966,
+            "bias_post_mean": 0.08597121779874511,
+            "rmse_post_mean": 0.12006813193146598,
+            "rmse_map": 0.1986699969415058,
+            "rel_rmse_post_mean_pct": 34.30518055184743,
+            "coverage_90": 0.976,
+            "median_ci90_width": 0.5022895804426775
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 5.671583231173577,
+            "median_post_mean": 5.596450887822945,
+            "median_map": 5.833017999424733,
+            "bias_post_mean": -0.3284167688264228,
+            "rmse_post_mean": 0.7566848549427088,
+            "rmse_map": 1.0756488172570602,
+            "rel_rmse_post_mean_pct": 12.611414249045147,
+            "coverage_90": 0.94,
+            "median_ci90_width": 2.840200549469092
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.029806581110192288,
+            "median_post_mean": 0.030490092847230726,
+            "median_map": 0.020129179581603856,
+            "bias_post_mean": 0.009806581110192288,
+            "rmse_post_mean": 0.012028782721625515,
+            "rmse_map": 0.015902826234655224,
+            "rel_rmse_post_mean_pct": 60.143913608127576,
+            "coverage_90": 0.972,
+            "median_ci90_width": 0.042411992400378906
+          },
+          "D_i": {
+            "truth": 2.2,
+            "mean_of_post_mean": 2.291231621861943,
+            "median_post_mean": 2.286366125736352,
+            "median_map": 2.3336400823957995,
+            "bias_post_mean": 0.09123162186194289,
+            "rmse_post_mean": 0.11365804305826754,
+            "rmse_map": 0.5865244393722121,
+            "rel_rmse_post_mean_pct": 5.166274684466706,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.3272113663990859
+          },
+          "n_eff_median": 466.5821326755403,
+          "n_eff_p10": 202.15984033666228,
+          "n_eff_stage1_median": 171.31191192362326
+        }
+      },
+      "Clinical80_Optimized": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "mean_of_post_mean": 0.7198775858983285,
+            "median_post_mean": 0.7180333957682343,
+            "median_map": 0.6812295064314132,
+            "bias_post_mean": 0.019877585898328554,
+            "rmse_post_mean": 0.030607381151970998,
+            "rmse_map": 0.06520732591729367,
+            "rel_rmse_post_mean_pct": 4.372483021710143,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.16328346900971363
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "mean_of_post_mean": 0.3696898844233392,
+            "median_post_mean": 0.3684168385093316,
+            "median_map": 0.29355969500496876,
+            "bias_post_mean": 0.11968988442333922,
+            "rmse_post_mean": 0.13568671648447764,
+            "rmse_map": 0.15897024001212623,
+            "rel_rmse_post_mean_pct": 54.27468659379105,
+            "coverage_90": 0.82,
+            "median_ci90_width": 0.34667971214641125
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 6.099041814413897,
+            "median_post_mean": 6.123925353576732,
+            "median_map": 6.100588624324894,
+            "bias_post_mean": 0.09904181441389692,
+            "rmse_post_mean": 0.3551128737319353,
+            "rmse_map": 0.39746308440953987,
+            "rel_rmse_post_mean_pct": 5.918547895532254,
+            "coverage_90": 0.864,
+            "median_ci90_width": 1.0763103918553583
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.03443267055897377,
+            "median_post_mean": 0.03440544736322581,
+            "median_map": 0.025809367999576862,
+            "bias_post_mean": 0.014432670558973768,
+            "rmse_post_mean": 0.015538277775292361,
+            "rmse_map": 0.01550087361363554,
+            "rel_rmse_post_mean_pct": 77.6913888764618,
+            "coverage_90": 0.704,
+            "median_ci90_width": 0.034280334182549596
+          },
+          "D_i": {
+            "truth": 2.0,
+            "mean_of_post_mean": 2.2363461304958125,
+            "median_post_mean": 2.2403605469591477,
+            "median_map": 1.8821364739024589,
+            "bias_post_mean": 0.23634613049581255,
+            "rmse_post_mean": 0.2593695481774064,
+            "rmse_map": 0.5208410019145285,
+            "rel_rmse_post_mean_pct": 12.968477408870319,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.3131389479407223
+          },
+          "n_eff_median": 556.5216389294458,
+          "n_eff_p10": 250.291949929194,
+          "n_eff_stage1_median": 180.32099263532655
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "mean_of_post_mean": 0.7772783076702692,
+            "median_post_mean": 0.7813417515971911,
+            "median_map": 0.7853866731016175,
+            "bias_post_mean": -0.02272169232973087,
+            "rmse_post_mean": 0.036345415371691614,
+            "rmse_map": 0.0700291726838888,
+            "rel_rmse_post_mean_pct": 4.543176921461451,
+            "coverage_90": 0.992,
+            "median_ci90_width": 0.1706345368345949
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.04258392520290956,
+            "median_post_mean": 0.040571576747474344,
+            "median_map": 0.030846043842519738,
+            "bias_post_mean": 0.01258392520290956,
+            "rmse_post_mean": 0.02250437770813571,
+            "rmse_map": 0.024528168231948633,
+            "rel_rmse_post_mean_pct": 75.01459236045237,
+            "coverage_90": 0.944,
+            "median_ci90_width": 0.07366942463070697
+          },
+          "R_s": {
+            "truth": 4.0,
+            "mean_of_post_mean": 5.86803439898709,
+            "median_post_mean": 5.83223662448105,
+            "median_map": 5.144233060867322,
+            "bias_post_mean": 1.8680343989870902,
+            "rmse_post_mean": 1.9978043445342992,
+            "rmse_map": 2.591819536279064,
+            "rel_rmse_post_mean_pct": 49.94510861335748,
+            "coverage_90": 0.892,
+            "median_ci90_width": 5.625166039547404
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "mean_of_post_mean": 0.010322994268041015,
+            "median_post_mean": 0.010198669169499835,
+            "median_map": 0.009425580303359913,
+            "bias_post_mean": 0.0003229942680410148,
+            "rmse_post_mean": 0.0013787327809579423,
+            "rmse_map": 0.002781298020872298,
+            "rel_rmse_post_mean_pct": 13.787327809579422,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.007017759968993735
+          },
+          "D_i": {
+            "truth": 2.3,
+            "mean_of_post_mean": 2.19379889670138,
+            "median_post_mean": 2.2014613356307713,
+            "median_map": 2.2007442207120667,
+            "bias_post_mean": -0.10620110329861987,
+            "rmse_post_mean": 0.17810020799728957,
+            "rmse_map": 0.4050196027090933,
+            "rel_rmse_post_mean_pct": 7.743487304229982,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.002570525863157
+          },
+          "n_eff_median": 489.15763340940214,
+          "n_eff_p10": 340.21087587284154,
+          "n_eff_stage1_median": 112.68291231671894
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "mean_of_post_mean": 0.8535279226673163,
+            "median_post_mean": 0.8543988753184777,
+            "median_map": 0.8570097965119041,
+            "bias_post_mean": 0.0035279226673162745,
+            "rmse_post_mean": 0.009016036175009812,
+            "rmse_map": 0.023475049139611466,
+            "rel_rmse_post_mean_pct": 1.0607101382364486,
+            "coverage_90": 0.984,
+            "median_ci90_width": 0.05553815490759878
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "mean_of_post_mean": 0.8380522180735774,
+            "median_post_mean": 0.8490951429978641,
+            "median_map": 0.8829111484778471,
+            "bias_post_mean": -0.061947781926422585,
+            "rmse_post_mean": 0.0926481066780449,
+            "rmse_map": 0.12711059172073183,
+            "rel_rmse_post_mean_pct": 10.294234075338322,
+            "coverage_90": 0.92,
+            "median_ci90_width": 0.26399334274735725
+          },
+          "R_s": {
+            "truth": 7.0,
+            "mean_of_post_mean": 7.042165745655923,
+            "median_post_mean": 7.036370495984983,
+            "median_map": 7.037062465398947,
+            "bias_post_mean": 0.04216574565592257,
+            "rmse_post_mean": 0.09968903873621847,
+            "rmse_map": 0.13530853267777643,
+            "rel_rmse_post_mean_pct": 1.424129124803121,
+            "coverage_90": 0.92,
+            "median_ci90_width": 0.3535383719531149
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "mean_of_post_mean": 0.02692325060112252,
+            "median_post_mean": 0.02718478472119164,
+            "median_map": 0.02858956497993815,
+            "bias_post_mean": -0.00307674939887748,
+            "rmse_post_mean": 0.005159544523975564,
+            "rmse_map": 0.006208610755208561,
+            "rel_rmse_post_mean_pct": 17.198481746585212,
+            "coverage_90": 0.876,
+            "median_ci90_width": 0.013690546328576634
+          },
+          "D_i": {
+            "truth": 1.8,
+            "mean_of_post_mean": 1.8853887692879072,
+            "median_post_mean": 1.8659108628371126,
+            "median_map": 1.7207091510311097,
+            "bias_post_mean": 0.08538876928790717,
+            "rmse_post_mean": 0.1674610736290502,
+            "rmse_map": 0.31193391221688077,
+            "rel_rmse_post_mean_pct": 9.303392979391676,
+            "coverage_90": 0.992,
+            "median_ci90_width": 0.7135269060545303
+          },
+          "n_eff_median": 838.9865303268232,
+          "n_eff_p10": 583.5473773842269,
+          "n_eff_stage1_median": 132.36625537856028
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "mean_of_post_mean": 0.5005149948929493,
+            "median_post_mean": 0.49959311409836027,
+            "median_map": 0.4971698487021147,
+            "bias_post_mean": 0.0005149948929492609,
+            "rmse_post_mean": 0.011873973893680757,
+            "rmse_map": 0.0333928497544574,
+            "rel_rmse_post_mean_pct": 2.3747947787361516,
+            "coverage_90": 1.0,
+            "median_ci90_width": 0.08720560662418883
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "mean_of_post_mean": 0.43143412542399423,
+            "median_post_mean": 0.42640166689497505,
+            "median_map": 0.37441070023013623,
+            "bias_post_mean": 0.08143412542399425,
+            "rmse_post_mean": 0.10287499975201059,
+            "rmse_map": 0.1259653402620273,
+            "rel_rmse_post_mean_pct": 29.392857072003025,
+            "coverage_90": 0.984,
+            "median_ci90_width": 0.36409250943500804
+          },
+          "R_s": {
+            "truth": 6.0,
+            "mean_of_post_mean": 6.050632132988723,
+            "median_post_mean": 6.066607379606146,
+            "median_map": 6.055862588023238,
+            "bias_post_mean": 0.05063213298872338,
+            "rmse_post_mean": 0.3433096887194255,
+            "rmse_map": 0.40002406801531876,
+            "rel_rmse_post_mean_pct": 5.721828145323759,
+            "coverage_90": 0.94,
+            "median_ci90_width": 1.2242945683277227
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "mean_of_post_mean": 0.02795760146488827,
+            "median_post_mean": 0.027417753667393005,
+            "median_map": 0.02188299641977714,
+            "bias_post_mean": 0.007957601464888268,
+            "rmse_post_mean": 0.009335077027268865,
+            "rmse_map": 0.009765020022063548,
+            "rel_rmse_post_mean_pct": 46.675385136344325,
+            "coverage_90": 0.976,
+            "median_ci90_width": 0.02890841199991883
+          },
+          "D_i": {
+            "truth": 2.2,
+            "mean_of_post_mean": 2.2725249166790564,
+            "median_post_mean": 2.275344796477919,
+            "median_map": 2.1571452187989664,
+            "bias_post_mean": 0.07252491667905625,
+            "rmse_post_mean": 0.09666129142172426,
+            "rmse_map": 0.5357275898392713,
+            "rel_rmse_post_mean_pct": 4.39369506462383,
+            "coverage_90": 1.0,
+            "median_ci90_width": 1.3226261544845874
+          },
+          "n_eff_median": 723.1256923454098,
+          "n_eff_p10": 368.10439901321394,
+          "n_eff_stage1_median": 220.2756008571082
+        }
+      }
+    }
+  },
+  "specificity": {
+    "clean": {
+      "Connectome_PGSE_A8": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.0009005049159133158,
+          "mean_post_mean_kappa": 0.0011538140826464276,
+          "median_map_kappa": 1.5133902344572977e-10,
+          "mean_map_kappa": 0.0004477579839094594,
+          "median_post_mean_k_ne_per_s": 3.6020196636532633,
+          "median_map_k_ne_per_s": 6.05356093782919e-07,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 9.892195881054756e-222,
+          "n_eff_median": 217.0335652824083,
+          "n_eff_p10": 76.3672260164469
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.0010214524242783268,
+          "mean_post_mean_kappa": 0.0012842865872337637,
+          "median_map_kappa": 0.00032013962304647356,
+          "mean_map_kappa": 0.0006308333685592677,
+          "median_post_mean_k_ne_per_s": 4.085809697113307,
+          "median_map_k_ne_per_s": 1.2805584921858943,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 4.78357154514981e-118,
+          "n_eff_median": 172.0444359871313,
+          "n_eff_p10": 63.77620371272575
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0009085940142509665,
+          "mean_post_mean_kappa": 0.0010950300964392512,
+          "median_map_kappa": 1.6024295274539834e-16,
+          "mean_map_kappa": 0.0002175434539184612,
+          "median_post_mean_k_ne_per_s": 3.634376057003866,
+          "median_map_k_ne_per_s": 6.409718109815933e-13,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 1.8143568450262397e-115,
+          "n_eff_median": 122.91092823342419,
+          "n_eff_p10": 24.78292589703265
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.0014814088330631463,
+          "mean_post_mean_kappa": 0.0018820900869634233,
+          "median_map_kappa": 2.5733350890396385e-05,
+          "mean_map_kappa": 0.0007013684254934476,
+          "median_post_mean_k_ne_per_s": 5.925635332252585,
+          "median_map_k_ne_per_s": 0.10293340356158555,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 7.780905742037694e-12,
+          "n_eff_median": 199.9253681845774,
+          "n_eff_p10": 76.68185228013981
+        }
+      },
+      "Clinical80_PGSE": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.002508059189307856,
+          "mean_post_mean_kappa": 0.003043230468377075,
+          "median_map_kappa": 8.852612379823064e-12,
+          "mean_map_kappa": 0.0008877006572445727,
+          "median_post_mean_k_ne_per_s": 10.032236757231423,
+          "median_map_k_ne_per_s": 3.5410449519292254e-08,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.012,
+          "median_p_kappa_gt_45": 0.012862727694417982,
+          "n_eff_median": 144.11415972634683,
+          "n_eff_p10": 78.73493543239961
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.0019130365710924673,
+          "mean_post_mean_kappa": 0.0030426670036617044,
+          "median_map_kappa": 5.319536036209965e-13,
+          "mean_map_kappa": 0.0011056469052638431,
+          "median_post_mean_k_ne_per_s": 7.652146284369869,
+          "median_map_k_ne_per_s": 2.127814414483986e-09,
+          "fp_rate_ci_excludes_detect": 0.024,
+          "fp_rate_post_median_gt_45": 0.028,
+          "fp_rate_map_gt_45": 0.024,
+          "median_p_kappa_gt_45": 0.01445515645271856,
+          "n_eff_median": 86.9842016440752,
+          "n_eff_p10": 45.88250531523028
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0011626117773732353,
+          "mean_post_mean_kappa": 0.0012725226593885972,
+          "median_map_kappa": 9.93643718467112e-13,
+          "mean_map_kappa": 0.0007319862529840264,
+          "median_post_mean_k_ne_per_s": 4.650447109492941,
+          "median_map_k_ne_per_s": 3.974574873868448e-09,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 493.7646216609488,
+          "n_eff_p10": 311.75157339325625
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.0028392441315225614,
+          "mean_post_mean_kappa": 0.003131702518986754,
+          "median_map_kappa": 0.0004549276129403727,
+          "mean_map_kappa": 0.0016884394982930172,
+          "median_post_mean_k_ne_per_s": 11.356976526090246,
+          "median_map_k_ne_per_s": 1.8197104517614908,
+          "fp_rate_ci_excludes_detect": 0.004,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.008,
+          "median_p_kappa_gt_45": 0.010381620530033216,
+          "n_eff_median": 241.58339191310915,
+          "n_eff_p10": 150.8224719857556
+        }
+      },
+      "Clinical80_LTE_STE_FEXI": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.0004367443045520875,
+          "mean_post_mean_kappa": 0.0005172752163781773,
+          "median_map_kappa": 3.3292240699324413e-15,
+          "mean_map_kappa": 0.0001367513542901378,
+          "median_post_mean_k_ne_per_s": 1.74697721820835,
+          "median_map_k_ne_per_s": 1.3316896279729765e-11,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 9.950521135479606e-156,
+          "n_eff_median": 491.52154822525887,
+          "n_eff_p10": 367.7213415773355
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.0002227148647984645,
+          "mean_post_mean_kappa": 0.00025072436572972273,
+          "median_map_kappa": 3.374840478805627e-17,
+          "mean_map_kappa": 3.160531401617671e-05,
+          "median_post_mean_k_ne_per_s": 0.890859459193858,
+          "median_map_k_ne_per_s": 1.3499361915222509e-13,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 370.8862062594492,
+          "n_eff_p10": 204.84099019582112
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0017254383621073289,
+          "mean_post_mean_kappa": 0.0020081059662188628,
+          "median_map_kappa": 2.748764406534521e-14,
+          "mean_map_kappa": 0.0004952852044842966,
+          "median_post_mean_k_ne_per_s": 6.901753448429315,
+          "median_map_k_ne_per_s": 1.0995057626138084e-10,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.008,
+          "median_p_kappa_gt_45": 6.64543896853119e-07,
+          "n_eff_median": 471.18191819981075,
+          "n_eff_p10": 285.19573997308504
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.0004958580984085199,
+          "mean_post_mean_kappa": 0.0005833414450732988,
+          "median_map_kappa": 2.6955416227165673e-15,
+          "mean_map_kappa": 0.00014527614522203542,
+          "median_post_mean_k_ne_per_s": 1.9834323936340796,
+          "median_map_k_ne_per_s": 1.0782166490866269e-11,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 483.5067344882068,
+          "n_eff_p10": 359.0502241804006
+        }
+      },
+      "Clinical80_Optimized": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.0004927191299098387,
+          "mean_post_mean_kappa": 0.0005790905799686023,
+          "median_map_kappa": 3.49284346121436e-05,
+          "mean_map_kappa": 0.00021582780690404137,
+          "median_post_mean_k_ne_per_s": 1.970876519639355,
+          "median_map_k_ne_per_s": 0.1397137384485744,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 1.0687183976612071e-246,
+          "n_eff_median": 682.0846922476185,
+          "n_eff_p10": 503.9863938677193
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.0002594587391563588,
+          "mean_post_mean_kappa": 0.00029686037780847496,
+          "median_map_kappa": 7.521488807139266e-19,
+          "mean_map_kappa": 5.458806855872948e-05,
+          "median_post_mean_k_ne_per_s": 1.0378349566254352,
+          "median_map_k_ne_per_s": 3.0085955228557065e-15,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 405.778535007001,
+          "n_eff_p10": 202.13076685794078
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0009922814384543458,
+          "mean_post_mean_kappa": 0.0010757368962753201,
+          "median_map_kappa": 0.00020173866801237786,
+          "mean_map_kappa": 0.0006208081739229161,
+          "median_post_mean_k_ne_per_s": 3.969125753817383,
+          "median_map_k_ne_per_s": 0.8069546720495114,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 579.5121568116492,
+          "n_eff_p10": 299.7557659313668
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.0007084465415268732,
+          "mean_post_mean_kappa": 0.0008427804162092049,
+          "median_map_kappa": 2.9826273458156504e-06,
+          "mean_map_kappa": 0.0002722366000147486,
+          "median_post_mean_k_ne_per_s": 2.833786166107493,
+          "median_map_k_ne_per_s": 0.011930509383262601,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 7.397574672632267e-114,
+          "n_eff_median": 599.7511615203475,
+          "n_eff_p10": 430.8382744370282
+        }
+      }
+    },
+    "T2": {
+      "Connectome_PGSE_A8": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.0012694242810205162,
+          "mean_post_mean_kappa": 0.0017817795496623276,
+          "median_map_kappa": 0.0005608978692821968,
+          "mean_map_kappa": 0.0009306894954377727,
+          "median_post_mean_k_ne_per_s": 5.077697124082065,
+          "median_map_k_ne_per_s": 2.243591477128787,
+          "fp_rate_ci_excludes_detect": 0.008,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 4.1958101273843736e-14,
+          "n_eff_median": 197.44240638213824,
+          "n_eff_p10": 60.63797262298382
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.0023248064566528314,
+          "mean_post_mean_kappa": 0.004435720342891811,
+          "median_map_kappa": 0.0021912486253867856,
+          "mean_map_kappa": 0.0029793859861909117,
+          "median_post_mean_k_ne_per_s": 9.299225826611325,
+          "median_map_k_ne_per_s": 8.764994501547143,
+          "fp_rate_ci_excludes_detect": 0.096,
+          "fp_rate_post_median_gt_45": 0.068,
+          "fp_rate_map_gt_45": 0.048,
+          "median_p_kappa_gt_45": 0.003174121521065525,
+          "n_eff_median": 81.36636705326148,
+          "n_eff_p10": 21.760165872052326
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0006450120410462857,
+          "mean_post_mean_kappa": 0.0007264903427875063,
+          "median_map_kappa": 3.301217765692727e-16,
+          "mean_map_kappa": 4.348956130299397e-05,
+          "median_post_mean_k_ne_per_s": 2.5800481641851425,
+          "median_map_k_ne_per_s": 1.3204871062770909e-12,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 4.995587382654181e-190,
+          "n_eff_median": 65.63032534327519,
+          "n_eff_p10": 14.186401508610789
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.0013512160012197124,
+          "mean_post_mean_kappa": 0.0015828948638672645,
+          "median_map_kappa": 0.0004741706421656362,
+          "mean_map_kappa": 0.001038858721492154,
+          "median_post_mean_k_ne_per_s": 5.404864004878849,
+          "median_map_k_ne_per_s": 1.8966825686625448,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 4.703653294522971e-13,
+          "n_eff_median": 208.75221250012743,
+          "n_eff_p10": 43.99784398552892
+        }
+      },
+      "Clinical80_PGSE": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.0031209712676543437,
+          "mean_post_mean_kappa": 0.0036897950399367133,
+          "median_map_kappa": 0.00031820378586096623,
+          "mean_map_kappa": 0.001388286734846026,
+          "median_post_mean_k_ne_per_s": 12.483885070617374,
+          "median_map_k_ne_per_s": 1.2728151434438648,
+          "fp_rate_ci_excludes_detect": 0.008,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.016,
+          "median_p_kappa_gt_45": 0.029945552954093423,
+          "n_eff_median": 148.60832629351017,
+          "n_eff_p10": 84.7733215669377
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.005430194665111264,
+          "mean_post_mean_kappa": 0.006146283402964426,
+          "median_map_kappa": 0.0016255458790611678,
+          "mean_map_kappa": 0.0025953845938509247,
+          "median_post_mean_k_ne_per_s": 21.720778660445056,
+          "median_map_k_ne_per_s": 6.5021835162446715,
+          "fp_rate_ci_excludes_detect": 0.112,
+          "fp_rate_post_median_gt_45": 0.056,
+          "fp_rate_map_gt_45": 0.04,
+          "median_p_kappa_gt_45": 0.12631408068350097,
+          "n_eff_median": 95.9172902439582,
+          "n_eff_p10": 48.37643862660879
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0006179145955531244,
+          "mean_post_mean_kappa": 0.0006785387664762109,
+          "median_map_kappa": 1.5896517716803784e-17,
+          "mean_map_kappa": 5.170672317991171e-05,
+          "median_post_mean_k_ne_per_s": 2.471658382212498,
+          "median_map_k_ne_per_s": 6.358607086721514e-14,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 258.4451425465576,
+          "n_eff_p10": 60.43393275628237
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.0014486056943448411,
+          "mean_post_mean_kappa": 0.0016520946916305638,
+          "median_map_kappa": 0.0002265863703365959,
+          "mean_map_kappa": 0.0013283694758715004,
+          "median_post_mean_k_ne_per_s": 5.794422777379364,
+          "median_map_k_ne_per_s": 0.9063454813463836,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 4.244640724996498e-13,
+          "n_eff_median": 326.18046616870913,
+          "n_eff_p10": 207.46593171647197
+        }
+      },
+      "Clinical80_LTE_STE_FEXI": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.000588074958122183,
+          "mean_post_mean_kappa": 0.0006877969877561821,
+          "median_map_kappa": 0.0001213733311633933,
+          "mean_map_kappa": 0.0002776255306509967,
+          "median_post_mean_k_ne_per_s": 2.352299832488732,
+          "median_map_k_ne_per_s": 0.4854933246535732,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 3.766035124838788e-293,
+          "n_eff_median": 529.3594566084282,
+          "n_eff_p10": 402.875700886204
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.00037371035957493555,
+          "mean_post_mean_kappa": 0.00043457668701301765,
+          "median_map_kappa": 2.2673856683847778e-13,
+          "mean_map_kappa": 0.0001460664527855559,
+          "median_post_mean_k_ne_per_s": 1.4948414382997421,
+          "median_map_k_ne_per_s": 9.069542673539111e-10,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 381.6336287049819,
+          "n_eff_p10": 231.6744945452595
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0009574476999281469,
+          "mean_post_mean_kappa": 0.0011485076403020145,
+          "median_map_kappa": 4.2992682806075906e-17,
+          "mean_map_kappa": 9.347981107973621e-05,
+          "median_post_mean_k_ne_per_s": 3.8297907997125873,
+          "median_map_k_ne_per_s": 1.7197073122430362e-13,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 1.0163876986462588e-50,
+          "n_eff_median": 451.7913350165121,
+          "n_eff_p10": 241.87918771938268
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.000650941830026249,
+          "mean_post_mean_kappa": 0.000783606171970274,
+          "median_map_kappa": 0.0001779491282140263,
+          "mean_map_kappa": 0.000349491452751563,
+          "median_post_mean_k_ne_per_s": 2.6037673201049962,
+          "median_map_k_ne_per_s": 0.7117965128561052,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 509.1619235098906,
+          "n_eff_p10": 356.2134947899953
+        }
+      },
+      "Clinical80_Optimized": {
+        "cortical_GM": {
+          "median_post_mean_kappa": 0.0007909183481699145,
+          "mean_post_mean_kappa": 0.0008989017690958142,
+          "median_map_kappa": 0.00041034757447394653,
+          "mean_map_kappa": 0.0005128960698961531,
+          "median_post_mean_k_ne_per_s": 3.163673392679658,
+          "median_map_k_ne_per_s": 1.6413902978957862,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 3.1584669872808025e-118,
+          "n_eff_median": 683.4532267276361,
+          "n_eff_p10": 478.9941460308283
+        },
+        "deep_WM": {
+          "median_post_mean_kappa": 0.0008296385231794203,
+          "mean_post_mean_kappa": 0.000871875589557834,
+          "median_map_kappa": 0.0006922832327731642,
+          "mean_map_kappa": 0.000726596477828883,
+          "median_post_mean_k_ne_per_s": 3.3185540927176813,
+          "median_map_k_ne_per_s": 2.7691329310926567,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 568.5607585495809,
+          "n_eff_p10": 350.9679274048453
+        },
+        "glioma_core": {
+          "median_post_mean_kappa": 0.0004027406859804097,
+          "mean_post_mean_kappa": 0.0004360907268332322,
+          "median_map_kappa": 1.0799278091750322e-16,
+          "mean_map_kappa": 8.24477413112937e-05,
+          "median_post_mean_k_ne_per_s": 1.6109627439216387,
+          "median_map_k_ne_per_s": 4.319711236700129e-13,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 0.0,
+          "n_eff_median": 60.06150532463539,
+          "n_eff_p10": 7.761908318781341
+        },
+        "infiltrated_edema": {
+          "median_post_mean_kappa": 0.0006814780119297019,
+          "mean_post_mean_kappa": 0.0008806740194179603,
+          "median_map_kappa": 8.465222110260172e-14,
+          "mean_map_kappa": 0.00030800698114076633,
+          "median_post_mean_k_ne_per_s": 2.7259120477188077,
+          "median_map_k_ne_per_s": 3.386088844104069e-10,
+          "fp_rate_ci_excludes_detect": 0.0,
+          "fp_rate_post_median_gt_45": 0.0,
+          "fp_rate_map_gt_45": 0.0,
+          "median_p_kappa_gt_45": 1.3346015289518914e-103,
+          "n_eff_median": 326.921698554947,
+          "n_eff_p10": 171.74710877230675
+        }
+      }
+    },
+    "suppression_vs_clinical_pgse": {
+      "Connectome_PGSE_A8": {
+        "cortical_GM": {
+          "post_mean_kappa_ratio": 2.785169903002824,
+          "map_kappa_ratio": 1.9825456812492563,
+          "post_mean_kappa_ratio_t2": 2.4585722160169574,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "deep_WM": {
+          "post_mean_kappa_ratio": 1.8728592009011673,
+          "map_kappa_ratio": 1.7526766343844191,
+          "post_mean_kappa_ratio_t2": 2.335762037124352,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.068
+        },
+        "glioma_core": {
+          "post_mean_kappa_ratio": 1.2795723492980282,
+          "map_kappa_ratio": 3.364781793242957,
+          "post_mean_kappa_ratio_t2": 0.9579892408687348,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "infiltrated_edema": {
+          "post_mean_kappa_ratio": 1.9165837736040665,
+          "map_kappa_ratio": 2.4073503125053226,
+          "post_mean_kappa_ratio_t2": 1.0720755919388294,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        }
+      },
+      "Clinical80_PGSE": {
+        "cortical_GM": {
+          "post_mean_kappa_ratio": 1.0,
+          "map_kappa_ratio": 1.0,
+          "post_mean_kappa_ratio_t2": 1.0,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "deep_WM": {
+          "post_mean_kappa_ratio": 1.0,
+          "map_kappa_ratio": 1.0,
+          "post_mean_kappa_ratio_t2": 1.0,
+          "fp_rate": 0.028,
+          "fp_rate_t2": 0.056
+        },
+        "glioma_core": {
+          "post_mean_kappa_ratio": 1.0,
+          "map_kappa_ratio": 1.0,
+          "post_mean_kappa_ratio_t2": 1.0,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "infiltrated_edema": {
+          "post_mean_kappa_ratio": 1.0,
+          "map_kappa_ratio": 1.0,
+          "post_mean_kappa_ratio_t2": 1.0,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        }
+      },
+      "Clinical80_LTE_STE_FEXI": {
+        "cortical_GM": {
+          "post_mean_kappa_ratio": 5.7426259785575215,
+          "map_kappa_ratio": 6.491348197994349,
+          "post_mean_kappa_ratio_t2": 5.307097716964691,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "deep_WM": {
+          "post_mean_kappa_ratio": 8.589622308432718,
+          "map_kappa_ratio": 34.982943206890276,
+          "post_mean_kappa_ratio_t2": 14.530490059969594,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "glioma_core": {
+          "post_mean_kappa_ratio": 0.6738066122242137,
+          "map_kappa_ratio": 1.4779085794541125,
+          "post_mean_kappa_ratio_t2": 0.6453768655974595,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "infiltrated_edema": {
+          "post_mean_kappa_ratio": 5.7259206628574795,
+          "map_kappa_ratio": 11.622276291213952,
+          "post_mean_kappa_ratio_t2": 2.2253996094957156,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        }
+      },
+      "Clinical80_Optimized": {
+        "cortical_GM": {
+          "post_mean_kappa_ratio": 5.0902411476631695,
+          "map_kappa_ratio": 4.1130041118346305,
+          "post_mean_kappa_ratio_t2": 3.946009439376237,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "deep_WM": {
+          "post_mean_kappa_ratio": 7.373182253612993,
+          "map_kappa_ratio": 20.254369397120445,
+          "post_mean_kappa_ratio_t2": 6.545253762206161,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "glioma_core": {
+          "post_mean_kappa_ratio": 1.171655270690349,
+          "map_kappa_ratio": 1.179086042567015,
+          "post_mean_kappa_ratio_t2": 1.5342740802283414,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        },
+        "infiltrated_edema": {
+          "post_mean_kappa_ratio": 4.007704131638931,
+          "map_kappa_ratio": 6.202103237410197,
+          "post_mean_kappa_ratio_t2": 2.1256822215626707,
+          "fp_rate": 0.0,
+          "fp_rate_t2": 0.0
+        }
+      }
+    }
+  },
+  "t2": {
+    "bias": {
+      "Connectome_PGSE_A8": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "shift_post_mean": -0.02005500683400544,
+            "shift_map": -0.02296763455838846,
+            "rel_shift_post_mean_pct": -2.865000976286492,
+            "coverage_90_t2": 1.0
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "shift_post_mean": -0.055798989839520884,
+            "shift_map": -0.025341341237106185,
+            "rel_shift_post_mean_pct": -22.319595935808355,
+            "coverage_90_t2": 0.968
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": 0.1756620594197571,
+            "shift_map": 0.19782253506378789,
+            "rel_shift_post_mean_pct": 2.927700990329285,
+            "coverage_90_t2": 0.964
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": -0.001827765152003822,
+            "shift_map": 0.0016385757445537457,
+            "rel_shift_post_mean_pct": -9.13882576001911,
+            "coverage_90_t2": 0.648
+          },
+          "D_i": {
+            "truth": 2.0,
+            "shift_post_mean": 0.0335457588563514,
+            "shift_map": 9.124334336974016e-07,
+            "rel_shift_post_mean_pct": 1.67728794281757,
+            "coverage_90_t2": 1.0
+          },
+          "max_abs_perturbation_over_sigma_row": 3.466882114489281
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "shift_post_mean": -0.08020765096125843,
+            "shift_map": -0.0611086312518479,
+            "rel_shift_post_mean_pct": -10.025956370157303,
+            "coverage_90_t2": 0.128
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "shift_post_mean": 0.13514308416150594,
+            "shift_map": -0.0001641077199277087,
+            "rel_shift_post_mean_pct": 450.4769472050198,
+            "coverage_90_t2": 0.408
+          },
+          "R_s": {
+            "truth": 4.0,
+            "shift_post_mean": -0.911046521230754,
+            "shift_map": -0.8396936898678329,
+            "rel_shift_post_mean_pct": -22.77616303076885,
+            "coverage_90_t2": 0.336
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "shift_post_mean": 0.0172800744192457,
+            "shift_map": 0.002007319237194518,
+            "rel_shift_post_mean_pct": 172.80074419245702,
+            "coverage_90_t2": 0.272
+          },
+          "D_i": {
+            "truth": 2.3,
+            "shift_post_mean": -0.029149145290955417,
+            "shift_map": 0.2407032552922015,
+            "rel_shift_post_mean_pct": -1.2673541430850181,
+            "coverage_90_t2": 0.964
+          },
+          "max_abs_perturbation_over_sigma_row": 10.651967109557596
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "shift_post_mean": 0.004024268476521329,
+            "shift_map": 0.006726778649404075,
+            "rel_shift_post_mean_pct": 0.47344335017897987,
+            "coverage_90_t2": 0.964
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "shift_post_mean": 0.01619178000597653,
+            "shift_map": 0.007164721258050122,
+            "rel_shift_post_mean_pct": 1.7990866673307255,
+            "coverage_90_t2": 0.956
+          },
+          "R_s": {
+            "truth": 7.0,
+            "shift_post_mean": 0.1525868131298311,
+            "shift_map": 0.2035250820726917,
+            "rel_shift_post_mean_pct": 2.1798116161404444,
+            "coverage_90_t2": 0.028
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "shift_post_mean": -0.0014196248241752603,
+            "shift_map": -0.0011179498205169218,
+            "rel_shift_post_mean_pct": -4.732082747250868,
+            "coverage_90_t2": 0.928
+          },
+          "D_i": {
+            "truth": 1.8,
+            "shift_post_mean": 0.27148233526040316,
+            "shift_map": 0.49647347702803724,
+            "rel_shift_post_mean_pct": 15.082351958911286,
+            "coverage_90_t2": 0.6
+          },
+          "max_abs_perturbation_over_sigma_row": 14.365896795573047
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "shift_post_mean": -0.017880961638072207,
+            "shift_map": -0.015965816581970466,
+            "rel_shift_post_mean_pct": -3.576192327614441,
+            "coverage_90_t2": 0.912
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "shift_post_mean": -0.017399003695997162,
+            "shift_map": -0.0012442926061465576,
+            "rel_shift_post_mean_pct": -4.971143913142046,
+            "coverage_90_t2": 0.968
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": 0.1626269562638733,
+            "shift_map": 0.18524128178703858,
+            "rel_shift_post_mean_pct": 2.710449271064555,
+            "coverage_90_t2": 0.98
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": 0.0027889952604679617,
+            "shift_map": 0.00410578007910104,
+            "rel_shift_post_mean_pct": 13.944976302339809,
+            "coverage_90_t2": 0.592
+          },
+          "D_i": {
+            "truth": 2.2,
+            "shift_post_mean": 0.18685780202117205,
+            "shift_map": 0.2849429148821667,
+            "rel_shift_post_mean_pct": 8.493536455507819,
+            "coverage_90_t2": 0.984
+          },
+          "max_abs_perturbation_over_sigma_row": 18.57520973333479
+        }
+      },
+      "Clinical80_PGSE": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "shift_post_mean": -0.046818104149960585,
+            "shift_map": -0.03959637759268031,
+            "rel_shift_post_mean_pct": -6.688300592851513,
+            "coverage_90_t2": 1.0
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "shift_post_mean": -0.0161886696954437,
+            "shift_map": -0.010310611902938999,
+            "rel_shift_post_mean_pct": -6.475467878177479,
+            "coverage_90_t2": 1.0
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": -0.29757303914302474,
+            "shift_map": -0.20659538830074586,
+            "rel_shift_post_mean_pct": -4.959550652383746,
+            "coverage_90_t2": 0.964
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": 0.001910102301279011,
+            "shift_map": 0.0025549691171960175,
+            "rel_shift_post_mean_pct": 9.550511506395056,
+            "coverage_90_t2": 0.976
+          },
+          "D_i": {
+            "truth": 2.0,
+            "shift_post_mean": 0.015948431372356475,
+            "shift_map": 0.07017314906526328,
+            "rel_shift_post_mean_pct": 0.7974215686178238,
+            "coverage_90_t2": 1.0
+          },
+          "max_abs_perturbation_over_sigma_row": 4.106466610126116
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "shift_post_mean": -0.10760446996674858,
+            "shift_map": -0.18467605687561495,
+            "rel_shift_post_mean_pct": -13.450558745843573,
+            "coverage_90_t2": 0.148
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "shift_post_mean": 0.18215343020770838,
+            "shift_map": 0.37678097415924594,
+            "rel_shift_post_mean_pct": 607.1781006923613,
+            "coverage_90_t2": 0.212
+          },
+          "R_s": {
+            "truth": 4.0,
+            "shift_post_mean": -1.0123244567261895,
+            "shift_map": -1.1487111468757283,
+            "rel_shift_post_mean_pct": -25.308111418154738,
+            "coverage_90_t2": 0.496
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "shift_post_mean": 0.0156583318181072,
+            "shift_map": 0.02932672212851364,
+            "rel_shift_post_mean_pct": 156.583318181072,
+            "coverage_90_t2": 0.056
+          },
+          "D_i": {
+            "truth": 2.3,
+            "shift_post_mean": -0.006643247732883983,
+            "shift_map": -0.34957190654454906,
+            "rel_shift_post_mean_pct": -0.28883685795147757,
+            "coverage_90_t2": 1.0
+          },
+          "max_abs_perturbation_over_sigma_row": 10.530227114567364
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "shift_post_mean": -0.0007369151072716349,
+            "shift_map": 1.7313928069029316e-12,
+            "rel_shift_post_mean_pct": -0.08669589497313353,
+            "coverage_90_t2": 0.984
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "shift_post_mean": -0.00969383813207143,
+            "shift_map": -0.04087514630702971,
+            "rel_shift_post_mean_pct": -1.0770931257857144,
+            "coverage_90_t2": 0.948
+          },
+          "R_s": {
+            "truth": 7.0,
+            "shift_post_mean": 0.3586683331555539,
+            "shift_map": 0.36315572240529104,
+            "rel_shift_post_mean_pct": 5.1238333307936275,
+            "coverage_90_t2": 0.064
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "shift_post_mean": -0.005613901310810755,
+            "shift_map": -0.006441094274546474,
+            "rel_shift_post_mean_pct": -18.713004369369184,
+            "coverage_90_t2": 0.416
+          },
+          "D_i": {
+            "truth": 1.8,
+            "shift_post_mean": 0.03194541989999998,
+            "shift_map": 0.03307274585311304,
+            "rel_shift_post_mean_pct": 1.774745549999999,
+            "coverage_90_t2": 0.992
+          },
+          "max_abs_perturbation_over_sigma_row": 15.732859057824177
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "shift_post_mean": -0.02515877886889621,
+            "shift_map": -0.023419913186746133,
+            "rel_shift_post_mean_pct": -5.031755773779242,
+            "coverage_90_t2": 0.868
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "shift_post_mean": -0.006777090847211964,
+            "shift_map": 0.0019970406234087745,
+            "rel_shift_post_mean_pct": -1.9363116706319898,
+            "coverage_90_t2": 0.988
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": 0.19604072819088292,
+            "shift_map": 0.24530843807136415,
+            "rel_shift_post_mean_pct": 3.2673454698480486,
+            "coverage_90_t2": 0.764
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": 0.004755735066257203,
+            "shift_map": 0.005925832693044478,
+            "rel_shift_post_mean_pct": 23.778675331286017,
+            "coverage_90_t2": 0.936
+          },
+          "D_i": {
+            "truth": 2.2,
+            "shift_post_mean": 0.19138757739561613,
+            "shift_map": 0.17190227845284456,
+            "rel_shift_post_mean_pct": 8.699435336164369,
+            "coverage_90_t2": 0.984
+          },
+          "max_abs_perturbation_over_sigma_row": 20.959042330803943
+        }
+      },
+      "Clinical80_LTE_STE_FEXI": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "shift_post_mean": -0.06700850261524902,
+            "shift_map": -0.07452841864183218,
+            "rel_shift_post_mean_pct": -9.57264323074986,
+            "coverage_90_t2": 0.916
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "shift_post_mean": 0.015542816403083536,
+            "shift_map": 0.04757385941086454,
+            "rel_shift_post_mean_pct": 6.217126561233415,
+            "coverage_90_t2": 0.948
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": -0.5979759158681156,
+            "shift_map": -0.5837274321421373,
+            "rel_shift_post_mean_pct": -9.966265264468595,
+            "coverage_90_t2": 0.668
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": 0.003251583934704328,
+            "shift_map": 0.004057929540716572,
+            "rel_shift_post_mean_pct": 16.257919673521638,
+            "coverage_90_t2": 0.584
+          },
+          "D_i": {
+            "truth": 2.0,
+            "shift_post_mean": 0.002154880898306061,
+            "shift_map": -0.05102807357077954,
+            "rel_shift_post_mean_pct": 0.10774404491530305,
+            "coverage_90_t2": 1.0
+          },
+          "max_abs_perturbation_over_sigma_row": 4.8182659258302305
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "shift_post_mean": -0.07140680196847728,
+            "shift_map": -0.09155318626016884,
+            "rel_shift_post_mean_pct": -8.92585024605966,
+            "coverage_90_t2": 0.68
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "shift_post_mean": 0.10757119208318906,
+            "shift_map": 0.05689215601520534,
+            "rel_shift_post_mean_pct": 358.5706402772969,
+            "coverage_90_t2": 0.368
+          },
+          "R_s": {
+            "truth": 4.0,
+            "shift_post_mean": -0.934140591863512,
+            "shift_map": -0.6434768029548792,
+            "rel_shift_post_mean_pct": -23.3535147965878,
+            "coverage_90_t2": 0.796
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "shift_post_mean": 0.017655066562476,
+            "shift_map": 0.01219621318404725,
+            "rel_shift_post_mean_pct": 176.55066562476,
+            "coverage_90_t2": 0.112
+          },
+          "D_i": {
+            "truth": 2.3,
+            "shift_post_mean": 0.05269340218632351,
+            "shift_map": -8.60440140248997e-08,
+            "rel_shift_post_mean_pct": 2.2910174863618917,
+            "coverage_90_t2": 1.0
+          },
+          "max_abs_perturbation_over_sigma_row": 9.704857151645399
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "shift_post_mean": -0.006220272192808712,
+            "shift_map": -3.7314575979108255e-07,
+            "rel_shift_post_mean_pct": -0.7317967285657309,
+            "coverage_90_t2": 1.0
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "shift_post_mean": -0.03961181281878679,
+            "shift_map": -0.0531068524844151,
+            "rel_shift_post_mean_pct": -4.401312535420755,
+            "coverage_90_t2": 0.988
+          },
+          "R_s": {
+            "truth": 7.0,
+            "shift_post_mean": 0.018906106718941763,
+            "shift_map": 0.020679804226399146,
+            "rel_shift_post_mean_pct": 0.2700872388420252,
+            "coverage_90_t2": 0.936
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "shift_post_mean": -0.003745727566668441,
+            "shift_map": -0.0038794998540801536,
+            "rel_shift_post_mean_pct": -12.48575855556147,
+            "coverage_90_t2": 0.916
+          },
+          "D_i": {
+            "truth": 1.8,
+            "shift_post_mean": 0.06720668658798036,
+            "shift_map": 0.11860263373762503,
+            "rel_shift_post_mean_pct": 3.7337048104433537,
+            "coverage_90_t2": 1.0
+          },
+          "max_abs_perturbation_over_sigma_row": 15.90315296751033
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "shift_post_mean": -0.029917055345273894,
+            "shift_map": -0.043936934852922827,
+            "rel_shift_post_mean_pct": -5.983411069054779,
+            "coverage_90_t2": 0.652
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "shift_post_mean": -0.08190113652617964,
+            "shift_map": -0.012134293314706529,
+            "rel_shift_post_mean_pct": -23.40032472176561,
+            "coverage_90_t2": 0.996
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": -0.20834141068499895,
+            "shift_map": -0.23493533926804577,
+            "rel_shift_post_mean_pct": -3.472356844749983,
+            "coverage_90_t2": 0.924
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": -0.0019120568930046822,
+            "shift_map": 0.0024138989582594543,
+            "rel_shift_post_mean_pct": -9.560284465023411,
+            "coverage_90_t2": 0.968
+          },
+          "D_i": {
+            "truth": 2.2,
+            "shift_post_mean": 0.2792904943825362,
+            "shift_map": 0.14415529916731606,
+            "rel_shift_post_mean_pct": 12.695022471933463,
+            "coverage_90_t2": 0.808
+          },
+          "max_abs_perturbation_over_sigma_row": 21.70699751778836
+        }
+      },
+      "Clinical80_Optimized": {
+        "cortical_GM": {
+          "v_i": {
+            "truth": 0.7,
+            "shift_post_mean": -0.049721304556026184,
+            "shift_map": -0.04596140483506661,
+            "rel_shift_post_mean_pct": -7.103043508003742,
+            "coverage_90_t2": 0.988
+          },
+          "phi_soma": {
+            "truth": 0.25,
+            "shift_post_mean": -0.0199754304839051,
+            "shift_map": 0.021680629904117288,
+            "rel_shift_post_mean_pct": -7.99017219356204,
+            "coverage_90_t2": 0.852
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": -0.4863852699850158,
+            "shift_map": -0.5167774763864559,
+            "rel_shift_post_mean_pct": -8.106421166416931,
+            "coverage_90_t2": 0.8
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": 0.0019262947135825896,
+            "shift_map": 0.004114375971207359,
+            "rel_shift_post_mean_pct": 9.631473567912947,
+            "coverage_90_t2": 0.184
+          },
+          "D_i": {
+            "truth": 2.0,
+            "shift_post_mean": -0.036158869317237614,
+            "shift_map": -1.7072766089754055e-08,
+            "rel_shift_post_mean_pct": -1.8079434658618807,
+            "coverage_90_t2": 1.0
+          },
+          "max_abs_perturbation_over_sigma_row": 4.3955858157228045
+        },
+        "deep_WM": {
+          "v_i": {
+            "truth": 0.8,
+            "shift_post_mean": -0.08041110228140343,
+            "shift_map": -0.12559211310138124,
+            "rel_shift_post_mean_pct": -10.051387785175427,
+            "coverage_90_t2": 0.692
+          },
+          "phi_soma": {
+            "truth": 0.03,
+            "shift_post_mean": 0.09268343676387286,
+            "shift_map": -0.015918468574149646,
+            "rel_shift_post_mean_pct": 308.94478921290954,
+            "coverage_90_t2": 0.844
+          },
+          "R_s": {
+            "truth": 4.0,
+            "shift_post_mean": -1.491511766175095,
+            "shift_map": -1.8652906079878968,
+            "rel_shift_post_mean_pct": -37.28779415437737,
+            "coverage_90_t2": 0.904
+          },
+          "kappa_m": {
+            "truth": 0.01,
+            "shift_post_mean": 0.0110722423466578,
+            "shift_map": 0.001611158946407439,
+            "rel_shift_post_mean_pct": 110.722423466578,
+            "coverage_90_t2": 0.66
+          },
+          "D_i": {
+            "truth": 2.3,
+            "shift_post_mean": -0.07536358400738012,
+            "shift_map": -0.46214338250998677,
+            "rel_shift_post_mean_pct": -3.2766775655382667,
+            "coverage_90_t2": 0.972
+          },
+          "max_abs_perturbation_over_sigma_row": 9.4098108972676
+        },
+        "glioma_core": {
+          "v_i": {
+            "truth": 0.85,
+            "shift_post_mean": -0.011612616000229729,
+            "shift_map": -0.01605655597460609,
+            "rel_shift_post_mean_pct": -1.3661901176740858,
+            "coverage_90_t2": 0.964
+          },
+          "phi_soma": {
+            "truth": 0.9,
+            "shift_post_mean": -0.09286631593408605,
+            "shift_map": -0.10980761674193629,
+            "rel_shift_post_mean_pct": -10.318479548231783,
+            "coverage_90_t2": 0.12
+          },
+          "R_s": {
+            "truth": 7.0,
+            "shift_post_mean": 0.05815801475007571,
+            "shift_map": 0.03846672026387443,
+            "rel_shift_post_mean_pct": 0.8308287821439387,
+            "coverage_90_t2": 0.78
+          },
+          "kappa_m": {
+            "truth": 0.03,
+            "shift_post_mean": -0.009969387070342593,
+            "shift_map": -0.011472217063526337,
+            "rel_shift_post_mean_pct": -33.23129023447531,
+            "coverage_90_t2": 0.0
+          },
+          "D_i": {
+            "truth": 1.8,
+            "shift_post_mean": -0.18162510776789878,
+            "shift_map": -0.1481455789217455,
+            "rel_shift_post_mean_pct": -10.090283764883266,
+            "coverage_90_t2": 0.936
+          },
+          "max_abs_perturbation_over_sigma_row": 9.123105609132786
+        },
+        "infiltrated_edema": {
+          "v_i": {
+            "truth": 0.5,
+            "shift_post_mean": -0.02549391769793154,
+            "shift_map": -0.03206586063644998,
+            "rel_shift_post_mean_pct": -5.098783539586308,
+            "coverage_90_t2": 0.712
+          },
+          "phi_soma": {
+            "truth": 0.35,
+            "shift_post_mean": -0.05208235890733068,
+            "shift_map": -0.021002951197558156,
+            "rel_shift_post_mean_pct": -14.880673973523052,
+            "coverage_90_t2": 1.0
+          },
+          "R_s": {
+            "truth": 6.0,
+            "shift_post_mean": -0.12105815047796517,
+            "shift_map": -0.12981821530893445,
+            "rel_shift_post_mean_pct": -2.0176358412994193,
+            "coverage_90_t2": 0.948
+          },
+          "kappa_m": {
+            "truth": 0.02,
+            "shift_post_mean": 4.5101272315297145e-06,
+            "shift_map": 0.0021517866036722174,
+            "rel_shift_post_mean_pct": 0.022550636157648574,
+            "coverage_90_t2": 0.748
+          },
+          "D_i": {
+            "truth": 2.2,
+            "shift_post_mean": 0.24774952173940698,
+            "shift_map": 0.19373515957385634,
+            "rel_shift_post_mean_pct": 11.26134189724577,
+            "coverage_90_t2": 0.908
+          },
+          "max_abs_perturbation_over_sigma_row": 9.880187306191582
+        }
+      }
+    }
+  },
+  "criteria": {
+    "C1": {
+      "rule": "max(median relCRLB % kappa_m, phi_soma) at SNR 50 <= 30 (pass); reference Clinical80_PGSE >= 60 (fails)",
+      "value_by_protocol": {
+        "Clinical80_LTE_STE_FEXI": 87.7829410461716,
+        "Clinical80_Optimized": 49.14410286682627
+      },
+      "pass_by_protocol": {
+        "Clinical80_LTE_STE_FEXI": false,
+        "Clinical80_Optimized": false
+      },
+      "ref": 103.7884361024381,
+      "ref_fails": true,
+      "pass_by_protocol_incl_ref": {
+        "Clinical80_LTE_STE_FEXI": false,
+        "Clinical80_Optimized": false
+      },
+      "pass": false
+    },
+    "C2": {
+      "rule": "median over 4 archetypes of suppression ratio vs Clinical80_PGSE >= 3, clean and T2",
+      "ratio_clean_by_protocol": {
+        "Clinical80_LTE_STE_FEXI": 5.7342733207075005,
+        "Clinical80_Optimized": 4.54897263965105
+      },
+      "ratio_t2_by_protocol": {
+        "Clinical80_LTE_STE_FEXI": 3.7662486632302032,
+        "Clinical80_Optimized": 3.0358458304694538
+      },
+      "pass_by_protocol": {
+        "Clinical80_LTE_STE_FEXI": true,
+        "Clinical80_Optimized": true
+      },
+      "pass": true
+    },
+    "overall": "CONDITIONAL",
+    "overall_rule": "GO if one protocol passes C1 (with the reference failing) and C2; CONDITIONAL if C1.pass or C2.pass only; else NO-GO",
+    "protocols_passing_both": []
+  }
+}
