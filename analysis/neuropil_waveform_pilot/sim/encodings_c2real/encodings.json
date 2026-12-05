@@ -1,0 +1,234 @@
+{
+ "n_shapes": 2,
+ "n_columns": 10,
+ "columns": [
+  {
+   "family": "B0",
+   "label": "b0",
+   "b_nominal": 0.0,
+   "G_peak_mT": 0.0,
+   "slew_T_per_m_s": 0.0,
+   "shape_type": "NONE",
+   "delta": null,
+   "Delta": null,
+   "TE_min": null,
+   "feasible": true,
+   "col": 0,
+   "ngroups": 1,
+   "b_total": 0.0,
+   "B_eig": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_ms": 0.0
+  },
+  {
+   "delta": 6.0,
+   "Delta": 13.0,
+   "b_nominal": 1500.0,
+   "G_peak_mT": 230.27057106417135,
+   "slew_T_per_m_s": 460.5411421283427,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D13_b1500",
+   "feasible": true,
+   "col": 1,
+   "ngroups": 1,
+   "b_total": 1500.0,
+   "B_eig": [
+    1500.0,
+    0.0,
+    0.0
+   ],
+   "total_ms": 20.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 13.0,
+   "b_nominal": 2400.0,
+   "G_peak_mT": 291.2717930681777,
+   "slew_T_per_m_s": 582.5435861363553,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D13_b2400",
+   "feasible": true,
+   "col": 2,
+   "ngroups": 1,
+   "b_total": 2400.0,
+   "B_eig": [
+    2400.0,
+    0.0,
+    0.0
+   ],
+   "total_ms": 20.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 13.0,
+   "b_nominal": 3450.0,
+   "G_peak_mT": 349.2226117620465,
+   "slew_T_per_m_s": 698.445223524093,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D13_b3450",
+   "feasible": true,
+   "col": 3,
+   "ngroups": 1,
+   "b_total": 3449.999999999999,
+   "B_eig": [
+    3449.999999999999,
+    0.0,
+    0.0
+   ],
+   "total_ms": 20.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 13.0,
+   "b_nominal": 4750.0,
+   "G_peak_mT": 409.76948439868244,
+   "slew_T_per_m_s": 819.5389687973649,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D13_b4750",
+   "feasible": true,
+   "col": 4,
+   "ngroups": 1,
+   "b_total": 4750.000000000001,
+   "B_eig": [
+    4750.000000000001,
+    0.0,
+    0.0
+   ],
+   "total_ms": 20.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 13.0,
+   "b_nominal": 6000.0,
+   "G_peak_mT": 460.5411421283427,
+   "slew_T_per_m_s": 921.0822842566854,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D13_b6000",
+   "feasible": true,
+   "col": 5,
+   "ngroups": 1,
+   "b_total": 6000.0,
+   "B_eig": [
+    6000.0,
+    0.0,
+    0.0
+   ],
+   "total_ms": 20.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 30.0,
+   "b_nominal": 2300.0,
+   "G_peak_mT": 178.62036884363104,
+   "slew_T_per_m_s": 357.240737687262,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D30_b2300",
+   "feasible": true,
+   "col": 6,
+   "ngroups": 1,
+   "b_total": 2300.0000000000064,
+   "B_eig": [
+    2300.0000000000064,
+    0.0,
+    0.0
+   ],
+   "total_ms": 37.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 30.0,
+   "b_nominal": 4250.0,
+   "G_peak_mT": 242.8071821378812,
+   "slew_T_per_m_s": 485.61436427576234,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D30_b4250",
+   "feasible": true,
+   "col": 7,
+   "ngroups": 1,
+   "b_total": 4250.0000000000055,
+   "B_eig": [
+    4250.0000000000055,
+    0.0,
+    0.0
+   ],
+   "total_ms": 37.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 30.0,
+   "b_nominal": 6750.0,
+   "G_peak_mT": 305.9982552659729,
+   "slew_T_per_m_s": 611.9965105319458,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D30_b6750",
+   "feasible": true,
+   "col": 8,
+   "ngroups": 1,
+   "b_total": 6750.000000000011,
+   "B_eig": [
+    6750.000000000011,
+    0.0,
+    0.0
+   ],
+   "total_ms": 37.5
+  },
+  {
+   "delta": 6.0,
+   "Delta": 30.0,
+   "b_nominal": 9850.0,
+   "G_peak_mT": 369.64529192273005,
+   "slew_T_per_m_s": 739.2905838454601,
+   "shape_type": "PGSE",
+   "TE_min": null,
+   "family": "PGSE_C2real",
+   "scanner": "C2",
+   "label": "C2real_d6_D30_b9850",
+   "feasible": true,
+   "col": 9,
+   "ngroups": 1,
+   "b_total": 9850.000000000016,
+   "B_eig": [
+    9850.000000000016,
+    0.0,
+    0.0
+   ],
+   "total_ms": 37.5
+  }
+ ],
+ "infeasible": [],
+ "info": {
+  "note": "real Connectome 2.0 shells, G limit 500 mT/m",
+  "GAMMA": 267522187.44,
+  "H_MS": 0.5,
+  "N_STRIDES": 680,
+  "T_MAX_MS": 340.0,
+  "sim_clock_start_ms": 1.0
+ }
+}

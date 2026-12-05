@@ -21,8 +21,11 @@
 #   sbatch -q debug -t 0-00:15:00 --array=0-0 ... smoke
 #       task-0 smoke test: 2 points x 16 x 6250 walkers (fills an A30) + a small x3d pair,
 #       1 replicate and 1 kappa-stencil point; writes data/smoke_v2/ and prints Msteps/s for the walltime projection
+#   sbatch analysis/neuropil_waveform_pilot/sol/run_neuropil_pilot.sbatch c2real
+#       the same 1088 points on the real Connectome 2.0 shells (delta 6, Delta 13/30, 500 mT/m;
+#       sim/encodings_c2real/, built by realdata/build_c2_encodings.py); writes data/shards_c2real/
 #
-# Mode is a positional argument (full or smoke); the default is full.  Any other
+# Mode is a positional argument (full, c2real or smoke); the default is full.  Any other
 # value exits 2.
 #
 # Command-line overrides replace the #SBATCH values above:
@@ -47,7 +50,7 @@ if [[ -z "${SLURM_SUBMIT_DIR:-}" || -z "${SLURM_ARRAY_TASK_ID:-}" ]]; then
   exit 2
 fi
 cd "${SLURM_SUBMIT_DIR}" || exit 2
-mkdir -p logs analysis/neuropil_waveform_pilot/data/shards_v2 analysis/neuropil_waveform_pilot/data/smoke_v2
+mkdir -p logs analysis/neuropil_waveform_pilot/data/shards_v2 analysis/neuropil_waveform_pilot/data/smoke_v2   analysis/neuropil_waveform_pilot/data/shards_c2real
 
 echo "job: ${SLURM_JOB_ID:-unset}  task: ${SLURM_ARRAY_TASK_ID}"
 echo "host: $(hostname)"
@@ -61,6 +64,9 @@ case "${MODE}" in
       --shard "${SLURM_ARRAY_TASK_ID}" --n-shards 16 \
       --out-dir analysis/neuropil_waveform_pilot/data/shards_v2 --device gpu
     ;;
+  c2real)
+    "${PYTHON_BIN}" -m analysis.neuropil_waveform_pilot.sim.run_shard       --shard "${SLURM_ARRAY_TASK_ID}" --n-shards 16       --encodings analysis/neuropil_waveform_pilot/sim/encodings_c2real/encodings.npz       --out-dir analysis/neuropil_waveform_pilot/data/shards_c2real --device gpu
+    ;;
   smoke)
     "${PYTHON_BIN}" -m analysis.neuropil_waveform_pilot.sim.run_shard \
       --shard "${SLURM_ARRAY_TASK_ID}" --n-shards 16 \
@@ -68,7 +74,7 @@ case "${MODE}" in
       --out-dir analysis/neuropil_waveform_pilot/data/smoke_v2 --device gpu
     ;;
   *)
-    echo "ERROR: unknown mode '${MODE}'; expected full or smoke." >&2
+    echo "ERROR: unknown mode '${MODE}'; expected full, c2real or smoke." >&2
     exit 2
     ;;
 esac
