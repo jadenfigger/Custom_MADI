@@ -1,0 +1,1603 @@
+{
+ "anchors": {
+  "R_match_um": 7.363076216493668,
+  "V_anchor_um3": 1672.11636438658,
+  "V_soma_R6_um3": 904.7786842338603
+ },
+ "cost_unit": "1 unit = 16 batches x 65536 walkers x 57000 steps (5.98e10 walker-steps); locality x2",
+ "design_sha256": "2db2103633d6d3c49dda4186499732ad467d9422a81ef32e1e160bfaabf420bb",
+ "design_version": "DESIGN v1",
+ "frozen": "2026-12-06",
+ "interfaces_sha256": "1127909552bb42a8ae08186dbc6f4e0b40860f9089e9190628a7993c81aae6a7",
+ "manifest_version": "ccv-v1-production",
+ "n_tasks": 12,
+ "phase": "production",
+ "runs": [
+  {
+   "D": 3.0,
+   "cost_units": 4.0,
+   "kind": "convergence",
+   "labels": {
+    "morph_id": "rad_thick_l40",
+    "ts_ref_run": "vox_rad_thick_l40_D3"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 40.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "conv_rad_thick_l40_D3",
+   "run_id": "conv_rad_thick_l40_ts0p25_D3",
+   "seed": 6106944853742402134,
+   "task": 0,
+   "ts_us": 0.25,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 3.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 3.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d3_D2",
+   "run_id": "loc_extent_d3_D2",
+   "seed": 909493096664524458,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l10"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 10.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l10_D2",
+   "seed": 5480467952321814465,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "morph_id": "small_soma"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 4.0,
+     "ell_p": 73.75647258802798,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_small_soma_D2",
+   "seed": 6904174905313837737,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 4.0,
+   "kind": "convergence",
+   "labels": {
+    "morph_id": "rad_thin",
+    "ts_ref_run": "vox_rad_thin_D3"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 81.07329445681543,
+     "n_p": 12,
+     "r_p": 0.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "conv_rad_thin_D3",
+   "run_id": "conv_rad_thin_ts0p25_D3",
+   "seed": 2970740037611413168,
+   "task": 1,
+   "ts_us": 0.25,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 3.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 3.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d3_D3",
+   "run_id": "loc_extent_d3_D3",
+   "seed": 7182051910308486056,
+   "task": 1,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l10"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 10.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l10_D3",
+   "seed": 6518246801451429464,
+   "task": 1,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "morph_id": "small_soma"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 4.0,
+     "ell_p": 73.75647258802798,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_small_soma_D3",
+   "seed": 5608486997911009671,
+   "task": 1,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "convergence",
+   "labels": {
+    "morph_id": "rad_thick_l40",
+    "ts_ref_run": "vox_rad_thick_l40_D3"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 40.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "conv_rad_thick_l40_D3",
+   "run_id": "conv_rad_thick_l40_ts0p5_D3",
+   "seed": 3370431822962213686,
+   "task": 2,
+   "ts_us": 0.5,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 60.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 60.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d60_D2",
+   "run_id": "loc_connectivity_d60_D2",
+   "seed": 8911357475529639706,
+   "task": 2,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 60.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 60.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d60_D2",
+   "run_id": "loc_extent_d60_D2",
+   "seed": 1718766835469483581,
+   "task": 2,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l160"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 160.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l160_D2",
+   "seed": 1936522196017025432,
+   "task": 2,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R4"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 4.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R4_D2",
+   "seed": 2009941243058391017,
+   "task": 2,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "convergence",
+   "labels": {
+    "morph_id": "rad_thin",
+    "ts_ref_run": "vox_rad_thin_D3"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 81.07329445681543,
+     "n_p": 12,
+     "r_p": 0.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "conv_rad_thin_D3",
+   "run_id": "conv_rad_thin_ts0p5_D3",
+   "seed": 5409412971929582707,
+   "task": 3,
+   "ts_us": 0.5,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 60.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 60.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d60_D3",
+   "run_id": "loc_connectivity_d60_D3",
+   "seed": 4462807446348331146,
+   "task": 3,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 60.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 60.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d60_D3",
+   "run_id": "loc_extent_d60_D3",
+   "seed": 4047128475173999406,
+   "task": 3,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l160"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 160.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l160_D3",
+   "seed": 5569152815744826809,
+   "task": 3,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R4"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 4.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R4_D3",
+   "seed": 6778773515170469905,
+   "task": 3,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 15.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 15.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d15_D2",
+   "run_id": "loc_connectivity_d15_D2",
+   "seed": 4697001130058763825,
+   "task": 4,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 7.5,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 7.5,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d7p5_D2",
+   "run_id": "loc_connectivity_d7p5_D2",
+   "seed": 29800422656082081,
+   "task": 4,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 7.5,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 7.5,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d7p5_D2",
+   "run_id": "loc_extent_d7p5_D2",
+   "seed": 8654187256594948210,
+   "task": 4,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l20"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 20.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l20_D2",
+   "seed": 6174725809547700223,
+   "task": 4,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R5"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 5.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R5_D2",
+   "seed": 7470306425069349384,
+   "task": 4,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 15.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 15.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d15_D3",
+   "run_id": "loc_connectivity_d15_D3",
+   "seed": 8180061782327891195,
+   "task": 5,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 7.5,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 7.5,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d7p5_D3",
+   "run_id": "loc_connectivity_d7p5_D3",
+   "seed": 16847290169986261,
+   "task": 5,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 7.5,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 7.5,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d7p5_D3",
+   "run_id": "loc_extent_d7p5_D3",
+   "seed": 7352596684026395916,
+   "task": 5,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l20"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 20.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l20_D3",
+   "seed": 148689343037774365,
+   "task": 5,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R5"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 5.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R5_D3",
+   "seed": 7249746201791346832,
+   "task": 5,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "k_true_s": 0.0,
+   "kind": "lattice",
+   "labels": {
+    "explicit_ecs": true
+   },
+   "morphology": {
+    "builder": "lattice",
+    "kwargs": {
+     "R": 5.0,
+     "a": 10.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "lattice_D3",
+   "run_id": "lat_k0_D3",
+   "seed": 4634760548441804183,
+   "task": 6,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 1.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 1.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d1_D2",
+   "run_id": "loc_connectivity_d1_D2",
+   "seed": 7190147354767578108,
+   "task": 6,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 15.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 15.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d15_D2",
+   "run_id": "loc_extent_d15_D2",
+   "seed": 4731994051620990137,
+   "task": 6,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "capped",
+    "morph_id": "cap_thick_l40",
+    "twin_of": "rad_thick_l40"
+   },
+   "morphology": {
+    "builder": "capped_twin",
+    "kwargs": {
+     "gap": 0.5
+    },
+    "of": {
+     "builder": "radial",
+     "kwargs": {
+      "R_s": 6.0,
+      "ell_p": 40.0,
+      "n_p": 6,
+      "r_p": 1.0
+     }
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thick_l40_D2",
+   "run_id": "vox_cap_thick_l40_D2",
+   "seed": 1737560042961359056,
+   "task": 6,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "matched_volume": true,
+    "morph_id": "rad_thick_l40"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 40.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thick_l40_D2",
+   "run_id": "vox_rad_thick_l40_D2",
+   "seed": 8370813131280289120,
+   "task": 6,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R6"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 6.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R6_D2",
+   "seed": 1795338292157950249,
+   "task": 6,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "k_true_s": 10.0,
+   "kind": "lattice",
+   "labels": {
+    "explicit_ecs": true
+   },
+   "morphology": {
+    "builder": "lattice",
+    "kwargs": {
+     "R": 5.0,
+     "a": 10.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "lattice_D3",
+   "run_id": "lat_k10_D3",
+   "seed": 2982691515278925035,
+   "task": 7,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 1.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 1.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d1_D3",
+   "run_id": "loc_connectivity_d1_D3",
+   "seed": 8812450512769836972,
+   "task": 7,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 15.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 15.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d15_D3",
+   "run_id": "loc_extent_d15_D3",
+   "seed": 329630864588736116,
+   "task": 7,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "capped",
+    "morph_id": "cap_thick_l40",
+    "twin_of": "rad_thick_l40"
+   },
+   "morphology": {
+    "builder": "capped_twin",
+    "kwargs": {
+     "gap": 0.5
+    },
+    "of": {
+     "builder": "radial",
+     "kwargs": {
+      "R_s": 6.0,
+      "ell_p": 40.0,
+      "n_p": 6,
+      "r_p": 1.0
+     }
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thick_l40_D3",
+   "run_id": "vox_cap_thick_l40_D3",
+   "seed": 2216510360005577086,
+   "task": 7,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "matched_volume": true,
+    "morph_id": "rad_thick_l40"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 40.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thick_l40_D3",
+   "run_id": "vox_rad_thick_l40_D3",
+   "seed": 751239296474997096,
+   "task": 7,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R6"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 6.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R6_D3",
+   "seed": 1482764406126190808,
+   "task": 7,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "k_true_s": 30.0,
+   "kind": "lattice",
+   "labels": {
+    "explicit_ecs": true
+   },
+   "morphology": {
+    "builder": "lattice",
+    "kwargs": {
+     "R": 5.0,
+     "a": 10.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "lattice_D3",
+   "run_id": "lat_k30_D3",
+   "seed": 2243621309254074999,
+   "task": 8,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 30.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 30.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d30_D2",
+   "run_id": "loc_connectivity_d30_D2",
+   "seed": 8150843379861369353,
+   "task": 8,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 1.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 1.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d1_D2",
+   "run_id": "loc_extent_d1_D2",
+   "seed": 3950862180368310327,
+   "task": 8,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "capped",
+    "morph_id": "cap_thin",
+    "twin_of": "rad_thin"
+   },
+   "morphology": {
+    "builder": "capped_twin",
+    "kwargs": {
+     "gap": 0.5
+    },
+    "of": {
+     "builder": "radial",
+     "kwargs": {
+      "R_s": 6.0,
+      "ell_p": 81.07329445681543,
+      "n_p": 12,
+      "r_p": 0.5
+     }
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thin_D2",
+   "run_id": "vox_cap_thin_D2",
+   "seed": 1492765366656587844,
+   "task": 8,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l80"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 80.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l80_D2",
+   "seed": 4759882439807101219,
+   "task": 8,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R8"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 8.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R8_D2",
+   "seed": 3581364006728009041,
+   "task": 8,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "k_true_s": 60.0,
+   "kind": "lattice",
+   "labels": {
+    "explicit_ecs": true
+   },
+   "morphology": {
+    "builder": "lattice",
+    "kwargs": {
+     "R": 5.0,
+     "a": 10.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "lattice_D3",
+   "run_id": "lat_k60_D3",
+   "seed": 6953682707276627067,
+   "task": 9,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 30.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 30.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d30_D3",
+   "run_id": "loc_connectivity_d30_D3",
+   "seed": 8032485789697221612,
+   "task": 9,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 1.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 1.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d1_D3",
+   "run_id": "loc_extent_d1_D3",
+   "seed": 8161706047154961503,
+   "task": 9,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "capped",
+    "morph_id": "cap_thin",
+    "twin_of": "rad_thin"
+   },
+   "morphology": {
+    "builder": "capped_twin",
+    "kwargs": {
+     "gap": 0.5
+    },
+    "of": {
+     "builder": "radial",
+     "kwargs": {
+      "R_s": 6.0,
+      "ell_p": 81.07329445681543,
+      "n_p": 12,
+      "r_p": 0.5
+     }
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thin_D3",
+   "run_id": "vox_cap_thin_D3",
+   "seed": 3543342493667621721,
+   "task": 9,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "ell_series",
+    "morph_id": "rad_thick_l80"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 80.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_rad_thick_l80_D3",
+   "seed": 9042275996062324318,
+   "task": 9,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "compact",
+    "morph_id": "sph_R8"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 8.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_R8_D3",
+   "seed": 1467442426580641110,
+   "task": 9,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 3.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 3.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d3_D2",
+   "run_id": "loc_connectivity_d3_D2",
+   "seed": 1409728219314248815,
+   "task": 10,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 30.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 30.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d30_D2",
+   "run_id": "loc_extent_d30_D2",
+   "seed": 292147273803257554,
+   "task": 10,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "lam_um": 16.442908,
+    "morph_id": "branched",
+    "solve_V_SE": 0.33702792121953545,
+    "solve_V_process_um3": 767.1267475953814,
+    "target_V_process_um3": 767.3376801527197
+   },
+   "morphology": {
+    "builder": "branched",
+    "kwargs": {
+     "R_s": 6.0,
+     "angle_deg": 35.0,
+     "lengths": [
+      16.442908,
+      16.442908,
+      16.442908
+     ],
+     "n_est": 1000000,
+     "n_primary": 4,
+     "radii": [
+      1.0,
+      0.8,
+      0.6
+     ]
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_branched_D2",
+   "seed": 7296220634264748917,
+   "task": 10,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "process_only",
+    "morph_id": "caps_iso"
+   },
+   "morphology": {
+    "builder": "isolated_capsules",
+    "kwargs": {
+     "ell": 40.0,
+     "n": 1,
+     "r": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_caps_iso_D2",
+   "seed": 5147208423335071059,
+   "task": 10,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "morph_id": "rad_thin"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 81.07329445681543,
+     "n_p": 12,
+     "r_p": 0.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thin_D2",
+   "run_id": "vox_rad_thin_D2",
+   "seed": 3212937837599453511,
+   "task": 10,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "morph_id": "sph_match"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 7.363076216493668
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_match_D2",
+   "seed": 6668699933904171739,
+   "task": 10,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 3.0,
+    "variant": "connectivity"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 3.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_connectivity_d3_D3",
+   "run_id": "loc_connectivity_d3_D3",
+   "seed": 353990271191270511,
+   "task": 11,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 2.0,
+   "kind": "locality_pair",
+   "labels": {
+    "d_enc": 30.0,
+    "variant": "extent"
+   },
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 30.0,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "loc_extent_d30_D3",
+   "run_id": "loc_extent_d30_D3",
+   "seed": 7871657861064431124,
+   "task": 11,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "lam_um": 16.442908,
+    "morph_id": "branched",
+    "solve_V_SE": 0.33702792121953545,
+    "solve_V_process_um3": 767.1267475953814,
+    "target_V_process_um3": 767.3376801527197
+   },
+   "morphology": {
+    "builder": "branched",
+    "kwargs": {
+     "R_s": 6.0,
+     "angle_deg": 35.0,
+     "lengths": [
+      16.442908,
+      16.442908,
+      16.442908
+     ],
+     "n_est": 1000000,
+     "n_primary": 4,
+     "radii": [
+      1.0,
+      0.8,
+      0.6
+     ]
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_branched_D3",
+   "seed": 1071968459748712119,
+   "task": 11,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "process_only",
+    "morph_id": "caps_iso"
+   },
+   "morphology": {
+    "builder": "isolated_capsules",
+    "kwargs": {
+     "ell": 40.0,
+     "n": 1,
+     "r": 1.0
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_caps_iso_D3",
+   "seed": 1875274135145925105,
+   "task": 11,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "morph_id": "rad_thin"
+   },
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 81.07329445681543,
+     "n_p": 12,
+     "r_p": 0.5
+    }
+   },
+   "n_batches": 16,
+   "pair_id": "twin_rad_thin_D3",
+   "run_id": "vox_rad_thin_D3",
+   "seed": 1928472488028637688,
+   "task": 11,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 1.0,
+   "kind": "voxel",
+   "labels": {
+    "group": "matched_volume",
+    "morph_id": "sph_match"
+   },
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 7.363076216493668
+    }
+   },
+   "n_batches": 16,
+   "pair_id": null,
+   "run_id": "vox_sph_match_D3",
+   "seed": 516058658417744835,
+   "task": 11,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  }
+ ],
+ "schema_version": 1,
+ "task_loads_units": [
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0,
+  8.0
+ ],
+ "total_cost_units": 96.0
+}

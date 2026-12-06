@@ -1,0 +1,136 @@
+{
+  "allow_incomplete": false,
+  "code_sha256": "edc43e0f742c7b59eb5b60f3d4f47f3f15c62ef7ef6633e656afb098256f0638",
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "manifest": "manifest/manifest_preflight.json",
+  "manifest_sha256": "91cd888f337106e2dfd82a708ca1e23f954bcc52be0f46f09458b124ff49e6c7",
+  "merged_file": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\madi_gpu\\Custom_MADI\\analysis\\connected_cell_validation\\local_cache\\smoke\\pre_merged.npz",
+  "merged_sha256": "3e288b9ad3f1d876e7499117e88feadd8cc913cdeb7703bb8d14d7c00b8778df",
+  "missing_runs": [],
+  "n_expected": 4,
+  "n_merged": 4,
+  "phase": "preflight",
+  "runs": {
+    "pre_lat_k30_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 0,
+          "accepts_neighbor": 0,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 0,
+          "proposals": 933888000,
+          "soma_to_process": 0,
+          "tunnel_blocks": 0,
+          "wall_rejects": 0
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 14.21096579998266,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "lattice",
+      "n_batches": 2,
+      "npz_bytes": 284168,
+      "npz_sha256": "866d1c27e7327b5a101a282d9219b4895952b9e01aae352471cbf43a8ff4fbe3",
+      "ok": true,
+      "scale": 1.0,
+      "walker_steps": 933888000
+    },
+    "pre_loc_extent_d7p5_D3": {
+      "counters_sum": {
+        "counters_A": {
+          "accepts_fast": 878575550,
+          "accepts_neighbor": 790369,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 61324,
+          "proposals": 933888000,
+          "soma_to_process": 57965,
+          "tunnel_blocks": 2617,
+          "wall_rejects": 54519464
+        },
+        "counters_B": {
+          "accepts_fast": 879112905,
+          "accepts_neighbor": 760680,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 60619,
+          "proposals": 933888000,
+          "soma_to_process": 57346,
+          "tunnel_blocks": 2596,
+          "wall_rejects": 54011819
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 21.140096700022696,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "locality_pair",
+      "n_batches": 2,
+      "npz_bytes": 958166,
+      "npz_sha256": "caf1dae0a44a7cde3c139471d1540db2785e7deed2a20a8c602ed2dcf6dcec5e",
+      "ok": true,
+      "scale": 1.0,
+      "walker_steps": 1867776000
+    },
+    "pre_rad_thick_l40_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 1798846695,
+          "accepts_neighbor": 825017,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 638182,
+          "proposals": 1867776000,
+          "soma_to_process": 638264,
+          "tunnel_blocks": 30275,
+          "wall_rejects": 68074013
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 12.76440850002109,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "preflight",
+      "n_batches": 2,
+      "npz_bytes": 278882,
+      "npz_sha256": "e64382f4d451c2f0d2b25ce9200778c1b2ce2403394f3e49eb811ff8f826166f",
+      "ok": true,
+      "scale": 1.0,
+      "walker_steps": 1867776000
+    },
+    "pre_sph_R5_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 1833129005,
+          "accepts_neighbor": 0,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 0,
+          "proposals": 1867776000,
+          "soma_to_process": 0,
+          "tunnel_blocks": 0,
+          "wall_rejects": 34646995
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 9.555240200017579,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "preflight",
+      "n_batches": 2,
+      "npz_bytes": 277050,
+      "npz_sha256": "c9c7163ed32b79f6000c0dc37ec763d4fd8b3ceb3d60f1138210080aa112ab35",
+      "ok": true,
+      "scale": 1.0,
+      "walker_steps": 1867776000
+    }
+  },
+  "schema_version": 1,
+  "shard_dir": "local_cache/smoke/pre",
+  "unknown_files": [],
+  "warnings": []
+}

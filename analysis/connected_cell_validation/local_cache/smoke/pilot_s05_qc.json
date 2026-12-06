@@ -1,0 +1,277 @@
+{
+  "allow_incomplete": true,
+  "code_sha256": "edc43e0f742c7b59eb5b60f3d4f47f3f15c62ef7ef6633e656afb098256f0638",
+  "complete": false,
+  "errors": [],
+  "exit_code": 0,
+  "manifest": "manifest/manifest_pilot.json",
+  "manifest_sha256": "b04bb792b61eef73ad71b1bda6496ef15c43cd9ff69781b6805118c0c6f0a0bd",
+  "merged_file": "C:\\Miscellaneous\\Coding_Projects\\Python\\mri_processing\\processing\\madi_gpu\\Custom_MADI\\analysis\\connected_cell_validation\\local_cache\\smoke\\pilot_s05_merged.npz",
+  "merged_sha256": "334e0bb2e3785afd16a2ae3510ca6fe66831e0c4c5fd3530283fec9b076eff8f",
+  "missing_runs": [],
+  "n_expected": 9,
+  "n_merged": 9,
+  "phase": "pilot",
+  "runs": {
+    "pil_branched_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 712573146,
+          "accepts_neighbor": 467220,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 169264,
+          "proposals": 747156000,
+          "soma_to_process": 169192,
+          "tunnel_blocks": 19701,
+          "wall_rejects": 34095933
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 10.398591399978613,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "voxel",
+      "n_batches": 4,
+      "npz_bytes": 546966,
+      "npz_sha256": "b778fecd14e83090761ba8124cad14d921f2e8666a51a1e5095bebd9ab3ae376",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 747156000
+    },
+    "pil_conv_rad_thick_l40_ts0p25_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 1466603160,
+          "accepts_neighbor": 207476,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 254575,
+          "proposals": 1494312000,
+          "soma_to_process": 254590,
+          "tunnel_blocks": 6072,
+          "wall_rejects": 27495292
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 4.12937409998267,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "convergence",
+      "n_batches": 2,
+      "npz_bytes": 278934,
+      "npz_sha256": "5a555435a9612d0103fc19c675ae5753867a5826947f97bca389af6504e35d27",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 1494312000
+    },
+    "pil_lat_k30_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 0,
+          "accepts_neighbor": 0,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 0,
+          "proposals": 747156000,
+          "soma_to_process": 0,
+          "tunnel_blocks": 0,
+          "wall_rejects": 0
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 3.4874669999990147,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "lattice",
+      "n_batches": 4,
+      "npz_bytes": 561396,
+      "npz_sha256": "a8c0709c31e8237eddf86347e0352c675dfa22f54304d11372b3cbb50f4e7f54",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 747156000
+    },
+    "pil_loc_connectivity_d1_D3": {
+      "counters_sum": {
+        "counters_A": {
+          "accepts_fast": 710298453,
+          "accepts_neighbor": 590781,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 147539,
+          "proposals": 747156000,
+          "soma_to_process": 140896,
+          "tunnel_blocks": 6243,
+          "wall_rejects": 36260523
+        },
+        "counters_B": {
+          "accepts_fast": 698844236,
+          "accepts_neighbor": 858311,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 0,
+          "proposals": 747156000,
+          "soma_to_process": 0,
+          "tunnel_blocks": 0,
+          "wall_rejects": 47453453
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 10.775141899997834,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "locality_pair",
+      "n_batches": 4,
+      "npz_bytes": 1897126,
+      "npz_sha256": "f0952bb7f0d2bd4c79eb2dad60a9cf38a0da56a32efbdb4f92a2763400799a9f",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 1494312000
+    },
+    "pil_loc_extent_d7p5_D3": {
+      "counters_sum": {
+        "counters_A": {
+          "accepts_fast": 702859634,
+          "accepts_neighbor": 628314,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 49111,
+          "proposals": 747156000,
+          "soma_to_process": 46418,
+          "tunnel_blocks": 1965,
+          "wall_rejects": 43666087
+        },
+        "counters_B": {
+          "accepts_fast": 703275367,
+          "accepts_neighbor": 609837,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 48184,
+          "proposals": 747156000,
+          "soma_to_process": 45559,
+          "tunnel_blocks": 1923,
+          "wall_rejects": 43268873
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 9.001267200015718,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "locality_pair",
+      "n_batches": 4,
+      "npz_bytes": 1896470,
+      "npz_sha256": "c4c2e7dac7b72631b5fe149abf390f3610ed096d6ddd0c97d01d7f3ccdb74618",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 1494312000
+    },
+    "pil_rad_thick_l160_D2": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 715658719,
+          "accepts_neighbor": 284476,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 85578,
+          "proposals": 747156000,
+          "soma_to_process": 85548,
+          "tunnel_blocks": 3313,
+          "wall_rejects": 31209492
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 2.6209679999738,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "voxel",
+      "n_batches": 4,
+      "npz_bytes": 546878,
+      "npz_sha256": "06826a4a2d4d5d8d6242513aa5236ece698182d7f2a3dbe6a9f9f8093477a793",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 747156000
+    },
+    "pil_rad_thick_l40_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 719423649,
+          "accepts_neighbor": 326665,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 249183,
+          "proposals": 747156000,
+          "soma_to_process": 249179,
+          "tunnel_blocks": 11962,
+          "wall_rejects": 27393724
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 2.665311599994311,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "voxel",
+      "n_batches": 4,
+      "npz_bytes": 546798,
+      "npz_sha256": "9702273e9babb1f9563cd74d036602d6baa1beff9500ea86453840d6a022293e",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 747156000
+    },
+    "pil_rot_rad_thick_l40_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 719479443,
+          "accepts_neighbor": 326295,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 250178,
+          "proposals": 747156000,
+          "soma_to_process": 250064,
+          "tunnel_blocks": 11731,
+          "wall_rejects": 27338531
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 2.693071299989242,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "voxel",
+      "n_batches": 4,
+      "npz_bytes": 548050,
+      "npz_sha256": "73448a843550cf3cb0a1ea05d6209647ce8e5296c0a17a8ee9f12b7ed63b5aa8",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 747156000
+    },
+    "pil_sph_R6_D3": {
+      "counters_sum": {
+        "counters": {
+          "accepts_fast": 735605550,
+          "accepts_neighbor": 0,
+          "cell_violations": 0,
+          "outside_violations": 0,
+          "process_to_soma": 0,
+          "proposals": 747156000,
+          "soma_to_process": 0,
+          "tunnel_blocks": 0,
+          "wall_rejects": 11550450
+        }
+      },
+      "device": "gpu",
+      "elapsed_s": 2.072977100004209,
+      "gpu_name": "NVIDIA GeForce RTX 2060 with Max-Q Design",
+      "host": "Jadens_Laptop",
+      "kind": "voxel",
+      "n_batches": 4,
+      "npz_bytes": 544546,
+      "npz_sha256": "21a05530bb3c0471a780c5ef3feaf26168db7aa8c050506bed63243cf5da190b",
+      "ok": true,
+      "scale": 0.05,
+      "walker_steps": 747156000
+    }
+  },
+  "schema_version": 1,
+  "shard_dir": "local_cache/smoke/pilot_s05",
+  "unknown_files": [],
+  "warnings": []
+}

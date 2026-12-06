@@ -1,0 +1,217 @@
+{
+ "anchors": {
+  "R_match_um": 7.363076216493668,
+  "V_anchor_um3": 1672.11636438658,
+  "V_soma_R6_um3": 904.7786842338603
+ },
+ "cost_unit": "1 unit = 16 batches x 65536 walkers x 57000 steps (5.98e10 walker-steps); locality x2",
+ "design_sha256": "2db2103633d6d3c49dda4186499732ad467d9422a81ef32e1e160bfaabf420bb",
+ "design_version": "DESIGN v1",
+ "frozen": "2026-12-06",
+ "interfaces_sha256": "1127909552bb42a8ae08186dbc6f4e0b40860f9089e9190628a7993c81aae6a7",
+ "manifest_version": "ccv-v1-pilot",
+ "n_tasks": 1,
+ "phase": "pilot",
+ "runs": [
+  {
+   "D": 3.0,
+   "cost_units": 0.25,
+   "kind": "voxel",
+   "morphology": {
+    "builder": "branched",
+    "kwargs": {
+     "R_s": 6.0,
+     "angle_deg": 35.0,
+     "lengths": [
+      16.442908,
+      16.442908,
+      16.442908
+     ],
+     "n_est": 1000000,
+     "n_primary": 4,
+     "radii": [
+      1.0,
+      0.8,
+      0.6
+     ]
+    }
+   },
+   "n_batches": 4,
+   "pair_id": null,
+   "run_id": "pil_branched_D3",
+   "seed": 7463987290055818316,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.5,
+   "kind": "convergence",
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 40.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 2,
+   "pair_id": null,
+   "run_id": "pil_conv_rad_thick_l40_ts0p25_D3",
+   "seed": 6630800704306458542,
+   "task": 0,
+   "ts_us": 0.25,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.25,
+   "k_true_s": 30.0,
+   "kind": "lattice",
+   "morphology": {
+    "builder": "lattice",
+    "kwargs": {
+     "R": 5.0,
+     "a": 10.5
+    }
+   },
+   "n_batches": 4,
+   "pair_id": null,
+   "run_id": "pil_lat_k30_D3",
+   "seed": 7251032022663626706,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.5,
+   "kind": "locality_pair",
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 1.0,
+     "variant": "connectivity"
+    }
+   },
+   "n_batches": 4,
+   "pair_id": null,
+   "run_id": "pil_loc_connectivity_d1_D3",
+   "seed": 6754698852233123369,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.5,
+   "kind": "locality_pair",
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 7.5,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 4,
+   "pair_id": null,
+   "run_id": "pil_loc_extent_d7p5_D3",
+   "seed": 694312970943144007,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 2.0,
+   "cost_units": 0.25,
+   "kind": "voxel",
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 160.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 4,
+   "pair_id": null,
+   "run_id": "pil_rad_thick_l160_D2",
+   "seed": 5030107253401329849,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.25,
+   "kind": "voxel",
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 40.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 4,
+   "pair_id": null,
+   "run_id": "pil_rad_thick_l40_D3",
+   "seed": 6812878785110540288,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.25,
+   "kind": "voxel",
+   "morphology": {
+    "builder": "rotated",
+    "kwargs": {
+     "seed": 20261206
+    },
+    "of": {
+     "builder": "radial",
+     "kwargs": {
+      "R_s": 6.0,
+      "ell_p": 40.0,
+      "n_p": 6,
+      "r_p": 1.0
+     }
+    }
+   },
+   "n_batches": 4,
+   "pair_id": "G7_rotation",
+   "run_id": "pil_rot_rad_thick_l40_D3",
+   "seed": 5566809120899421620,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.25,
+   "kind": "voxel",
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 6.0
+    }
+   },
+   "n_batches": 4,
+   "pair_id": null,
+   "run_id": "pil_sph_R6_D3",
+   "seed": 1319922030130897386,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 65536
+  }
+ ],
+ "schema_version": 1,
+ "task_loads_units": null,
+ "total_cost_units": 3.0
+}

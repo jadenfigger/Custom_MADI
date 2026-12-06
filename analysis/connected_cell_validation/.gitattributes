@@ -1,0 +1,5 @@
+# Keep the transfer archive byte-exact and Slurm/hash files LF on every platform (checksums depend on it).
+*.tar.gz binary
+*.sbatch text eol=lf
+*.sha256 text eol=lf
+SHA256SUMS text eol=lf

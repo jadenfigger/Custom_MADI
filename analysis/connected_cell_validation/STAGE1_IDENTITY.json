@@ -1,0 +1,29 @@
+{
+ "written": "2026-12-06",
+ "code_sha256": "edc43e0f742c7b59eb5b60f3d4f47f3f15c62ef7ef6633e656afb098256f0638",
+ "design_sha256": "2db2103633d6d3c49dda4186499732ad467d9422a81ef32e1e160bfaabf420bb",
+ "interfaces_sha256": "1127909552bb42a8ae08186dbc6f4e0b40860f9089e9190628a7993c81aae6a7",
+ "manifests": {
+  "manifest_pilot.json": "b04bb792b61eef73ad71b1bda6496ef15c43cd9ff69781b6805118c0c6f0a0bd",
+  "manifest_preflight.json": "91cd888f337106e2dfd82a708ca1e23f954bcc52be0f46f09458b124ff49e6c7",
+  "manifest_v1.json": "c5e581fb3c8896ca0b8df78906cdaa7f4df99cb5672c674cf3a6610eacbae882"
+ },
+ "transfer_archive": {
+  "file": "sol/transfer/ccv_transfer_ccv-v1-production.tar.gz",
+  "sha256": "690f6d427833cd4114a08999b1429cd91d50265746d370453419747295911cbe"
+ },
+ "banks": {
+  "CDMD": {
+   "path": "analysis\\post_abstract_strategy\\work\\lib_d8_D19-49_allb_rhoV2x.npz",
+   "sha256": "c40585c570265047a927afa02459f11d8085bddb08e61d21d7137135b79e0d19"
+  },
+  "C2": {
+   "path": "analysis\\post_abstract_strategy\\work\\lib_d6_D13-30_allb_rhoV2x.npz",
+   "sha256": "09ea807e932b630e78fa79766b160fe0ddf5de892055ec99312d5abad4f9eb47"
+  }
+ },
+ "universal_bank": {
+  "path": "data\\libraries\\madi_dense_universal_remediated.npz",
+  "bytes": 15242165309
+ }
+}

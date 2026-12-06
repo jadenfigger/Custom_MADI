@@ -1,0 +1,8 @@
+# Local smoke shards (bulky copies). Their QC/gate JSON summaries stay tracked as Stage 1 evidence.
+local_cache/smoke/broken/
+local_cache/smoke/pre/
+local_cache/smoke/pilot_s05/
+# Sol run products and returned outputs (large; verified by hash in Stage 2, not versioned)
+out/
+logs/
+sol_returns/

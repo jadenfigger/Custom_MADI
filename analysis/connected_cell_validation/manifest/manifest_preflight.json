@@ -1,0 +1,98 @@
+{
+ "anchors": {
+  "R_match_um": 7.363076216493668,
+  "V_anchor_um3": 1672.11636438658,
+  "V_soma_R6_um3": 904.7786842338603
+ },
+ "cost_unit": "1 unit = 16 batches x 65536 walkers x 57000 steps (5.98e10 walker-steps); locality x2",
+ "design_sha256": "2db2103633d6d3c49dda4186499732ad467d9422a81ef32e1e160bfaabf420bb",
+ "design_version": "DESIGN v1",
+ "frozen": "2026-12-06",
+ "interfaces_sha256": "1127909552bb42a8ae08186dbc6f4e0b40860f9089e9190628a7993c81aae6a7",
+ "manifest_version": "ccv-v1-preflight",
+ "n_tasks": 1,
+ "phase": "preflight",
+ "runs": [
+  {
+   "D": 3.0,
+   "cost_units": 0.015625,
+   "k_true_s": 30.0,
+   "kind": "lattice",
+   "morphology": {
+    "builder": "lattice",
+    "kwargs": {
+     "R": 5.0,
+     "a": 10.5
+    }
+   },
+   "n_batches": 2,
+   "pair_id": null,
+   "run_id": "pre_lat_k30_D3",
+   "seed": 8370215135320325401,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 8192
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.03125,
+   "kind": "locality_pair",
+   "morphology": {
+    "builder": "locality_pair",
+    "kwargs": {
+     "d_enc": 7.5,
+     "variant": "extent"
+    }
+   },
+   "n_batches": 2,
+   "pair_id": null,
+   "run_id": "pre_loc_extent_d7p5_D3",
+   "seed": 8143595126715440149,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 8192
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.03125,
+   "kind": "preflight",
+   "morphology": {
+    "builder": "radial",
+    "kwargs": {
+     "R_s": 6.0,
+     "ell_p": 40.0,
+     "n_p": 6,
+     "r_p": 1.0
+    }
+   },
+   "n_batches": 2,
+   "pair_id": null,
+   "run_id": "pre_rad_thick_l40_D3",
+   "seed": 5006894210105174375,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 16384
+  },
+  {
+   "D": 3.0,
+   "cost_units": 0.03125,
+   "kind": "preflight",
+   "morphology": {
+    "builder": "sphere",
+    "kwargs": {
+     "R": 5.0
+    }
+   },
+   "n_batches": 2,
+   "pair_id": null,
+   "run_id": "pre_sph_R5_D3",
+   "seed": 5885867603604602577,
+   "task": 0,
+   "ts_us": 1.0,
+   "walkers_per_batch": 16384
+  }
+ ],
+ "schema_version": 1,
+ "task_loads_units": null,
+ "total_cost_units": 0.109375
+}
