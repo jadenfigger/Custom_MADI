@@ -51,3 +51,9 @@ figures/
 # stencil probe and the CRN diagnostic, and docs/INDEX.md indexes them.
 !docs/provenance/figures/
 !docs/provenance/figures/**
+# migration 2026-12
+.kilo/
+analysis/**/*.csv
+analysis/**/*.json
+analysis/**/*.png
+analysis/**/data/

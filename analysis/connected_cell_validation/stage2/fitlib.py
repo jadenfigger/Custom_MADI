@@ -195,6 +195,11 @@ def fit(m, bank: Bank, shells, alpha=1.0, amp=None, prior="bank", sigma=None, wa
         d = dict(
             lnV_q025=vq[0], lnV_q16=vq[1], lnV_med=vq[2], lnV_q84=vq[3], lnV_q975=vq[4],
             V_app=float(np.exp(vq[2])),
+            # AMENDMENT A16 (post hoc): continuous posterior summaries; the median above is quantized to the
+            # bank's ln V nodes (step 0.077), so its jackknife spread is not a valid Monte Carlo error.
+            lnV_mean=float((w * lnV).sum()),
+            lnV_sd=float(np.sqrt(max((w * lnV ** 2).sum() - (w * lnV).sum() ** 2, 0.0))),
+            k_mean=float((w * k).sum()),
             k_q025=kq[0], k_med=kq[1], k_q975=kq[2], k_mass0=float(w[k0].sum()),
             k_mass_max=float(w[kmax].sum()),
             edge_mass=float(w[edge].sum()),
