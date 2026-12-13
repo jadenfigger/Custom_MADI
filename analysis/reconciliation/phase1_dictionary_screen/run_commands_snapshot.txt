@@ -1,0 +1,24 @@
+# Commands run (from src/, local machine; OMP_NUM_THREADS 2-8). Earlier entries reconstructed from the session log.
+2026-12-12 python -B s00_data_contract.py
+2026-12-12 python -B s01_reproduce_controls.py
+2026-12-12 python -B s02_panel.py
+2026-12-12 (prereg.md + config/phase1_config.json frozen)
+2026-12-12 python -m pytest -q tests
+2026-12-12 python -B s03_expA.py --stage all            > expA.log
+2026-12-12 python -B s04_expB.py                        > expB.log
+2026-12-12 python -B s05_noisy.py fit --protocols all   > noisy_primary.log
+2026-12-12 (amendment A1 received; logged in prereg.md)
+2026-12-12 python -B s08_amendment.py adc
+2026-12-12 python -B s08_amendment.py local
+2026-12-12 python -B s08_amendment.py scanA --protocols early     > amend_scanA_early.log
+2026-12-12 python -B s08_amendment.py noiseless --protocols early > amend_noiseless_early.log
+2026-12-12T19:21:32-07:00 s08_amendment.py fit --protocols early (ORD th_s1_n16)
+2026-12-12T19:33:13-07:00 s05_noisy.py fit --protocols main+replay --scenario th_s1_n64 then base1_n16 (ORD)
+2026-12-12T19:47:27-07:00 s05_noisy.py fit DW (SIX,MATCH,A2,A4) and TW (A1,A3,SIX,DC,MATCH) at th_s1_n16
+2026-12-12T20:12:19-07:00 s05_noisy.py score; s05_noisy.py select
+2026-12-12T20:13:48-07:00 s08_amendment.py scanA/noiseless/fit --protocols late
+2026-12-12T20:13:48-07:00 s05_noisy.py fit finalists at th_s1_n64, base1_n16; REF for SIX,A3,finalists at th_s1_n16
+2026-12-12T20:14:42-07:00 s06_numerics.py
+2026-12-12T21:00:39-07:00 s05_noisy.py score (rescore, selection not rerun); s08_amendment.py score; s08_amendment.py select
+2026-12-12T21:01:23-07:00 amendment sensitivities: s08 fit {A2+1500,T_19-3450_49-4250_49-6750+1500r19-3450,T_19-3450_19-6000_49-9850+1500r19-3450} x {th_s1_n64,base1_n16} ORD, DW, REF; s05 fit A2 REF; s09_amend_numerics.py
+2026-12-12T21:32:52-07:00 final rescore: s05 score; s08 score; s07_report.py
