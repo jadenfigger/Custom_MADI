@@ -3,7 +3,7 @@
 Two independent implementations are compared:
   * ours: common.posterior_mean on the flattened candidate matrix;
   * reference: the read-only `fit` function of
-    _board/4_lit_synthesis/astra_campaign/reports/check_decision.py
+    analysis/astra_campaign/reports/check_decision.py
     (imported, not copied), which itself mirrors prior_explainer.posterior.
 No human data are read.
 Outputs: results/controls_reproduction.json
@@ -17,7 +17,7 @@ import numpy as np
 
 import common as c
 
-sys.path.insert(0, str(c.ROOT / "_board/4_lit_synthesis/astra_campaign/reports"))
+sys.path.insert(0, str(c.ROOT / "analysis/astra_campaign/reports"))
 import check_decision as CD  # noqa: E402  (read-only reference implementation)
 
 A1 = c.P3("A1", (2400, 4750, 6000), ())

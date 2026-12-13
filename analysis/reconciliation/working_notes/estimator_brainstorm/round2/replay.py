@@ -2,7 +2,7 @@ from search import *
 from test_rules import rows,cases,z,p,sd,cal,pair
 from scipy.spatial.distance import cdist
 from scipy.spatial import cKDTree
-sys.path.insert(0,str(here.parent.parent))
+sys.path.insert(0,str(here.parents[2]))
 from phase1_interpretation_check import capacity_bound,oracle_bound
 def projection(a,b,g):
     # a = noiseless nodes, b = segment endpoints, g = observations

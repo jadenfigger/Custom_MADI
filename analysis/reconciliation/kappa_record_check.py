@@ -7,7 +7,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 here = Path(__file__).resolve().parent
-root = here.parents[2]
+root = here.parents[1]
 folder = root / "analysis/cdmd_cohort/kappa_comparison"
 first = pd.read_csv(folder / "sampled_cortex.csv")
 repeat = pd.read_csv(folder / "sampled_repeats.csv")
@@ -50,7 +50,7 @@ for g, vi in [(edges.g1, edges.vi1), (edges.g2, edges.vi2)]:
     np.testing.assert_allclose(z["vis"][idx][g], vi)
 print("edges, percent change min/median/max", len(edges),
       np.percentile(100*(p[edges.g2]/p[edges.g1]-1), [0, 50, 100]))
-mix = pd.read_csv(here / "estimator_brainstorm/interior.csv")
+mix = pd.read_csv(here / "working_notes/estimator_brainstorm/interior.csv")
 np.testing.assert_allclose(z["vis"][idx][mix.id], mix.vi)
 np.testing.assert_allclose([mix.u.sum(), mix.v.sum()], 1)
 base = mix.u @ p[mix.id]

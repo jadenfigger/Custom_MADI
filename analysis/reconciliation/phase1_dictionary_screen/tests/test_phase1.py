@@ -199,7 +199,7 @@ def test_ceiling_attained_by_explicit_rule():
 
 # 11. independent posterior implementations agree
 def test_posterior_consistency(D):
-    sys.path.insert(0, str(c.ROOT / "_board/4_lit_synthesis/astra_campaign/reports"))
+    sys.path.insert(0, str(c.ROOT / "analysis/astra_campaign/reports"))
     import check_decision as CD
     proto = c.protocol_by_name("SIX")
     s = D.S[:, :, proto.cols]

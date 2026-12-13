@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 out=Path(__file__).resolve().parent
-sys.path.insert(0,str(out.parent/'phase1_dictionary_screen'/'src'))
+sys.path.insert(0,str(out.parents[1]/'phase1_dictionary_screen'/'src'))
 import common as c, s02_panel as P, s03_expA as A, s05_noisy as N
 import numpy as np, pandas as pd
 from scipy.spatial import cKDTree

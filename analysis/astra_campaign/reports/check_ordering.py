@@ -10,7 +10,7 @@ import numpy as np
 from scipy.special import softmax
 from scipy.stats import spearmanr
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 H = ROOT / "analysis/cdmd_cohort"
 ARMS = ("A1_D19", "A2_D49")
 SIGMA = 0.010934

@@ -28,7 +28,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 WORK = HERE.parent                      # phase1_dictionary_screen/
-ROOT = WORK.parents[3]                  # repository root
+ROOT = WORK.parents[2]                  # repository root
 LIBDIR = ROOT / "data" / "libraries"
 LIB_ORIG = LIBDIR / "madi_cdmd_d8_D19-49.npz"
 LIB_REF = LIBDIR / "madi_cdmd_d8_D19-49_rhoV2x.npz"
