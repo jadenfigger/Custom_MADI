@@ -1,0 +1,6 @@
+{
+  "operator/canary.sh": "af505739c79e7c3c352d1a6c4ace83880f0260a28f14c77a68727fc8e4b3b7da",
+  "operator/ops.py": "1f41712f98e4fa92d5189dd4a7e9ff45a09593bc73a48406bb255a91c4e64ddf",
+  "operator/submit.sh": "aa3758ca7faa5dad81bd9afcd11e1b8df8430b0bfc314fd62092496600820202",
+  "operator/worker.sh": "eeef7778920456533194a584d2d8da1e8f77957e4fc8245a4204dfda2044e7d7"
+}

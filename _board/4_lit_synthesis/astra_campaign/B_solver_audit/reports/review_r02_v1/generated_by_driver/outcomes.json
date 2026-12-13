@@ -1,0 +1,95 @@
+{
+  "study": "B_solver_audit",
+  "run_id": "sol_prod",
+  "analyzed_at_utc": "2026-12-12T23:01:49.924866+00:00",
+  "primary_endpoint_snr50": {
+    "estimand": "G = E[ell_Fstar - ell_N] at SNR=50",
+    "estimate_G": -0.006915050937644146,
+    "ci95_truth_cluster_bootstrap": [
+      -0.013308758165847537,
+      -0.001585803729097138
+    ],
+    "meaningful_margin": 0.02,
+    "verdict": "contradicted",
+    "subverdict": "equivalence_within_pm_0.02"
+  },
+  "mechanistic_secondary_snr50_bonferroni_98_33": {
+    "E_ell_F2_minus_N": {
+      "estimate": -0.02071935218448525,
+      "ci98_33": [
+        -0.029305899369426573,
+        -0.013091676147490532
+      ]
+    },
+    "E_ell_Fstar_minus_N": {
+      "estimate": -0.006915050937644146,
+      "ci98_33": [
+        -0.014943759166860159,
+        -0.0005283891067335894
+      ]
+    },
+    "E_ell_F2_minus_Fstar": {
+      "estimate": -0.013804301246841106,
+      "ci98_33": [
+        -0.019120498511698884,
+        -0.008635151203680884
+      ]
+    },
+    "E_ell_F8_minus_N_ci95": {
+      "estimate": -0.007883667452306049,
+      "ci95": [
+        -0.014273066729420327,
+        -0.002526709489037932
+      ]
+    },
+    "deterministic_max_signal_err": {
+      "N": 0.0034153859965104227,
+      "F2": 0.0028947474144007668,
+      "F8": 0.00019037546038978836,
+      "Fstar": 1.4759351822657418e-07
+    },
+    "deterministic_mean_signal_rmse": {
+      "N": 0.0008274873218787515,
+      "F2": 0.00045961746491448923,
+      "F8": 2.9510122907906546e-05,
+      "Fstar": 1.338834226080965e-08
+    },
+    "F8_signal_err_smaller_than_F2": true,
+    "discretization_creates_apparent_advantage": false
+  },
+  "validity_gates": {
+    "arm_failure_rates": {
+      "N": 0.0,
+      "F2": 0.0,
+      "F8": 0.0,
+      "Fstar": 0.0
+    },
+    "failure_rate_gate_pass": true,
+    "production_sentinels_pass": true,
+    "extra_48_starts_substantive_reversal": false,
+    "all_validity_gates_pass": true
+  },
+  "audit_subset_diagnostics_snr50": {
+    "n_audit_truths": 16,
+    "G_audit_12_starts": -0.003462366454290027,
+    "G_audit_48_starts": -0.00292311321618018,
+    "G_audit_expanded_bounds": -0.009621584583580504,
+    "expanded_bounds_reversal": false,
+    "mean_ell_N_primary_Delta": 1.0505562287329877,
+    "mean_ell_N_eff_Delta_minus_delta_over_3": 1.08013683578132,
+    "mixture_70_30_mean_holdout_rmse": {
+      "N": 0.007170687316729,
+      "F2": 0.0071653083189161665,
+      "F8": 0.007169435365826895,
+      "Fstar": 0.0071704044364154906
+    },
+    "negative_control_duplicate_Fstar": {
+      "observed_mean_diff": -0.03772325182507247,
+      "sign_flip_null_95_limits": [
+        -0.16624051730139874,
+        0.16624051730139874
+      ],
+      "sign_flip_two_sided_p": 0.671356201171875
+    }
+  }
+}

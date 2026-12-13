@@ -1,0 +1,50 @@
+{
+ "inputs": {
+  "data\\libraries\\madi_cdmd_d8_D19-49.npz": {
+   "sha256": "d85199f15122eab3e153b24e5e8f6a214f67dd3446c20e14ec1c2d9e0833f4bc",
+   "bytes": 4570051
+  },
+  "data\\libraries\\madi_cdmd_d8_D19-49_rhoV2x.npz": {
+   "sha256": "f51d845f12aee8f0396378ac61b003f80230cfbc64a5cfa217a993640ef89d0f",
+   "bytes": 11003955
+  },
+  "data\\libraries\\madi_cdmd_d8_D19-49.json": {
+   "sha256": "2554f372562cd14a425220398ec008ef89f8e0350c7156ee0e8452d21e94e378",
+   "bytes": 56925
+  }
+ },
+ "source_library_read_columns_only": {
+  "path": "data\\libraries\\madi_dense_universal_remediated.npz",
+  "bytes": 15242165309,
+  "note": "memory-mapped read of 50 grid columns of vectors/signal_variance and a few ensemble_means_subset cells; not hashed (15 GB)"
+ },
+ "git_head": "ec401c2b37331e98708b85533a82072d861e3acb",
+ "git_dirty_inputs": "clean",
+ "python": "3.11.9",
+ "numpy": "2.1.0",
+ "scipy": "1.14.1",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+ "runtime_final": {
+  "finished_local": "2026-12-12T21:35:22",
+  "python": "3.11.9",
+  "numpy": "2.1.0",
+  "scipy": "1.14.1",
+  "pandas": "2.2.2",
+  "matplotlib": "3.9.2",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "seeds": {
+   "noisy_base_normals": 20261212,
+   "mc_inject": 777
+  },
+  "approx_cpu_minutes": {
+   "expA_original": 35,
+   "expA_amendment": 12,
+   "noiseless_expB": 8,
+   "noisy_fits": 170,
+   "numerics": 8,
+   "report": 5
+  },
+  "compute": "local only (16 CPUs, 16 GB); no Sol / remote jobs"
+ }
+}

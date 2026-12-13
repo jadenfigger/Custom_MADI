@@ -1,0 +1,16 @@
+{
+  "study": "B_solver_audit",
+  "status": "BLOCKED-SOL",
+  "recorded_at": "2026-12-12T10:02:00-07:00",
+  "reason": "Missing RC* guides in C:\\Users\\jaden\\Downloads (6-5-2026 set) for data transfer/retrieval, mamba environment creation, and authoritative scratch/storage filesystem paths, plus no authorized remote shell access to sol.asu.edu to run documented discovery (`myfairshare`, `myquota`).",
+  "missing_guide_topics": [
+    "Data transfer and retrieval (DTN hostname vs login node, scp/rsync/sftp/Globus instructions)",
+    "Python / Mamba environment creation on Sol (`mamba create` / `-n` vs `-p`, environment location, channels)",
+    "Sol Storage and Scratch filesystem specification (exact user scratch path, home vs scratch vs data policies and quotas)"
+  ],
+  "account_discovery_commands_required_on_sol": [
+    "myfairshare",
+    "myquota"
+  ],
+  "policy_compliance": "Per B_solver_audit.md ('Never guess or import defaults... If access, readability, conflicts or missing instructions prevent an exact answer, mark BLOCKED-SOL with the precise gap. Continue independent local verification. Do not fabricate a script, bypass access controls or substitute a heavy local sweep.'), no unverified Slurm submission script or guessed transfer/path command is fabricated, and no local heavy production sweep is substituted."
+}

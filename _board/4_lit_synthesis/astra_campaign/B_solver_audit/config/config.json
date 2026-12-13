@@ -1,0 +1,157 @@
+{
+  "study": "B_solver_audit",
+  "version": "1.0.0",
+  "root_seed": 614102,
+  "units": {
+    "time": "ms",
+    "length": "um",
+    "diffusivity": "um^2/ms",
+    "b_value": "ms/um^2",
+    "rate": "ms^-1",
+    "q_wavevector": "um^-1"
+  },
+  "physics": {
+    "S0": 1.0,
+    "spectator_fraction": 0.0,
+    "fit_scale": false,
+    "rician_floor": false,
+    "equal_relaxation": true,
+    "reference_solver": {
+      "method": "DOP853",
+      "rtol": 1e-11,
+      "atol": 1e-13,
+      "exact_breakpoints": true,
+      "orientation_quadrature": "gauss_legendre",
+      "n_orientation_nodes": 96
+    }
+  },
+  "grids": {
+    "train": {
+      "pairs_Delta_delta_ms": [
+        [19.0, 8.0],
+        [49.0, 8.0]
+      ],
+      "b_shells_ms_per_um2": [0.25, 0.5, 1.0, 1.5, 2.5, 3.5, 4.5, 6.0]
+    },
+    "holdout": {
+      "pairs_Delta_delta_ms": [
+        [34.0, 4.0],
+        [34.0, 12.0]
+      ],
+      "b_shells_ms_per_um2": [0.25, 0.5, 1.0, 1.5, 2.5, 3.5, 4.5, 6.0]
+    },
+    "verification_rich": {
+      "Deltas_ms": [15.0, 25.0, 40.0, 65.0, 95.0],
+      "deltas_ms": [4.0, 8.0],
+      "b_shells_ms_per_um2": [0.25, 0.5, 1.0, 1.5, 2.5, 3.5, 4.5, 6.0]
+    },
+    "baseline_b0_verification_only": 0.0
+  },
+  "truth_design": {
+    "n_truths": 128,
+    "method": "scrambled_sobol_base2_m7",
+    "seed_key": "614102|design|sobol_truth_128",
+    "ranges": {
+      "f": [0.22, 0.78],
+      "Dn_um2_per_ms": [1.2, 2.9],
+      "De_um2_per_ms": [0.45, 1.8],
+      "tau_ms_log_uniform": [5.0, 120.0]
+    },
+    "enforce_Dn_gt_De": false,
+    "frozen_array_sha256": "9d815f2ddffe5e4ea8cf22091f239f679317ea5fa594d7032aaa35234d866036",
+    "audit_subset_truth_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "production_sentinel_truth_indices": [0, 16, 32, 48, 64, 80, 96, 112]
+  },
+  "noise_design": {
+    "include_noiseless": true,
+    "snr_levels": [50.0, 100.0],
+    "primary_snr": 50.0,
+    "n_draws_per_snr": 16,
+    "distribution": "independent_gaussian_real_unconcealed",
+    "paired_across_arms": true
+  },
+  "estimators": {
+    "arms_primary": ["N", "F2", "F8", "Fstar"],
+    "N_convention": "exp(Q * Delta - b * D(u)) * p",
+    "N_secondary_audit_sensitivity": "exp(Q * (Delta - delta/3) - b * D(u)) * p",
+    "F2_ramp_subintervals": 2,
+    "F8_ramp_subintervals": 8,
+    "Fstar_calibration_rule": {
+      "initial_orientation_nodes": 32,
+      "initial_pwc_ramp_intervals": 32,
+      "allow_cf4_magnus": true,
+      "signal_abs_err_max": 2e-6,
+      "refinement_change_max": 1e-6,
+      "jacobian_abs_tol": 5e-5,
+      "jacobian_rel_tol": 0.002
+    }
+  },
+  "optimization": {
+    "coordinates": ["f", "Dn", "De", "log_tau"],
+    "unit_box_scaling": true,
+    "bounds_primary": {
+      "f": [0.05, 0.95],
+      "Dn": [0.5, 3.5],
+      "De": [0.2, 2.5],
+      "tau_ms": [1.0, 150.0]
+    },
+    "bounds_expanded_audit": {
+      "f": [0.01, 0.99],
+      "Dn": [0.2, 5.0],
+      "De": [0.1, 3.5],
+      "tau_ms": [0.25, 500.0]
+    },
+    "n_starts_primary": 12,
+    "n_starts_stress_audit": 48,
+    "truth_initialization": false,
+    "start_method": "shared_scrambled_sobol_interior_0.02_0.98",
+    "solver": "scipy_least_squares_trf_exact_jacobian",
+    "ftol": 1e-10,
+    "xtol": 1e-10,
+    "gtol": 1e-10,
+    "max_nfev": 200,
+    "boundary_flag_transformed_frac": 0.001,
+    "near_tie_delta_chi2": 1.0,
+    "profile_tau_grid_points_per_branch": 7
+  },
+  "stress_mixture_audit": {
+    "weights": [0.7, 0.3],
+    "population_2_multipliers": {
+      "f": 1.0,
+      "Dn": 0.7,
+      "De": 1.0,
+      "tau": 2.0
+    },
+    "scoring": "prediction_only"
+  },
+  "statistics": {
+    "loss_cap_log_tau": 5.0106352940962555,
+    "loss_cap_expression": "log(150.0)",
+    "primary_estimand": "G = E[ell_Fstar - ell_N] at SNR=50, averaged over 16 draws within truth then equally over 128 truths",
+    "meaningful_margin": 0.02,
+    "bootstrap_resamples": 10000,
+    "bootstrap_unit": "truth_id_cluster_intact",
+    "primary_ci_level": 0.95,
+    "secondary_bonferroni_ci_level": 0.9833333333333333,
+    "max_failure_rate_per_arm": 0.01
+  },
+  "verification_gates": {
+    "conservation_and_balance_tol": 1e-13,
+    "b_and_q_closure_tol": 1e-12,
+    "b0_unity_tol": 1e-11,
+    "population_nonneg_tol": 1e-11,
+    "signal_unit_interval_tol": 1e-10,
+    "zero_exchange_and_equal_scalar_D_tol": 1e-9,
+    "shrinking_delta_final_err_max": 1e-3,
+    "reference_cross_val_tol": 1e-8,
+    "fstar_signal_err_max": 2e-6,
+    "fstar_refinement_change_max": 1e-6,
+    "f2_f8_discrete_operator_tol": 1e-10,
+    "rich_grid_condition_number_max": 1e4,
+    "rich_grid_noiseless_tau_rel_err_max": 0.01,
+    "rich_grid_noiseless_other_abs_err_max": 0.02,
+    "rich_grid_snr2000_draws": 32,
+    "rich_grid_snr2000_median_abs_log_tau_max": 0.1,
+    "deterministic_rerun_tol": 1e-10
+  }
+}

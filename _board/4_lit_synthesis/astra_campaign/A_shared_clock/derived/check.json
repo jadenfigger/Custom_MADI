@@ -1,0 +1,10 @@
+{
+  "errors": [],
+  "manifest_sha256": "15e4d69163dde2b1fab17f365b90a1e72f4ec9b71639fdd6a9ea4f70588098fa",
+  "n_expected": 243,
+  "n_present": 243,
+  "ok": true,
+  "recompute_ok": true,
+  "recompute_selected_max_abs": 0.0,
+  "run": "run_20261212T094946"
+}

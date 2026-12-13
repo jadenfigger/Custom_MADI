@@ -1,0 +1,18 @@
+test_id,stage,inputs,seed,expected_value,observed_value,tolerance,units,pass_fail,runtime_s,artifact_path
+V01_conservation_and_balance,physics_algebra,24_fixtures(16_interior+8_edge),deterministic,0.0,1.6653345369377347e-18,1e-13,ms^-1,PASS,0.000416,gate/verification.json
+V02_b_and_q_closure,waveform,train+holdout+rich_grids_all_solvers,deterministic,0.0,3.552713678800501e-15,1e-12,ms/um^2,PASS,0.012775,gate/verification.json
+V03_b0_signal_unity,physics_invariants,24_fixtures_x_4_timings_b0,deterministic,1.0,1.0000000000000053,1e-11,dimensionless,PASS,0.66163,gate/verification.json
+V04_nonnegative_and_unit_interval,physics_invariants,24_fixtures_x_32_acquisitions_all_solvers,deterministic,0.0,0.0,1e-10,dimensionless,PASS,0.411828,gate/verification.json
+V05_zero_exchange_limit,analytic_limit,24_fixtures_k_eq_0,deterministic,0.0,1.511013536514838e-13,1e-09,dimensionless,PASS,1.714223,gate/verification.json
+V06_equal_scalar_diffusivity_limit,analytic_limit,24_fixtures_equal_scalar_D,deterministic,0.0,3.370498324883897e-13,1e-09,dimensionless,PASS,1.872483,gate/verification.json
+V07_mutant_a_c_transposition_caught,bug_injection,16_interior_fixtures_f_neq_0.5,deterministic,>0.001_discrepancy_caught,0.021614945906677674,0.001,dimensionless,PASS,0.079587,gate/verification.json
+V08_narrow_pulse_shrinking_delta,asymptotic_limit,"16_interior_delta_[1,0.1,0.01]_errs=[0.0007109, 7.73e-05, 7.8e-06]",deterministic,0.0,7.790020914943963e-06,0.001,dimensionless,PASS,1.251422,gate/verification.json
+V09_chronological_first_ramp_order,time_ordering,16_interior_t_eq_delta_rev_mut_err=5.116e-02,deterministic,0.0,1.0241949495171099e-06,2e-06,dimensionless,PASS,0.134515,gate/verification.json
+V10_reference_cross_validation,reference_truth,24_fixtures_DOP853_vs_tight_CC193_and_MagnusExpm128,deterministic,0.0,5.7282262266866724e-11,1e-08,dimensionless,PASS,8.666366,gate/verification.json
+V11_fstar_convergence_and_signal_gate,fstar_calibration,selected=cf4_K8_U32_refine_diff=1.5876230119449275e-07,deterministic,0.0,1.6977918226857014e-07,2e-06,dimensionless,PASS,267.763751,gate/fstar_calibration.json
+V12_jacobian_vs_reference_fd,derivatives,"24_fixtures_centered_interior_onesided_bounds_steps={'h_1e-04': 1.2922330897002787e-07, 'h_3e-05': 9.062663680614591e-08, 'h_1e-05': 8.723363331686329e-08, 'h_3e-06': 8.684470834130487e-08}",deterministic,<=0.0_excess_over_5e-5+0.002|dS|,-5.001334929844107e-05,0.0,dimensionless,PASS,2.295371,gate/jacobian_step_stability.json
+V13_f2_f8_discrete_operator_exactness,discrete_operators,24_fixtures_F2_F8_vs_scipy_expm,deterministic,0.0,3.019806626980426e-14,1e-10,dimensionless,PASS,0.31296,gate/verification.json
+V14_optimizer_recovery_noiseless_and_snr2000,optimizer_recovery,2_fixtures_80pt_cond=50.5_otherErr=1.0458e-06_medSNR2000=1.0448e-02,614102,0.0,1.4758938973815004e-06,0.01,relative_tau_err,PASS,230.106194,gate/verification.json
+V15_optimizer_narrow_pulse_ode_control,optimizer_recovery,2_fixtures_80pt_N_ode_otherErr=5.4623e-14,614102,0.0,7.61295788314393e-14,0.01,relative_tau_err,PASS,0.949764,gate/verification.json
+V16_optimizer_out_of_bounds_detection,censoring_detection,"tau_true=42_restricted_[1,18]_at_tau_bound=True",614102,>1e-5_SSE_and_tau_bound_flag,0.0009038696391175723,1e-05,SSE,PASS,4.101507,gate/verification.json
+V17_reproducibility_seed_order_and_corruption,integrity_determinism,rerun_diff=0.0e+00_rev_order_diff=0.0e+00_corrupt_rejected=True,614102,0.0,0.0,1e-10,dimensionless,PASS,12.364817,gate/verification.json

@@ -1,0 +1,203 @@
+{
+ "dictionary": "data\\libraries\\madi_cdmd_d8_D19-49.npz",
+ "n_geometries": 369,
+ "positive_step_all_geometries": {
+  "A1": {
+   "20->25": {
+    "positive": 307,
+    "ties": 0,
+    "n": 369,
+    "median": 2.2836046075993863
+   },
+   "50->60": {
+    "positive": 307,
+    "ties": 0,
+    "n": 369,
+    "median": 1.5740000405727557
+   },
+   "60->70": {
+    "positive": 301,
+    "ties": 0,
+    "n": 369,
+    "median": 1.2456105424749637
+   },
+   "70->80": {
+    "positive": 296,
+    "ties": 0,
+    "n": 369,
+    "median": 0.8721736165636571
+   },
+   "max_abs_diff_vs_reference_60_70": 4.888534022029489e-12
+  },
+  "A2": {
+   "20->25": {
+    "positive": 331,
+    "ties": 0,
+    "n": 369,
+    "median": 3.6300603364676363
+   },
+   "50->60": {
+    "positive": 345,
+    "ties": 0,
+    "n": 369,
+    "median": 2.376736435045146
+   },
+   "60->70": {
+    "positive": 344,
+    "ties": 0,
+    "n": 369,
+    "median": 1.8350823429718162
+   },
+   "70->80": {
+    "positive": 342,
+    "ties": 0,
+    "n": 369,
+    "median": 1.4561127707060848
+   },
+   "max_abs_diff_vs_reference_60_70": 5.336175945558352e-12
+  }
+ },
+ "adverse_common_weight_control": {
+  "nominal_V_pL": 0.9546390696098913,
+  "geometries": [
+   201,
+   208,
+   215,
+   221,
+   228,
+   235,
+   241,
+   247
+  ],
+  "realized_vi": [
+   0.44316,
+   0.4943,
+   0.55148,
+   0.61557,
+   0.6868,
+   0.76657,
+   0.85547,
+   0.95456
+  ],
+  "rate_60": {
+   "ordinary": {
+    "discordant": 11,
+    "pairs": 28,
+    "ties": 0,
+    "median_abs_false_gap": [
+     3.3389907402484127,
+     3.8870379291718677
+    ],
+    "opposed_to_packing": [
+     17,
+     28
+    ]
+   },
+   "fixed_prior": {
+    "discordant": 0,
+    "pairs": 28,
+    "ties": 0,
+    "median_abs_false_gap": [
+     10.492444302231469,
+     15.750073916371985
+    ],
+    "opposed_to_packing": [
+     28,
+     28
+    ]
+   },
+   "common_out_of_pair": {
+    "discordant": 0,
+    "pairs": 28,
+    "ties": 0,
+    "median_abs_false_gap": [
+     19.86909178995929,
+     22.921174911565544
+    ],
+    "opposed_to_packing": [
+     28,
+     28
+    ]
+   }
+  },
+  "rate_70": {
+   "ordinary": {
+    "discordant": 11,
+    "pairs": 28,
+    "ties": 0,
+    "median_abs_false_gap": [
+     2.1947645405254796,
+     2.2937790895184094
+    ],
+    "opposed_to_packing": [
+     13,
+     24
+    ]
+   },
+   "fixed_prior": {
+    "discordant": 0,
+    "pairs": 28,
+    "ties": 0,
+    "median_abs_false_gap": [
+     10.458996844019602,
+     16.150560913610374
+    ],
+    "opposed_to_packing": [
+     28,
+     28
+    ]
+   },
+   "common_out_of_pair": {
+    "discordant": 0,
+    "pairs": 28,
+    "ties": 0,
+    "median_abs_false_gap": [
+     19.40418737767996,
+     23.330651321166883
+    ],
+    "opposed_to_packing": [
+     28,
+     28
+    ]
+   }
+  }
+ },
+ "runtime_s": 3.8205137252807617,
+ "comparison_with_prior_record": {
+  "A1 60->70 positive": {
+   "observed": 301,
+   "expected": 301,
+   "match": true
+  },
+  "A2 60->70 positive": {
+   "observed": 344,
+   "expected": 344,
+   "match": true
+  },
+  "A1 median": {
+   "observed": 1.25,
+   "expected": 1.25,
+   "match": true
+  },
+  "A2 median": {
+   "observed": 1.84,
+   "expected": 1.84,
+   "match": true
+  },
+  "common discordant": {
+   "observed": 0,
+   "expected": 0,
+   "match": true
+  },
+  "common A1 median |F|": {
+   "observed": 19.87,
+   "expected": 19.87,
+   "match": true
+  },
+  "common A2 median |F|": {
+   "observed": 22.92,
+   "expected": 22.92,
+   "match": true
+  }
+ }
+}

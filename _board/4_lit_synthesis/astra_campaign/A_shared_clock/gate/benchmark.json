@@ -1,0 +1,20 @@
+{
+  "bytes_per_case_shard": 1178972,
+  "elapsed_s": [
+    2.3611591000008048,
+    2.535556099999667,
+    2.451262400001724
+  ],
+  "median_s": 2.451262400001724,
+  "n_draws": 1000,
+  "n_tasks": 243,
+  "parallel_4w_s": 5.6272940000017115,
+  "parallel_efficiency": 0.4315062843702725,
+  "peak_rss_bytes": 181854208,
+  "projection_note": "x1.3 for withheld/wide extras",
+  "serial_4_s": 9.712850899999466,
+  "serial_projection_s": 511.4558997603597,
+  "shard": "04_production__P_L48_D1_b0.4_a2",
+  "total_draw_fits": 160500,
+  "worst_s": 2.535556099999667
+}

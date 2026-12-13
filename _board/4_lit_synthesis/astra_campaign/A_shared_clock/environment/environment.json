@@ -1,0 +1,18 @@
+{
+  "blas": "scipy-openblas 0.3.27 (numpy wheel)",
+  "compiler": "MSC v.1938 64 bit (AMD64)",
+  "executable": "C:\\Users\\jaden\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "logical_cpus": 16,
+  "machine": "AMD64",
+  "numpy": "2.1.0",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "ram_bytes": 16556589056,
+  "scipy": "1.14.1",
+  "threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

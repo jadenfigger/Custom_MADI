@@ -1,0 +1,42 @@
+{
+  "study": "A_shared_clock",
+  "config_version": "1.0.0",
+  "root_seed": 614101,
+  "units": {"length": "um", "time": "ms", "D": "um^2/ms", "b": "ms/um^2", "rate": "1/ms", "report_rate_factor_to_per_s": 1000},
+  "filters": [{"b": 1.2, "phi_deg": 0.0}, {"b": 1.2, "phi_deg": 60.0}, {"b": 2.4, "phi_deg": 120.0}],
+  "times_ms": [4, 14, 24, 34, 44, 84, 164],
+  "series": {"max_channel_error": 1e-10, "n_min": 64, "n_max": 2000000},
+  "primary_grid": {
+    "L_um": [24, 48, 96],
+    "D_um2_per_ms": [1.0, 2.0],
+    "break1_frac": [0.2, 0.4],
+    "break2_frac": [0.7],
+    "angle_triples_deg": [[0, 45, 100], [10, 90, 145], [0, 20, 80]]
+  },
+  "noise": {"primary_sigma": 0.004, "primary_draws": 1000, "secondary_sigmas": [0.002, 0.008], "secondary_draws": 250},
+  "mixture": {"length_factor": 1.5, "weight": 0.5, "draws": 250, "sigma": 0.004},
+  "relaxation": {"T_detector_ms": [800, 1100, 1500], "draws": 250, "sigma": 0.004, "variants": ["uncompensated_homoscedastic", "compensated_whitened"]},
+  "rate_profile": {"log10_k_min": -5.0, "log10_k_max": 0.30102999566398120, "n_grid": 256, "refine_iters": 60, "wide_factor": 10.0},
+  "tests": {"alpha": 0.05, "n_channels": 9, "dof_per_channel": 6, "joint_dof": 54, "separate_alpha_per_channel": 0.005555555555555556},
+  "nulls": {
+    "f": [0.35, 0.65],
+    "k": [0.005, 0.03, 0.15],
+    "state_a_response": [0.9, 0.4, 0.7],
+    "state_b_response": [0.25, 0.85, 0.45],
+    "constant_value": 0.5,
+    "calibration_draws": 2000,
+    "test_draws": 2000,
+    "size_bound_max": 0.08,
+    "size_family_alpha": 0.05
+  },
+  "sensitivity": {"base_f": 0.35, "base_k": 0.03, "added_rate": 0.2, "alpha": [0.005, 0.01, 0.02, 0.04, 0.08, 0.16], "draws": 2000, "power_target": 0.8},
+  "withheld": {"withheld_prep_index": 2, "anchor_times_ms": [4, 164], "matched_null_draws": 1000},
+  "bootstrap": {"n_resamples": 5000, "ci": 0.95, "threshold_pp": 0.15},
+  "verification": {
+    "fv_check": {"L": 30.0, "D": 1.5, "breaks": [0.2, 0.7], "angles_deg": [0, 45, 100], "cells": [100, 200, 400, 800], "max_err_finest": 2e-5, "min_ratio": 2.0, "floor": 1e-8},
+    "recovery": {"k": 0.03, "sigma": 0.0005, "draws": 128, "max_median_rel_bias": 0.10, "noiseless_rel_tol": 1e-5},
+    "covariance_vectors": 20000,
+    "profile_shard_draws": 32
+  },
+  "execution": {"workers": 4, "threads_per_worker": 1, "chunk_draws": 250}
+}

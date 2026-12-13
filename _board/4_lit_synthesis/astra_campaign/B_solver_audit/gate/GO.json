@@ -1,0 +1,53 @@
+{
+  "study": "B_solver_audit",
+  "decision": "GO",
+  "signed_at_utc": "2026-12-12T20:30:55.619492+00:00",
+  "all_verification_tests_passed": true,
+  "passed_tests": 17,
+  "total_tests": 17,
+  "peak_ram_under_4gb": true,
+  "selected_fstar": {
+    "label": "cf4_K8_U32",
+    "scheme": "cf4",
+    "ramp_intervals": 8,
+    "n_orientation_nodes": 32,
+    "n_time_steps": 33,
+    "exp_evals_per_call": 33792,
+    "us_per_eval_with_jac": 12800.5204166584,
+    "max_signal_abs_err": 1.6977918226857014e-07,
+    "max_refinement_doubling_change": 1.5876230119449275e-07,
+    "max_jacobian_abs_err": 2.8149426629653362e-06,
+    "max_jacobian_gate_excess": -5.001334929844107e-05,
+    "worst_jac_fixture_id": "EDGE_00_all_low",
+    "worst_jac_params": [
+      0.05,
+      0.5,
+      0.2,
+      1.0
+    ],
+    "passes_all_fstar_gates": true
+  },
+  "config_sha256": "976f225538acad720b05bf2365b3e2467eeb8c9f8b47623db637e5f95b9fed3f",
+  "prereg_sha256": "30a0e96e5cadb62ebd938b5b06afa6c20c6618d9e4aaf2530756c29d54286a0a",
+  "environment_sha256": "85254547a5b2925b2e75abbdeef569b537b28d522590d70fe29cf516a1338062",
+  "verification_sha256": "a7af4ae33b366e57819dfba775d6c8096f89656d6e7e23f05a2097cee3dc96d0",
+  "profile_sha256": "64a36d0bbe1a244bf1704cdc9f8ec2b22d78d7e9f6a3a425041248eac0cc4ff0",
+  "code_manifest_sha256": "61d1b10a65ba477c2673f97cbdd85ac98c0a6f694bcfde5b44e87f114eecbb0f",
+  "code_file_hashes": {
+    "cli.py": "ca886bd69bf80b22950cc974aeac7eed4ae586e31b0c6daea64cbbc69ffc0efc",
+    "src/bsolver/__init__.py": "ab3a57bbd9e74993c28870ee2ccee5f384de4e62b3c26b45b22ba802068f93e8",
+    "src/bsolver/analysis.py": "90bb5d58985da01385436060fd99468a5d87bc12a51a8a7c1c17730e5d0cdbf9",
+    "src/bsolver/design.py": "861d6b2f55323313f5270f8bb8927cba0f40451b7bfa7140a050abe70071b405",
+    "src/bsolver/estimators.py": "94f8ac0eff6d1973b0ccb8a7956deb510e6264aaeacb2fc859f3b6437567d9a0",
+    "src/bsolver/frozen_truths.py": "ee6e13c74a1eff70ca479800cbaf5fc97dd1fff19973b0849d9f086a79f174dc",
+    "src/bsolver/inference.py": "152f6695341a85618922a4891d6d077ad75eda6e95c0a5436de28e766bdf09dc",
+    "src/bsolver/physics_ref.py": "f491dae080236cf36ea9d7e1131bf09a3efb8e25dff4953bae88bae4433de6c6",
+    "src/bsolver/report.py": "58743c75012903e79a9a1a980db9c7435fc84b3f90650cdc21984446601a682d",
+    "src/bsolver/run.py": "bf6f822b2f0f9d9af9ea8ce87c94919258daf7f08314932be04e1425abd93211",
+    "src/bsolver/util.py": "39bcc0b442a264f3e4517d2d11c1aaf16edab2acd2ebda6eb3838c276569ba64",
+    "src/bsolver/verify.py": "f15c6a381b5c18829815a8d49063480fa4e20bfbc4f3d050a25cb7c3b517e897",
+    "tests/test_gate.py": "6ae37517082cbb3f0a7370c3afadd2f7a6647781f23fd966e689244613631ac3"
+  },
+  "sol_status": "BLOCKED-SOL",
+  "sol_block_record": "sol/BLOCKED_SOL.json"
+}

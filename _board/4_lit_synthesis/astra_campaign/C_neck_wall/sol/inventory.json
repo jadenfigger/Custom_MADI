@@ -1,0 +1,72 @@
+{
+  "RC-Compiling MPI Software on Sol-050626-204625 (1).pdf": [
+    "f316334aab5efaa0579f913fa278409348374f1cf10009d3059625a5b948b4dc",
+    4,
+    "D:20260605204625+00'00'"
+  ],
+  "RC-Compiling MPI Software on Sol-050626-204625.pdf": [
+    "f316334aab5efaa0579f913fa278409348374f1cf10009d3059625a5b948b4dc",
+    4,
+    "D:20260605204625+00'00'"
+  ],
+  "RC-Helpful Slurm Commands-050626-204755.pdf": [
+    "ea6164248cfa9df85cc07e573ef2b611aeee8d53fdae49308d37ad6d037815cc",
+    2,
+    "D:20260605204755+00'00'"
+  ],
+  "RC-Running MPI Software on Sol-050626-204624 (1).pdf": [
+    "bf4e1a7c20c5917ff403ac9cb7b2f89560cc3fd6a2c93bf32e2b599f21f699b0",
+    2,
+    "D:20260605204623+00'00'"
+  ],
+  "RC-Running MPI Software on Sol-050626-204624.pdf": [
+    "bf4e1a7c20c5917ff403ac9cb7b2f89560cc3fd6a2c93bf32e2b599f21f699b0",
+    2,
+    "D:20260605204623+00'00'"
+  ],
+  "RC-Slurm - Interactive Shell-050626-204736.pdf": [
+    "3d12e101192d19f8999dca412dd25e9c7b5109c0c481c59c099a3a811977605e",
+    3,
+    "D:20260605204735+00'00'"
+  ],
+  "RC-Slurm - SBATCH Job Scripts-050626-204743.pdf": [
+    "5fa91c523d83bc00e372a2b434827c7c04505716aa6e902007019b0fa5068025",
+    8,
+    "D:20260605204740+00'00'"
+  ],
+  "RC-Slurm Job Array Examples-050626-204746.pdf": [
+    "174e6f6dc6b84f33f47c7159427aae66e613215262d9e13aa2c8d79929847540",
+    7,
+    "D:20260605204744+00'00'"
+  ],
+  "RC-Software Available on Sol-050626-204631 (1).pdf": [
+    "1552ad75eddd7fdeeff445c597beb6a65b700a0f75575205bac3e43a92d64976",
+    3,
+    "D:20260605204630+00'00'"
+  ],
+  "RC-Software Available on Sol-050626-204631.pdf": [
+    "1552ad75eddd7fdeeff445c597beb6a65b700a0f75575205bac3e43a92d64976",
+    3,
+    "D:20260605204630+00'00'"
+  ],
+  "RC-Sol Hardware - How to Request-050626-204532.pdf": [
+    "c0ce192093aeb72ea0b85f16e1799f10c1f33db2d81ea0b63b32b5ed9b5f061d",
+    6,
+    "D:20260605204530+00'00'"
+  ],
+  "RC-Sol Partitions and QoS-050626-204546.pdf": [
+    "b8c45312f1146adc903d1c1fef9c954d80680df5faf1aef619e83fa655041771",
+    6,
+    "D:20260605204545+00'00'"
+  ],
+  "RC-Using Slurm to Submit Jobs-050626-204734.pdf": [
+    "5c4a5ee582aad28c4403f55ca1d76a09fdcc0a54216d3e41ae4c54ea8fcd12eb",
+    1,
+    "D:20260605204734+00'00'"
+  ],
+  "RC-Using Software Modules-050626-204718.pdf": [
+    "1a7c796a7998d31e29cee3e96d5d59b7d65c56b0d01fa1cb21cb99592de12af5",
+    3,
+    "D:20260605204718+00'00'"
+  ]
+}

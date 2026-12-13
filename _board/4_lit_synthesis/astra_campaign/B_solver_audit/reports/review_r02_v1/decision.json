@@ -1,0 +1,119 @@
+{
+ "study": "B_solver_audit",
+ "release": "r02",
+ "run_id": "sol_prod",
+ "review_version": "review_r02_v1",
+ "reviewed_on": "2026-12-12",
+ "return_archive_sha256": "cdfd5762b08f2e6211ae4f7fdd4f79d8b56f15676c634f5830a55954c0469fd0",
+ "go_code_manifest_sha256": "61d1b10a65ba477c2673f97cbdd85ac98c0a6f694bcfde5b44e87f114eecbb0f",
+ "integrity": {
+  "truth_ids_complete": "128/128 exactly once",
+  "locks": 0,
+  "failed_shards_or_retries": 0,
+  "seal_hashes_match": true,
+  "sse_recompute_max_abs_diff": 0.0,
+  "noise_regeneration_max_abs_diff": 0.0,
+  "sentinels_pass": true,
+  "windows_vs_linux_max_abs_diff": 2.220446049250313e-16
+ },
+ "primary": {
+  "estimand": "G = E[ell_Fstar - ell_N], SNR 50",
+  "estimate": -0.006915050937644146,
+  "ci95": [
+   -0.013308758165847537,
+   -0.001585803729097138
+  ],
+  "verdict": "contradicted",
+  "subverdict": "equivalence_within_pm_0.02",
+  "plain": "No meaningful narrow-pulse advantage; F* and N are equivalent within +/-0.02 (point estimate slightly favours F*)."
+ },
+ "mechanistic": {
+  "discretization_creates_apparent_advantage": false,
+  "conditions": {
+   "F2_gap_gt_0.02": false,
+   "Fstar_gap_lt_0.02": true,
+   "F2_minus_Fstar_gt_0.02": false
+  },
+  "F8_signal_err_lt_F2": true,
+  "contrasts": {
+   "F2_minus_N": {
+    "estimate": -0.02071935218448525,
+    "ci98_33": [
+     -0.029305899369426573,
+     -0.013091676147490532
+    ]
+   },
+   "Fstar_minus_N": {
+    "estimate": -0.006915050937644146,
+    "ci98_33": [
+     -0.014943759166860159,
+     -0.0005283891067335894
+    ]
+   },
+   "F2_minus_Fstar": {
+    "estimate": -0.013804301246841106,
+    "ci98_33": [
+     -0.019120498511698884,
+     -0.008635151203680884
+    ]
+   },
+   "F8_minus_N_ci95": {
+    "estimate": -0.007883667452306049,
+    "ci95": [
+     -0.014273066729420327,
+     -0.002526709489037932
+    ]
+   }
+  },
+  "plain": "Not supported: coarse F2 does not lose to N; it scores slightly better than both N and F* (a biased estimator on sparse noisy data, not a numerical-reversal artefact)."
+ },
+ "validity_gates": {
+  "failure_rate_per_arm": {
+   "N": 0.0,
+   "F2": 0.0,
+   "F8": 0.0,
+   "Fstar": 0.0
+  },
+  "failure_gate_pass": true,
+  "sentinels_pass": true,
+  "reversal_48_starts": false,
+  "reversal_expanded_bounds": false,
+  "G_audit_12": -0.003462366454290027,
+  "G_audit_48": -0.002923113216180249,
+  "G_audit_expanded": -0.009621584583580554
+ },
+ "negative_control": {
+  "observed": -0.03772325182507242,
+  "null95": [
+   -0.1662405173013987,
+   0.1662405173013987
+  ],
+  "p_two_sided": 0.671356201171875
+ },
+ "uncertainty": {
+  "noise_monte_carlo_se_of_G": 0.003173844753875148,
+  "between_truth_sd_of_d_i": 0.03422971930267286,
+  "design_bootstrap_sd_of_G": 0.0030153567008757865,
+  "numerical_fstar_noiseless_mean_ell": 2.6686241256245465e-06,
+  "numerical_fstar_noiseless_max_ell": 4.923649290147216e-05,
+  "bootstrap_resampling_mc_ci_shift": [
+   -4.208737316944641e-05,
+   4.89844263539469e-05
+  ]
+ },
+ "driver_vs_independent_max_abs_diff": {
+  "G": 0.0,
+  "G_ci": 0.0,
+  "F2_N_ci": 0.0,
+  "negctrl": 4.85722573273506e-17,
+  "G48": 6.895525817007808e-17,
+  "Gexp": 5.0306980803327406e-17
+ },
+ "accounting_gaps": [
+  "accounting/jobs-final.txt is empty (myacct output not captured)",
+  "accounting/canary-seff.txt absent",
+  "no seff for array 3840459 or seal job 3845676",
+  "node CPU model not recorded"
+ ],
+ "scope_limits": "synthetic isotropic stick+extracellular two-compartment Karger exchange, rectangular PGSE, two training Delta, equal T2, known S0, Gaussian noise; no claim about published software or tissue"
+}

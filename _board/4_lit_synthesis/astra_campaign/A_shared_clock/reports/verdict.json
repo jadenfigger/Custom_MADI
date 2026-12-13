@@ -1,0 +1,13 @@
+{
+  "study": "A_shared_clock",
+  "frozen_decision": "joint rank-one shared-rate test improves conservative rejection by >= 0.15 over the Bonferroni separate-curve family, equal-weighted over 36 sealed geometries at sigma=0.004",
+  "estimate_delta": 0.7215,
+  "ci95_stratified_paired_bootstrap": [0.7184, 0.7245],
+  "size_gate": {"pass": true, "max_simultaneous_upper": 0.0309, "limit": 0.08},
+  "verdict": "supported",
+  "scope": "idealized instantaneous filters, linear real signal, known baseline, 36 fixed sealed tube geometries; no population extrapolation; no tissue claim",
+  "run": "raw/run_20261212T094946",
+  "manifest_sha256": "15e4d69163dde2b1fab17f365b90a1e72f4ec9b71639fdd6a9ea4f70588098fa",
+  "outcomes_sha256": "3afd18770bb6ee44b9ad44bcffb6f24fd97bf89de04b935befe3fdfdb7715598",
+  "go_record": "gate/GO.json"
+}

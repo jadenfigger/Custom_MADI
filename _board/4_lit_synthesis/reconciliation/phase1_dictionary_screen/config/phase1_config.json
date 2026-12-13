@@ -1,0 +1,83 @@
+{
+  "frozen_utc": "2026-12-12",
+  "status": "frozen before any primary comparison result was computed; changes go to prereg.md deviation log",
+  "dictionaries": {
+    "primary": "data/libraries/madi_cdmd_d8_D19-49.npz",
+    "sensitivity": "data/libraries/madi_cdmd_d8_D19-49_rhoV2x.npz",
+    "support": {"vi_min": 0.40, "vi_max": 0.99, "free_water": "excluded"}
+  },
+  "estimator": {
+    "production": {"likelihood": "isotropic Gaussian", "sigma": 0.010934, "prior": "quadrature weights", "baseline": "fixed (b=0 not fitted)", "summary": "posterior mean k_io"},
+    "variants": {
+      "ORD": "production",
+      "DW": "per-shell width 0.010934*sqrt(64/N_j) (direction-weighted at production scale)",
+      "TW": "per-shell width 0.005*sqrt(64/N_j) (thermal width at scale 1, n_eff 1)",
+      "REF": "production width, candidates from the refined (interpolated) dictionary"
+    }
+  },
+  "protocols": {
+    "192_DWI": ["A1", "A3", "SIX", "DC", "MATCH", "30 mixed triplets from the 7 observed 64-direction shells"],
+    "160_DWI_replay_only": ["A2", "A4"],
+    "directions": "64 per shell for three-shell designs, 32 per shell for six-shell designs; A2/A4: 32 at 49/2300, 64 elsewhere"
+  },
+  "panel": {
+    "rows": "nominal V; geometries sorted by realized vi; adjacent edges; both orders",
+    "held_out_row_V_pL": 0.9546390696098913,
+    "families": "development rows in V order, index mod 3 -> CAL, SEL, EVAL",
+    "primary_operating_point": [60, 70],
+    "common_null_rates_primary": [60, 65, 70],
+    "secondary_operating_points": [[20, 21], [20, 22], [20, 24], [60, 65], [100, 105], [100, 110], [100, 120]],
+    "secondary_null_rates": "every grid rate in [lo, hi]",
+    "weights": "1/row, then 1/edge within row; unchanged-geometry strata split edge weight equally to endpoints; renormalised per stratum",
+    "step_strata": ["step+_same", "step+_up", "step+_down", "step-_same", "step-_up", "step-_down"],
+    "null_strata": ["null{60,65,70}_{same,up,down}"],
+    "broad_secondary": ["wide (row extremes)", "size (adjacent rows, nearest vi)"]
+  },
+  "rival_families": {
+    "ADJ": "identical geometry or adjacent edge (either order) in any non-held-out row, common rate in [lo,hi] grid",
+    "BROAD": "any two non-held-out supported geometries (independently), common rate in [lo,hi] grid",
+    "ANYRATE": "any two non-held-out geometries, any common grid rate 0-130",
+    "OPP": "any two non-held-out geometries, rates in [lo,hi] grid ordered opposite to the true step",
+    "OPP_ANY": "any two non-held-out geometries, any grid rates ordered opposite to the true step",
+    "REFINED_BROAD": "BROAD with rivals from the refined dictionary (sensitivity only)"
+  },
+  "noise": {
+    "thermal_sd": "scale * 0.005 * sqrt(64/N_j) per shell, independent across shells and samples",
+    "scales": [0.5, 1.0, 2.0],
+    "n_eff": [1, 16, 64, "inf (coherent-only)"],
+    "primary_precision": {"scale": 1.0, "n_eff": 16},
+    "coherent_scenarios": {
+      "baseline": "sigma0^2 s s^T, sigma0 in {0.01, 0.02}, s = development median signal (k in 60-70, development rows)",
+      "shell": "diag((c s_j)^2), c in {0.01, 0.02}",
+      "angular_provisional": "diag((a s_j sqrt(64/N_j))^2), a in {0.005, 0.01}, NOT reduced by n_eff"
+    },
+    "between_samples": "independent (block-diagonal joint covariance)",
+    "singular": "whitening on the support of Sigma; differences with a component in the null space are reported as unsupported (infinite distance), never pseudo-inverted"
+  },
+  "decision_bounds": {
+    "alpha": 0.05, "power": 0.80, "d_crit": "Phi^-1(0.95)+Phi^-1(0.80) = 2.4865",
+    "matching_cutoffs_r": [0.5, 1.0, 1.5, 2.0, 2.4865],
+    "matching_ceiling": "1 - p + p*Phi(r + Phi^-1(min(1, 0.05/p))); 1 if p <= 0.05; min over r and null strata",
+    "matching_pairs": "step stratum vs each null stratum of the same operating point and row set"
+  },
+  "noisy_estimator": {
+    "draws_per_entry": 200,
+    "seed": 20261212,
+    "scenarios": ["thermal scale 1, n_eff 16 (primary)", "thermal scale 1, n_eff 64", "n_eff 16 + baseline 1%"],
+    "noise_sharing": "standard-normal draws indexed by (entry, draw, column) shared across methods that use the same observations",
+    "pairing": "sample 1 uses draw r, sample 2 uses draw (r + 100) mod 200",
+    "calls": {
+      "threshold_free": "sign of K2-K1",
+      "fixed": "|K2-K1| > 5 s^-1",
+      "calibrated": "strict exceedance of the worst null stratum's weighted 97.5th percentile of |gap| on CAL rows; evaluated on SEL and EVAL rows"
+    }
+  },
+  "contrast": {"C": "S49(4250) - 1.4 S19(4750) + 0.4 S19(6000)", "orientation": "sign of weighted median dC in CAL step+_same (noiseless)",
+               "matched_timing": "T_b = S49(b) - S19(b), b in {2400,4250,6000} (MATCH only)"},
+  "selection": {
+    "strongest_information_triplet": "on SEL rows, primary precision, ADJ family: maximise worst step-stratum weighted fraction with d >= d_crit; ties: higher mean fraction, then lexicographic name",
+    "strongest_practical_triplet": "on SEL rows, ORD estimator, primary noisy scenario, calibrated cutoff: among triplets whose every null stratum has false-call rate <= 5%, maximise the worst step stratum correct-call rate; ties: lower worst false-call, lower cost (all 192), lexicographic; if none qualifies, the least unsafe at maximal worst-stratum power is kept for comparison only",
+    "conventional_triplet": "on SEL rows, ORD estimator, primary noisy scenario: minimise weighted mean |K - k_true| over all primary-panel sample entries (both samples of every step and null case)",
+    "frozen_before": "EVAL-row results and the adverse row are examined"
+  }
+}

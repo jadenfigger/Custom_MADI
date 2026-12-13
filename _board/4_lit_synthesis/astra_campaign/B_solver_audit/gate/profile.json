@@ -1,0 +1,146 @@
+{
+  "profiled_at_utc": "2026-12-12T20:30:55.584346+00:00",
+  "selected_fstar": {
+    "label": "cf4_K8_U32",
+    "scheme": "cf4",
+    "ramp_intervals": 8,
+    "n_orientation_nodes": 32,
+    "n_time_steps": 33,
+    "exp_evals_per_call": 33792,
+    "us_per_eval_with_jac": 12800.5204166584,
+    "max_signal_abs_err": 1.6977918226857014e-07,
+    "max_refinement_doubling_change": 1.5876230119449275e-07,
+    "max_jacobian_abs_err": 2.8149426629653362e-06,
+    "max_jacobian_gate_excess": -5.001334929844107e-05,
+    "worst_jac_fixture_id": "EDGE_00_all_low",
+    "worst_jac_params": [
+      0.05,
+      0.5,
+      0.2,
+      1.0
+    ],
+    "passes_all_fstar_gates": true
+  },
+  "single_paired_vector_snr50": {
+    "starts_2": {
+      "N": {
+        "elapsed_s": 0.028748,
+        "total_nfev": 47,
+        "total_njev": 45,
+        "nfev_per_start": 23.5,
+        "n_converged_starts": 2
+      },
+      "F2": {
+        "elapsed_s": 0.085702,
+        "total_nfev": 46,
+        "total_njev": 44,
+        "nfev_per_start": 23.0,
+        "n_converged_starts": 2
+      },
+      "F8": {
+        "elapsed_s": 0.260538,
+        "total_nfev": 45,
+        "total_njev": 43,
+        "nfev_per_start": 22.5,
+        "n_converged_starts": 2
+      },
+      "Fstar": {
+        "elapsed_s": 0.496389,
+        "total_nfev": 45,
+        "total_njev": 43,
+        "nfev_per_start": 22.5,
+        "n_converged_starts": 2
+      }
+    },
+    "starts_12": {
+      "N": {
+        "elapsed_s": 0.234599,
+        "total_nfev": 277,
+        "total_njev": 266,
+        "nfev_per_start": 23.08,
+        "n_converged_starts": 12
+      },
+      "F2": {
+        "elapsed_s": 0.823363,
+        "total_nfev": 288,
+        "total_njev": 278,
+        "nfev_per_start": 24.0,
+        "n_converged_starts": 12
+      },
+      "F8": {
+        "elapsed_s": 2.343635,
+        "total_nfev": 267,
+        "total_njev": 258,
+        "nfev_per_start": 22.25,
+        "n_converged_starts": 12
+      },
+      "Fstar": {
+        "elapsed_s": 4.412913,
+        "total_nfev": 269,
+        "total_njev": 260,
+        "nfev_per_start": 22.42,
+        "n_converged_starts": 12
+      }
+    },
+    "starts_48": {
+      "N": {
+        "elapsed_s": 0.644542,
+        "total_nfev": 1138,
+        "total_njev": 1088,
+        "nfev_per_start": 23.71,
+        "n_converged_starts": 48
+      },
+      "F2": {
+        "elapsed_s": 2.137264,
+        "total_nfev": 1130,
+        "total_njev": 1083,
+        "nfev_per_start": 23.54,
+        "n_converged_starts": 48
+      },
+      "F8": {
+        "elapsed_s": 6.217077,
+        "total_nfev": 1090,
+        "total_njev": 1048,
+        "nfev_per_start": 22.71,
+        "n_converged_starts": 48
+      },
+      "Fstar": {
+        "elapsed_s": 11.769615,
+        "total_nfev": 1094,
+        "total_njev": 1052,
+        "nfev_per_start": 22.79,
+        "n_converged_starts": 48
+      }
+    }
+  },
+  "reference_generation_seconds_per_truth": 0.0658,
+  "primary_shard_benchmark_3_repeats_after_warmup": {
+    "repeat_elapsed_seconds": [
+      289.3746,
+      282.0561,
+      278.2738
+    ],
+    "median_elapsed_seconds": 282.0561,
+    "worst_elapsed_seconds": 289.3746,
+    "peak_resident_memory_bytes": 118697984,
+    "peak_resident_memory_mb": 113.2,
+    "compressed_bytes_per_primary_shard": 110920
+  },
+  "production_workload_projection": {
+    "n_total_shards": 128,
+    "n_primary_only_shards": 112,
+    "n_audit_plus_primary_shards": 16,
+    "audit_shard_multiplier_conservative": 7.5,
+    "projected_audit_shard_worst_seconds": 2170.44,
+    "projected_total_serial_core_hours_median": 18.1796,
+    "projected_total_serial_core_hours_conservative_worst": 18.6512,
+    "projected_total_raw_storage_mb": 24.54,
+    "recommended_sol_array_layout": {
+      "sharding": "128 Slurm array tasks (1 truth ID per task, keeping all arms paired)",
+      "cpus_per_task": 1,
+      "mem_per_task": "4G",
+      "recommended_walltime_with_4x_headroom_htc": "0-03:00:00",
+      "fits_within_htc_4h_limit": true
+    }
+  }
+}

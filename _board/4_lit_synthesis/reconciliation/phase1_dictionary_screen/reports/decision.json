@@ -1,0 +1,347 @@
+{
+ "study": "Phase 1 exchange identifiability and acquisition dictionary screen",
+ "date": "2026-12-12",
+ "status": "complete",
+ "confirmatory": false,
+ "outcome_classification": {
+  "primary": "1_insufficient_information_at_primary_precision",
+  "secondary": "2_information_partly_present_estimator_realises_small_fraction",
+  "reliable_comparison": false
+ },
+ "frozen_selection": {
+  "information_triplet": "T_19-3450_49-4250_49-6750",
+  "practical_triplet": "T_19-2400_19-6000_49-9850",
+  "conventional_triplet": "T_19-3450_19-6000_49-9850"
+ },
+ "branches_EVAL": {
+  "1_six_shell_advantage": false,
+  "2_triplet_equivalent": true,
+  "3_estimator_failure": false,
+  "4_indistinguishable": false,
+  "5_numerical_dependence": false,
+  "6_noise_dependence": false,
+  "7_simple_contrast_adequate": "degenerate"
+ },
+ "branch_details": {
+  "EVAL": {
+   "1_six_shell_advantage": {
+    "holds": false,
+    "six_minus_triplet_worst_frac": {
+     "T_19-2400_19-6000_49-9850": 0.06011904761904763,
+     "T_19-3450_49-4250_49-6750": 0.0345238095238094
+    },
+    "six_lifts_ceiling_past_0p8": {
+     "T_19-2400_19-6000_49-9850": false,
+     "T_19-3450_49-4250_49-6750": false
+    },
+    "sign_under_sensitivities": {
+     "T_19-2400_19-6000_49-9850": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "T_19-3450_49-4250_49-6750": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "six_worst_ceiling": 0.7833143339515958,
+    "triplet_worst_ceiling": {
+     "T_19-2400_19-6000_49-9850": 0.7337657723989884,
+     "T_19-3450_49-4250_49-6750": 0.7487795245037056
+    },
+    "note": "refined-rival sign check is in numerics/refined_rivals.csv"
+   },
+   "2_triplet_equivalent": {
+    "holds": true,
+    "triplets_within_0p10": [
+     "T_19-2400_19-3450_49-4250",
+     "T_19-2400_19-3450_49-6750",
+     "T_19-2400_19-3450_49-9850",
+     "T_19-2400_19-4750_49-4250",
+     "T_19-2400_19-4750_49-6750",
+     "T_19-2400_19-4750_49-9850",
+     "T_19-2400_19-6000_49-4250",
+     "T_19-2400_19-6000_49-6750",
+     "T_19-2400_19-6000_49-9850",
+     "T_19-2400_49-4250_49-6750",
+     "T_19-2400_49-4250_49-9850",
+     "T_19-2400_49-6750_49-9850",
+     "T_19-3450_19-4750_49-4250",
+     "T_19-3450_19-4750_49-6750",
+     "T_19-3450_19-4750_49-9850",
+     "T_19-3450_19-6000_49-4250",
+     "T_19-3450_19-6000_49-6750",
+     "T_19-3450_19-6000_49-9850",
+     "T_19-3450_49-4250_49-6750",
+     "T_19-3450_49-4250_49-9850",
+     "T_19-3450_49-6750_49-9850",
+     "T_19-4750_19-6000_49-4250",
+     "T_19-4750_19-6000_49-6750",
+     "T_19-4750_49-4250_49-6750",
+     "T_19-4750_49-4250_49-9850",
+     "T_19-6000_49-4250_49-6750",
+     "T_19-6000_49-4250_49-9850"
+    ]
+   },
+   "3_estimator_failure": {
+    "holds": false,
+    "protocols": [],
+    "protocols_with_worst_frac_ge_0p8": []
+   },
+   "4_indistinguishable": {
+    "holds_original": false,
+    "holds_including_amendment": false,
+    "best_worst_ceiling_n16": [
+     0.7941748204038513,
+     "T_19-2400_19-3450_49-4250"
+    ],
+    "best_worst_ceiling_n64": [
+     0.9260911102591536,
+     "T_19-2400_19-3450_49-4250"
+    ]
+   },
+   "6_noise_dependence": {
+    "worst_frac_DEV_by_scenario": {
+     "base1_n16": {
+      "SIX": 0.4167933130699087,
+      "A3": 0.4255319148936169,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     },
+     "base2_n16": {
+      "SIX": 0.4137537993920972,
+      "A3": 0.4080547112462006,
+      "T_19-2400_19-6000_49-9850": 0.3693009118541034,
+      "T_19-3450_49-4250_49-6750": 0.4042553191489361
+     },
+     "shell1_n16": {
+      "SIX": 0.4243920972644376,
+      "A3": 0.4224924012158054,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     },
+     "shell2_n16": {
+      "SIX": 0.4167933130699087,
+      "A3": 0.4080547112462006,
+      "T_19-2400_19-6000_49-9850": 0.3693009118541034,
+      "T_19-3450_49-4250_49-6750": 0.4042553191489361
+     },
+     "ang0.5_n16": {
+      "SIX": 0.4243920972644376,
+      "A3": 0.4255319148936169,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     },
+     "ang1_n16": {
+      "SIX": 0.4167933130699087,
+      "A3": 0.4224924012158054,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     }
+    },
+    "thermal": {
+     "SIX": 0.4270516717325228,
+     "A3": 0.4255319148936169,
+     "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+     "T_19-3450_49-4250_49-6750": 0.4072948328267477
+    }
+   }
+  },
+  "DEV": {
+   "1_six_shell_advantage": {
+    "holds": false,
+    "six_minus_triplet_worst_frac": {
+     "T_19-2400_19-6000_49-9850": 0.053191489361702204,
+     "T_19-3450_49-4250_49-6750": 0.019756838905775065
+    },
+    "six_lifts_ceiling_past_0p8": {
+     "T_19-2400_19-6000_49-9850": false,
+     "T_19-3450_49-4250_49-6750": false
+    },
+    "sign_under_sensitivities": {
+     "T_19-2400_19-6000_49-9850": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "T_19-3450_49-4250_49-6750": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "six_worst_ceiling": 0.782402884106022,
+    "triplet_worst_ceiling": {
+     "T_19-2400_19-6000_49-9850": 0.7184121630206236,
+     "T_19-3450_49-4250_49-6750": 0.736142743649123
+    },
+    "note": "refined-rival sign check is in numerics/refined_rivals.csv"
+   },
+   "2_triplet_equivalent": {
+    "holds": true,
+    "triplets_within_0p10": [
+     "T_19-2400_19-3450_49-4250",
+     "T_19-2400_19-3450_49-6750",
+     "T_19-2400_19-3450_49-9850",
+     "T_19-2400_19-4750_49-4250",
+     "T_19-2400_19-4750_49-6750",
+     "T_19-2400_19-4750_49-9850",
+     "T_19-2400_19-6000_49-4250",
+     "T_19-2400_19-6000_49-6750",
+     "T_19-2400_19-6000_49-9850",
+     "T_19-2400_49-4250_49-6750",
+     "T_19-2400_49-4250_49-9850",
+     "T_19-2400_49-6750_49-9850",
+     "T_19-3450_19-4750_49-4250",
+     "T_19-3450_19-4750_49-6750",
+     "T_19-3450_19-4750_49-9850",
+     "T_19-3450_19-6000_49-4250",
+     "T_19-3450_19-6000_49-6750",
+     "T_19-3450_19-6000_49-9850",
+     "T_19-3450_49-4250_49-6750",
+     "T_19-3450_49-4250_49-9850",
+     "T_19-3450_49-6750_49-9850",
+     "T_19-4750_19-6000_49-4250",
+     "T_19-4750_19-6000_49-6750",
+     "T_19-4750_49-4250_49-6750",
+     "T_19-4750_49-4250_49-9850",
+     "T_19-6000_49-4250_49-6750",
+     "T_19-6000_49-4250_49-9850"
+    ]
+   },
+   "3_estimator_failure": {
+    "holds": false,
+    "protocols": [],
+    "protocols_with_worst_frac_ge_0p8": []
+   },
+   "4_indistinguishable": {
+    "holds_original": false,
+    "holds_including_amendment": false,
+    "best_worst_ceiling_n16": [
+     0.7849727413475538,
+     "MATCH"
+    ],
+    "best_worst_ceiling_n64": [
+     0.9029638473156344,
+     "SIX"
+    ]
+   },
+   "6_noise_dependence": {
+    "worst_frac_DEV_by_scenario": {
+     "base1_n16": {
+      "SIX": 0.4167933130699087,
+      "A3": 0.4255319148936169,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     },
+     "base2_n16": {
+      "SIX": 0.4137537993920972,
+      "A3": 0.4080547112462006,
+      "T_19-2400_19-6000_49-9850": 0.3693009118541034,
+      "T_19-3450_49-4250_49-6750": 0.4042553191489361
+     },
+     "shell1_n16": {
+      "SIX": 0.4243920972644376,
+      "A3": 0.4224924012158054,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     },
+     "shell2_n16": {
+      "SIX": 0.4167933130699087,
+      "A3": 0.4080547112462006,
+      "T_19-2400_19-6000_49-9850": 0.3693009118541034,
+      "T_19-3450_49-4250_49-6750": 0.4042553191489361
+     },
+     "ang0.5_n16": {
+      "SIX": 0.4243920972644376,
+      "A3": 0.4255319148936169,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     },
+     "ang1_n16": {
+      "SIX": 0.4167933130699087,
+      "A3": 0.4224924012158054,
+      "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+      "T_19-3450_49-4250_49-6750": 0.4072948328267477
+     }
+    },
+    "thermal": {
+     "SIX": 0.4270516717325228,
+     "A3": 0.4255319148936169,
+     "T_19-2400_19-6000_49-9850": 0.3738601823708206,
+     "T_19-3450_49-4250_49-6750": 0.4072948328267477
+    }
+   }
+  }
+ },
+ "key_numbers_EVAL_primary": {
+  "worst_ADJ_frac": {
+   "SIX": 0.427,
+   "A3": 0.427,
+   "info_triplet": 0.392,
+   "practical_triplet": 0.367,
+   "conventional_triplet": 0.355
+  },
+  "worst_ceiling": {
+   "SIX": 0.783,
+   "A3": 0.772,
+   "info_triplet": 0.749,
+   "practical_triplet": 0.734,
+   "conventional_triplet": 0.697
+  },
+  "worst_noisy_correct_ORD_calibrated": {
+   "SIX": 0.067,
+   "A3": 0.011,
+   "info_triplet": 0.009,
+   "practical_triplet": 0.114,
+   "conventional_triplet": 0.014
+  },
+  "d_crit": 2.4865
+ },
+ "recommendation": {
+  "fund_six_shell_confirmation": false,
+  "acquisition": "retain a simpler three-shell acquisition within the tested domain",
+  "next_priority": "estimator development (ceiling ~0.75-0.78 vs realised worst correct-call <=0.15)",
+  "resolution_statement": "at n_eff=16 more than half of 60->70 steps have an equal-rate adjacent-geometry rival within d_crit",
+  "next_experiment_started": false
+ },
+ "amendment_A1_exploratory": {
+  "independent_evaluation": false,
+  "challengers_SEL": {
+   "information": "A2+1500",
+   "practical": "A2+1500"
+  },
+  "A2plus1500_EVAL": {
+   "worst_ADJ_frac": 0.473,
+   "worst_ceiling": 0.821,
+   "worst_correct_ORD": 0.197,
+   "worst_false": 0.032
+  },
+  "amended_recommendation": "if acquisition changes, include 19ms/b1500 (32 dirs) in an equal-budget design, e.g. A2+1500; acquisition remains not the bottleneck",
+  "answers": {
+   "A_omitting_b1500_changes_recommendation": "acquisition yes; estimator priority and next experiment no",
+   "B_information_gain_equal_cost": "yes, modest (+0.03 to +0.05 worst fraction; ceilings +0.03 to +0.07), mostly replaced by other rivals after re-optimisation",
+   "C_estimator_exploits": "partly (worst correct 0.07 -> 0.15-0.21; DW 0.275 for A2+1500)",
+   "D_four_shell_b1500_vs_six_shell": "A2+1500 exceeds SIX and SIX-b1500 variants on worst fraction and noisy correct; ceiling comparable",
+   "E_ADC_selection_concern": "yes, potentially: screen acts as a volume filter and is label-dependent; inclusion flips in up to ~4.5% of paired steps (noiseless)",
+   "F_strongest_failure_reason": "b1500 is most exposed to unmodelled extracellular/free-water/partial-volume and normalisation errors; truth and rivals share one simulator"
+  },
+  "cost_minutes": {
+   "original_192_fixed": 13.24,
+   "original_192_with_ADC_screen": 15.39,
+   "b1500_192_either": 13.24
+  }
+ },
+ "smallest_observation_to_change": "test-retest shell-mean variability and model residual at 19/1500 and 49/4250 in target tissue (true n_eff and coherent error)",
+ "outputs": {
+  "report": "reports/final.md",
+  "figures": "figures/",
+  "tables": "results/report/"
+ }
+}

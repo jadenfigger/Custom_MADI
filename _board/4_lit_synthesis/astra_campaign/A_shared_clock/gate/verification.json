@@ -1,0 +1,392 @@
+{
+  "all_pass": true,
+  "code_hash": "a53926c5036af275c92b75fcfbb63df1d5ac21b19e4073e736ee21ad855fc25a",
+  "elapsed_s": 66.23046719999911,
+  "log": "logs\\verify_20261212T094748.log",
+  "n": 24,
+  "n_fail": 0,
+  "records": [
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "FV uniform u0=1, 200 cells; straight tube c_n, n<=256",
+      "observed": 1.3211653993039363e-14,
+      "pass": true,
+      "runtime_s": 0.0032,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V01_uniform_zero_gradient",
+      "tolerance": 1e-10,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "36 primary cases analytic + FV 400 cells",
+      "observed": 0.0,
+      "pass": true,
+      "runtime_s": 0.017,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V02_reciprocity",
+      "tolerance": 1e-10,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "FV 400 cells: column sums*h, flux antisymmetry, relative mass drift",
+      "observed": 4.095381637341933e-15,
+      "pass": true,
+      "runtime_s": 0.0115,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V03_reflecting_mass_conservation",
+      "tolerance": 1e-10,
+      "units": "relative"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "36 cases, c0 c0^T vs quad",
+      "observed": 1.6653345369377348e-16,
+      "pass": true,
+      "runtime_s": 0.0067,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V04_plateau_direct_integration",
+      "tolerance": 1e-10,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": "|diff|<=tail bound, bound decreasing",
+      "inputs": "series at t=0 with N=64,1024,16384 vs L^-1 int FiFj",
+      "observed": {
+        "bound": [
+          0.0011062229185456194,
+          6.901648859647471e-05,
+          4.313003382495318e-06
+        ],
+        "diff": [
+          0.0011062229185445638,
+          6.901648859497511e-05,
+          4.313003378164648e-06
+        ]
+      },
+      "pass": true,
+      "runtime_s": 0.0022,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V05_t0_identity_with_tail",
+      "tolerance": "bound",
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "analytic projection vs quad, term at t=4 ms",
+      "observed": 8.416309921237584e-15,
+      "pass": true,
+      "runtime_s": 0.0027,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V06_cosine_modes_n123",
+      "tolerance": 1e-07,
+      "units": "relative"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "angles (45,45,45)",
+      "observed": 0.0,
+      "pass": true,
+      "runtime_s": 0.0004,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V07_straight_tube_no_recovery",
+      "tolerance": 1e-10,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": "err(400)<2e-05, ratio>=2 above 1e-8",
+      "inputs": "L=30 D=1.5 breaks 0.2,0.7; cells [100, 200, 400, 800]",
+      "observed": {
+        "cells": [
+          100,
+          200,
+          400,
+          800
+        ],
+        "max_err": [
+          3.0219422425314946e-05,
+          7.546836125860157e-06,
+          1.8862100162886364e-06,
+          4.715213516859329e-07
+        ],
+        "ratios": [
+          4.004250512577635,
+          4.001058238843169,
+          4.000264271266739
+        ]
+      },
+      "pass": true,
+      "runtime_s": 0.0485,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V08_fv_convergence",
+      "tolerance": 2e-05,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": "> 2e-05 (caught)",
+      "inputs": "mode n=2 projection sign flipped; compare FV 400",
+      "observed": 0.14881167263835807,
+      "pass": true,
+      "runtime_s": 0.0096,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V09_injected_sign_error_caught",
+      "tolerance": 2e-05,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "6 strata",
+      "observed": 6.661338147750939e-16,
+      "pass": true,
+      "runtime_s": 0.0049,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V10_two_state_vs_expm",
+      "tolerance": 1e-11,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": 0.03,
+      "inputs": "f=0.35 k=0.03 two-state, noiseless",
+      "observed": 0.030000000466734403,
+      "pass": true,
+      "runtime_s": 0.0206,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V11_noiseless_recovery_k0.03",
+      "tolerance": 1e-05,
+      "units": "1/ms (rel tol)"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "128 draws sigma=0.0005",
+      "observed": -0.0015989762234677972,
+      "pass": true,
+      "runtime_s": 0.0956,
+      "seed": "614101/stage1/case12",
+      "stage": "verify",
+      "test_id": "V12_median_rel_bias",
+      "tolerance": 0.1,
+      "units": "relative"
+    },
+    {
+      "artifact": "",
+      "expected": "NaN rate, reason=zero_amplitude",
+      "inputs": "constant 0.5 noiseless",
+      "observed": "NaN",
+      "pass": true,
+      "runtime_s": 0.0244,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V13_zero_contrast_no_rate",
+      "tolerance": null,
+      "units": ""
+    },
+    {
+      "artifact": "",
+      "expected": "scale<1e-9, rank>1e-4",
+      "inputs": "equal_rate",
+      "observed": {
+        "rank_res": 0.531358271377528,
+        "scale_res": 4.565819640744171e-15
+      },
+      "pass": true,
+      "runtime_s": 0.019,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V14_equal_rate_two_loading",
+      "tolerance": "1e-9 / 1e-4",
+      "units": "normalized Frobenius"
+    },
+    {
+      "artifact": "",
+      "expected": "rank<1e-9, scale>1e-4",
+      "inputs": "collinear",
+      "observed": {
+        "rank_res": 3.186365683780353e-15,
+        "scale_res": 0.11037515003331891
+      },
+      "pass": true,
+      "runtime_s": 0.0188,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V15_collinear_two_rate",
+      "tolerance": "1e-9 / 1e-4",
+      "units": "normalized Frobenius"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "6 tiny cases; dense 20001-pt lstsq/SVD + bounded Brent",
+      "observed": {
+        "max_abs_joint": 2.1316282072803006e-12,
+        "max_abs_sep": 3.976374784997461e-12
+      },
+      "pass": true,
+      "runtime_s": 63.6692,
+      "seed": "614101/stage1/case100-105",
+      "stage": "verify",
+      "test_id": "V16_profile_vs_reference_impl",
+      "tolerance": 1e-06,
+      "units": "noise units (chi2)"
+    },
+    {
+      "artifact": "",
+      "expected": "var=2s^2, cov=-s^2",
+      "inputs": "20000 Gaussian 7-vectors, sigma=0.004",
+      "observed": {
+        "cov_over_s2": -0.996104394313717,
+        "var_over_s2": 2.0012834042154175
+      },
+      "pass": true,
+      "runtime_s": 0.0034,
+      "seed": "614101/stage1/case17",
+      "stage": "verify",
+      "test_id": "V17_adjacent_difference_covariance",
+      "tolerance": "0.05 s^2",
+      "units": "s^2"
+    },
+    {
+      "artifact": "",
+      "expected": "T_min - T_true <= 0",
+      "inputs": "7 null strata x 200 draws, sigma=0.004",
+      "observed": {
+        "max_joint_excess": -0.2195520671818798,
+        "max_sep_excess": -0.0001699882783734452,
+        "true_param_rejection_rates": [
+          0.055,
+          0.035,
+          0.055,
+          0.08,
+          0.05,
+          0.03,
+          0.035
+        ]
+      },
+      "pass": true,
+      "runtime_s": 1.0572,
+      "seed": "614101/stage1/case200-206",
+      "stage": "verify",
+      "test_id": "V18_conservative_bound_validity",
+      "tolerance": 1e-08,
+      "units": "noise units"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "production case 0, 32 draws, all outputs",
+      "observed": 0.0,
+      "pass": true,
+      "runtime_s": 0.3491,
+      "seed": "614101/stage4/case0",
+      "stage": "verify",
+      "test_id": "V19_identical_rerun",
+      "tolerance": 1e-10,
+      "units": "mixed"
+    },
+    {
+      "artifact": "",
+      "expected": 0.0,
+      "inputs": "16 draws reversed; 3 shards reversed",
+      "observed": 0.0,
+      "pass": true,
+      "runtime_s": 0.1652,
+      "seed": "614101",
+      "stage": "verify",
+      "test_id": "V20_seed_assignment_reversed_order",
+      "tolerance": 0.0,
+      "units": "exact"
+    },
+    {
+      "artifact": "",
+      "expected": "clean passes, corrupted fails",
+      "inputs": "flip one byte in shard npz",
+      "observed": {
+        "clean_ok": true,
+        "corrupted_ok": false,
+        "errors": [
+          "hash mismatch 04_production__P_L24_D1_b0.2_a0"
+        ]
+      },
+      "pass": true,
+      "runtime_s": 0.2108,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V21_corrupted_shard_rejected",
+      "tolerance": null,
+      "units": ""
+    },
+    {
+      "artifact": "",
+      "expected": "V11 or V18 fails",
+      "inputs": "offset projection removed from exponential basis",
+      "observed": {
+        "V11_pass_under_bug": false,
+        "joint_excess": 62023.835372842565,
+        "sep_excess": 7329.778431865881
+      },
+      "pass": true,
+      "runtime_s": 0.2939,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V22_injected_inference_bug_caught",
+      "tolerance": null,
+      "units": ""
+    },
+    {
+      "artifact": "",
+      "expected": "<1e-10",
+      "inputs": "36 cases x {L, 1.5L}, all delays",
+      "observed": {
+        "max_N": 128,
+        "max_N_vs_2N": 6.10178574333986e-13,
+        "max_bound": 1.6958160755800538e-11
+      },
+      "pass": true,
+      "runtime_s": 0.0258,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V23_series_truncation_bound",
+      "tolerance": 1e-10,
+      "units": "signal"
+    },
+    {
+      "artifact": "",
+      "expected": "diff<1e-8, excess<=0",
+      "inputs": "T_det->inf equals homoscedastic; compensated null bound",
+      "observed": {
+        "max_bound_excess": -0.6896778372175802,
+        "max_diff_vs_homo": 8.51514414534904e-11
+      },
+      "pass": true,
+      "runtime_s": 0.1674,
+      "seed": null,
+      "stage": "verify",
+      "test_id": "V24_whitened_variant",
+      "tolerance": 1e-08,
+      "units": "noise units"
+    }
+  ]
+}

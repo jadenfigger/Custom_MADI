@@ -1,0 +1,7 @@
+# Locked scientific runtime captured 2026-12-12T20:02:12.265769+00:00
+# Python 3.11.9 (AMD64)
+numpy==2.1.0
+scipy==1.14.1
+matplotlib==3.9.2
+psutil==6.0.0
+pytest==9.1.1

@@ -1,0 +1,18 @@
+{
+  "study": "B_solver_audit",
+  "run_id": "sol_prod",
+  "frozen_primary_decision": "G = E[ell_Fstar - ell_N] at SNR=50 over 128 scrambled Sobol truths (16 paired draws/truth), margin +/-0.02",
+  "estimate_G": -0.006915050937644146,
+  "ci95_truth_cluster_bootstrap": [
+    -0.013308758165847537,
+    -0.001585803729097138
+  ],
+  "verdict": "contradicted",
+  "subverdict": "equivalence_within_pm_0.02",
+  "discretization_creates_apparent_advantage": false,
+  "validity_gates_pass": true,
+  "scope": "synthetic two-compartment isotropic stick + extracellular PGSE without relaxation contrast, Rician floor, or baseline fitting; no attribution to published software; no human cortex claim",
+  "check_sha256": "6f1d3429106a7da7f16d92ca18f913b4b4fe7cf950b5f8ed08755bc54e45805f",
+  "outcomes_sha256": "1762e90752daf2b28815f9c19dd1ac42bdf4ab44bf79b30a2f2aea84403388dc",
+  "go_record": "gate/GO.json"
+}

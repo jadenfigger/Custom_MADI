@@ -1,0 +1,143 @@
+{
+  "downloads_directory": "C:\\Users\\jaden\\Downloads",
+  "redirected_shell_folder_guid": "{374DE290-123F-4565-9164-39C4925E467B}",
+  "guide_set_date": "2026-06-05",
+  "audited_at": "2026-12-12T09:56:13-07:00",
+  "total_files_matching_RC_star": 14,
+  "unique_sha256_count": 11,
+  "status": "BLOCKED-SOL",
+  "files": [
+    {
+      "name": "RC-Compiling MPI Software on Sol-050626-204625.pdf",
+      "duplicate_copy": "RC-Compiling MPI Software on Sol-050626-204625 (1).pdf",
+      "bytes": 271041,
+      "pages": 4,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204625",
+      "sha256": "F316334AAB5EFAA0579F913FA278409348374F1CF10009D3059625A5B948B4DC",
+      "key_topics": ["Infiniband", "AMD EPYC architecture on Sol", "supported MPI modules (openmpi/4.1.5, mpich/4.2.2, etc.)", "no compiler libraries on login nodes (p.3)"]
+    },
+    {
+      "name": "RC-Helpful Slurm Commands-050626-204755.pdf",
+      "duplicate_copy": null,
+      "bytes": 120018,
+      "pages": 2,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204755",
+      "sha256": "EA6164248CFA9DF85CC07E573EF2B611AEEE8D53FDAE49308D37AD6D037815CC",
+      "key_topics": ["myjobs", "sq (-u)", "thisjob <jobID>", "seff <jobID>", "mkjupy <envName>", "myfairshare", "myquota", "showsimg", "sbatch", "salloc", "sinfo", "ns"]
+    },
+    {
+      "name": "RC-Running MPI Software on Sol-050626-204624.pdf",
+      "duplicate_copy": "RC-Running MPI Software on Sol-050626-204624 (1).pdf",
+      "bytes": 112187,
+      "pages": 2,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204624",
+      "sha256": "BF4E1A7C20C5917FF403AC9CB7B2F89560CC3FD6A2C93BF32E2B599F21F699B0",
+      "key_topics": ["openmpi/4.1.5 and hpcx/2.13.1 with srun --export=ALL --mpi=pmix", "mpich/4.2.2", "mvapich/3.0b", "intel/parallel-studio-2020.4", "intel/intel-oneapi-2022.1.0"]
+    },
+    {
+      "name": "RC-Slurm - Interactive Shell-050626-204736.pdf",
+      "duplicate_copy": null,
+      "bytes": 279600,
+      "pages": 3,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204736",
+      "sha256": "3D12E101192D19F8999DCA412DD25E9C7B5109C0C481C59C099A3A811977605E",
+      "key_topics": ["interactive command (defaults: htc partition, public QoS, 1 CPU core, 4h walltime, p.1)", "login prompt login01 vs compute node c001 (p.1)", "SSH endpoint ssh -X asurite@sol.asu.edu (p.2)"]
+    },
+    {
+      "name": "RC-Slurm - SBATCH Job Scripts-050626-204743.pdf",
+      "duplicate_copy": null,
+      "bytes": 908569,
+      "pages": 8,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204743",
+      "sha256": "5FA91C523D83BC00E372A2B434827C7C04505716AA6E902007019B0FA5068025",
+      "key_topics": ["sbatch submission and CLI flag override (p.1-2)", "myjobs and scancel <jobID> (p.2)", "scontrol update job (p.2-3)", "no sleep commands policy (p.3)", "headers -N, -c, -t, -p, -q, -o, -e, --export=NONE (p.3-5)", "module load mamba/latest and source activate <env> (p.3,5,6)", "job arrays --array=1-N (p.4-5)", "Windows CRLF dos2unix troubleshooting and exit codes (p.7-8)"]
+    },
+    {
+      "name": "RC-Slurm Job Array Examples-050626-204746.pdf",
+      "duplicate_copy": null,
+      "bytes": 763339,
+      "pages": 7,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204746",
+      "sha256": "174E6F6DC6B84F33F47C7159427AAE66E613215262D9E13AA2C8D79929847540",
+      "key_topics": ["manifest-driven job arrays (p.1-7, Fig 1-3)", "slurm.%A_%a.err per-task logs (p.2,7)", "getline custom helper vs sed replacement (p.3)", "benchmarking single array element sbatch -a 1 -c <k> (p.3)", "myacct and seff <jobID>_<taskID> on completed jobs only (p.4)", "rerunning failed sub-jobs individually sbatch -a X (p.4)"]
+    },
+    {
+      "name": "RC-Software Available on Sol-050626-204631.pdf",
+      "duplicate_copy": "RC-Software Available on Sol-050626-204631 (1).pdf",
+      "bytes": 333337,
+      "pages": 3,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204631",
+      "sha256": "1552AD75EDDD7FDEEFF445C597BEB6A65B700A0F75575205BAC3E43A92D64976",
+      "key_topics": ["no modules loaded by default (p.1)", "module avail, module load / ml, module list, module unload, module purge (p.1-2)"]
+    },
+    {
+      "name": "RC-Sol Hardware - How to Request-050626-204532.pdf",
+      "duplicate_copy": null,
+      "bytes": 778728,
+      "pages": 6,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204532",
+      "sha256": "C0CE192093AEB72EA0B85F16E1799F10C1F33DB2D81EA0B63B32B5ED9B5F061D",
+      "key_topics": ["Standard Compute: 128 Cores (2x AMD EPYC 7713 Zen3), 512 GiB RAM (p.1 table)", "High Memory: 128 Cores, 2048 GiB (p.1)", "CPU allocation: -N 1 -c <cores> recommended for non-MPI jobs (p.2-3)", "Memory decoupled: --mem=<N>G; default 2 GiB per CPU core if omitted (p.3)"]
+    },
+    {
+      "name": "RC-Sol Partitions and QoS-050626-204546.pdf",
+      "duplicate_copy": null,
+      "bytes": 498381,
+      "pages": 6,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204546",
+      "sha256": "B8C45312F1146ADC903D1C1FEF9C954D80680DF5FAF1AEF619E83FA655041771",
+      "key_topics": ["default partition/QoS: htc / public (p.1)", "public partition preferred for RC-owned CPU jobs; general/public auto-changed to public/public (p.1)", "general partition: privately-owned nodes, 7-day limit (p.1)", "htc partition: <=4h (0-04:00:00), public QoS required, non-preemptable (p.1-2)", "lightwork partition: <=1 day, <=8 cores, for mamba env creation/compiling/tests, no sustained >99% CPU (p.2-3)", "debug QoS: general/htc up to 15 min (0-00:15:00) (p.3-4)", "account flag -A and discovery command myfairshare (p.5-6)"]
+    },
+    {
+      "name": "RC-Using Slurm to Submit Jobs-050626-204734.pdf",
+      "duplicate_copy": null,
+      "bytes": 70732,
+      "pages": 1,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204734",
+      "sha256": "5C4A5EE582AAD28C4403F55CA1D76A09FDCC0A54216D3E41AE4C54EA8FCD12EB",
+      "key_topics": ["index page listing SBATCH job script, interactive shell, and Web Portal GUI"]
+    },
+    {
+      "name": "RC-Using Software Modules-050626-204718.pdf",
+      "duplicate_copy": null,
+      "bytes": 307719,
+      "pages": 3,
+      "placed_date": "2026-06-05",
+      "export_code": "050626-204718",
+      "sha256": "1A7C796A7998D31E29CEE3E96D5D59B7D65C56B0D01FA1CB21CB99592DE12AF5",
+      "key_topics": ["module avail, module load / ml, module list, module unload, module purge (identical text to Software Available on Sol)"]
+    }
+  ],
+  "blocking_gaps": [
+    {
+      "category": "transfer_and_retrieval",
+      "severity": "BLOCKED-SOL",
+      "detail": "None of the 14 RC* files documents file transfer to Sol or output retrieval from Sol (no scp/rsync/sftp/globus/Web-Portal transfer guide, and no statement on whether Sol requires a dedicated Data Transfer Node hostname vs login nodes)."
+    },
+    {
+      "category": "mamba_environment_creation",
+      "severity": "BLOCKED-SOL",
+      "detail": "Guides show activating an existing environment (`module load mamba/latest` + `source activate <env>`, RC-Slurm - SBATCH Job Scripts p.3,5,6) and state that creating mamba environments belongs on `lightwork` (`aux-interactive`, RC-Sol Partitions and QoS p.2), but no RC* guide documents the site-compliant mamba environment creation command, storage location (`-n` vs `-p`), or channel configuration on Sol."
+    },
+    {
+      "category": "scratch_and_storage_paths",
+      "severity": "BLOCKED-SOL",
+      "detail": "No RC* storage/filesystems guide is present. Only incidental example paths (`~/myResearchDir/test01`, `/scratch/spock/dataset/...`, `/scratch/name/...`, `/data/datasets/community/`) and `myquota` ('View your SCRATCH Quota') appear; exact user scratch path convention, retention policy, and recommended working directory for batch arrays are undocumented in the provided set."
+    },
+    {
+      "category": "remote_access_and_account_values",
+      "severity": "BLOCKED-SOL",
+      "detail": "No authorized SSH session to `sol.asu.edu` is available in this local Windows workspace, and user-specific `<asurite>` username and Slurm account (`-A`, discoverable on Sol via `myfairshare`) cannot be queried locally."
+    }
+  ]
+}

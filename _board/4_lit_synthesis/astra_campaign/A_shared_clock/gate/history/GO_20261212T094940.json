@@ -1,0 +1,16 @@
+{
+  "decision": "GO",
+  "hashes": {
+    "code": "a53926c5036af275c92b75fcfbb63df1d5ac21b19e4073e736ee21ad855fc25a",
+    "config": "d673f9108130997914d4b8e83a3a49b70f5eb1cfd4f30cc70bd070bbc7014404",
+    "environment": "08ceae25c572567871adfe92dcfbb4a4b702162f97b4b88e49bdfec2338eaffd",
+    "prereg": "28a2019c7a895d65f25819b546a20c00043bbdf3355a348c4b1d590d851cf6f9",
+    "tests": "995df495743a29f75f1560edc9efcf3bae3cee64a210b9b785bb51580cb1ee4a",
+    "verification": "ae6681677661c8216e1b3b3373ea33746c16355760cf038ef3fa9691ceffb3ca"
+  },
+  "n_tests": 24,
+  "note": "24/24 checks pass after fixing V09 (bug injection cancelled in c c^T) and V13 (expm1 cancellation at k_max); FV 2nd-order ratios 4.0; ref impl agreement 4e-12; bound excess <=0 on all nulls; benchmark 2.45 s/1000-draw shard, 182 MB",
+  "signed_by": "lead agent",
+  "time": "2026-12-12T09:49:40",
+  "verification_pass": true
+}

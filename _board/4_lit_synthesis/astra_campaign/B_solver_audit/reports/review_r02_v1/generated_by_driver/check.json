@@ -1,0 +1,25 @@
+{
+  "study": "B_solver_audit",
+  "run_id": "sol_prod",
+  "checked_at_utc": "2026-12-12T23:01:48.257604+00:00",
+  "expected_n_truths": 128,
+  "valid_shard_count": 128,
+  "exact_file_set": true,
+  "missing_or_invalid": [],
+  "max_sse_recompute_diff": 0.0,
+  "sentinel_truth_indices": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    86
+  ],
+  "max_sentinel_signal_err": 9.940902871707902e-08,
+  "max_sentinel_jacobian_excess": -5.0822884202462356e-05,
+  "sentinels_pass": true,
+  "all_valid": true
+}

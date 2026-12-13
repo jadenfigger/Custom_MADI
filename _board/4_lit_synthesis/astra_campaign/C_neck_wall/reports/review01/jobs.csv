@@ -1,0 +1,14 @@
+request,job,ZIP_ymdhms,stderr_files,tracebacks
+failed/recovery-1797103369/seal-inference-single/job,3829727,2026-12-12-12-20-10,1,1
+failed/recovery-1797103369/seal-signals-single/job,3829671,2026-12-12-12-16-44,1,1
+failed/seal-inference-1797111659/seal-inference-single/job,3833638,2026-12-12-12-56-0,1,1
+raw/requests/calibration-1-1280/job,3830873,2026-12-12-12-25-58,1280,0
+raw/requests/canary-single/job,3824088,2026-12-12-10-36-8,1,0
+raw/requests/inference-1-2300/job,3833988,2026-12-12-13-1-4,2300,0
+raw/requests/seal-calibration-single/job,3833825,2026-12-12-12-58-42,1,0
+raw/requests/seal-inference-single/job,3839618,2026-12-12-14-40-58,1,0
+raw/requests/seal-signals-single/job,3829768,2026-12-12-12-24-10,1,0
+raw/requests/signals-1-652/job,3824686,2026-12-12-10-56-8,652,0
+raw/requests/signals-2273/job,3829757,2026-12-12-12-22-50,1,0
+raw/requests/signals-653/job,3824295,2026-12-12-10-42-54,1,0
+raw/requests/signals-654-4040/job,3824808,2026-12-12-10-56-32,3387,1
