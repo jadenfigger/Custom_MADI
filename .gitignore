@@ -57,3 +57,40 @@ analysis/**/*.csv
 analysis/**/*.json
 analysis/**/*.png
 analysis/**/data/
+
+# --- 2026-12 reorg hardening ---
+*.pkl
+*.npy
+*.tmp*
+*.log
+*.ok
+/du
+/tree.txt
+# distilled literature notes: local only, not published (public repo)
+docs/literature/
+# blinded truth / HPC raw (explicit; previously protected only by *.npz)
+**/truth_secret/
+**/truth_cache/
+**/shards/
+**/sol_prod/
+**/incoming/
+# campaign scratch & raw run dirs
+_board/4_lit_synthesis/astra_campaign/*/work/
+_board/4_lit_synthesis/astra_campaign/*/raw/
+analysis/astra_campaign/*/work/
+analysis/astra_campaign/*/raw/
+**/phase1_dictionary_screen/results/amendment/contrib/
+# re-include report figures and evidence tables (analysis/** ignores json/csv/png; figures/ ignored globally)
+!_board/4_lit_synthesis/**/figures/
+!analysis/reconciliation/**/figures/
+!analysis/astra_campaign/**/figures/
+!analysis/reconciliation/**/*.json
+!analysis/reconciliation/**/*.csv
+!analysis/reconciliation/**/*.png
+!analysis/astra_campaign/**/*.json
+!analysis/astra_campaign/**/*.csv
+!analysis/astra_campaign/**/*.png
+# root archive: keep the board archive trackable
+!/archive/
+/archive/*
+!/archive/board_2026-12/
