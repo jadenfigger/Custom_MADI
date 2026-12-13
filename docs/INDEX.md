@@ -1,5 +1,7 @@
 # Documentation Index
 
+**Start here (governance, 2026-12-13).** Decisions and current plan: [`research_decision_record.md`](../research_decision_record.md) (repo root). PI summary: `PI_BRIEFING.md` (repo root, generated next). Agent routing: [`AGENTS.md`](../AGENTS.md). Reusable agent workflows and the `STATUS.md` template: [`agent_workflows/`](agent_workflows/README.md). Earlier root reorg log: [`provenance/reorg_log_2026-12.md`](provenance/reorg_log_2026-12.md).
+
 Read this file first. It separates live specifications from immutable provenance evidence, active study analyses, and archived plans. “Current” means the document is an active reference, not that every historical statement inside it is timeless.
 
 **Analysis-domain convention (adopted 2026-09-06).** Fisher/CRLB work separates a **reusable model-derived substrate** from **conditional acquisition analyses**. A hardware, noise, averaging, or trust assumption may annotate, stratify, report, and mask a declared analysis; it may never decide which stored library columns are extracted or cached. See [`fisher_phases/fisher_domain_audit.md`](fisher_phases/fisher_domain_audit.md) and `madi.fisher_crlb.ColumnDomain`.
