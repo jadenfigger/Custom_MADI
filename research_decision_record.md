@@ -333,3 +333,10 @@ The PI accepted the three recommended defaults in [PI briefing 2](pi_briefs/2026
 1. **Target and loss.** Test a uniform 60 ↔ 70 s⁻¹ outward-rate step at n16, without ADC exclusions. Require ≥80% correct and ≤5% false calls across both directions per null. Count refusals as misses on steps. The step runs in both directions; nulls are unchanged-rate cases at 60, 65 and 70 s⁻¹. This tests direction only.
 2. **Admissibility.** Admit the 85/15 swap as a model stress test without assuming it is common in people.
 3. **Resources.** Authorize Block 1 only, capped at 18 batches. Return costs and checks before any expansion. Block 1 is three geometries × three rates (60, 65, 70 s⁻¹) × two time steps, with frozen cases, seeds, tolerances and decision rules before launch. It is a runtime, memory and time-step benchmark and stops for review. It supersedes the 72-initial / 144-total batch budget in the proposed gate. It does not authorize the four-to-eight-block sweep, a human protocol recommendation or fitting held-out human data, including ds008771.
+
+### PI rulings · 2026-12-14
+
+The PI reviewed [the 2026-12-14 briefing](pi_briefs/2026-12-14_PI_BRIEFING.md) on [Block 1](analysis/2026-12-14_refusal_block1/) and chose **Go — for planning only**.
+
+1. **Repeat.** Authorize one independent repeat of Block 1 with the exact same 18-batch cap and no retries, using fresh cell layouts and fresh random walker seeds. Then stop again for review.
+2. **Boundaries unchanged.** All prior boundaries stay in force: no decision-rule testing, no human protocol recommendation, no held-out human data (including ds008771) and no automatic follow-up runs.

@@ -12,7 +12,7 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 | Need | Go to |
 |---|---|
 | Decisions and current plan | [`research_decision_record.md`](research_decision_record.md) (root; append-only; agents add `status: proposed` only, the PI sets `accepted`) |
-| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-13_PI_BRIEFING_2.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
+| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-14_PI_BRIEFING.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
 | How to run audits, sweeps, briefings, new studies | [`docs/agent_workflows/`](docs/agent_workflows/README.md) |
 | Phase 1 dictionary screen (classes 1/2/3) | [`analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md`](analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md) |
 | Stage 1 blind audit of Phase 1 | [`analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md`](analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md) (+ locked `independent_branches.json`) |
@@ -46,7 +46,7 @@ Before citing a number, re-derive it from the executed outputs and cite path + l
 `docs/papers/extracted/` is the primary ground truth for decisive claims → `docs/literature/distilled/` holds quote-verified
 per-paper records → `docs/literature/master_distilled*.md` is a compiled search index only, never sole authority for a pivot.
 
-## Current audited project state (as of 2026-12-13)
+## Current audited project state (as of 2026-12-14)
 
 - **Phase 1 is closed** as an internal, non-confirmatory simulation screen. The mixed practical triplet
   **P** (19 ms b2400/b6000, 49 ms b9850) is retained as the baseline. **SIX confirmation is withheld**
@@ -65,6 +65,12 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   composition swap is admitted as a model stress test (not assumed common in people); **Block 1 only, capped
   at 18 batches** (3 geometries × 60/65/70 s⁻¹ × 2 time steps), then stop and return costs and checks.
   No further blocks, human protocol recommendation or held-out human fitting (incl. ds008771) without a new ruling.
+- **Block 1 is complete and clean** ([`analysis/2026-12-14_refusal_block1/`](analysis/2026-12-14_refusal_block1/)):
+  18 batches in 145.47 s; no occupancy or time-step review flag (max shifts 0.0264 < 0.03 and
+  0.0214 < 0.025). Convergence and repeatability remain open. **PI ruling 2026-12-14 (Go, planning only):**
+  one independent repeat of Block 1, same 18-batch cap, no retries, fresh cell layouts and walker seeds,
+  then stop for review. Still not authorized: decision-rule testing, a human protocol recommendation,
+  held-out human data (incl. ds008771), automatic follow-up runs.
 
 ## Historical archives — do not treat as active plans
 
