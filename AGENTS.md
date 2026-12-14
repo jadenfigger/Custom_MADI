@@ -27,6 +27,10 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 agent proposals (dossiers, `status: proposed` entries) → working notes (`analysis/reconciliation/working_notes/`).
 Before citing a number, re-derive it from the executed outputs and cite path + line.
 
+**Literature evidence tiers** (workflow: [`docs/agent_workflows/literature_pipeline.md`](docs/agent_workflows/literature_pipeline.md)):
+`docs/papers/extracted/` is the primary ground truth for decisive claims → `docs/literature/distilled/` holds quote-verified
+per-paper records → `docs/literature/master_distilled*.md` is a compiled search index only, never sole authority for a pivot.
+
 ## Current audited project state (as of 2026-12-13)
 
 - **Phase 1 is closed** as an internal, non-confirmatory simulation screen. The mixed practical triplet

@@ -49,3 +49,4 @@ Each workflow file is a self-contained prompt. To use one:
 | [`milestone_reconciliation.md`](milestone_reconciliation.md) | A study finishes and its result must be audited blind, then reconciled with the plan |
 | [`housekeeping_archive_sweep.md`](housekeeping_archive_sweep.md) | `analysis/` has accumulated finished folders |
 | [`pi_catchup_briefing.md`](pi_catchup_briefing.md) | The PI needs a plain-English update (refreshes root `PI_BRIEFING.md`) |
+| [`literature_pipeline.md`](literature_pipeline.md) | Adding papers, grounding a question in the literature, or auditing the corpus and its preprints |
