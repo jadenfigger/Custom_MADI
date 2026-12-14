@@ -23,7 +23,22 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 | Document catalog | [`docs/INDEX.md`](docs/INDEX.md) |
 | Provenance of the 2026-12-13 reorganization | [`docs/provenance/reorg_log_2026-12.md`](docs/provenance/reorg_log_2026-12.md) |
 
-**Evidence tiers (cite in this order):** executed outputs on disk → adopted decisions and preregistrations →
+## PI trigger routing
+
+| PI says | Follow |
+|---|---|
+| `start the next test` | [`docs/agent_workflows/run_next_experiment.md`](docs/agent_workflows/run_next_experiment.md) |
+| `record PI ruling: <...>` / `accept RDR update` | [`docs/agent_workflows/pi_signoff_and_sync.md`](docs/agent_workflows/pi_signoff_and_sync.md) |
+| `refresh PI briefing` | [`docs/agent_workflows/pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md) |
+| `run Stage 1 blind audit on <folder>` / `run Stage 2 reconciliation on <folder>` | [`docs/agent_workflows/milestone_reconciliation.md`](docs/agent_workflows/milestone_reconciliation.md) |
+| `run housekeeping dry run` | [`docs/agent_workflows/housekeeping_archive_sweep.md`](docs/agent_workflows/housekeeping_archive_sweep.md) |
+| `run literature pipeline Mode A/B/C ...` | [`docs/agent_workflows/literature_pipeline.md`](docs/agent_workflows/literature_pipeline.md) |
+
+**Triggers are conditional.** When the PI asks a normal question, wants to discuss results, or explores an
+idea without invoking a trigger, respond directly with zero workflow boilerplate. Standing rules below
+still apply.
+
+**Evidence tiers (cite in this order):** executed outputs on disk → accepted decisions and preregistrations →
 agent proposals (dossiers, `status: proposed` entries) → working notes (`analysis/reconciliation/working_notes/`).
 Before citing a number, re-derive it from the executed outputs and cite path + line.
 
@@ -64,8 +79,10 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   [`docs/agent_workflows/STATUS_TEMPLATE.md`](docs/agent_workflows/STATUS_TEMPLATE.md).
 - Run Python with `PYTHONDONTWRITEBYTECODE=1` and pytest with `-p no:cacheprovider`; leave no `__pycache__`
   or `.pytest_cache`.
-- Never edit root `research_decision_record.md` directly (propose a diff or a `status: proposed` entry), and
-  never move folders to `archive/` without an explicit PI-approved workflow prompt.
+- Edit root `research_decision_record.md` **only** via
+  [`pi_signoff_and_sync.md`](docs/agent_workflows/pi_signoff_and_sync.md), after the PI replies `apply` to
+  the exact diff shown; otherwise propose a diff or a `status: proposed` entry. Never move folders to
+  `archive/` without an explicit PI-approved workflow prompt.
 - Respect `.claude/settings.json` deny rules: never read `**/truth_secret/**`, `**/truth_cache/**`,
   `data/subjects/**`; also skip `analysis/adaptive_protocol/node_modules/`.
 - Never edit `src/`, `tests/`, `config/`, `cli.py` or `prereg.md` of a sealed/preregistered study. Do not

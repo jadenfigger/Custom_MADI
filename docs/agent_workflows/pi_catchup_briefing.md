@@ -18,7 +18,7 @@ the PI can read and act on without having to hunt through the repository for mis
 > words as needed—rather than squeezing everything into one-sentence bullets).
 >
 > **Scope and sources:** Read `AGENTS.md`, root `research_decision_record.md` (noting which entries
-> are `adopted` vs. `proposed`), the latest audit/reconciliation dossiers under
+> are `status: accepted` vs. `status: proposed`, and any `### PI rulings` blocks), the latest audit/reconciliation dossiers under
 > `analysis/reconciliation/audits/`, and the `STATUS.md` / `REPORT.md` of every folder changed since
 > `<YYYY-MM-DD>` (`git log --since`). If an earlier briefing exists in `pi_briefs/`, skim the most
 > recent one only to see what the PI already knows. Treat working notes as ideas, not settled
