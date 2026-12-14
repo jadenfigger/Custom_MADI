@@ -9,28 +9,43 @@ Fill every `<…>` before launching. `<STUDY>` is the study folder, `<AUDIT_DIR>
 
 ---
 
+## When to use this workflow
+
+| Situation | Route |
+|---|---|
+| **Operational check-in** — a benchmark or intermediate block inside an accepted plan | PI briefing ([`pi_catchup_briefing.md`](pi_catchup_briefing.md)) → `record PI ruling: ...` ([`pi_signoff_and_sync.md`](pi_signoff_and_sync.md) Mode A). **Not** this workflow. |
+| **Major phase / milestone** — adopting or killing a claim, closing a gate, or pivoting the RDR | **This workflow:** Stage 1 blind audit → Stage 2 reconciliation → [After Stage 2](#after-stage-2-launcher) → `accept RDR update`. Use different model families for Stage 1 and Stage 2 where possible. |
+
+---
+
 ## Launcher checklist (PI or main agent)
 
+**Short triggers.** `run Stage 1 blind audit on <folder>` / `run Stage 2 reconciliation on <folder>`
+(see [`AGENTS.md`](../../AGENTS.md) trigger routing). The *launcher* (the session that receives the
+trigger, never the blind auditor itself) fills every `<…>` from the target folder: `<STUDY>` = the
+folder; `<AUDIT_DIR>` = `analysis/reconciliation/audits/<study>_blind_<YYYY-MM>/`; `<RECON_DIR>` =
+`analysis/reconciliation/audits/reconciliation_<YYYY-MM>/`; the scientific objective from
+`<STUDY>/prereg.md` **design sections only** (never results, reports or deviation log); the historical
+list from `AGENTS.md`. For Stage 1 the launcher then hides context (step 2) and hands the filled prompt to
+a **fresh** session; a Stage 1 auditor never reads `AGENTS.md`, this repo's memory, or anything outside
+its allowed list to fill placeholders.
+
 1. Commit or stash nothing on the agent's behalf; note `git status --short` before launch.
-2. **Hide routing context before Stage 1** (PowerShell, repo root). `AGENTS.md`, `CLAUDE.md` and Claude
-   auto-memory all carry conclusions that would unblind the auditor:
+2. **Hide routing context before Stage 1.** `AGENTS.md`, `CLAUDE.md` and Claude auto-memory all carry
+   conclusions that would unblind the auditor. From the repo root (idempotent; renames each to
+   `*.stage1hidden`, never overwrites):
 
    ```powershell
-   $mem = "$env:USERPROFILE\.claude\projects\C--Miscellaneous-Coding-Projects-Python-mri-processing-processing-madi-gpu-Custom-MADI\memory"
-   Rename-Item AGENTS.md AGENTS.md.hidden
-   if (Test-Path CLAUDE.md) { Rename-Item CLAUDE.md CLAUDE.md.hidden }
-   if (Test-Path $mem) { Rename-Item $mem memory.hidden }
+   .\docs\agent_workflows\blind_audit_toggle.ps1 -Hide
+   .\docs\agent_workflows\blind_audit_toggle.ps1 -Status   # all three: hidden (or absent)
    ```
 
-3. Launch Stage 1 in a **fresh** session (no chat history), paste the Stage 1 prompt.
-4. **Restore after Stage 1 finishes** (before Stage 2):
+3. Launch Stage 1 in a **fresh** session (no chat history), paste the filled Stage 1 prompt.
+4. **Restore after Stage 1 finishes** (before Stage 2); the script prints `git status --short`, where
+   `AGENTS.md` / `CLAUDE.md` must not show as deleted:
 
    ```powershell
-   $mem = "$env:USERPROFILE\.claude\projects\C--Miscellaneous-Coding-Projects-Python-mri-processing-processing-madi-gpu-Custom-MADI\memory"
-   Rename-Item AGENTS.md.hidden AGENTS.md
-   if (Test-Path CLAUDE.md.hidden) { Rename-Item CLAUDE.md.hidden CLAUDE.md }
-   if (Test-Path "$mem.hidden") { Rename-Item "$mem.hidden" memory }
-   git status --short   # AGENTS.md / CLAUDE.md must not show as deleted
+   .\docs\agent_workflows\blind_audit_toggle.ps1 -Restore
    ```
 
 5. Commit the Stage 1 deliverables, then launch Stage 2 in a fresh session.
@@ -64,7 +79,7 @@ If the study has no manifest, Stage 1's first job is to write one (as a proposal
 > read-only `git` (`log`, `show`, `status`, `ls-files`, `check-ignore`, `diff`).
 > **Write only to:** `<AUDIT_DIR>/`. Do not commit, push, stash, reset or switch branches.
 > **Forbidden:** `AGENTS.md`, `CLAUDE.md`, any `MEMORY.md` or memory directory,
-> `research_decision_record.md`, `PI_BRIEFING.md`, `analysis/reconciliation/working_notes/`, other
+> `research_decision_record.md`, `pi_briefs/**`, `PI_WORKFLOW_GUIDE.md`, `analysis/reconciliation/working_notes/`, other
 > audits, historical strategy folders (see `AGENTS.md` list, supplied here verbatim: <list>),
 > `data/subjects/**`, `**/truth_secret/**`, `**/truth_cache/**`, and anything not listed as allowed.
 >
@@ -142,7 +157,15 @@ If the study has no manifest, Stage 1's first job is to write one (as a proposal
 
 ## After Stage 2 (launcher)
 
-1. Commit dossier + diff untouched. 2. Re-run any `<details>` calculation independently and save its
-stdout beside the dossier. 3. Apply the diff with `git apply` keeping `status: proposed`. 4. Refresh
-`PI_BRIEFING.md` with [`pi_catchup_briefing.md`](pi_catchup_briefing.md). 5. The PI rules on blockers and
-adopts (or not) in a new dated decision-record entry.
+In this order; Stage 3 ([`pi_signoff_and_sync.md`](pi_signoff_and_sync.md) Mode B) checks all three
+before it will flip `status: proposed` → `status: accepted`:
+
+1. **Untouched commit.** Commit `reconciliation_dossier.md` + `proposed_rdr_patch.diff` exactly as Stage 2
+   wrote them, in a commit of their own. Later corrections go in new files, never in these two.
+2. **Local re-execution.** Re-run every `<details>` calculation in a session other than Stage 2's
+   (`PYTHONDONTWRITEBYTECODE=1`) and save its stdout beside the dossier (e.g. `verify_<name>_output.txt`).
+   Any mismatch with the dossier is reported to the PI, not fixed in place.
+3. **Fresh briefing.** Add a new dated briefing to `pi_briefs/` with
+   [`pi_catchup_briefing.md`](pi_catchup_briefing.md), dated after the dossier commit.
+4. The PI rules on blockers and accepts (or not) with `accept RDR update`. The decision record is not
+   touched before then, not even with `status: proposed`.

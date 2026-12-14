@@ -1,6 +1,6 @@
 # Documentation Index
 
-**Start here (governance, 2026-12-13).** Decisions and current plan: [`research_decision_record.md`](../research_decision_record.md) (repo root). PI summary: `PI_BRIEFING.md` (repo root, generated next). Agent routing: [`AGENTS.md`](../AGENTS.md). Reusable agent workflows and the `STATUS.md` template: [`agent_workflows/`](agent_workflows/README.md). Earlier root reorg log: [`provenance/reorg_log_2026-12.md`](provenance/reorg_log_2026-12.md).
+**Start here (governance, 2026-12-13).** Decisions and current plan: [`research_decision_record.md`](../research_decision_record.md) (repo root). PI summaries: dated briefings in [`pi_briefs/`](../pi_briefs/); PI cheat sheet with trigger phrases: [`PI_WORKFLOW_GUIDE.md`](../PI_WORKFLOW_GUIDE.md). Agent routing: [`AGENTS.md`](../AGENTS.md). Reusable agent workflows and the `STATUS.md` template: [`agent_workflows/`](agent_workflows/README.md), including [`run_next_experiment.md`](agent_workflows/run_next_experiment.md) (`start the next test`), [`pi_signoff_and_sync.md`](agent_workflows/pi_signoff_and_sync.md) (`record PI ruling` / `accept RDR update`) and [`blind_audit_toggle.ps1`](agent_workflows/blind_audit_toggle.ps1). Earlier root reorg log: [`provenance/reorg_log_2026-12.md`](provenance/reorg_log_2026-12.md).
 
 Read this file first. It separates live specifications from immutable provenance evidence, active study analyses, and archived plans. “Current” means the document is an active reference, not that every historical statement inside it is timeless.
 
