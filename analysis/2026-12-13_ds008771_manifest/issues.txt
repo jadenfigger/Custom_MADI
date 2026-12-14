@@ -1,0 +1,4 @@
+sub-06_ses-01_acq-D15_part-phase_dwi: bval differs from magnitude
+sub-06_ses-01_acq-D20_part-phase_dwi: bval differs from magnitude
+sub-06_ses-01_acq-D27_part-phase_dwi: bval differs from magnitude
+sub-06_ses-01_acq-D45_part-phase_dwi: bval differs from magnitude
