@@ -295,7 +295,7 @@ The source trail includes the [cohort methods](analysis/cdmd_cohort/report.md), 
 
 ## 2026-12-13 · Directional resolution after the Phase 1 screen
 
-status: proposed
+status: accepted
 
 This entry updates the working recommendations in §§4–6. The official root log is unchanged. Evidence and source key in the [independent reconciliation](analysis/reconciliation/audits/reconciliation_2026-12/reconciliation_dossier.md), §§2–6. D denotes analysis/reconciliation/phase1_dictionary_screen/, J denotes analysis/reconciliation/audits/phase1_blind_2026-12/independent_branches.json and T denotes analysis/reconciliation/working_notes/estimator_brainstorm/round2/. All outcomes are internal development evidence.
 
@@ -325,3 +325,11 @@ Keep the calibrated ensemble outward label distinct from one-way residence, two-
 - If bounds straddle or touch d*, controls fail, or convergence is uncertain, use at most the one planned refinement, then record unresolved. No human ordering or protocol change follows from any branch.
 
 PI decisions before launch are the target and loss, admissibility of this composition change, and capped resources. Freeze thresholds, physical tolerances and independent blocks in advance as detailed in the dossier §6. Require a prospective decision beyond simpler baselines before advancing a method.
+
+### PI rulings · 2026-12-13
+
+The PI accepted the three recommended defaults in [PI briefing 2](pi_briefs/2026-12-13_PI_BRIEFING_2.md) §5. They resolve the three pending decisions above and narrow the proposed gate where they differ.
+
+1. **Target and loss.** Test a uniform 60 ↔ 70 s⁻¹ outward-rate step at n16, without ADC exclusions. Require ≥80% correct and ≤5% false calls across both directions per null. Count refusals as misses on steps. The step runs in both directions; nulls are unchanged-rate cases at 60, 65 and 70 s⁻¹. This tests direction only.
+2. **Admissibility.** Admit the 85/15 swap as a model stress test without assuming it is common in people.
+3. **Resources.** Authorize Block 1 only, capped at 18 batches. Return costs and checks before any expansion. Block 1 is three geometries × three rates (60, 65, 70 s⁻¹) × two time steps, with frozen cases, seeds, tolerances and decision rules before launch. It is a runtime, memory and time-step benchmark and stops for review. It supersedes the 72-initial / 144-total batch budget in the proposed gate. It does not authorize the four-to-eight-block sweep, a human protocol recommendation or fitting held-out human data, including ds008771.

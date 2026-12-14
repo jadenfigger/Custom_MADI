@@ -11,8 +11,8 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 
 | Need | Go to |
 |---|---|
-| Decisions and current plan | [`research_decision_record.md`](research_decision_record.md) (root; append-only; agents add `status: proposed` only, the PI sets `adopted`) |
-| Plain-English state for the PI | `PI_BRIEFING.md` (root; generated next via [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
+| Decisions and current plan | [`research_decision_record.md`](research_decision_record.md) (root; append-only; agents add `status: proposed` only, the PI sets `accepted`) |
+| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-13_PI_BRIEFING_2.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
 | How to run audits, sweeps, briefings, new studies | [`docs/agent_workflows/`](docs/agent_workflows/README.md) |
 | Phase 1 dictionary screen (classes 1/2/3) | [`analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md`](analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md) |
 | Stage 1 blind audit of Phase 1 | [`analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md`](analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md) (+ locked `independent_branches.json`) |
@@ -40,9 +40,12 @@ Before citing a number, re-derive it from the executed outputs and cite path + l
   bottleneck" is therefore **not** settled: most of the gap to the old ceiling may be unrecoverable.
 - **Amendment A1 (b1500) is Class 2 exploratory only.** A2+1500 adds 32 DWIs (160→192); it never votes on
   a preregistered branch.
-- **Proposed next step (Option 3, refusal/verification gate)** is `status: proposed`, pending three
-  `[BLOCKER - NEEDS PI DECISION]` items: target and loss; admissibility of the 85/15 sparse composition
-  rival; and the Block 1 compute cap. Do not launch it before the PI rules.
+- **Option 3 (refusal/verification gate) is `status: accepted`** (PI rulings 2026-12-13, RDR "PI rulings"):
+  target = uniform 60 ↔ 70 s⁻¹ outward-rate step at n16, no ADC exclusions, ≥80% correct per step and
+  ≤5% false calls across both directions per null, refusals count as misses on steps; the 85/15 sparse
+  composition swap is admitted as a model stress test (not assumed common in people); **Block 1 only, capped
+  at 18 batches** (3 geometries × 60/65/70 s⁻¹ × 2 time steps), then stop and return costs and checks.
+  No further blocks, human protocol recommendation or held-out human fitting (incl. ds008771) without a new ruling.
 
 ## Historical archives — do not treat as active plans
 
