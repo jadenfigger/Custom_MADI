@@ -19,7 +19,7 @@ normal direct answer — no workflow.
 
 | Say | What happens |
 |---|---|
-| `start the next test` | Runs the experiment the latest PI ruling authorizes, up to its cap; stops and asks if the cap or scope is unclear; pauses for `approved, run` before cluster/scanner use or agent-chosen specs; ends with a briefing (written by a fresh subagent) in `pi_briefs/` and a go/no-go question |
+| `start the next test` | Make sure to create new branch and commit after run (see commands below). Runs the experiment the latest PI ruling authorizes, up to its cap; stops and asks if the cap or scope is unclear; pauses for `approved, run` before cluster/scanner use or agent-chosen specs; ends with a briefing (written by a fresh subagent) in `pi_briefs/` and a go/no-go question |
 | `record PI ruling: <your ruling>` | Drafts a dated `### PI rulings` block for the RDR; applies only after you reply `apply`; syncs `AGENTS.md` and memory |
 | `accept RDR update` | Stage 3 sign-off: re-verifies the new calculations, shows the diff flipping `status: proposed` → `status: accepted`; applies only after `apply` |
 | `refresh PI briefing` | Writes a new dated plain-English briefing in `pi_briefs/` |
@@ -55,6 +55,12 @@ python -m pytest -q -p no:cacheprovider <test_path>
 ```powershell
 git checkout main
 git merge --no-ff <branch>    # only after you have verified and accepted the branch
+```
+
+```
+Run git checkout -b exp/<slug>-YYYY-MM before typing start the next test.
+
+Run git status --short and git commit yourself when the agent finishes (or have the agent print the exact commit command for you).
 ```
 
 ## 4. Five rules that protect the science
