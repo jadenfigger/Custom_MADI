@@ -340,3 +340,10 @@ The PI reviewed [the 2026-12-14 briefing](pi_briefs/2026-12-14_PI_BRIEFING.md) o
 
 1. **Repeat.** Authorize one independent repeat of Block 1 with the exact same 18-batch cap and no retries, using fresh cell layouts and fresh random walker seeds. Then stop again for review.
 2. **Boundaries unchanged.** All prior boundaries stay in force: no decision-rule testing, no human protocol recommendation, no held-out human data (including ds008771) and no automatic follow-up runs.
+
+### PI rulings · 2026-12-14 · after the repeat
+
+The PI reviewed [the second 2026-12-14 briefing](pi_briefs/2026-12-14_PI_BRIEFING_2.md) on the [independent Block 1 repeat](analysis/2026-12-14_refusal_block1_repeat/) and chose **Hold**, the recommended default.
+
+1. **Hold.** Hold after the Block 1 repeat. No further batches. The Block 1 benchmark ends at the two runs on record, and the study is closed.
+2. **Boundaries unchanged.** Decision-rule testing, human protocol work and held-out human data (including ds008771) stay unauthorized. This ruling authorizes no new run and no proposal for a larger precision study.

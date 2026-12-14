@@ -1,0 +1,20 @@
+C:\Users\jaden\AppData\Local\Programs\Python\Python311\Lib\site-packages\numba_cuda\numba\cuda\dispatcher.py:748: NumbaPerformanceWarning: [1mGrid size 32 will likely result in GPU under-utilization due to low occupancy.[0m
+  warn(errors.NumbaPerformanceWarning(msg))
+1 177 60 0.001 {'seconds': 13.416575499984901, 'elapsed': 13.42918340000324, 'kernel_ms': 5288.54296875, 'device_used': 1101725696, 'peak_host': 410742784}
+2 177 60 0.0005 {'seconds': 7.278157499997178, 'elapsed': 20.708493599988287, 'kernel_ms': 7260.8974609375, 'device_used': 1110114304, 'peak_host': 410755072}
+3 177 65 0.001 {'seconds': 5.22147269998095, 'elapsed': 25.93068439999479, 'kernel_ms': 5205.5693359375, 'device_used': 1110114304, 'peak_host': 410755072}
+4 177 65 0.0005 {'seconds': 7.358047199988505, 'elapsed': 33.28974229999585, 'kernel_ms': 7340.2861328125, 'device_used': 1110114304, 'peak_host': 410914816}
+5 177 70 0.001 {'seconds': 5.284891199989943, 'elapsed': 38.57564669998828, 'kernel_ms': 5266.6923828125, 'device_used': 1110114304, 'peak_host': 410914816}
+6 177 70 0.0005 {'seconds': 7.400165600003675, 'elapsed': 45.97658290000982, 'kernel_ms': 7382.82080078125, 'device_used': 1112211456, 'peak_host': 410914816}
+7 236 60 0.001 {'seconds': 9.700430999975652, 'elapsed': 55.67779389998759, 'kernel_ms': 5406.22802734375, 'device_used': 1116405760, 'peak_host': 460156928}
+8 236 60 0.0005 {'seconds': 7.129298300016671, 'elapsed': 62.80781100000604, 'kernel_ms': 7111.38720703125, 'device_used': 1120600064, 'peak_host': 460156928}
+9 236 65 0.001 {'seconds': 5.1723671999934595, 'elapsed': 67.98084720000043, 'kernel_ms': 5155.4794921875, 'device_used': 1120600064, 'peak_host': 460156928}
+10 236 65 0.0005 {'seconds': 7.100367400009418, 'elapsed': 75.08219680000911, 'kernel_ms': 7083.6943359375, 'device_used': 1120600064, 'peak_host': 460156928}
+11 236 70 0.001 {'seconds': 5.185133200022392, 'elapsed': 80.26837440000963, 'kernel_ms': 5166.08935546875, 'device_used': 1120600064, 'peak_host': 460156928}
+12 236 70 0.0005 {'seconds': 7.11657459998969, 'elapsed': 87.3859228999936, 'kernel_ms': 7097.697265625, 'device_used': 1110114304, 'peak_host': 460156928}
+13 227 60 0.001 {'seconds': 13.672810999996727, 'elapsed': 101.05984460000764, 'kernel_ms': 6963.10791015625, 'device_used': 1114308608, 'peak_host': 470642688}
+14 227 60 0.0005 {'seconds': 9.03658600000199, 'elapsed': 110.0972410000104, 'kernel_ms': 9019.5302734375, 'device_used': 1114308608, 'peak_host': 470642688}
+15 227 65 0.001 {'seconds': 6.886780800006818, 'elapsed': 116.98504169998341, 'kernel_ms': 6869.71240234375, 'device_used': 1114308608, 'peak_host': 470642688}
+16 227 65 0.0005 {'seconds': 9.21066020001308, 'elapsed': 126.19634540000698, 'kernel_ms': 9192.8193359375, 'device_used': 1114308608, 'peak_host': 470642688}
+17 227 70 0.001 {'seconds': 6.649248300003819, 'elapsed': 132.84634389998973, 'kernel_ms': 6633.0322265625, 'device_used': 1114308608, 'peak_host': 470642688}
+18 227 70 0.0005 {'seconds': 9.233463999989908, 'elapsed': 142.08046249998733, 'kernel_ms': 9215.11328125, 'device_used': 1114308608, 'peak_host': 470642688}

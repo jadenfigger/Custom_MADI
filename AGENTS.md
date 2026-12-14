@@ -69,8 +69,10 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   18 batches in 145.47 s; no occupancy or time-step review flag (max shifts 0.0264 < 0.03 and
   0.0214 < 0.025). Convergence and repeatability remain open. **PI ruling 2026-12-14 (Go, planning only):**
   one independent repeat of Block 1, same 18-batch cap, no retries, fresh cell layouts and walker seeds,
-  then stop for review. Still not authorized: decision-rule testing, a human protocol recommendation,
-  held-out human data (incl. ds008771), automatic follow-up runs.
+  then stop for review. The repeat ran clean ([`analysis/2026-12-14_refusal_block1_repeat/`](analysis/2026-12-14_refusal_block1_repeat/)).
+- **PI ruling 2026-12-14 after the repeat (Hold):** no further batches; the Block 1 benchmark ends at two
+  runs and the study is closed. No larger precision study is commissioned. Still not authorized:
+  decision-rule testing, human protocol work, held-out human data (incl. ds008771), automatic follow-up runs.
 
 ## Historical archives — do not treat as active plans
 
