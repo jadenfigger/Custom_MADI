@@ -1,6 +1,7 @@
 # CDMD voxel-level estimator audit v2 (RDR §4.1 steps 1–4) · 2026-12-14
 - **Status:** `complete`. Stages A and B have both run; the study is stopped for PI review (RDR line 369).
-  - The Stage A gate first returned STOP-T. After the PI approved deviations 1–2 it reads CONTINUE.
+  - The Stage A gate first returned STOP-T. After the PI approved deviation 1 it reads CONTINUE. Deviation 2 left it
+    byte-identical.
   - The PI replied `approved, run` on 2026-12-14, and Stage A ran from commit 6531f8f (3.06 h of the 4.5 h cap).
   - Locked read-only: `prereg.md` SHA-256 ed0fe97accc8ca523588c844aa0b56af4636c9519364d385f13dfeecb4e84823.
   - Locked read-only: `config/audit_config.json` SHA-256 47f8ba623964541197c6cf9cee5c8abf1e9da8df19516428d02bf32918584018.
@@ -11,6 +12,8 @@
   - `verify --stage B` gives **INTEGRITY: FAIL (16)**: NaN `V4_magnitude_rician` values at zero-magnitude voxels.
     V4 is Class 2; no Class 1 array is affected. See `REPORT.md` and `diagnose_v4_nonfinite_output.txt`.
   - A PI ruling is needed: accept the failures as Class 2 only, or authorize deviation 3 (`DEVIATIONS.md`).
+  - PI briefing: `pi_briefs/2026-12-15_PI_BRIEFING_2.md`. It classifies this as a major phase, needing a Stage 1 blind
+    audit before any RDR change.
 - **Scientific question:** Does the regional-proxy mechanism (the high-b response with opposite sign in A1 and A2,
   carried by geometry redistribution) survive voxelwise estimation and regional-median aggregation? Is nuisance
   attribution defensible? Do one-factor estimation changes improve known-change recovery without adding false

@@ -122,9 +122,11 @@ The Stage A-only report, including its STOP-T diagnosis, is at commit bead5f9 (`
   | Cerebellar cortex | 57/91 | 26/91 | 4/91 | V:665–671 |
 
 - **My reading (descriptive, not a decision rule).** In every region, two operations remove most of the opposite
-  pairs: replacing each band's conditional rate distribution with the cross-arm reference while keeping the voxel's
-  band masses, and applying the voxel's own A8 geometry weights. This points to the within-band conditional rates,
-  not band occupancy, as the carrier of the A1/A2 difference in these fits. The frozen rule nevertheless classifies
+  pairs: replacing each band's conditional distribution with the cross-arm reference while keeping the voxel's band
+  masses, and applying the voxel's own A8 geometry weights. The A8-weight check keeps each arm's own conditional rates
+  per geometry and still falls to 2/91 (V:528). So the carrier is the within-band geometry weighting each arm assigns,
+  not band occupancy and not the rate attached to a given geometry. This was corrected after the zero-history
+  briefing; the first draft said "within-band conditional rates". The frozen rule nevertheless classifies
   the attribution as unstable, because the result depends on the support cutoff and bin width.
 
 ## Stage B, Step 4 estimation variants (Class 1: V0–V3; V4 is Class 2 here)
