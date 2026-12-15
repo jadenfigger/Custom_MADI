@@ -1,0 +1,37 @@
+job                                n_vox  verifier(abs<=1e-9 all cols)  prereg tolerances  max abs per column (k_io, rho, V, v_i)                  max rel   n_vox>1e-9  their positions  median k_io change
+validate/sub-009_ses-01_A1_D19         68860  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+validate/sub-009_ses-01_A2_D49         68860  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+validate/sub-012_ses-01_A1_D19         48184  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+validate/sub-012_ses-01_A2_D49         48184  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-001_ses-01_A1_D19         48516  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-001_ses-01_A2_D49         48516  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-002_ses-01_A1_D19         60786  FAIL                          PASS               4.26e-14 5.59e-09 1.67e-15 1.89e-15   3.86e-15           1  60785/60786       +0.00e+00
+fullmask/sub-002_ses-01_A2_D49         60786  FAIL                          PASS               2.98e-13 9.31e-09 5.77e-15 2.89e-15   4.15e-15           2  60784/60786,60785/60786  +0.00e+00
+fullmask/sub-003_ses-01_A1_D19         66632  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-003_ses-01_A2_D49         66632  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-004_ses-01_A1_D19         64950  FAIL                          PASS               2.13e-13 4.19e-09 1.55e-15 2.00e-15   3.61e-15           2  64948/64950,64949/64950  +0.00e+00
+fullmask/sub-004_ses-01_A2_D49         64950  FAIL                          PASS               2.84e-14 3.26e-09 1.55e-15 7.77e-16   1.26e-15           1  64948/64950       +0.00e+00
+fullmask/sub-005_ses-01_A1_D19         59153  PASS                          PASS               4.26e-14 1.16e-10 0.00e+00 1.11e-16   7.82e-16           0  -                 +0.00e+00
+fullmask/sub-005_ses-01_A2_D49         59153  PASS                          PASS               1.42e-14 4.66e-10 4.44e-16 2.22e-16   2.93e-16           0  -                 +0.00e+00
+fullmask/sub-006_ses-01_A1_D19         60992  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-006_ses-01_A2_D49         60992  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-007_ses-01_A1_D19         55298  FAIL                          PASS               5.68e-14 8.85e-09 9.99e-16 7.77e-16   3.28e-15           1  55296/55298       +0.00e+00
+fullmask/sub-007_ses-01_A2_D49         55298  FAIL                          PASS               4.97e-14 6.52e-09 2.89e-15 6.66e-16   3.53e-15           2  55296/55298,55297/55298  +0.00e+00
+fullmask/sub-008_ses-01_A1_D19         52737  FAIL                          PASS               1.42e-14 3.03e-09 1.33e-15 5.55e-16   2.04e-15           1  52736/52737       +0.00e+00
+fullmask/sub-008_ses-01_A2_D49         52737  FAIL                          PASS               9.95e-14 4.66e-09 3.55e-15 3.33e-16   2.61e-15           1  52736/52737       +0.00e+00
+fullmask/sub-010_ses-01_A1_D19         68473  FAIL                          PASS               4.26e-14 1.40e-09 2.22e-16 6.66e-16   1.07e-15           1  68472/68473       +0.00e+00
+fullmask/sub-010_ses-01_A2_D49         68473  FAIL                          PASS               7.11e-14 1.40e-09 8.88e-16 2.22e-16   8.64e-16           1  68472/68473       +0.00e+00
+fullmask/sub-011_ses-01_A1_D19         71537  PASS                          PASS               4.97e-14 6.98e-10 5.55e-16 2.22e-16   8.30e-16           0  -                 +0.00e+00
+fullmask/sub-011_ses-01_A2_D49         71537  PASS                          PASS               7.11e-15 0.00e+00 8.88e-16 0.00e+00   8.45e-16           0  -                 +0.00e+00
+fullmask/sub-013_ses-01_A1_D19         43692  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-013_ses-01_A2_D49         43692  PASS                          PASS               0.00e+00 0.00e+00 0.00e+00 0.00e+00   0.00e+00           0  -                 +0.00e+00
+fullmask/sub-014_ses-01_A1_D19         52135  FAIL                          PASS               2.84e-14 1.40e-09 6.66e-16 7.77e-16   9.72e-16           1  52134/52135       +0.00e+00
+fullmask/sub-014_ses-01_A2_D49         52135  FAIL                          PASS               5.68e-14 3.73e-09 2.66e-15 1.55e-15   2.22e-15           3  52132/52135,52133/52135,52134/52135  +0.00e+00
+
+worst over all 28 jobs, absolute / relative:
+  k_io  abs 2.984e-13  rel 4.022e-15
+  rho   abs 9.313e-09  rel 3.509e-15
+  V     abs 5.773e-15  rel 4.147e-15
+  v_i   abs 2.887e-15  rel 3.656e-15
+jobs failing the verifier's absolute 1e-9 check: 12/28
+jobs failing the preregistered replay tolerances (prereg section 3): 0/28
