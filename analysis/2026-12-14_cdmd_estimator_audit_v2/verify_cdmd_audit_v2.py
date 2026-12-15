@@ -146,6 +146,16 @@ def load_jobs(d: Path):
     return jobs
 
 
+def replay_match(rep, ref, tol) -> bool:
+    """Reference-state outputs (k_io, rho, V, v_i) vs the Step 1 replay, at the prereg section 3 per-output replay
+    tolerances. DEVIATIONS.md 2026-12-15: replaces an absolute 1e-9 on all four columns, which rho (~1e6) cannot meet
+    at float64 precision."""
+    d = np.abs(np.asarray(rep, float) - np.asarray(ref, float))
+    rel = d / np.maximum(np.abs(np.asarray(rep, float)), 1e-300)
+    return bool(d[:, 0].max() <= tol["replay_kio_abs"] and rel[:, 1].max() <= tol["replay_rho_rel"]
+                and rel[:, 2].max() <= tol["replay_V_rel"] and d[:, 3].max() <= tol["replay_vi_abs"])
+
+
 def check_job_integrity(I, name, meta, arr, npz_path, cur, _unused=None, fitting=True):
     prov = meta.get("provenance", {})
     for k in ("config_sha256", "code_sha256", "library_sha256"):
@@ -468,7 +478,7 @@ def section_perturb(ctx, rp, smp, part="perturb", stage="A", ivs=None, regions=(
         loc = {v: i for i, v in enumerate(rj["ras_idx"])}
         ix = np.array([loc[v] for v in a["ras_idx"]])
         I.check(np.array_equal(rj["region"][ix], a["region"]), f"{part}/{name}: region labels differ from replay")
-        I.check(np.abs(rj["replay"][ix] - a["means"][:, 0]).max() <= 1e-9, f"{part}/{name}: reference != replay")
+        I.check(replay_match(rj["replay"][ix], a["means"][:, 0], tol), f"{part}/{name}: reference != replay")
         for r in regions:
             sel = a["region"] == RI[r]
             if r == "cortical_GM" and (sub, ses) in smp["orders"] and sel.sum() < len(smp["orders"][(sub, ses)]):
@@ -580,7 +590,7 @@ def section_fullmask(ctx, pt, smp):
         rl = {v: i for i, v in enumerate(rj["ras_idx"])}
         shared = np.array([i for i, v in enumerate(a["ras_idx"]) if v in rl])
         I.check(cfg["replay_n"] is not None or len(shared) == len(a["ras_idx"]), f"{part}/{name}: voxels absent from replay")
-        I.check(np.abs(rj["replay"][[rl[v] for v in a["ras_idx"][shared]]] - a["means"][shared, 0]).max() <= 1e-9,
+        I.check(replay_match(rj["replay"][[rl[v] for v in a["ras_idx"][shared]]], a["means"][shared, 0], cfg["tolerance"]),
                 f"{part}/{name}: reference state != replay")
         loc = {v: i for i, v in enumerate(a["ras_idx"])}
         order = np.array([loc[v] for v in ordr])

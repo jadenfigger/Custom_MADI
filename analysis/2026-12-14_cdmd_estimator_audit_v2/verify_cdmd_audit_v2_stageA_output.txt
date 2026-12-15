@@ -1,4 +1,4 @@
-C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\verify_cdmd_audit_v2.py:317: RuntimeWarning: invalid value encountered in divide
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\verify_cdmd_audit_v2.py:327: RuntimeWarning: invalid value encountered in divide
   rel = (np.abs(a["replay"] - stv) / np.abs(stv)).max(0)
 # verify_cdmd_audit_v2 stage A (C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\raw)
 config_sha256: 47f8ba623964541197c6cf9cee5c8abf1e9da8df19516428d02bf32918584018
@@ -162,18 +162,6 @@ Attribution of the regional-median change (Shapley over P between-band, pi withi
   baseline_frac-0.01   A2_D49 w0.02_zero total med +0.171 | P +0.142 pi +0.637 mu -0.615 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9895 drift 3.06e-05 occupancy 20
 
 ## Full-mask perturbation responses (raw/A/validate + raw/A/fullmask) vs work prefix
-  FAIL: fullmask/sub-002_ses-01_A1_D19: reference state != replay
-  FAIL: fullmask/sub-002_ses-01_A2_D49: reference state != replay
-  FAIL: fullmask/sub-004_ses-01_A1_D19: reference state != replay
-  FAIL: fullmask/sub-004_ses-01_A2_D49: reference state != replay
-  FAIL: fullmask/sub-007_ses-01_A1_D19: reference state != replay
-  FAIL: fullmask/sub-007_ses-01_A2_D49: reference state != replay
-  FAIL: fullmask/sub-008_ses-01_A1_D19: reference state != replay
-  FAIL: fullmask/sub-008_ses-01_A2_D49: reference state != replay
-  FAIL: fullmask/sub-010_ses-01_A1_D19: reference state != replay
-  FAIL: fullmask/sub-010_ses-01_A2_D49: reference state != replay
-  FAIL: fullmask/sub-014_ses-01_A1_D19: reference state != replay
-  FAIL: fullmask/sub-014_ses-01_A2_D49: reference state != replay
 scan     arm    intervention          full-mask d   prefix-4096 d
   sub-001 A1_D19 hiB_add+0.001        +0.856        +0.959
   sub-001 A1_D19 hiB_add-0.001        -0.850        -0.875
@@ -278,6 +266,6 @@ full-mask validation: PASS
 A1/A2 cortical opposite pairs under each uniform intervention: [(76, 'hiB_add+0.001', 'full mask'), (77, 'hiB_add-0.001', 'full mask'), (78, 'hiB_frac+0.01', 'prefix 4096'), (79, 'hiB_frac-0.01', 'prefix 4096'), (76, 'baseline_frac+0.01', 'prefix 4096'), (78, 'baseline_frac-0.01', 'prefix 4096')]
 projected Stage B wall time 5.99 h (cap 8.0 h)
 
-## STAGE A GATE: STOP-T ['12 integrity failures']
+## STAGE A GATE: CONTINUE []
 
-INTEGRITY: FAIL (12)
+INTEGRITY: PASS

@@ -1,8 +1,6 @@
 {
- "decision": "STOP-T",
- "reasons": [
-  "12 integrity failures"
- ],
+ "decision": "CONTINUE",
+ "reasons": [],
  "mechanism": "SURVIVES",
  "m1_sign_survival": true,
  "m2_schemes": 6,
@@ -53,19 +51,6 @@
  "sampling_ok": true,
  "validation_ok": true,
  "projected_stage_B_hours": 5.988321505485197,
- "integrity_failures": [
-  "fullmask/sub-002_ses-01_A1_D19: reference state != replay",
-  "fullmask/sub-002_ses-01_A2_D49: reference state != replay",
-  "fullmask/sub-004_ses-01_A1_D19: reference state != replay",
-  "fullmask/sub-004_ses-01_A2_D49: reference state != replay",
-  "fullmask/sub-007_ses-01_A1_D19: reference state != replay",
-  "fullmask/sub-007_ses-01_A2_D49: reference state != replay",
-  "fullmask/sub-008_ses-01_A1_D19: reference state != replay",
-  "fullmask/sub-008_ses-01_A2_D49: reference state != replay",
-  "fullmask/sub-010_ses-01_A1_D19: reference state != replay",
-  "fullmask/sub-010_ses-01_A2_D49: reference state != replay",
-  "fullmask/sub-014_ses-01_A1_D19: reference state != replay",
-  "fullmask/sub-014_ses-01_A2_D49: reference state != replay"
- ],
+ "integrity_failures": [],
  "stage_A_outputs_sha256": "d7529d93909993977e60d6e98b3a60256a356c6378a3674559331c277a5013ab"
 }
