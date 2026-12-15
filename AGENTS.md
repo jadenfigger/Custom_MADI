@@ -77,6 +77,7 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   (a narrow exception to the `data/subjects/**` standing rule below), local CPU, metadata/sidecar/header
   inspection only; zero image-intensity reads, signal extraction or model fitting. Block 1 stays closed; no new
   MC simulations, human protocol recommendations, or fitting/outcome inspection of ds008771.
+  Audit complete: [`analysis/2026-12-14_ds008771_metadata_audit/REPORT.md`](analysis/2026-12-14_ds008771_metadata_audit/REPORT.md).
 
 ## Historical archives — do not treat as active plans
 
