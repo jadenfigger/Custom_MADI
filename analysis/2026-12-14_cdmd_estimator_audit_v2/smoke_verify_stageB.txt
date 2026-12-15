@@ -1,0 +1,494 @@
+# verify_cdmd_audit_v2 stage B (C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\raw_smoke)
+config_sha256: 40f2beea3b6d233415845df5e573605a98fbf5542854e8eb0de8e19ffbf78bd2
+code_sha256: d6db1ab8b654064c92ddba9eac1184bd6b62fc33e0ff6bf7a0758733c2d7560b
+library_sha256: f51d845f12aee8f0396378ac61b003f80230cfbc64a5cfa217a993640ef89d0f
+expected_candidates: 74613
+Stage A gate: STOP-T (mechanism FAILS)
+
+## Noise calibration (raw/A/noise)
+scan            thermal sigma/S0 (cortex)  temporal sigma/S0  ratio
+sub-001_ses-01  0.0321                     0.0463             0.69
+sub-001_ses-02  0.0317                     0.0522             0.61
+sub-002_ses-01  0.0277                     0.0440             0.63
+sub-002_ses-02  0.0285                     0.0465             0.61
+sub-003_ses-01  0.0265                     0.0442             0.60
+Rician-averaging bound sub-002: q95 over cortex voxels of gap / shell-mean noise SD
+  jensen_D19_b2400       second-order 0.032   direct (noise-inflated, conservative) 0.228
+  jensen_D19_b4750       second-order 0.158   direct (noise-inflated, conservative) 1.040
+  jensen_D19_b6000       second-order 0.111   direct (noise-inflated, conservative) 1.110
+  jensen_D49_b2300       second-order 0.023   direct (noise-inflated, conservative) 0.160
+  jensen_D49_b4250       second-order 0.119   direct (noise-inflated, conservative) 1.058
+  jensen_D49_b6750       second-order 0.138   direct (noise-inflated, conservative) 1.337
+V4 magnitude comparison class: Class 1
+
+## Step 1 replay (raw/A/replay, full masks)
+max replay error: k_io 4.83e-13 s^-1, rho rel 1.42e-14, V rel 1.46e-14, v_i 7.99e-15
+CSV coverage: 12/12 first-visit rows, 16/16 repeat-table rows; max |median - CSV| 1.51e+00 s^-1
+fitted-shell direction-count deviations: [('sub-002_ses-02_A1_D19', '19', '6000', 60)]
+
+region             A1 vs A2 first-visit opposite pairs (full masks)
+cortical_GM        (3, 3)
+caudate            (2, 3)
+
+cortical_GM repeat statistics, all 2 repeats vs excluding sub-002_ses-02
+  all  A1_D19: n 2 shift -0.574 s_w 0.410 margin 1.137 repeat opposite (0, 1)
+  all  A2_D49: n 2 shift +0.220 s_w 0.718 margin 1.991 repeat opposite (0, 1)
+  all  cross A1.1 vs A2.2 (1, 1), A2.1 vs A1.2 (1, 1)
+  excl A1_D19: n 1 shift -0.658 s_w 0.465 margin 1.290 repeat opposite (0, 0)
+  excl A2_D49: n 1 shift +1.211 s_w 0.857 margin 2.374 repeat opposite (0, 0)
+  excl cross A1.1 vs A2.2 (0, 0), A2.1 vs A1.2 (0, 0)
+
+per-scan cortical medians (s^-1): scan A1 A2
+  sub-001 ses-01 63.438 57.815
+  sub-002 ses-01 59.134 62.753
+  sub-003 ses-01 58.121 63.250
+  sub-001 ses-02 62.780 59.026
+  sub-002 ses-02 58.644 61.981
+
+## Nested sampling convergence (cortex, from the full-mask replay)
+prefix    64: max |median - full| over first-visit scan-arms 3.875 s^-1; A1/A2 opposite (3, 3)
+prefix   128: max |median - full| over first-visit scan-arms 3.875 s^-1; A1/A2 opposite (3, 3)
+prefix   256: max |median - full| over first-visit scan-arms 1.316 s^-1; A1/A2 opposite (2, 3)
+work prefix 256: criterion |median - full| <= 1.0 and opposite within 5 of full (3, 3): FAIL
+
+## Step 2 perturbations (B/perturb_cortex)
+
+cortical_GM: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  s0_add+0.001         opposite (2, 3)
+    A1 [-0.46 -0.78 -0.82] pos 0/3
+    A2 [+0.56 +0.46 +0.57] pos 3/3
+  s0_add-0.001         opposite (2, 3)
+    A1 [+0.44 +0.83 +0.46] pos 3/3
+    A2 [-0.60 -0.48 -0.55] pos 0/3
+  s0_frac+0.01         opposite (2, 3)
+    A1 [-1.09 -1.04 -1.33] pos 0/3
+    A2 [+1.02 +0.92 +0.97] pos 3/3
+  s0_frac-0.01         opposite (2, 3)
+    A1 [+0.82 +1.29 +0.77] pos 3/3
+    A2 [-1.24 -0.87 -0.86] pos 0/3
+  s1_add+0.001         opposite (2, 3)
+    A1 [+0.06 +0.69 +0.27] pos 3/3
+    A2 [-0.80 -0.78 -0.81] pos 0/3
+  s1_add-0.001         opposite (2, 3)
+    A1 [-0.08 -0.71 -0.68] pos 0/3
+    A2 [+0.80 +0.77 +0.82] pos 3/3
+  s1_frac+0.01         opposite (2, 3)
+    A1 [+0.03 +0.46 -0.08] pos 2/3
+    A2 [-0.76 -0.49 -0.54] pos 0/3
+  s1_frac-0.01         opposite (2, 3)
+    A1 [+0.06 -0.38 -0.45] pos 1/3
+    A2 [+0.64 +0.44 +0.55] pos 3/3
+  all_add+0.001        opposite (2, 3)
+    A1 [+0.51 +1.04 +0.59] pos 3/3
+    A2 [-0.86 -0.89 -0.90] pos 0/3
+  all_add-0.001        opposite (2, 3)
+    A1 [-0.45 -0.97 -1.08] pos 0/3
+    A2 [+0.84 +0.90 +0.90] pos 3/3
+
+Attribution of the regional-median change (Shapley over P between-band, pi within-band, mu conditional rate)
+  s0_add+0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.017, range -0.174..+0.130; median-of-voxel Shapley P +0.312 pi -0.659 mu -0.272
+  s0_add+0.001         A1_D19 w0.02_zero total med -0.780 | P +0.386 pi -0.735 mu -0.277 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9903 drift 2.31e-05 occupancy 22
+  s0_add+0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.054, range -0.068..+0.110; median-of-voxel Shapley P +0.128 pi +0.647 mu -0.251
+  s0_add+0.001         A2_D49 w0.02_zero total med +0.564 | P +0.152 pi +0.619 mu -0.259 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9906 drift 2.28e-05 occupancy 21
+  s0_add-0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.134, range -0.179..+0.070; median-of-voxel Shapley P -0.312 pi +0.655 mu +0.273
+  s0_add-0.001         A1_D19 w0.02_zero total med +0.455 | P -0.473 pi +0.733 mu +0.283 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 1/3 | overlap 0.9901 drift 2.32e-05 occupancy 22
+  s0_add-0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.034, range -0.149..+0.036; median-of-voxel Shapley P -0.130 pi -0.641 mu +0.250
+  s0_add-0.001         A2_D49 w0.02_zero total med -0.546 | P -0.155 pi -0.644 mu +0.273 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9904 drift 2.27e-05 occupancy 21
+  s0_frac+0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.155, range -0.294..+0.230; median-of-voxel Shapley P +0.566 pi -1.134 mu -0.504
+  s0_frac+0.01         A1_D19 w0.02_zero total med -1.093 | P +0.709 pi -1.549 mu -0.508 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9830 drift 4.18e-05 occupancy 22
+  s0_frac+0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.065, range +0.013..+0.165; median-of-voxel Shapley P +0.249 pi +1.169 mu -0.450
+  s0_frac+0.01         A2_D49 w0.02_zero total med +0.971 | P +0.240 pi +1.155 mu -0.457 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9829 drift 4.45e-05 occupancy 21
+  s0_frac-0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.091, range -0.237..+0.041; median-of-voxel Shapley P -0.583 pi +1.123 mu +0.509
+  s0_frac-0.01         A1_D19 w0.02_zero total med +0.823 | P -0.945 pi +1.231 mu +0.489 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 1/3 | overlap 0.9826 drift 4.15e-05 occupancy 22
+  s0_frac-0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.030, range -0.406..+0.032; median-of-voxel Shapley P -0.260 pi -1.138 mu +0.447
+  s0_frac-0.01         A2_D49 w0.02_zero total med -0.872 | P -0.245 pi -1.076 mu +0.448 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9824 drift 4.40e-05 occupancy 21
+  s1_add+0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.288, range -0.366..+0.033; median-of-voxel Shapley P -0.252 pi +0.889 mu -0.160
+  s1_add+0.001         A1_D19 w0.02_zero total med +0.266 | P -0.361 pi +0.859 mu -0.161 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9915 drift 2.09e-05 occupancy 22
+  s1_add+0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.070, range -0.119..-0.033; median-of-voxel Shapley P -0.086 pi -0.464 mu -0.172
+  s1_add+0.001         A2_D49 w0.02_zero total med -0.805 | P -0.110 pi -0.530 mu -0.172 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9935 drift 1.42e-05 occupancy 21
+  s1_add-0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.045, range -0.128..+0.374; median-of-voxel Shapley P +0.246 pi -0.898 mu +0.159
+  s1_add-0.001         A1_D19 w0.02_zero total med -0.684 | P +0.314 pi -1.129 mu +0.159 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9916 drift 2.10e-05 occupancy 22
+  s1_add-0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.091, range +0.026..+0.114; median-of-voxel Shapley P +0.082 pi +0.460 mu +0.173
+  s1_add-0.001         A2_D49 w0.02_zero total med +0.803 | P +0.105 pi +0.534 mu +0.170 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9937 drift 1.41e-05 occupancy 21
+  s1_frac+0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.207, range -0.375..+0.095; median-of-voxel Shapley P -0.170 pi +0.534 mu -0.108
+  s1_frac+0.01         A1_D19 w0.02_zero total med +0.034 | P -0.362 pi +0.614 mu -0.135 | geometry(P+pi) same sign as total 2/3, |mu| < |P+pi| 2/3 | overlap 0.9944 drift 1.43e-05 occupancy 22
+  s1_frac+0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.040, range -0.228..+0.043; median-of-voxel Shapley P -0.066 pi -0.306 mu -0.114
+  s1_frac+0.01         A2_D49 w0.02_zero total med -0.538 | P -0.067 pi -0.347 mu -0.123 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9957 drift 1.04e-05 occupancy 21
+  s1_frac-0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.018, range -0.146..+0.305; median-of-voxel Shapley P +0.168 pi -0.547 mu +0.108
+  s1_frac-0.01         A1_D19 w0.02_zero total med -0.381 | P +0.218 pi -0.639 mu +0.124 | geometry(P+pi) same sign as total 2/3, |mu| < |P+pi| 2/3 | overlap 0.9945 drift 1.44e-05 occupancy 22
+  s1_frac-0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.059, range -0.084..+0.112; median-of-voxel Shapley P +0.064 pi +0.305 mu +0.115
+  s1_frac-0.01         A2_D49 w0.02_zero total med +0.554 | P +0.064 pi +0.370 mu +0.120 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9957 drift 1.04e-05 occupancy 21
+  all_add+0.001        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.148, range -0.175..+0.118; median-of-voxel Shapley P -0.137 pi +1.450 mu -0.555
+  all_add+0.001        A1_D19 w0.02_zero total med +0.593 | P -0.166 pi +1.356 mu -0.584 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9937 drift 3.30e-05 occupancy 22
+  all_add+0.001        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.051, range -0.092..-0.034; median-of-voxel Shapley P -0.057 pi -0.191 mu -0.527
+  all_add+0.001        A2_D49 w0.02_zero total med -0.892 | P -0.075 pi -0.292 mu -0.549 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 0/3 | overlap 0.9940 drift 1.80e-05 occupancy 21
+  all_add-0.001        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.056, range -0.334..+0.224; median-of-voxel Shapley P +0.139 pi -1.446 mu +0.556
+  all_add-0.001        A1_D19 w0.02_zero total med -0.971 | P +0.159 pi -1.799 mu +0.554 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 3/3 | overlap 0.9937 drift 3.31e-05 occupancy 22
+  all_add-0.001        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.046, range +0.039..+0.063; median-of-voxel Shapley P +0.056 pi +0.180 mu +0.536
+  all_add-0.001        A2_D49 w0.02_zero total med +0.897 | P +0.071 pi +0.294 mu +0.549 | geometry(P+pi) same sign as total 3/3, |mu| < |P+pi| 0/3 | overlap 0.9944 drift 1.79e-05 occupancy 21
+
+## Step 2 perturbations (B/perturb_controls)
+
+caudate: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (3, 3)
+    A1 [+0.54 +0.96 +0.69] pos 3/3
+    A2 [-0.33 -0.55 -0.59] pos 0/3
+  hiB_add-0.001        opposite (3, 3)
+    A1 [-0.63 -0.95 -0.91] pos 0/3
+    A2 [+0.33 +0.64 +0.50] pos 3/3
+  hiB_frac+0.01        opposite (2, 3)
+    A1 [+0.53 +0.67 +0.35] pos 3/3
+    A2 [-0.19 -0.27 -0.26] pos 0/3
+  hiB_frac-0.01        opposite (3, 3)
+    A1 [-0.38 -0.55 -0.66] pos 0/3
+    A2 [+0.16 +0.29 +0.18] pos 3/3
+  baseline_frac+0.01   opposite (2, 3)
+    A1 [+0.26 +0.51 +0.25] pos 3/3
+    A2 [+0.00 -0.18 -0.11] pos 1/3
+  baseline_frac-0.01   opposite (3, 3)
+    A1 [-0.26 -0.36 -0.39] pos 0/3
+    A2 [+0.03 +0.22 +0.04] pos 3/3
+  s0_add+0.001         opposite (3, 3)
+    A1 [-0.28 -0.47 -0.50] pos 0/3
+    A2 [+0.35 +0.54 +0.42] pos 3/3
+  s0_add-0.001         opposite (2, 3)
+    A1 [+0.31 +0.59 +0.27] pos 3/3
+    A2 [-0.33 -0.53 -0.50] pos 0/3
+  s0_frac+0.01         opposite (2, 3)
+    A1 [-0.79 -1.31 -1.18] pos 0/3
+    A2 [+0.76 +0.83 +0.91] pos 3/3
+  s0_frac-0.01         opposite (2, 3)
+    A1 [+0.35 +1.03 +0.79] pos 3/3
+    A2 [-0.71 -1.10 -1.02] pos 0/3
+  s1_add+0.001         opposite (3, 3)
+    A1 [+0.01 +0.23 +0.00] pos 3/3
+    A2 [-0.55 -0.69 -0.77] pos 0/3
+  s1_add-0.001         opposite (3, 3)
+    A1 [+0.04 -0.17 -0.21] pos 1/3
+    A2 [+0.59 +0.75 +0.69] pos 3/3
+  s1_frac+0.01         opposite (2, 3)
+    A1 [-0.10 +0.14 -0.10] pos 1/3
+    A2 [-0.46 -0.56 -0.50] pos 0/3
+  s1_frac-0.01         opposite (3, 3)
+    A1 [+0.10 -0.11 -0.16] pos 1/3
+    A2 [+0.50 +0.67 +0.48] pos 3/3
+  all_add+0.001        opposite (3, 3)
+    A1 [+0.25 +0.63 +0.34] pos 3/3
+    A2 [-0.58 -0.77 -0.81] pos 0/3
+  all_add-0.001        opposite (2, 3)
+    A1 [-0.45 -0.64 -0.62] pos 0/3
+    A2 [+0.60 +0.81 +0.82] pos 3/3
+
+## Step 2 perturbations (B/perturb_repeat)
+
+cortical_GM: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (1, 1)
+    A1 [+0.85 +0.89] pos 2/2
+    A2 [-0.61 -0.51] pos 0/2
+  hiB_add-0.001        opposite (1, 1)
+    A1 [-0.97 -1.25] pos 0/2
+    A2 [+0.69 +0.51] pos 2/2
+  hiB_frac+0.01        opposite (1, 1)
+    A1 [+0.26 +0.57] pos 2/2
+    A2 [-0.22 -0.12] pos 0/2
+  hiB_frac-0.01        opposite (1, 1)
+    A1 [-0.34 -0.60] pos 0/2
+    A2 [+0.33 +0.11] pos 2/2
+  baseline_frac+0.01   opposite (1, 1)
+    A1 [+0.26 +0.46] pos 2/2
+    A2 [-0.09 -0.15] pos 0/2
+  baseline_frac-0.01   opposite (1, 1)
+    A1 [-0.30 -0.40] pos 0/2
+    A2 [+0.26 +0.03] pos 2/2
+  s0_add+0.001         opposite (1, 1)
+    A1 [-0.62 -0.83] pos 0/2
+    A2 [+0.63 +0.41] pos 2/2
+  s0_add-0.001         opposite (1, 1)
+    A1 [+0.59 +0.69] pos 2/2
+    A2 [-0.51 -0.39] pos 0/2
+  s0_frac+0.01         opposite (1, 1)
+    A1 [-1.30 -1.69] pos 0/2
+    A2 [+1.17 +0.72] pos 2/2
+  s0_frac-0.01         opposite (1, 1)
+    A1 [+0.73 +0.70] pos 2/2
+    A2 [-0.93 -0.94] pos 0/2
+  s1_add+0.001         opposite (1, 1)
+    A1 [+0.44 +0.57] pos 2/2
+    A2 [-0.79 -0.72] pos 0/2
+  s1_add-0.001         opposite (1, 1)
+    A1 [-0.60 -0.74] pos 0/2
+    A2 [+0.80 +0.71] pos 2/2
+  s1_frac+0.01         opposite (1, 1)
+    A1 [+0.21 +0.23] pos 2/2
+    A2 [-0.55 -0.40] pos 0/2
+  s1_frac-0.01         opposite (1, 1)
+    A1 [-0.26 -0.43] pos 0/2
+    A2 [+0.73 +0.41] pos 2/2
+  all_add+0.001        opposite (1, 1)
+    A1 [+0.80 +0.79] pos 2/2
+    A2 [-0.81 -0.84] pos 0/2
+  all_add-0.001        opposite (1, 1)
+    A1 [-0.94 -1.12] pos 0/2
+    A2 [+0.87 +0.84] pos 2/2
+
+caudate: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (1, 1)
+    A1 [+0.46 +0.85] pos 2/2
+    A2 [-0.51 -0.58] pos 0/2
+  hiB_add-0.001        opposite (1, 1)
+    A1 [-0.68 -0.84] pos 0/2
+    A2 [+0.47 +0.59] pos 2/2
+  hiB_frac+0.01        opposite (1, 1)
+    A1 [+0.39 +0.65] pos 2/2
+    A2 [-0.30 -0.29] pos 0/2
+  hiB_frac-0.01        opposite (1, 1)
+    A1 [-0.50 -0.41] pos 0/2
+    A2 [+0.23 +0.30] pos 2/2
+  baseline_frac+0.01   opposite (1, 1)
+    A1 [+0.15 +0.24] pos 2/2
+    A2 [-0.08 -0.14] pos 0/2
+  baseline_frac-0.01   opposite (1, 1)
+    A1 [-0.01 -0.27] pos 0/2
+    A2 [+0.13 +0.22] pos 2/2
+  s0_add+0.001         opposite (1, 1)
+    A1 [-0.28 -0.42] pos 0/2
+    A2 [+0.44 +0.49] pos 2/2
+  s0_add-0.001         opposite (1, 1)
+    A1 [+0.14 +0.53] pos 2/2
+    A2 [-0.37 -0.47] pos 0/2
+  s0_frac+0.01         opposite (1, 1)
+    A1 [-0.47 -0.98] pos 0/2
+    A2 [+0.67 +1.09] pos 2/2
+  s0_frac-0.01         opposite (1, 1)
+    A1 [+0.06 +0.88] pos 2/2
+    A2 [-0.92 -0.85] pos 0/2
+  s1_add+0.001         opposite (1, 1)
+    A1 [-0.16 +0.20] pos 1/2
+    A2 [-0.63 -0.68] pos 0/2
+  s1_add-0.001         opposite (1, 1)
+    A1 [-0.15 -0.15] pos 0/2
+    A2 [+0.56 +0.69] pos 2/2
+  s1_frac+0.01         opposite (1, 1)
+    A1 [-0.21 +0.15] pos 1/2
+    A2 [-0.57 -0.52] pos 0/2
+  s1_frac-0.01         opposite (1, 1)
+    A1 [+0.01 -0.08] pos 1/2
+    A2 [+0.52 +0.59] pos 2/2
+  all_add+0.001        opposite (1, 1)
+    A1 [+0.10 +0.55] pos 2/2
+    A2 [-0.72 -0.72] pos 0/2
+  all_add-0.001        opposite (1, 1)
+    A1 [-0.43 -0.57] pos 0/2
+    A2 [+0.73 +0.75] pos 2/2
+
+## Step 3 nuisance attribution (raw/B/step3; references rebuilt here, pairwise leave-two-out)
+
+cortical_GM: ordinary A1/A2 opposite (2, 3)
+  A8-weight check (own A8 geometry weights x arm conditional rates): opposite (0, 3)
+  adverse control, full geometry freezing at the prior geometry marginal (RDR §2): opposite (0, 3)
+  w0.02_zero A8 band weights opposite (2, 3) | A1-A2 band overlap 0.815 drift 0.0006 occupancy 22
+    cutoff 0.001  retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0033
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0033
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.02_half A8 band weights opposite (2, 3) | A1-A2 band overlap 0.816 drift 0.0005 occupancy 21
+    cutoff 0.001  retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0033
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0033
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 0.9508
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.9508
+  w0.01_zero A8 band weights opposite (2, 3) | A1-A2 band overlap 0.804 drift 0.0004 occupancy 36
+    cutoff 0.001  retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 2/91, median unsupported mass 0.0356
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0356
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_half A8 band weights opposite (2, 3) | A1-A2 band overlap 0.800 drift 0.0004 occupancy 37
+    cutoff 0.001  retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 2/91, median unsupported mass 0.0381
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0381
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.04_zero A8 band weights opposite (2, 3) | A1-A2 band overlap 0.817 drift 0.0008 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 0.0713
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0713
+  w0.04_half A8 band weights opposite (2, 3) | A1-A2 band overlap 0.817 drift 0.0009 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 0.0827
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 1/91, median unsupported mass 0.0827
+
+caudate: ordinary A1/A2 opposite (2, 3)
+  A8-weight check (own A8 geometry weights x arm conditional rates): opposite (1, 3)
+  adverse control, full geometry freezing at the prior geometry marginal (RDR §2): opposite (0, 3)
+  w0.02_zero A8 band weights opposite (2, 3) | A1-A2 band overlap 0.813 drift 0.0005 occupancy 20
+    cutoff 0.001  retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.02_half A8 band weights opposite (2, 3) | A1-A2 band overlap 0.815 drift 0.0005 occupancy 20
+    cutoff 0.001  retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_zero A8 band weights opposite (2, 3) | A1-A2 band overlap 0.807 drift 0.0004 occupancy 34
+    cutoff 0.001  retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0229
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0229
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_half A8 band weights opposite (1, 3) | A1-A2 band overlap 0.801 drift 0.0004 occupancy 35
+    cutoff 0.001  retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0445
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0445
+    cutoff 0.05   retain_own             cross-arm reference opposite 2/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.04_zero A8 band weights opposite (2, 3) | A1-A2 band overlap 0.815 drift 0.0008 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.1196
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.1196
+  w0.04_half A8 band weights opposite (2, 3) | A1-A2 band overlap 0.816 drift 0.0009 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 1/91, median unsupported mass 0.1121
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 0.1121
+
+cortex primary ('w0.02_zero', 0.01, 'retain_own'): 1/91 opposite; range over all bins/cutoffs/treatments 0-2 -> attribution stable
+
+## Dictionary controls (A/controlsA) - internal estimator validation only
+  RDR §2 A1_D19 20-25: positive 307/369 median +2.28 (expected 307, +2.28)
+  RDR §2 A1_D19 50-60: positive 307/369 median +1.57 (expected 307, +1.57)
+  RDR §2 A1_D19 60-70: positive 301/369 median +1.25 (expected 301, +1.25)
+  RDR §2 A1_D19 70-80: positive 296/369 median +0.87 (expected 296, +0.87)
+  RDR §2 A2_D49 20-25: positive 331/369 median +3.63 (expected 331, +3.63)
+  RDR §2 A2_D49 50-60: positive 345/369 median +2.38 (expected 345, +2.38)
+  RDR §2 A2_D49 60-70: positive 344/369 median +1.84 (expected 344, +1.84)
+  RDR §2 A2_D49 70-80: positive 342/369 median +1.46 (expected 342, +1.46)
+  A1_D19 V0_baseline                    REGION: 60->70 correct 0.995 70->60 correct 0.995 slope 0.051/0.050 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.65) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.550 70->60 0.525 median step +0.38 | |dK|>margin across geometry 0.571 noise-only 0.592 | Spearman(K, v_i) -0.053
+  A1_D19 V0_baseline@temporal           REGION: 60->70 correct 0.980 70->60 correct 0.970 slope 0.049/0.047 | false gaps random 0.000 v_i-shift 0.070 (median shift +0.81) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.525 70->60 0.512 median step +0.36 | |dK|>margin across geometry 0.731 noise-only 0.717 | Spearman(K, v_i) -0.073
+  A2_D49 V0_baseline                    REGION: 60->70 correct 0.583 70->60 correct 0.535 slope 0.003/0.002 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.62) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.537 70->60 0.475 median step +0.97 | |dK|>margin across geometry 0.570 noise-only 0.633 | Spearman(K, v_i) -0.157
+  A2_D49 V0_baseline@temporal           REGION: 60->70 correct 0.297 70->60 correct 0.287 slope -0.011/-0.014 | false gaps random 0.000 v_i-shift 0.007 (median shift -0.63) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.537 70->60 0.463 median step +1.19 | |dK|>margin across geometry 0.724 noise-only 0.750 | Spearman(K, v_i) -0.141
+
+## Dictionary controls (B/controlsB) - internal estimator validation only
+  A1_D19 V1_thermal_disc                REGION: 60->70 correct 0.995 70->60 correct 0.995 slope 0.054/0.053 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.68) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.550 70->60 0.525 median step +0.41 | |dK|>margin across geometry 0.591 noise-only 0.600 | Spearman(K, v_i) -0.054
+  A1_D19 V2_bounded_baseline            REGION: 60->70 correct 0.000 70->60 correct 0.000 slope -0.057/-0.068 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.06) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.450 70->60 0.438 median step -1.18 | |dK|>margin across geometry 0.633 noise-only 0.625 | Spearman(K, v_i) +0.052
+  A1_D19 V3_bretthorst                  REGION: 60->70 correct 0.000 70->60 correct 0.000 slope -0.072/-0.072 | false gaps random 0.000 v_i-shift 0.165 (median shift -0.23) | half steps 60->65 0.000 65->70 0.915
+                                        voxel: 60->70 0.450 70->60 0.425 median step -1.15 | |dK|>margin across geometry 0.736 noise-only 0.683 | Spearman(K, v_i) +0.099
+  A1_D19 V4_magnitude_rician            REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.025/0.025 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.20) | half steps 60->65 0.912 65->70 0.995
+                                        voxel: 60->70 0.550 70->60 0.537 median step +0.11 | |dK|>margin across geometry 0.009 noise-only 0.008 | Spearman(K, v_i) +0.087
+  A1_D19 V1s_disc_half                  REGION: 60->70 correct 0.995 70->60 correct 0.993 slope 0.102/0.101 | false gaps random 0.000 v_i-shift 0.155 (median shift +1.29) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.550 70->60 0.525 median step +0.89 | |dK|>margin across geometry 0.789 noise-only 0.783 | Spearman(K, v_i) -0.056
+  A1_D19 V1s_disc_double                REGION: 60->70 correct 1.000 70->60 correct 0.998 slope 0.023/0.021 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.27) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.562 70->60 0.525 median step +0.16 | |dK|>margin across geometry 0.155 noise-only 0.175 | Spearman(K, v_i) -0.042
+  A1_D19 V2s_bounded_5pct               REGION: 60->70 correct 0.000 70->60 correct 0.000 slope -0.056/-0.068 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.03) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.450 70->60 0.450 median step -1.18 | |dK|>margin across geometry 0.629 noise-only 0.625 | Spearman(K, v_i) +0.052
+  A1_D19 V4u_magnitude_uncorrected      REGION: 60->70 correct 1.000 70->60 correct 0.998 slope 0.014/0.014 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.16) | half steps 60->65 1.000 65->70 0.265
+                                        voxel: 60->70 0.575 70->60 0.562 median step +0.31 | |dK|>margin across geometry 0.075 noise-only 0.092 | Spearman(K, v_i) +0.108
+  A1_D19 V4s_magnitude_rician_temporal  REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.011/0.011 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.09) | half steps 60->65 0.907 65->70 0.990
+                                        voxel: 60->70 0.550 70->60 0.525 median step +0.05 | |dK|>margin across geometry 0.000 noise-only 0.000 | Spearman(K, v_i) +0.086
+  A1_D19 CSF f=0    voxel median bias vs f=0 +0.00 s^-1 (dictionary-wide median shift +0.00), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.730 70->60 0.718 slope 0.005
+  A1_D19 CSF f=0.05 voxel median bias vs f=0 +0.12 s^-1 (dictionary-wide median shift +0.13), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.718 70->60 0.708 slope 0.004
+  A1_D19 CSF f=0.1  voxel median bias vs f=0 +0.24 s^-1 (dictionary-wide median shift +0.25), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.552 70->60 0.550 slope 0.004
+  A1_D19 CSF f=0.2  voxel median bias vs f=0 +0.47 s^-1 (dictionary-wide median shift +0.50), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.497 70->60 0.497 slope -0.001
+  A2_D49 V1_thermal_disc                REGION: 60->70 correct 0.618 70->60 correct 0.595 slope 0.005/0.005 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.53) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.537 70->60 0.487 median step +0.94 | |dK|>margin across geometry 0.562 noise-only 0.625 | Spearman(K, v_i) -0.159
+  A2_D49 V2_bounded_baseline            REGION: 60->70 correct 0.022 70->60 correct 0.013 slope -0.054/-0.060 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.02) | half steps 60->65 0.000 65->70 0.985
+                                        voxel: 60->70 0.463 70->60 0.475 median step -0.69 | |dK|>margin across geometry 0.686 noise-only 0.708 | Spearman(K, v_i) +0.038
+  A2_D49 V3_bretthorst                  REGION: 60->70 correct 0.003 70->60 correct 0.000 slope -0.097/-0.097 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.26) | half steps 60->65 0.048 65->70 0.043
+                                        voxel: 60->70 0.412 70->60 0.438 median step -2.70 | |dK|>margin across geometry 0.768 noise-only 0.733 | Spearman(K, v_i) +0.086
+  A2_D49 V4_magnitude_rician            REGION: 60->70 correct 0.983 70->60 correct 0.993 slope 0.010/0.010 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.05) | half steps 60->65 1.000 65->70 0.000
+                                        voxel: 60->70 0.475 70->60 0.475 median step -0.11 | |dK|>margin across geometry 0.046 noise-only 0.058 | Spearman(K, v_i) +0.051
+  A2_D49 V1s_disc_half                  REGION: 60->70 correct 0.620 70->60 correct 0.598 slope 0.014/0.014 | false gaps random 0.000 v_i-shift 0.070 (median shift -0.89) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.537 70->60 0.487 median step +1.52 | |dK|>margin across geometry 0.742 noise-only 0.750 | Spearman(K, v_i) -0.162
+  A2_D49 V1s_disc_double                REGION: 60->70 correct 0.780 70->60 correct 0.748 slope 0.006/0.004 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.21) | half steps 60->65 0.000 65->70 1.000
+                                        voxel: 60->70 0.537 70->60 0.487 median step +0.41 | |dK|>margin across geometry 0.193 noise-only 0.192 | Spearman(K, v_i) -0.156
+  A2_D49 V2s_bounded_5pct               REGION: 60->70 correct 0.022 70->60 correct 0.013 slope -0.053/-0.060 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.04) | half steps 60->65 0.000 65->70 0.985
+                                        voxel: 60->70 0.463 70->60 0.475 median step -0.69 | |dK|>margin across geometry 0.683 noise-only 0.708 | Spearman(K, v_i) +0.036
+  A2_D49 V4u_magnitude_uncorrected      REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.015/0.015 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.07) | half steps 60->65 0.915 65->70 0.820
+                                        voxel: 60->70 0.500 70->60 0.537 median step +0.01 | |dK|>margin across geometry 0.069 noise-only 0.075 | Spearman(K, v_i) -0.017
+  A2_D49 V4s_magnitude_rician_temporal  REGION: 60->70 correct 0.983 70->60 correct 0.993 slope 0.003/0.003 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.02) | half steps 60->65 1.000 65->70 0.000
+                                        voxel: 60->70 0.475 70->60 0.475 median step -0.04 | |dK|>margin across geometry 0.000 noise-only 0.000 | Spearman(K, v_i) +0.055
+  A2_D49 CSF f=0    voxel median bias vs f=0 +0.00 s^-1 (dictionary-wide median shift +0.00), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.805 70->60 0.853 slope 0.023
+  A2_D49 CSF f=0.05 voxel median bias vs f=0 +0.10 s^-1 (dictionary-wide median shift +0.10), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.802 70->60 0.853 slope 0.022
+  A2_D49 CSF f=0.1  voxel median bias vs f=0 +0.20 s^-1 (dictionary-wide median shift +0.21), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.802 70->60 0.853 slope 0.021
+  A2_D49 CSF f=0.2  voxel median bias vs f=0 +0.40 s^-1 (dictionary-wide median shift +0.41), voxel |dK| > margin vs f=0 0.000; REGION 60->70 0.800 70->60 0.853 slope 0.018
+
+## Step 4 estimation variants (cortex, work prefix)
+cortical voxels with a non-positive shell signal (V2/V3 free-S0 amplitude exclusion can apply): median 0.0000, max 0.0000 of voxels per scan-arm
+V0_baseline                      first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500 | A1 shift +0.40 s_w 0.72 margin 1.98 | A2 shift +0.06 s_w 0.54 margin 1.51
+    region-level controls: recovery A1 0.995, A2 0.559; slope A1 0.051, A2 0.003; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V1_thermal_disc                  first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500 | A1 shift +1.25 s_w 1.76 margin 4.87 | A2 shift +0.06 s_w 0.53 margin 1.48
+    region-level controls: recovery A1 0.995, A2 0.606; slope A1 0.053, A2 0.005; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V2_bounded_baseline              first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500 | A1 shift +0.44 s_w 0.77 margin 2.14 | A2 shift +0.12 s_w 0.65 margin 1.80
+    region-level controls: recovery A1 0.000, A2 0.018; slope A1 -0.062, A2 -0.057; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V3_bretthorst                    first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500 | A1 shift +0.00 s_w 1.10 margin 3.04 | A2 shift -0.16 s_w 0.13 margin 0.35
+    region-level controls: recovery A1 0.000, A2 0.001; slope A1 -0.072, A2 -0.097; false gaps A1 0.165, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps False [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V4_magnitude_rician              first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500
+    region-level controls: recovery A1 1.000, A2 0.988; slope A1 0.025, A2 0.010; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): True
+V1s_disc_half                    first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500 | A1 shift +2.01 s_w 2.22 margin 6.14 | A2 shift -0.38 s_w 0.60 margin 1.67
+    region-level controls: recovery A1 0.994, A2 0.609; slope A1 0.101, A2 0.014; false gaps A1 0.155, A2 0.070 | removes inversion True, improves recovery False, no extra false gaps False [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V1s_disc_double                  first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500 | A1 shift +0.68 s_w 0.76 margin 2.10 | A2 shift +0.05 s_w 0.47 margin 1.30
+    region-level controls: recovery A1 0.999, A2 0.764; slope A1 0.022, A2 0.005; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V2s_bounded_5pct                 first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500 | A1 shift +0.46 s_w 0.81 margin 2.24 | A2 shift +0.11 s_w 0.66 margin 1.82
+    region-level controls: recovery A1 0.000, A2 0.018; slope A1 -0.062, A2 -0.057; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V4u_magnitude_uncorrected        first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500
+    region-level controls: recovery A1 0.999, A2 1.000; slope A1 0.014, A2 0.015; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): True
+V4s_magnitude_rician_temporal    first-visit opposite (2, 3) (leave-one-person-out 0-1/1), Spearman -0.500
+    region-level controls: recovery A1 1.000, A2 0.988; slope A1 0.011, A2 0.003; false gaps A1 0.000, A2 0.000 | removes inversion True, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): True
+
+## Baseline SNR vs A1-A2 cortical difference (Class 2, descriptive; head position/motion metadata unavailable)
+  sub-001 SNR(b0, cortex)   31.1   A1-A2 median +5.623 s^-1
+  sub-002 SNR(b0, cortex)   36.1   A1-A2 median -3.619 s^-1
+  sub-003 SNR(b0, cortex)   37.7   A1-A2 median -5.129 s^-1
+  Spearman -1.000 (n = 3)
+
+## Mask erosion (stored full-mask fits; no refit)
+  cortical_GM        erosion 0: retained median 1.000 (min 1.000); opposite (3, 3)
+  cortical_GM        erosion 1 [Class 2: retention < 25 %]: retained median 0.070 (min 0.039); opposite (3, 3); retained/removed b0 ratio 0.914, v_i retained - removed +0.025
+  cortical_GM        erosion 2 [Class 2: retention < 25 %]: retained median 0.000 (min 0.000); opposite (2, 3); retained/removed b0 ratio 0.900, v_i retained - removed -0.011
+  caudate            erosion 0: retained median 1.000 (min 1.000); opposite (2, 3)
+  caudate            erosion 1 [Class 1]: retained median 0.332 (min 0.228); opposite (3, 3); retained/removed b0 ratio 0.958, v_i retained - removed +0.072
+  caudate            erosion 2 [Class 2: retention < 25 %]: retained median 0.048 (min 0.010); opposite (2, 3); retained/removed b0 ratio 1.002, v_i retained - removed +0.023
+
+## Step 3 attribution stable; Stage A mechanism FAILS
+Step 3 unstable or Stage A mechanism not SURVIVES -> record RDR line 170 'retract that mechanism': True
+
+INTEGRITY: PASS
