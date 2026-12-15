@@ -73,6 +73,10 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
 - **PI ruling 2026-12-14 after the repeat (Hold):** no further batches; the Block 1 benchmark ends at two
   runs and the study is closed. No larger precision study is commissioned. Still not authorized:
   decision-rule testing, human protocol work, held-out human data (incl. ds008771), automatic follow-up runs.
+- **PI ruling 2026-12-14 (ds008771 metadata audit):** read-only audit of `data/subjects/connectome2_ds008771`
+  (a narrow exception to the `data/subjects/**` standing rule below), local CPU, metadata/sidecar/header
+  inspection only; zero image-intensity reads, signal extraction or model fitting. Block 1 stays closed; no new
+  MC simulations, human protocol recommendations, or fitting/outcome inspection of ds008771.
 
 ## Historical archives — do not treat as active plans
 
