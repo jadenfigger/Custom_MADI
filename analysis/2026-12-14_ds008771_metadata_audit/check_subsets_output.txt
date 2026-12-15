@@ -1,0 +1,17 @@
+visit                   full   xai_reduced        corner     mid_range weighted_crlb
+sub-01/ses-01            500           250           274           274           260
+sub-01/ses-02            500           250           274           274           260
+sub-02/ses-01            500           250           274           274           260
+sub-02/ses-02            500           250           274           274           260
+sub-03/ses-01            500           250           274           274           260
+sub-03/ses-02            500           250           274           274           260
+sub-04/ses-01            500           250           274           274           260
+sub-04/ses-02            500           250           274           274           260
+sub-05/ses-01            500           250           274           274           260
+sub-05/ses-02            500           250           274           274           260
+sub-06/ses-01            500           250           274           274           260
+sub-06/ses-02            500           250           274           274           260
+sub-07/ses-01            500           250           274           274           260
+sub-07/ses-02            500           250           274           274           260
+sub-08/ses-01          1000*         1000*          656*          536*          920*
+* = a shell is absent or the count differs from the published count

@@ -347,3 +347,9 @@ The PI reviewed [the second 2026-12-14 briefing](pi_briefs/2026-12-14_PI_BRIEFIN
 
 1. **Hold.** Hold after the Block 1 repeat. No further batches. The Block 1 benchmark ends at the two runs on record, and the study is closed.
 2. **Boundaries unchanged.** Decision-rule testing, human protocol work and held-out human data (including ds008771) stay unauthorized. This ruling authorizes no new run and no proposal for a larger precision study.
+
+### PI rulings · 2026-12-14 · ds008771 metadata audit
+
+1. **Metadata audit.** Authorize a read-only metadata audit of OpenNeuro ds008771 at `data/subjects/connectome2_ds008771` (the ruling as given wrote `data/subject/`). Confirm, per §5, the dataset version, visit completeness across the 7 back-to-back participants, acquisition parameters (TE, TR, pulse duration, b-values, b-vecs, direction counts) from sidecars and headers, and the exact definitions of Uhl's Corner, Mid-Range and XAI-reduced subsets.
+2. **Hard cap.** Local CPU only. Metadata, sidecar and header inspection only. Zero image-intensity reads, zero signal extraction and zero model fitting.
+3. **Boundaries.** Block 1 remains closed. No new Monte Carlo simulations, no human protocol recommendations, and no fitting or outcome inspection of ds008771. The earlier ds008771 boundary opens for the metadata audit in item 1 only.
