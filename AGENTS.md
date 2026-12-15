@@ -78,6 +78,15 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   inspection only; zero image-intensity reads, signal extraction or model fitting. Block 1 stays closed; no new
   MC simulations, human protocol recommendations, or fitting/outcome inspection of ds008771.
   Audit complete: [`analysis/2026-12-14_ds008771_metadata_audit/REPORT.md`](analysis/2026-12-14_ds008771_metadata_audit/REPORT.md).
+- **PI ruling 2026-12-14 (ds008771 closed; CDMD estimator audit authorized, not yet run):** the metadata audit is
+  closed (main `5e8fb04`); Uhl's Corner subset is the Fig. 5C definition (274 directions). Future ds008771
+  predictions are locked blind to our own refit/ordering/refusal outcomes, acknowledging Uhl's published CV
+  summaries. ds008771 image reads and fitting stay **unauthorized**.
+  Authorized: RDR §4.1 steps 1–4 on existing CDMD data and dictionaries only (voxel-fit replay, shell/baseline
+  perturbations, nuisance attribution, one-factor estimation checks), with read-only access to
+  `data/subjects/cdmd/` as a narrow exception to the standing rule below. Local compute, zero new MC, no picking
+  widths/masks/priors to maximize human agreement, do not silently enable the 0.015 trust floor. Stop for review
+  and briefing.
 
 ## Historical archives — do not treat as active plans
 

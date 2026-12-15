@@ -353,3 +353,17 @@ The PI reviewed [the second 2026-12-14 briefing](pi_briefs/2026-12-14_PI_BRIEFIN
 1. **Metadata audit.** Authorize a read-only metadata audit of OpenNeuro ds008771 at `data/subjects/connectome2_ds008771` (the ruling as given wrote `data/subject/`). Confirm, per §5, the dataset version, visit completeness across the 7 back-to-back participants, acquisition parameters (TE, TR, pulse duration, b-values, b-vecs, direction counts) from sidecars and headers, and the exact definitions of Uhl's Corner, Mid-Range and XAI-reduced subsets.
 2. **Hard cap.** Local CPU only. Metadata, sidecar and header inspection only. Zero image-intensity reads, zero signal extraction and zero model fitting.
 3. **Boundaries.** Block 1 remains closed. No new Monte Carlo simulations, no human protocol recommendations, and no fitting or outcome inspection of ds008771. The earlier ds008771 boundary opens for the metadata audit in item 1 only.
+
+### PI rulings · 2026-12-14 · ds008771 audit closure and CDMD voxel-level estimator audit
+
+1. **Close the metadata audit.** The ds008771 metadata audit is closed on record (main commit 5e8fb04). Adopt the Figure 5C definition of Uhl's Corner subset (274 directions).
+2. **Future ds008771 predictions.** They will be locked blind to our own refit, ordering and refusal outcomes, while acknowledging Uhl's published CV summaries.
+3. **ds008771 boundary.** ds008771 image reads and fitting stay strictly unauthorized.
+4. **CDMD voxel-level estimator audit.** Authorize §4.1 ("First, check the estimator and explain the original outcome") steps 1–4, on existing CDMD data and dictionaries only. Narrow exception to the `data/subjects/**` rule: read-only access to `data/subjects/cdmd/`.
+   1. Replay the deterministic, spatially stratified 256-voxel pilot and full-mask voxel fits for A1/A2 across cortex plus caudate, putamen and cerebellar cortex controls, reporting the effect of excluding the sub-002 repeat with missing directions.
+   2. Shell and baseline perturbations with regional-median reaggregation.
+   3. Packing-band cross-arm nuisance attribution and A8-weight check, retaining full geometry freezing only as an adverse control.
+   4. One-factor-at-a-time estimation checks (thermal plus separate discrepancy width, bounded baseline, Bretthorst, matched real versus calibrated magnitude on the same 14 participants, mask erosion and CSF checks), paired with positive-step and constant-rate controls.
+5. **Hard cap.** Local compute only. Zero new Monte Carlo simulations. Zero fitting or reading of ds008771 signals.
+6. **Analysis limits.** No maximizing human agreement to pick widths, masks or priors. Do not silently enable the 0.015 trust floor.
+7. **Stop.** Stop for review and briefing.
