@@ -3,6 +3,17 @@
   run. The PI replied `approved, run` on 2026-12-14, and Stage A ran from commit 6531f8f (3.06 h of the 4.5 h cap).
   - Locked read-only: `prereg.md` SHA-256 ed0fe97accc8ca523588c844aa0b56af4636c9519364d385f13dfeecb4e84823.
   - Locked read-only: `config/audit_config.json` SHA-256 47f8ba623964541197c6cf9cee5c8abf1e9da8df19516428d02bf32918584018.
+- **PAUSED 2026-12-15 (PI request), Stage B partly done.**
+  - Stage B was launched at 80df01a under deviation 1. It was stopped cleanly by the session at 12,281 s (3.41 h),
+    after 126 finished jobs; the per-part counts are in `run_log_stageB.txt`. The variants part was in progress.
+  - No process is left running. Every `raw/B` job has both its `.npz` and its `.json` completion marker, so there are
+    no partial outputs.
+  - **To resume:** run `PYTHONDONTWRITEBYTECODE=1 python run_stage.py --stage B > run_log_stageB_resume.txt`.
+    - Write to a new log; the old one must not be overwritten.
+    - Finished jobs are skipped by the provenance check.
+  - **Cap:** the runner's 8 h wall cap counts from each launch, but the prereg cap is 8 h in total. The resumed run
+    must finish within the 4.59 h that remains; stop it by hand if it would exceed that.
+  - **Then:** run `verify --stage B`, write REPORT.md, commit and send the briefing.
 - **Scientific question:** Does the regional-proxy mechanism (the high-b response with opposite sign in A1 and A2,
   carried by geometry redistribution) survive voxelwise estimation and regional-median aggregation? Is nuisance
   attribution defensible? Do one-factor estimation changes improve known-change recovery without adding false

@@ -1,0 +1,1284 @@
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+[    107 s] perturb_cortex/sub-001_ses-01_A1_D19: 102.6 s, peak 2393 MB
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+[    221 s] perturb_controls/sub-001_ses-01_A1_D19: 114.0 s, peak 2393 MB
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[    332 s] perturb_cortex/sub-001_ses-01_A2_D49: 109.7 s, peak 2397 MB
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[    449 s] perturb_controls/sub-001_ses-01_A2_D49: 117.6 s, peak 2397 MB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+[    562 s] perturb_cortex/sub-002_ses-01_A1_D19: 111.9 s, peak 2397 MB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+[    694 s] perturb_controls/sub-002_ses-01_A1_D19: 130.9 s, peak 2397 MB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+[    802 s] perturb_cortex/sub-002_ses-01_A2_D49: 107.5 s, peak 2397 MB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+[    910 s] perturb_controls/sub-002_ses-01_A2_D49: 107.7 s, peak 2397 MB
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 297.1
+[    993 s] perturb_cortex/sub-003_ses-01_A1_D19: 82.1 s, peak 2397 MB
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 297.1
+[   1093 s] perturb_controls/sub-003_ses-01_A1_D19: 99.2 s, peak 2397 MB
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 297.1
+[   1176 s] perturb_cortex/sub-003_ses-01_A2_D49: 82.6 s, peak 2397 MB
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 297.1
+[   1276 s] perturb_controls/sub-003_ses-01_A2_D49: 100.0 s, peak 2397 MB
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 285.4
+[   1359 s] perturb_cortex/sub-004_ses-01_A1_D19: 82.0 s, peak 2397 MB
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 285.4
+[   1461 s] perturb_controls/sub-004_ses-01_A1_D19: 101.2 s, peak 2397 MB
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 285.4
+[   1550 s] perturb_cortex/sub-004_ses-01_A2_D49: 88.4 s, peak 2397 MB
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 285.4
+[   1654 s] perturb_controls/sub-004_ses-01_A2_D49: 103.5 s, peak 2397 MB
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 270.5
+[   1743 s] perturb_cortex/sub-005_ses-01_A1_D19: 88.0 s, peak 2397 MB
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 270.5
+[   1842 s] perturb_controls/sub-005_ses-01_A1_D19: 98.6 s, peak 2397 MB
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 270.5
+[   1930 s] perturb_cortex/sub-005_ses-01_A2_D49: 87.7 s, peak 2397 MB
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 270.5
+[   2028 s] perturb_controls/sub-005_ses-01_A2_D49: 97.4 s, peak 2397 MB
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 288.8
+[   2117 s] perturb_cortex/sub-006_ses-01_A1_D19: 88.0 s, peak 2397 MB
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 288.8
+[   2208 s] perturb_controls/sub-006_ses-01_A1_D19: 91.2 s, peak 2397 MB
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 288.8
+[   2299 s] perturb_cortex/sub-006_ses-01_A2_D49: 89.1 s, peak 2397 MB
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 288.8
+[   2392 s] perturb_controls/sub-006_ses-01_A2_D49: 93.2 s, peak 2397 MB
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 264.7
+[   2480 s] perturb_cortex/sub-007_ses-01_A1_D19: 87.4 s, peak 2397 MB
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 264.7
+[   2571 s] perturb_controls/sub-007_ses-01_A1_D19: 90.1 s, peak 2397 MB
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 264.7
+[   2660 s] perturb_cortex/sub-007_ses-01_A2_D49: 87.9 s, peak 2397 MB
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 264.7
+[   2761 s] perturb_controls/sub-007_ses-01_A2_D49: 101.3 s, peak 2397 MB
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-008_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 286.7
+[   2862 s] perturb_cortex/sub-008_ses-01_A1_D19: 99.3 s, peak 2397 MB
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-008_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 286.7
+[   2974 s] perturb_controls/sub-008_ses-01_A1_D19: 111.9 s, peak 2397 MB
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-008_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 286.7
+[   3063 s] perturb_cortex/sub-008_ses-01_A2_D49: 88.4 s, peak 2397 MB
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-008_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 286.7
+[   3157 s] perturb_controls/sub-008_ses-01_A2_D49: 93.8 s, peak 2397 MB
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-009_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.7
+[   3239 s] perturb_cortex/sub-009_ses-01_A1_D19: 80.5 s, peak 2397 MB
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-009_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.7
+[   3338 s] perturb_controls/sub-009_ses-01_A1_D19: 99.5 s, peak 2397 MB
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-009_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.7
+[   3421 s] perturb_cortex/sub-009_ses-01_A2_D49: 81.5 s, peak 2397 MB
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-009_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.7
+[   3518 s] perturb_controls/sub-009_ses-01_A2_D49: 96.7 s, peak 2397 MB
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-010_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 321.5
+[   3600 s] perturb_cortex/sub-010_ses-01_A1_D19: 81.4 s, peak 2397 MB
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-010_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 321.5
+[   3698 s] perturb_controls/sub-010_ses-01_A1_D19: 97.7 s, peak 2397 MB
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-010_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 321.5
+[   3780 s] perturb_cortex/sub-010_ses-01_A2_D49: 81.0 s, peak 2397 MB
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-010_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 321.5
+[   3880 s] perturb_controls/sub-010_ses-01_A2_D49: 99.8 s, peak 2397 MB
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-011_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 328.3
+[   3962 s] perturb_cortex/sub-011_ses-01_A1_D19: 80.8 s, peak 2397 MB
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-011_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 328.3
+[   4057 s] perturb_controls/sub-011_ses-01_A1_D19: 94.8 s, peak 2397 MB
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-011_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 328.3
+[   4139 s] perturb_cortex/sub-011_ses-01_A2_D49: 81.5 s, peak 2397 MB
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-011_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 328.3
+[   4236 s] perturb_controls/sub-011_ses-01_A2_D49: 96.1 s, peak 2397 MB
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-012_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.9
+[   4318 s] perturb_cortex/sub-012_ses-01_A1_D19: 81.0 s, peak 2397 MB
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-012_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.9
+[   4405 s] perturb_controls/sub-012_ses-01_A1_D19: 86.5 s, peak 2397 MB
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-012_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.9
+[   4487 s] perturb_cortex/sub-012_ses-01_A2_D49: 81.6 s, peak 2397 MB
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-012_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.9
+[   4575 s] perturb_controls/sub-012_ses-01_A2_D49: 87.2 s, peak 2397 MB
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-013_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 302.1
+[   4657 s] perturb_cortex/sub-013_ses-01_A1_D19: 81.0 s, peak 2397 MB
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-013_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 302.1
+[   4744 s] perturb_controls/sub-013_ses-01_A1_D19: 87.4 s, peak 2397 MB
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-013_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 302.1
+[   4828 s] perturb_cortex/sub-013_ses-01_A2_D49: 82.5 s, peak 2397 MB
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-013_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 302.1
+[   4916 s] perturb_controls/sub-013_ses-01_A2_D49: 88.3 s, peak 2397 MB
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-014_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 358.0
+[   5001 s] perturb_cortex/sub-014_ses-01_A1_D19: 84.1 s, peak 2397 MB
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-014_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 358.0
+[   5090 s] perturb_controls/sub-014_ses-01_A1_D19: 88.6 s, peak 2397 MB
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-014_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 358.0
+[   5176 s] perturb_cortex/sub-014_ses-01_A2_D49: 85.0 s, peak 2397 MB
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-014_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 358.0
+[   5266 s] perturb_controls/sub-014_ses-01_A2_D49: 89.3 s, peak 2397 MB
+  Mask: 187932 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 342.5
+[   5416 s] perturb_repeat/sub-001_ses-02_A1_D19: 150.7 s, peak 2397 MB
+  Mask: 187932 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 342.5
+[   5568 s] perturb_repeat/sub-001_ses-02_A2_D49: 151.3 s, peak 2397 MB
+  Mask: 205549 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 292.3
+[   5761 s] perturb_repeat/sub-002_ses-02_A1_D19: 192.3 s, peak 2397 MB
+  Mask: 205549 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 292.3
+[   5926 s] perturb_repeat/sub-002_ses-02_A2_D49: 164.7 s, peak 2397 MB
+  Mask: 214051 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 276.3
+[   6103 s] perturb_repeat/sub-003_ses-02_A1_D19: 177.1 s, peak 2397 MB
+  Mask: 214051 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 276.3
+[   6292 s] perturb_repeat/sub-003_ses-02_A2_D49: 188.9 s, peak 2397 MB
+  Mask: 223865 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 277.8
+[   6484 s] perturb_repeat/sub-004_ses-02_A1_D19: 191.6 s, peak 2397 MB
+  Mask: 223865 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 277.8
+[   6676 s] perturb_repeat/sub-004_ses-02_A2_D49: 191.2 s, peak 2397 MB
+  Mask: 184621 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 271.3
+[   6860 s] perturb_repeat/sub-005_ses-02_A1_D19: 184.1 s, peak 2397 MB
+  Mask: 184621 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 271.3
+[   7045 s] perturb_repeat/sub-005_ses-02_A2_D49: 184.3 s, peak 2397 MB
+  Mask: 202909 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 270.8
+[   7226 s] perturb_repeat/sub-006_ses-02_A1_D19: 180.7 s, peak 2397 MB
+  Mask: 202909 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 270.8
+[   7409 s] perturb_repeat/sub-006_ses-02_A2_D49: 182.6 s, peak 2397 MB
+  Mask: 199135 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 248.4
+[   7587 s] perturb_repeat/sub-007_ses-02_A1_D19: 177.8 s, peak 2397 MB
+  Mask: 199135 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 248.4
+[   7765 s] perturb_repeat/sub-007_ses-02_A2_D49: 177.6 s, peak 2397 MB
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+[   7823 s] step3/sub-001_ses-01: 55.2 s, peak 2407 MB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+[   7884 s] step3/sub-002_ses-01: 57.4 s, peak 2510 MB
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 297.1
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 297.1
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 297.1
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 297.1
+[   7942 s] step3/sub-003_ses-01: 53.9 s, peak 2516 MB
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 285.4
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 285.4
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 285.4
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 285.4
+[   7999 s] step3/sub-004_ses-01: 53.5 s, peak 2516 MB
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 270.5
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 270.5
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 270.5
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 270.5
+[   8057 s] step3/sub-005_ses-01: 55.1 s, peak 2516 MB
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 288.8
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 288.8
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 288.8
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 288.8
+[   8115 s] step3/sub-006_ses-01: 54.4 s, peak 2516 MB
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 264.7
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 264.7
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 264.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 264.7
+[   8172 s] step3/sub-007_ses-01: 53.7 s, peak 2516 MB
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-008_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 286.7
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-008_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 286.7
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-008_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-008_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 286.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 286.7
+[   8231 s] step3/sub-008_ses-01: 55.5 s, peak 2516 MB
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-009_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.7
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-009_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.7
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-009_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-009_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.7
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.7
+[   8292 s] step3/sub-009_ses-01: 57.7 s, peak 2523 MB
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-010_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 321.5
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-010_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 321.5
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-010_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-010_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 321.5
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 321.5
+[   8350 s] step3/sub-010_ses-01: 54.2 s, peak 2523 MB
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-011_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 328.3
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-011_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 328.3
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-011_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-011_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 328.3
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 328.3
+[   8408 s] step3/sub-011_ses-01: 54.3 s, peak 2523 MB
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-012_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.9
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-012_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.9
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-012_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-012_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.9
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.9
+[   8461 s] step3/sub-012_ses-01: 49.3 s, peak 2523 MB
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-013_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 302.1
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-013_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 302.1
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-013_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-013_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 302.1
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 302.1
+[   8517 s] step3/sub-013_ses-01: 53.4 s, peak 2523 MB
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-014_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 358.0
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-014_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 358.0
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-014_ses-01_part-real_arm-A8_all_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 6)
+    bvals: 1 b=0 vols, 5 shells matched to library (±30 s/mm²) (['b=1500×1', 'b=2400×1', 'b=3450×1', 'b=4750×1', 'b=6000×1'])
+  δ=8.0ms  Δ=49.0ms  (sub-014_ses-01_part-real_arm-A8_all_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 5)
+    bvals: 1 b=0 vols, 4 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1', 'b=9850×1'])
+  → 9 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 358.0
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 358.0
+[   8570 s] step3/sub-014_ses-01: 49.4 s, peak 2523 MB
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 345.0
+[   8660 s] variants/sub-001_ses-01_A1_D19: 89.7 s, peak 2625 MB
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 343.7
+  Mask: 187195 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 345.0
+[   8751 s] variants/sub-001_ses-01_A2_D49: 91.3 s, peak 2625 MB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 315.0
+[   8845 s] variants/sub-002_ses-01_A1_D19: 93.5 s, peak 2625 MB
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 313.8
+  Mask: 205566 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 315.0
+[   8941 s] variants/sub-002_ses-01_A2_D49: 95.9 s, peak 2625 MB
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 297.1
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.0
+[   9032 s] variants/sub-003_ses-01_A1_D19: 90.6 s, peak 2625 MB
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 297.1
+  Mask: 215197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.0
+[   9130 s] variants/sub-003_ses-01_A2_D49: 97.6 s, peak 2625 MB
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 285.4
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\src\variants.py:141: RuntimeWarning: divide by zero encountered in divide
+  return fit_rician(m, cand, cal["sigma_abs"] / np.asarray(s0_vox, float))
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\src\variants.py:120: RuntimeWarning: invalid value encountered in cast
+  b = np.floor((lo - lo.min()) / np.log1p(bin_rel)).astype(int)
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\src\variants.py:83: RuntimeWarning: divide by zero encountered in divide
+  t = np.asarray(nu, float) ** 2 / (4.0 * np.asarray(sigma, float) ** 2)
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\src\variants.py:83: RuntimeWarning: invalid value encountered in divide
+  t = np.asarray(nu, float) ** 2 / (4.0 * np.asarray(sigma, float) ** 2)
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\src\variants.py:84: RuntimeWarning: invalid value encountered in multiply
+  return sigma * np.sqrt(np.pi / 2.0) * ((1.0 + 2.0 * t) * i0e(t) + 2.0 * t * i1e(t))
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 286.1
+[   9226 s] variants/sub-004_ses-01_A1_D19: 96.6 s, peak 2625 MB
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 285.4
+  Mask: 224498 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 286.1
+[   9324 s] variants/sub-004_ses-01_A2_D49: 97.5 s, peak 2857 MB
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 270.5
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 271.1
+[   9419 s] variants/sub-005_ses-01_A1_D19: 95.0 s, peak 2857 MB
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 270.5
+  Mask: 183612 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 271.1
+[   9516 s] variants/sub-005_ses-01_A2_D49: 96.4 s, peak 2857 MB
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 288.8
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 289.8
+[   9615 s] variants/sub-006_ses-01_A1_D19: 99.1 s, peak 2857 MB
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 288.8
+  Mask: 201906 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 289.8
+[   9714 s] variants/sub-006_ses-01_A2_D49: 98.9 s, peak 2857 MB
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 264.7
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 263.2
+[   9813 s] variants/sub-007_ses-01_A1_D19: 98.8 s, peak 2857 MB
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 264.7
+  Mask: 196513 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 263.2
+[   9913 s] variants/sub-007_ses-01_A2_D49: 99.4 s, peak 2857 MB
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-008_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 286.7
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-008_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 288.0
+[  10011 s] variants/sub-008_ses-01_A1_D19: 98.6 s, peak 2857 MB
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-008_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 286.7
+  Mask: 175049 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-008_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 288.0
+[  10108 s] variants/sub-008_ses-01_A2_D49: 96.2 s, peak 2857 MB
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-009_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.7
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-009_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 299.6
+[  10200 s] variants/sub-009_ses-01_A1_D19: 91.9 s, peak 2857 MB
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-009_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.7
+  Mask: 222259 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-009_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 299.6
+[  10290 s] variants/sub-009_ses-01_A2_D49: 90.3 s, peak 2857 MB
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-010_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 321.5
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-010_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 322.3
+[  10382 s] variants/sub-010_ses-01_A1_D19: 91.1 s, peak 2857 MB
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-010_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 321.5
+  Mask: 223165 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-010_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 322.3
+[  10475 s] variants/sub-010_ses-01_A2_D49: 93.3 s, peak 2857 MB
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-011_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 328.3
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-011_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 329.6
+[  10569 s] variants/sub-011_ses-01_A1_D19: 93.6 s, peak 2857 MB
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-011_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 328.3
+  Mask: 224382 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-011_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (74, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 329.6
+[  10666 s] variants/sub-011_ses-01_A2_D49: 97.3 s, peak 2857 MB
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-012_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 298.9
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-012_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 300.1
+[  10765 s] variants/sub-012_ses-01_A1_D19: 98.9 s, peak 2857 MB
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-012_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 298.9
+  Mask: 183197 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-012_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 300.1
+[  10865 s] variants/sub-012_ses-01_A2_D49: 99.0 s, peak 2857 MB
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-013_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 302.1
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-013_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 303.3
+[  10963 s] variants/sub-013_ses-01_A1_D19: 98.2 s, peak 2857 MB
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-013_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 302.1
+  Mask: 165318 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-013_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 303.3
+[  11062 s] variants/sub-013_ses-01_A2_D49: 98.6 s, peak 2857 MB
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-014_ses-01_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 358.0
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-014_ses-01_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 360.0
+[  11156 s] variants/sub-014_ses-01_A1_D19: 93.8 s, peak 2857 MB
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-014_ses-01_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 358.0
+  Mask: 199917 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-014_ses-01_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 360.0
+[  11244 s] variants/sub-014_ses-01_A2_D49: 87.9 s, peak 2857 MB
+  Mask: 187932 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-001_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 342.5
+[  11318 s] variants/sub-001_ses-02_A1_D19: 73.8 s, peak 2857 MB
+  Mask: 187932 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-001_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (66, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 342.5
+[  11392 s] variants/sub-001_ses-02_A2_D49: 73.8 s, peak 2857 MB
+  Mask: 205549 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-002_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 292.3
+[  11465 s] variants/sub-002_ses-02_A1_D19: 73.6 s, peak 2857 MB
+  Mask: 205549 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-002_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 292.3
+[  11539 s] variants/sub-002_ses-02_A2_D49: 73.8 s, peak 2857 MB
+  Mask: 214051 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-003_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 276.3
+[  11613 s] variants/sub-003_ses-02_A1_D19: 73.7 s, peak 2857 MB
+  Mask: 214051 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-003_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 276.3
+[  11687 s] variants/sub-003_ses-02_A2_D49: 73.6 s, peak 2857 MB
+  Mask: 223865 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-004_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 277.8
+[  11762 s] variants/sub-004_ses-02_A1_D19: 75.2 s, peak 2857 MB
+  Mask: 223865 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-004_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 277.8
+[  11836 s] variants/sub-004_ses-02_A2_D49: 73.7 s, peak 2857 MB
+  Mask: 184621 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-005_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 271.3
+[  11910 s] variants/sub-005_ses-02_A1_D19: 74.0 s, peak 2857 MB
+  Mask: 184621 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-005_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 271.3
+[  11984 s] variants/sub-005_ses-02_A2_D49: 73.9 s, peak 2857 MB
+  Mask: 202909 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-006_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 270.8
+[  12058 s] variants/sub-006_ses-02_A1_D19: 73.9 s, peak 2857 MB
+  Mask: 202909 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-006_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 270.8
+[  12132 s] variants/sub-006_ses-02_A2_D49: 73.3 s, peak 2857 MB
+  Mask: 199135 voxels (from --mask)
+  δ=8.0ms  Δ=19.0ms  (sub-007_ses-02_part-real_arm-A1_D19_acq-delta19_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2400×1', 'b=4750×1', 'b=6000×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=19: S0 from 1 b=0 vols, median brain S0 = 248.4
+[  12207 s] variants/sub-007_ses-02_A1_D19: 75.2 s, peak 2857 MB
+  Mask: 199135 voxels (from --mask)
+  δ=8.0ms  Δ=49.0ms  (sub-007_ses-02_part-real_arm-A2_D49_acq-delta49_dwi.nii.gz)
+    DWI shape: (70, 108, 108, 4)
+    bvals: 1 b=0 vols, 3 shells matched to library (±30 s/mm²) (['b=2300×1', 'b=4250×1', 'b=6750×1'])
+  → 3 (δ,Δ,b) features per voxel
+  Δ=49: S0 from 1 b=0 vols, median brain S0 = 248.4
+[  12281 s] variants/sub-007_ses-02_A2_D49: 74.0 s, peak 2857 MB
