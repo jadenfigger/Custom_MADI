@@ -28,3 +28,27 @@
   - **Superseded files:** the Stage A verify output and gate were regenerated from the existing `raw/A`. The STOP-T
     versions are in git at 9553301 (`verify_cdmd_audit_v2_stageA_output.txt`, `gate/stage_A_gate.json`).
   - **What follows:** Stage B runs only if the regenerated gate reads CONTINUE.
+
+- **2026-12-15 — APPLIED, deviation 2 (verifier robustness; no decision rule changed).**
+  - **Authorization:** while Stage B was running, the PI asked "Also fix the verifier".
+  - **Changes to `verify_cdmd_audit_v2.py`:**
+    1. The Step 1 replay relative error no longer divides 0/0. This was the RuntimeWarning at the top of the Stage A
+       output. A stored zero with a zero difference counts as exact; a stored zero with a nonzero difference becomes
+       inf and fails.
+    2. `replay_match()` also returns the worst per-output differences, so a reference-vs-replay failure message
+       states its size.
+    3. A new `--no-gate` option re-runs the verification read-only and does not rewrite `gate/stage_A_gate.json`. A
+       zero-history briefer can then re-verify without changing the gate.
+  - **New tests:**
+    - `test_replay_match_per_output_tolerances`: ρ rounding passes, and a real change in any output fails.
+    - `test_no_gate_flag_leaves_gate_untouched`.
+    - The suite now has 36 tests, all passing (`tests_after_deviation2.txt`).
+  - **Unchanged:** tolerances and gate and Stage B decision rules. No run code, config, prereg or raw output was
+    touched. The verifier is outside the run-code fingerprint, and Stage B was not interrupted.
+  - **Check after the change:** `verify --stage A --no-gate` with the patched verifier exited 0 (INTEGRITY PASS, gate
+    CONTINUE).
+    - Its output is identical to `verify_cdmd_audit_v2_stageA_output.txt`, except that the two RuntimeWarning lines
+      are gone.
+    - `gate/stage_A_gate.json` was byte-identical before and after.
+    - The committed Stage A output is kept as the record of the gate-writing run, so its `V:<line>` citations stay
+      valid.

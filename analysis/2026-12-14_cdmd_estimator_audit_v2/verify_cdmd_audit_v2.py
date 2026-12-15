@@ -146,14 +146,17 @@ def load_jobs(d: Path):
     return jobs
 
 
-def replay_match(rep, ref, tol) -> bool:
+def replay_match(rep, ref, tol) -> tuple:
     """Reference-state outputs (k_io, rho, V, v_i) vs the Step 1 replay, at the prereg section 3 per-output replay
     tolerances. DEVIATIONS.md 2026-12-15: replaces an absolute 1e-9 on all four columns, which rho (~1e6) cannot meet
     at float64 precision."""
     d = np.abs(np.asarray(rep, float) - np.asarray(ref, float))
-    rel = d / np.maximum(np.abs(np.asarray(rep, float)), 1e-300)
-    return bool(d[:, 0].max() <= tol["replay_kio_abs"] and rel[:, 1].max() <= tol["replay_rho_rel"]
-                and rel[:, 2].max() <= tol["replay_V_rel"] and d[:, 3].max() <= tol["replay_vi_abs"])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        rel = np.where(d == 0, 0.0, d / np.abs(np.asarray(rep, float)))
+    worst = (float(d[:, 0].max()), float(rel[:, 1].max()), float(rel[:, 2].max()), float(d[:, 3].max()))
+    ok = (worst[0] <= tol["replay_kio_abs"] and worst[1] <= tol["replay_rho_rel"]
+          and worst[2] <= tol["replay_V_rel"] and worst[3] <= tol["replay_vi_abs"])
+    return bool(ok), "k_io abs {:.2e}, rho rel {:.2e}, V rel {:.2e}, v_i abs {:.2e}".format(*worst)
 
 
 def check_job_integrity(I, name, meta, arr, npz_path, cur, _unused=None, fitting=True):
@@ -176,6 +179,7 @@ def check_job_integrity(I, name, meta, arr, npz_path, cur, _unused=None, fitting
 class Ctx:
     def __init__(self, stage, root):
         self.stage, self.root, self.cfg = stage, root, load_cfg()
+        self.no_gate = False
         self.I = Integrity()
         h = hashlib.sha256()
         for rel in CODE_FILES:
@@ -324,7 +328,9 @@ def section_replay(ctx):
         I.check(np.array_equal(a["region"], st["region"][sp]), f"replay/{name}: anatomical labels differ from stored")
         stv = np.c_[st["mean_kio"][sp], st["mean_rho"][sp], st["mean_V"][sp], st["mean_vi"][sp]]
         err = np.abs(a["replay"] - stv).max(0)
-        rel = (np.abs(a["replay"] - stv) / np.abs(stv)).max(0)
+        dd = np.abs(a["replay"] - stv)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            rel = np.where(dd == 0, 0.0, dd / np.abs(stv)).max(0)   # stored 0 with a nonzero difference -> inf, fails
         worst = np.maximum(worst, [err[0], rel[1], rel[2], err[3]])
         I.check(err[0] <= tol["replay_kio_abs"] and err[3] <= tol["replay_vi_abs"] and rel[1] <= tol["replay_rho_rel"]
                 and rel[2] <= tol["replay_V_rel"], f"replay/{name}: replay tolerance failed {err} {rel}")
@@ -478,7 +484,8 @@ def section_perturb(ctx, rp, smp, part="perturb", stage="A", ivs=None, regions=(
         loc = {v: i for i, v in enumerate(rj["ras_idx"])}
         ix = np.array([loc[v] for v in a["ras_idx"]])
         I.check(np.array_equal(rj["region"][ix], a["region"]), f"{part}/{name}: region labels differ from replay")
-        I.check(replay_match(rj["replay"][ix], a["means"][:, 0], tol), f"{part}/{name}: reference != replay")
+        ok, why = replay_match(rj["replay"][ix], a["means"][:, 0], tol)
+        I.check(ok, f"{part}/{name}: reference != replay ({why})")
         for r in regions:
             sel = a["region"] == RI[r]
             if r == "cortical_GM" and (sub, ses) in smp["orders"] and sel.sum() < len(smp["orders"][(sub, ses)]):
@@ -590,8 +597,8 @@ def section_fullmask(ctx, pt, smp):
         rl = {v: i for i, v in enumerate(rj["ras_idx"])}
         shared = np.array([i for i, v in enumerate(a["ras_idx"]) if v in rl])
         I.check(cfg["replay_n"] is not None or len(shared) == len(a["ras_idx"]), f"{part}/{name}: voxels absent from replay")
-        I.check(replay_match(rj["replay"][[rl[v] for v in a["ras_idx"][shared]]], a["means"][shared, 0], cfg["tolerance"]),
-                f"{part}/{name}: reference state != replay")
+        ok, why = replay_match(rj["replay"][[rl[v] for v in a["ras_idx"][shared]]], a["means"][shared, 0], cfg["tolerance"])
+        I.check(ok, f"{part}/{name}: reference state != replay ({why})")
         loc = {v: i for i, v in enumerate(a["ras_idx"])}
         order = np.array([loc[v] for v in ordr])
         for si, iv in enumerate([str(x) for x in a["states"]][1:], 1):
@@ -840,7 +847,7 @@ def stage_A(ctx):
                 sampling_ok=bool(smp["ok"]), validation_ok=bool(val_ok), projected_stage_B_hours=proj / 3600,
                 integrity_failures=I.failures, stage_A_outputs_sha256=h.hexdigest())
     (HERE / "gate").mkdir(exist_ok=True)
-    if ctx.root in (HERE / "raw", HERE / "raw_smoke"):
+    if ctx.root in (HERE / "raw", HERE / "raw_smoke") and not ctx.no_gate:
         (HERE / "gate" / ("stage_A_gate_smoke.json" if cfg["smoke"] else "stage_A_gate.json")).write_text(json.dumps(gate, indent=1, default=str), encoding="utf-8")
     print(f"\n## STAGE A GATE: {decision} {reasons}")
     return gate
@@ -1104,12 +1111,15 @@ def main():
     ap.add_argument("--stage", choices=["A", "B"], required=True)
     ap.add_argument("--smoke", action="store_true", help="verify raw_smoke/ against config/smoke_config.json")
     ap.add_argument("--root", help="alternative output root (tests only; no gate file is written)")
+    ap.add_argument("--no-gate", action="store_true",
+                    help="read-only audit re-run: compute and print the Stage A gate but do not write gate/*.json")
     a = ap.parse_args()
     global CONFIG
     if a.smoke:
         CONFIG = HERE / "config" / "smoke_config.json"
     a.root = a.root or str(HERE / ("raw_smoke" if a.smoke else "raw"))
     ctx = Ctx(a.stage, Path(a.root).resolve())
+    ctx.no_gate = a.no_gate
     print(f"# verify_cdmd_audit_v2 stage {a.stage} ({a.root})")
     for k, v in ctx.cur.items():
         print(f"{k}: {v}")

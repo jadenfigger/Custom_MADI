@@ -434,3 +434,27 @@ def test_tamper_stage_b_step3_missing_and_gate_hash(smoke_copy):
         f.unlink()
     code, out = _run_verifier(smoke_copy, "B")
     assert code != 0 and "step3: missing jobs" in out
+
+
+def test_replay_match_per_output_tolerances():
+    """Deviation 1 regression: float64 rounding on rho (~1e6) passes; a real k_io or rho change fails."""
+    tol = core.cfg()["tolerance"]
+    ref = np.array([[60.0, 3.0e6, 1.2e-15, 0.7], [72.9, 2.9e6, 1.1e-15, 0.8]])
+    ulp = ref.copy()
+    ulp[:, 1] += 9.3e-9          # 3e-15 relative: failed the old absolute 1e-9 check
+    ok, why = V.replay_match(ulp, ref, tol)
+    assert ok and "rho rel" in why
+    for col, delta in ((0, 2e-6), (1, 3.0e6 * 2e-9), (2, 1.2e-15 * 2e-9), (3, 2e-9)):
+        bad = ref.copy()
+        bad[0, col] += delta
+        assert not V.replay_match(bad, ref, tol)[0], col
+
+
+def test_no_gate_flag_leaves_gate_untouched():
+    gate = HERE / "gate" / "stage_A_gate_smoke.json"
+    before = gate.read_bytes() if gate.exists() else None
+    r = subprocess.run([sys.executable, str(HERE / "verify_cdmd_audit_v2.py"), "--stage", "A", "--smoke",
+                        "--no-gate"], capture_output=True, text=True, encoding="utf-8",
+                       env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+    assert "STAGE A GATE" in r.stdout
+    assert (gate.read_bytes() if gate.exists() else None) == before
