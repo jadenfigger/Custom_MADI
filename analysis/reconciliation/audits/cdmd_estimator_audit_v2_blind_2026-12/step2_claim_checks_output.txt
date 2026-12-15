@@ -1,0 +1,76 @@
+== 1. Reference state vs Step 1 replay, voxelwise (deviation 1 / DEVIATIONS.md:17-30)
+  worst abs (k, rho, V, vi) [2.98427949e-13 9.31322575e-09 5.77315973e-15 2.88657986e-15]; worst rel [           nan 3.50914754e-15 4.14659633e-15 3.65611834e-15]; jobs failing an all-column abs 1e-9: 12/56
+  prereg per-output tolerances (k abs 1e-6, rho/V rel 1e-9, vi abs 1e-9): PASS
+
+== 2. Stage B cortex interventions: direction counts, |mu| < |P+pi| (w0.02_zero) (REPORT.md:77-81)
+  all_add+0.001   A1_D19: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  all_add+0.001   A2_D49: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 0/14
+  all_add-0.001   A1_D19: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  all_add-0.001   A2_D49: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 0/14
+  s0_add+0.001    A1_D19: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 11/14
+  s0_add+0.001    A2_D49: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s0_add-0.001    A1_D19: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 10/14
+  s0_add-0.001    A2_D49: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s0_frac+0.01    A1_D19: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s0_frac+0.01    A2_D49: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s0_frac-0.01    A1_D19: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 12/14
+  s0_frac-0.01    A2_D49: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_add+0.001    A1_D19: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_add+0.001    A2_D49: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_add-0.001    A1_D19: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_add-0.001    A2_D49: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_frac+0.01    A1_D19: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_frac+0.01    A2_D49: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_frac-0.01    A1_D19: positive 0/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+  s1_frac-0.01    A2_D49: positive 14/14; geometry sign = total 14/14; |mu| < |P+pi| 14/14
+
+== 3. Control regions (first visits, 16 interventions + reference): opposite ranges (REPORT.md:85-91)
+  caudate: interventions 72-74; including reference 72-74
+  putamen: interventions 45-54; including reference 45-54
+  cerebellar_cortex: interventions 52-57; including reference 52-57
+    cerebellar s0_add+0.001    median dA1 +0.299 dA2 +0.301 same direction: True
+    cerebellar s0_add-0.001    median dA1 -0.308 dA2 -0.285 same direction: True
+    cerebellar s0_frac+0.01    median dA1 +0.767 dA2 +0.826 same direction: True
+    cerebellar s0_frac-0.01    median dA1 -0.893 dA2 -0.780 same direction: True
+    cerebellar s1_add+0.001    median dA1 -0.625 dA2 -0.435 same direction: True
+    cerebellar s1_add-0.001    median dA1 +0.619 dA2 +0.431 same direction: True
+    cerebellar s1_frac+0.01    median dA1 -0.914 dA2 -0.611 same direction: True
+    cerebellar s1_frac-0.01    median dA1 +0.923 dA2 +0.607 same direction: True
+    cerebellar all_add+0.001   median dA1 -0.305 dA2 -0.263 same direction: True
+    cerebellar all_add-0.001   median dA1 +0.274 dA2 +0.275 same direction: True
+
+== 4. Repeats (7 people, 21 pairs): opposite ranges over 16 interventions (REPORT.md:92-99)
+  cortical_GM: 17-19/21
+  caudate: 15-18/21
+  putamen: 8-12/21
+  cerebellar_cortex: 5-9/21
+
+== 5. Cortical voxels with a non-positive shell signal (REPORT.md:149-150)
+  median 0.0000, max 0.0007 over 42 scan-arms
+
+== 6. Baseline SNR vs A1-A2 cortical difference (REPORT.md:189)
+  full-mask A1-A2: Spearman -0.578; SNR sub-001 31.1, diff +2.968
+
+== 7. Erosion retention: all 21 scans vs first visits only (REPORT.md:170-174)
+  cortical_GM depth 1: median all-21 0.077, first-14 0.081
+  cortical_GM depth 2: median all-21 0.000, first-14 0.000
+  caudate depth 1: median all-21 0.328, first-14 0.322
+  caudate depth 2: median all-21 0.037, first-14 0.042
+  putamen depth 1: median all-21 0.407, first-14 0.410
+  putamen depth 2: median all-21 0.089, first-14 0.092
+  cerebellar_cortex depth 1: median all-21 0.572, first-14 0.560
+  cerebellar_cortex depth 2: median all-21 0.239, first-14 0.235
+
+== 8. Peak memory over all job JSONs (REPORT.md:40)
+  max peak_mem_mb 2947 MB (2.88 GiB)
+
+== 9. V4 (Class 2) with s0_mag <= 0 voxels excluded (descriptive; what proposed deviation 3 would show)
+  V4 (excl)                opposite 74/91
+  V4u (excl)               opposite 80/91
+  V4s (excl)               opposite 85/91
+  V4u (all, as reported)   opposite 80/91
+  V4s (all, as reported)   opposite 85/91
+
+== 10. Step 3 primary unsupported mass under alternative summary definitions
+  pooled over pairs' own voxels (locked Step 1): 0.0037; median of per-pair medians 0.0030
+  all-14 reference (no leave-two-out): 0.0031

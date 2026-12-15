@@ -1,0 +1,261 @@
+Blind verifier for analysis/2026-12-14_cdmd_estimator_audit_v2; started 2026-12-15 15:24:39
+
+=== 0. Input integrity, job completeness, provenance
+  A/noise: 21/21 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  A/replay: 42/42 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  A/perturb: 28/28 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  A/validate: 4/4 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  A/fullmask: 24/24 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  A/controls: 1/1 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  B/perturb_cortex: 28/28 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  B/perturb_controls: 28/28 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  B/perturb_repeat: 14/14 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  B/step3: 14/14 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  B/variants: 42/42 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  B/controls: 1/1 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  B/erosion: 21/21 jobs; code sha ['d6db1ab8b6']; config sha ['47f8ba6239']
+  data/subjects inputs: 1183 hash records over 322 (scan, input) keys; internally inconsistent: 0. Re-hashing against the files is OUT OF SCOPE (forbidden path).
+  current code sha d6db1ab8b6; current config sha 47f8ba6239
+  non-finite values in B/variants/sub-004_ses-01_A1_D19: {'V4_magnitude_rician': 48}
+  [FAIL:B] non-finite values in B/variants/sub-004_ses-01_A1_D19: {'V4_magnitude_rician': 48}
+  non-finite values in B/variants/sub-004_ses-01_A2_D49: {'V4_magnitude_rician': 48}
+  [FAIL:B] non-finite values in B/variants/sub-004_ses-01_A2_D49: {'V4_magnitude_rician': 48}
+  non-finite values in B/variants/sub-005_ses-01_A1_D19: {'V4_magnitude_rician': 16}
+  [FAIL:B] non-finite values in B/variants/sub-005_ses-01_A1_D19: {'V4_magnitude_rician': 16}
+  non-finite values in B/variants/sub-005_ses-01_A2_D49: {'V4_magnitude_rician': 16}
+  [FAIL:B] non-finite values in B/variants/sub-005_ses-01_A2_D49: {'V4_magnitude_rician': 16}
+  non-finite values in B/variants/sub-006_ses-01_A1_D19: {'V4_magnitude_rician': 16}
+  [FAIL:B] non-finite values in B/variants/sub-006_ses-01_A1_D19: {'V4_magnitude_rician': 16}
+  non-finite values in B/variants/sub-006_ses-01_A2_D49: {'V4_magnitude_rician': 16}
+  [FAIL:B] non-finite values in B/variants/sub-006_ses-01_A2_D49: {'V4_magnitude_rician': 16}
+  non-finite values in B/variants/sub-007_ses-01_A1_D19: {'V4_magnitude_rician': 288}
+  [FAIL:B] non-finite values in B/variants/sub-007_ses-01_A1_D19: {'V4_magnitude_rician': 288}
+  non-finite values in B/variants/sub-007_ses-01_A2_D49: {'V4_magnitude_rician': 288}
+  [FAIL:B] non-finite values in B/variants/sub-007_ses-01_A2_D49: {'V4_magnitude_rician': 288}
+  non-finite values in B/variants/sub-008_ses-01_A1_D19: {'V4_magnitude_rician': 8}
+  [FAIL:B] non-finite values in B/variants/sub-008_ses-01_A1_D19: {'V4_magnitude_rician': 8}
+  non-finite values in B/variants/sub-008_ses-01_A2_D49: {'V4_magnitude_rician': 8}
+  [FAIL:B] non-finite values in B/variants/sub-008_ses-01_A2_D49: {'V4_magnitude_rician': 8}
+  non-finite values in B/variants/sub-009_ses-01_A1_D19: {'V4_magnitude_rician': 4}
+  [FAIL:B] non-finite values in B/variants/sub-009_ses-01_A1_D19: {'V4_magnitude_rician': 4}
+  non-finite values in B/variants/sub-009_ses-01_A2_D49: {'V4_magnitude_rician': 4}
+  [FAIL:B] non-finite values in B/variants/sub-009_ses-01_A2_D49: {'V4_magnitude_rician': 4}
+  non-finite values in B/variants/sub-010_ses-01_A1_D19: {'V4_magnitude_rician': 12}
+  [FAIL:B] non-finite values in B/variants/sub-010_ses-01_A1_D19: {'V4_magnitude_rician': 12}
+  non-finite values in B/variants/sub-010_ses-01_A2_D49: {'V4_magnitude_rician': 12}
+  [FAIL:B] non-finite values in B/variants/sub-010_ses-01_A2_D49: {'V4_magnitude_rician': 12}
+  non-finite values in B/variants/sub-012_ses-01_A1_D19: {'V4_magnitude_rician': 8}
+  [FAIL:B] non-finite values in B/variants/sub-012_ses-01_A1_D19: {'V4_magnitude_rician': 8}
+  non-finite values in B/variants/sub-012_ses-01_A2_D49: {'V4_magnitude_rician': 8}
+  [FAIL:B] non-finite values in B/variants/sub-012_ses-01_A2_D49: {'V4_magnitude_rician': 8}
+  independent candidate count from library: 74613
+
+=== Tests: python -m pytest -q -p no:cacheprovider analysis/2026-12-14_cdmd_estimator_audit_v2/tests
+  ....................................                                     [100%]
+  36 passed in 248.11s (0:04:08)
+
+=== Stage A 1. Noise calibration and Rician-averaging (Jensen) bound
+  21 scans: max s0 check 5.96e-08; temporal vs sidecar rel diff max 0.0287, median 0.0237
+  validation-subject draw: replace=False -> [12, 9] (config ['sub-009', 'sub-012']); prereg's literal choice(14, 2) -> [13, 9]
+  Jensen sub-009: D19_b2400 0.048, D19_b4750 0.209, D19_b6000 0.251, D49_b2300 0.038, D49_b4250 0.232, D49_b6750 0.214
+  Jensen sub-012: D19_b2400 0.025, D19_b4750 0.025, D19_b6000 0.000, D49_b2300 0.019, D49_b4250 0.041, D49_b6750 0.000
+  Jensen bound: worst q95(|gap|/shell noise) = 0.251; worst q95|gap|/median noise = 0.298 (threshold 0.25; q95 gap / q95 noise 0.156) => V4 Class 2; direct estimate range 0.15-1.37
+
+=== Stage A 2. Step 1 replay (full masks)
+  max |dk| 1.56e-11 (tol 1e-6); vi 4.01e-13 (1e-9); rho rel 5.94e-13; V rel 5.94e-13 (1e-9); independent numpy posterior 9.24e-13 (1e-8); npz 'stored' vs fit files 0.00e+00
+  CSV medians: first-visit rows 112/112, max |d| 4.80e-05; repeat rows 112/112, max |d| 4.98e-05 (tol 6e-5)
+  opposite pairs (full replay, first visits): {'cortical_GM': 76, 'caudate': 73, 'putamen': 51, 'cerebellar_cortex': 52}; from stored CSV: cortex 76
+  prefix 256: opposite 62, max |median - full| 2.772, median 0.758
+  prefix 1024: opposite 71, max |median - full| 1.225, median 0.484
+  prefix 4096: opposite 79, max |median - full| 0.687, median 0.132
+  voxel order reproduced independently for all 21 scans x 4 regions: True (grids {(108, 108)})
+  repeat |ses2 - ses1| (mean over 7 / 6 without sub-002): cortical_GM|A1_D19 0.92/1.03; cortical_GM|A2_D49 1.28/1.24
+
+=== Stage A 3-4. Perturbations (4,096 prefix + attribution), full-mask validation/confirmation
+  A/perturb: 28 jobs; independent numpy posterior max |dk| 1.35e-12
+  A/perturb attribution: K000 6.3e-13, K111 1.3e-12, numpy cf 1.3e-13, geometry posteriors 4.7e-09, Shapley closure 2.2e-16; band assignment identical: True
+  A/validate: 4 jobs; independent numpy posterior max |dk| 3.84e-13
+  A/fullmask: 24 jobs; independent numpy posterior max |dk| 7.25e-13
+  full-mask reference medians vs replay: max |d| 0.00e+00
+  sampling: max |median_4096 - full| 0.687 (<= 1.0); prefix opposite 79 vs full 76 (<= 5)
+  hiB_add+0.001        median dA1 +1.048 dA2 -0.609 (prefix); opposite prefix 78, full 76; full median dA1 +1.065 dA2 -0.607
+  hiB_add-0.001        median dA1 -1.063 dA2 +0.600 (prefix); opposite prefix 79, full 77; full median dA1 -1.072 dA2 +0.623
+  hiB_frac+0.01        median dA1 +0.525 dA2 -0.231 (prefix); opposite prefix 78
+  hiB_frac-0.01        median dA1 -0.512 dA2 +0.222 (prefix); opposite prefix 79
+  baseline_frac+0.01   median dA1 +0.413 dA2 -0.170 (prefix); opposite prefix 76
+  baseline_frac-0.01   median dA1 -0.413 dA2 +0.171 (prefix); opposite prefix 78
+  full-mask validation: 72 comparisons, median |dprefix - dfull| 0.0231 (max 0.130); sign rows {'hiB_add+0.001|A1_D19': {'proxy_sign_prefix': 14, 'proxy_sign_full': 14, 'n_sign_flips': 0}, 'hiB_add+0.001|A2_D49': {'proxy_sign_prefix': 14, 'proxy_sign_full': 14, 'n_sign_flips': 0}, 'hiB_add-0.001|A1_D19': {'proxy_sign_prefix': 14, 'proxy_sign_full': 14, 'n_sign_flips': 0}, 'hiB_add-0.001|A2_D49': {'proxy_sign_prefix': 14, 'proxy_sign_full': 14, 'n_sign_flips': 0}}; failures []
+  STOP-S counts (full for hiB_add, prefix otherwise): {'hiB_add+0.001': 76, 'hiB_add-0.001': 77, 'hiB_frac+0.01': 78, 'hiB_frac-0.01': 79, 'baseline_frac+0.01': 76, 'baseline_frac-0.01': 78} -> no redirect
+  M1 True {'hiB_add+0.001': {'A1': 14, 'A2': 14}, 'hiB_add-0.001': {'A1': 14, 'A2': 14}}
+  M2 w0.02_zero: pass True {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}
+  M2 w0.02_half: pass True {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}
+  M2 w0.01_zero: pass True {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}
+  M2 w0.01_half: pass True {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}
+  M2 w0.04_zero: pass True {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}
+  M2 w0.04_half: pass True {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}
+  M3 between-band sign stable across 6 schemes (scans of 14): {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}
+  mechanism classification: SURVIVES
+  attr w0.02 hiB_add+0.001|A1_D19: total +1.048 P -0.232 pi +1.407 mu -0.124 aggregation +0.068 overlap 0.992
+  attr w0.02 hiB_add+0.001|A2_D49: total -0.609 P -0.108 pi -0.394 mu -0.111 aggregation -0.029 overlap 0.991
+  attr w0.02 hiB_add-0.001|A1_D19: total -1.063 P +0.227 pi -1.403 mu +0.127 aggregation -0.087 overlap 0.992
+  attr w0.02 hiB_add-0.001|A2_D49: total +0.600 P +0.105 pi +0.385 mu +0.115 aggregation -0.002 overlap 0.992
+  attr w0.02 hiB_frac+0.01|A1_D19: total +0.525 P -0.132 pi +0.734 mu -0.062 aggregation +0.102 overlap 0.996
+  attr w0.02 hiB_frac+0.01|A2_D49: total -0.231 P -0.039 pi -0.150 mu -0.040 aggregation -0.026 overlap 0.997
+  attr w0.02 hiB_frac-0.01|A1_D19: total -0.512 P +0.120 pi -0.720 mu +0.064 aggregation -0.097 overlap 0.996
+  attr w0.02 hiB_frac-0.01|A2_D49: total +0.222 P +0.037 pi +0.148 mu +0.039 aggregation +0.026 overlap 0.997
+  attr w0.02 baseline_frac+0.01|A1_D19: total +0.413 P -0.310 pi +0.057 mu +0.678 aggregation +0.009 overlap 0.991
+  attr w0.02 baseline_frac+0.01|A2_D49: total -0.170 P -0.137 pi -0.634 mu +0.599 aggregation +0.007 overlap 0.990
+  attr w0.02 baseline_frac-0.01|A1_D19: total -0.413 P +0.325 pi -0.062 mu -0.687 aggregation +0.010 overlap 0.991
+  attr w0.02 baseline_frac-0.01|A2_D49: total +0.171 P +0.142 pi +0.637 mu -0.615 aggregation -0.030 overlap 0.989
+
+=== Stage A 5. RDR §2 table reproduction (independent, original library, noiseless, V0)
+  A1_D19: 20-25 [307, 2.28] (RDR [307, 2.28]); 50-60 [307, 1.57] (RDR [307, 1.57]); 60-70 [301, 1.25] (RDR [301, 1.25]); 70-80 [296, 0.87] (RDR [296, 0.87]); geometries 369
+  A2_D49: 20-25 [331, 3.63] (RDR [331, 3.63]); 50-60 [345, 2.38] (RDR [345, 2.38]); 60-70 [344, 1.84] (RDR [344, 1.84]); 70-80 [342, 1.46] (RDR [342, 1.46]); geometries 369
+
+=== Stage A gate: projected Stage B wall time and actual run times
+  Stage A job time 3.05 h (cap 4.5); rates attr 1.96 ms, plain 1.003 ms per voxel-state; auditor projection of Stage B 3.76 h (cap 8; variants/controls/erosion terms use the prereg's per-job estimates scaled by the measured perturb rate)
+  actual Stage B job time 4.00 h: perturb_cortex 41 min, perturb_controls 46 min, perturb_repeat 42 min, step3 13 min, variants 62 min, controls 37 min, erosion 0 min
+
+=== Independent Stage A gate: CONTINUE []; mechanism SURVIVES
+
+=== Stage B 1. Perturbations: cortex (extra interventions), control regions, repeats
+  B/perturb_cortex: 28 jobs; independent numpy posterior max |dk| 6.68e-13
+  B/perturb_cortex attribution: K000 6.3e-13, K111 1.1e-12, numpy cf 1.1e-13, geometry posteriors 3.7e-09, Shapley closure 2.2e-16; band assignment identical: True
+  B/perturb_controls: 28 jobs; independent numpy posterior max |dk| 1.12e-12
+  B/perturb_repeat: 14 jobs; independent numpy posterior max |dk| 1.72e-12
+  cortex s0_add+0.001     median dA1 -0.693 dA2 +0.486; opposite 78
+  cortex s0_add-0.001     median dA1 +0.689 dA2 -0.500; opposite 78
+  cortex s0_frac+0.01     median dA1 -1.269 dA2 +0.960; opposite 80
+  cortex s0_frac-0.01     median dA1 +1.228 dA2 -0.924; opposite 75
+  cortex s1_add+0.001     median dA1 +0.572 dA2 -0.782; opposite 79
+  cortex s1_add-0.001     median dA1 -0.571 dA2 +0.766; opposite 79
+  cortex s1_frac+0.01     median dA1 +0.308 dA2 -0.543; opposite 78
+  cortex s1_frac-0.01     median dA1 -0.305 dA2 +0.519; opposite 78
+  cortex all_add+0.001    median dA1 +0.936 dA2 -0.888; opposite 80
+  cortex all_add-0.001    median dA1 -0.911 dA2 +0.883; opposite 79
+  caudate: reference opposite (prefix) 73; hiB_add+ dA1 +0.947 dA2 -0.534; min opposite over 16 ivs 72
+  putamen: reference opposite (prefix) 51; hiB_add+ dA1 +0.534 dA2 -0.376; min opposite over 16 ivs 45
+  cerebellar_cortex: reference opposite (prefix) 57; hiB_add+ dA1 +0.009 dA2 -0.132; min opposite over 16 ivs 52
+  repeats cortical_GM: hiB_add+ median dA1 +1.093 dA2 -0.596
+  repeats caudate: hiB_add+ median dA1 +0.893 dA2 -0.413
+  repeats putamen: hiB_add+ median dA1 +0.570 dA2 -0.305
+  repeats cerebellar_cortex: hiB_add+ median dA1 +0.031 dA2 -0.128
+
+=== Stage B 2. Step 3 cross-arm reference attribution (cortex; controls descriptive)
+  cortical_GM: own 79; cross-arm-reference opposite range 0-79 over 36 combos; A8-weight 2; A8 band-level [73, 70, 67, 66, 75, 75]; prior-frozen 10
+  caudate: own 73; cross-arm-reference opposite range 0-73 over 36 combos; A8-weight 4; A8 band-level [52, 49, 49, 49, 50, 52]; prior-frozen 8
+  putamen: own 51; cross-arm-reference opposite range 0-51 over 36 combos; A8-weight 0; A8 band-level [21, 21, 23, 22, 20, 21]; prior-frozen 6
+  cerebellar_cortex: own 57; cross-arm-reference opposite range 0-57 over 36 combos; A8-weight 4; A8 band-level [25, 24, 20, 20, 24, 26]; prior-frozen 10
+    cortical_GM|w0.02_zero|0.001|retain_own: opposite 12, median unsupported 0.0000
+    cortical_GM|w0.02_zero|0.001|renormalize_supported: opposite 12, median unsupported 0.0000
+    cortical_GM|w0.02_zero|0.01|retain_own: opposite 17, median unsupported 0.0037
+    cortical_GM|w0.02_zero|0.01|renormalize_supported: opposite 14, median unsupported 0.0037
+    cortical_GM|w0.02_zero|0.05|retain_own: opposite 79, median unsupported 0.9436
+    cortical_GM|w0.02_zero|0.05|renormalize_supported: opposite 6, median unsupported 0.9436
+    cortical_GM|w0.02_half|0.001|retain_own: opposite 15, median unsupported 0.0000
+    cortical_GM|w0.02_half|0.001|renormalize_supported: opposite 15, median unsupported 0.0000
+    cortical_GM|w0.02_half|0.01|retain_own: opposite 15, median unsupported 0.0043
+    cortical_GM|w0.02_half|0.01|renormalize_supported: opposite 15, median unsupported 0.0043
+    cortical_GM|w0.02_half|0.05|retain_own: opposite 79, median unsupported 1.0000
+    cortical_GM|w0.02_half|0.05|renormalize_supported: opposite 0, median unsupported 1.0000
+    cortical_GM|w0.01_zero|0.001|retain_own: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.01_zero|0.001|renormalize_supported: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.01_zero|0.01|retain_own: opposite 44, median unsupported 0.0330
+    cortical_GM|w0.01_zero|0.01|renormalize_supported: opposite 17, median unsupported 0.0330
+    cortical_GM|w0.01_zero|0.05|retain_own: opposite 79, median unsupported 1.0000
+    cortical_GM|w0.01_zero|0.05|renormalize_supported: opposite 0, median unsupported 1.0000
+    cortical_GM|w0.01_half|0.001|retain_own: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.01_half|0.001|renormalize_supported: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.01_half|0.01|retain_own: opposite 49, median unsupported 0.0346
+    cortical_GM|w0.01_half|0.01|renormalize_supported: opposite 15, median unsupported 0.0346
+    cortical_GM|w0.01_half|0.05|retain_own: opposite 79, median unsupported 1.0000
+    cortical_GM|w0.01_half|0.05|renormalize_supported: opposite 0, median unsupported 1.0000
+    cortical_GM|w0.04_zero|0.001|retain_own: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.04_zero|0.001|renormalize_supported: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.04_zero|0.01|retain_own: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.04_zero|0.01|renormalize_supported: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.04_zero|0.05|retain_own: opposite 49, median unsupported 0.0623
+    cortical_GM|w0.04_zero|0.05|renormalize_supported: opposite 12, median unsupported 0.0623
+    cortical_GM|w0.04_half|0.001|retain_own: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.04_half|0.001|renormalize_supported: opposite 13, median unsupported 0.0000
+    cortical_GM|w0.04_half|0.01|retain_own: opposite 13, median unsupported 0.0006
+    cortical_GM|w0.04_half|0.01|renormalize_supported: opposite 14, median unsupported 0.0006
+    cortical_GM|w0.04_half|0.05|retain_own: opposite 50, median unsupported 0.0739
+    cortical_GM|w0.04_half|0.05|renormalize_supported: opposite 15, median unsupported 0.0739
+  cortex cross-arm range 0-79 (span 79, unstable if > 15); primary opposite 17, median unsupported mass 0.0037 (unstable if > 0.10) -> UNSTABLE
+
+=== Stage B 3. Step 4 variants on human data (cortex, 4,096 prefix)
+  checks: V0 == perturb reference 0.0e+00; V1 numpy 4.3e-13; V4 numpy (binned) 1.4e-12, V4 exact-sigma vs binned 7.17e-01; V2/V3 bayes_fit reproduction 5.7e-14; sigma_d recomputed 0.0e+00; a_bounds 1.1e-16
+  non-finite variant outputs: {'sub-004_ses-01_A1_D19|V4_magnitude_rician': 48, 'sub-004_ses-01_A2_D49|V4_magnitude_rician': 48, 'sub-005_ses-01_A1_D19|V4_magnitude_rician': 16, 'sub-005_ses-01_A2_D49|V4_magnitude_rician': 16, 'sub-006_ses-01_A1_D19|V4_magnitude_rician': 16, 'sub-006_ses-01_A2_D49|V4_magnitude_rician': 16, 'sub-007_ses-01_A1_D19|V4_magnitude_rician': 288, 'sub-007_ses-01_A2_D49|V4_magnitude_rician': 288, 'sub-008_ses-01_A1_D19|V4_magnitude_rician': 8, 'sub-008_ses-01_A2_D49|V4_magnitude_rician': 8, 'sub-009_ses-01_A1_D19|V4_magnitude_rician': 4, 'sub-009_ses-01_A2_D49|V4_magnitude_rician': 4, 'sub-010_ses-01_A1_D19|V4_magnitude_rician': 12, 'sub-010_ses-01_A2_D49|V4_magnitude_rician': 12, 'sub-012_ses-01_A1_D19|V4_magnitude_rician': 8, 'sub-012_ses-01_A2_D49|V4_magnitude_rician': 8}
+  V4 non-finite rows vs magnitude S0 <= 0: {'sub-004_ses-01_A1_D19': {'nonfinite_rows': 12, 's0_mag_le0': 12, 'rows_equal': True}, 'sub-004_ses-01_A2_D49': {'nonfinite_rows': 12, 's0_mag_le0': 12, 'rows_equal': True}, 'sub-005_ses-01_A1_D19': {'nonfinite_rows': 4, 's0_mag_le0': 4, 'rows_equal': True}, 'sub-005_ses-01_A2_D49': {'nonfinite_rows': 4, 's0_mag_le0': 4, 'rows_equal': True}, 'sub-006_ses-01_A1_D19': {'nonfinite_rows': 4, 's0_mag_le0': 4, 'rows_equal': True}, 'sub-006_ses-01_A2_D49': {'nonfinite_rows': 4, 's0_mag_le0': 4, 'rows_equal': True}, 'sub-007_ses-01_A1_D19': {'nonfinite_rows': 72, 's0_mag_le0': 72, 'rows_equal': True}, 'sub-007_ses-01_A2_D49': {'nonfinite_rows': 72, 's0_mag_le0': 72, 'rows_equal': True}, 'sub-008_ses-01_A1_D19': {'nonfinite_rows': 2, 's0_mag_le0': 2, 'rows_equal': True}, 'sub-008_ses-01_A2_D49': {'nonfinite_rows': 2, 's0_mag_le0': 2, 'rows_equal': True}, 'sub-009_ses-01_A1_D19': {'nonfinite_rows': 1, 's0_mag_le0': 1, 'rows_equal': True}, 'sub-009_ses-01_A2_D49': {'nonfinite_rows': 1, 's0_mag_le0': 1, 'rows_equal': True}, 'sub-010_ses-01_A1_D19': {'nonfinite_rows': 3, 's0_mag_le0': 3, 'rows_equal': True}, 'sub-010_ses-01_A2_D49': {'nonfinite_rows': 3, 's0_mag_le0': 3, 'rows_equal': True}, 'sub-012_ses-01_A1_D19': {'nonfinite_rows': 2, 's0_mag_le0': 2, 'rows_equal': True}, 'sub-012_ses-01_A2_D49': {'nonfinite_rows': 2, 's0_mag_le0': 2, 'rows_equal': True}}
+  V0_baseline                    opposite  79/91 LOPO [66, 71]; median A1 59.95 A2 62.40
+  V1_thermal_disc                opposite  74/91 LOPO [61, 67]; median A1 59.26 A2 61.83
+  V2_bounded_baseline            opposite  78/91 LOPO [65, 70]; median A1 59.95 A2 62.42
+  V3_bretthorst                  opposite  62/91 LOPO [49, 57]; median A1 67.06 A2 62.64
+  V4_magnitude_rician            opposite  74/91 LOPO [61, 65]; median A1 56.36 A2 68.40; non-finite in ['sub-004_ses-01_A1_D19', 'sub-004_ses-01_A2_D49', 'sub-005_ses-01_A1_D19', 'sub-005_ses-01_A2_D49', 'sub-006_ses-01_A1_D19', 'sub-006_ses-01_A2_D49', 'sub-007_ses-01_A1_D19', 'sub-007_ses-01_A2_D49', 'sub-008_ses-01_A1_D19', 'sub-008_ses-01_A2_D49', 'sub-009_ses-01_A1_D19', 'sub-009_ses-01_A2_D49', 'sub-010_ses-01_A1_D19', 'sub-010_ses-01_A2_D49', 'sub-012_ses-01_A1_D19', 'sub-012_ses-01_A2_D49']
+  V1s_disc_half                  opposite  82/91 LOPO [69, 73]; median A1 54.40 A2 60.15
+  V1s_disc_double                opposite  74/91 LOPO [61, 68]; median A1 64.68 A2 62.55
+  V2s_bounded_5pct               opposite  78/91 LOPO [65, 70]; median A1 59.94 A2 62.45
+  V4u_magnitude_uncorrected      opposite  80/91 LOPO [67, 71]; median A1 68.59 A2 52.93
+  V4s_magnitude_rician_temporal  opposite  85/91 LOPO [72, 75]; median A1 41.80 A2 80.47
+  Class 2 baseline SNR vs A1-A2 cortical (prefix V0): Spearman -0.543 (p 0.045)
+
+=== Stage B 4. Synthetic dictionary controls (auditor's own region draws, seed 20261214)
+  A1_D19 V0_baseline                      recovery 1.000 slope 0.259 false random 0.015 geometry 1.000
+  A1_D19 V0_baseline@temporal             recovery 1.000 slope 0.254 false random 0.010 geometry 0.995
+  A1_D19 V1_thermal_disc                  recovery 1.000 slope 0.280 false random 0.025 geometry 1.000
+  A1_D19 V2_bounded_baseline              recovery 1.000 slope 0.255 false random 0.018 geometry 1.000
+  A1_D19 V3_bretthorst                    recovery 1.000 slope 0.206 false random 0.007 geometry 0.295
+  A1_D19 V4_magnitude_rician              recovery 1.000 slope 0.080 false random 0.000 geometry 0.297
+  A1_D19 V1s_disc_half                    recovery 1.000 slope 0.365 false random 0.052 geometry 1.000
+  A1_D19 V1s_disc_double                  recovery 1.000 slope 0.157 false random 0.000 geometry 1.000
+  A1_D19 V2s_bounded_5pct                 recovery 1.000 slope 0.255 false random 0.018 geometry 1.000
+  A1_D19 V4u_magnitude_uncorrected        recovery 0.917 slope 0.046 false random 0.000 geometry 0.045
+  A1_D19 V4s_magnitude_rician_temporal    recovery 1.000 slope 0.097 false random 0.000 geometry 0.640
+  A1_D19 CSF f=0    bias +0.000 (dict-wide +0.000), false gap vs f=0 0.000, recovery 1.000
+  A1_D19 CSF f=0.05 bias +0.387 (dict-wide +0.857), false gap vs f=0 0.000, recovery 1.000
+  A1_D19 CSF f=0.1  bias +0.781 (dict-wide +1.687), false gap vs f=0 0.068, recovery 1.000
+  A1_D19 CSF f=0.2  bias +1.580 (dict-wide +3.502), false gap vs f=0 1.000, recovery 1.000
+  A2_D49 V0_baseline                      recovery 1.000 slope 0.068 false random 0.000 geometry 0.000
+  A2_D49 V0_baseline@temporal             recovery 1.000 slope 0.096 false random 0.000 geometry 0.000
+  A2_D49 V1_thermal_disc                  recovery 1.000 slope 0.076 false random 0.000 geometry 0.000
+  A2_D49 V2_bounded_baseline              recovery 1.000 slope 0.065 false random 0.000 geometry 0.000
+  A2_D49 V3_bretthorst                    recovery 1.000 slope 0.183 false random 0.000 geometry 0.000
+  A2_D49 V4_magnitude_rician              recovery 1.000 slope 0.197 false random 0.000 geometry 0.300
+  A2_D49 V1s_disc_half                    recovery 1.000 slope 0.129 false random 0.000 geometry 0.000
+  A2_D49 V1s_disc_double                  recovery 1.000 slope 0.059 false random 0.000 geometry 0.000
+  A2_D49 V2s_bounded_5pct                 recovery 1.000 slope 0.065 false random 0.000 geometry 0.000
+  A2_D49 V4u_magnitude_uncorrected        recovery 1.000 slope 0.180 false random 0.003 geometry 0.018
+  A2_D49 V4s_magnitude_rician_temporal    recovery 1.000 slope 0.137 false random 0.000 geometry 0.000
+  A2_D49 CSF f=0    bias +0.000 (dict-wide +0.000), false gap vs f=0 0.000, recovery 1.000
+  A2_D49 CSF f=0.05 bias +0.153 (dict-wide -0.001), false gap vs f=0 0.000, recovery 1.000
+  A2_D49 CSF f=0.1  bias +0.322 (dict-wide +0.029), false gap vs f=0 0.000, recovery 1.000
+  A2_D49 CSF f=0.2  bias +0.719 (dict-wide +0.150), false gap vs f=0 0.000, recovery 1.000
+  decision V1_thermal_disc                class1 True; removes False; recovery False (gain +0.000/+0.000); no extra false True
+  decision V2_bounded_baseline            class1 True; removes False; recovery False (gain +0.000/+0.000); no extra false True
+  decision V3_bretthorst                  class1 True; removes False; recovery False (gain +0.000/+0.000); no extra false True
+  decision V4_magnitude_rician            class1 False; removes False; recovery False (gain +0.000/+0.000); no extra false False
+  decision V1s_disc_half                  class1 False; removes False; recovery True (gain +0.000/+0.000); no extra false True
+  decision V1s_disc_double                class1 False; removes False; recovery False (gain +0.000/+0.000); no extra false True
+  decision V2s_bounded_5pct               class1 False; removes False; recovery False (gain +0.000/+0.000); no extra false True
+  decision V4u_magnitude_uncorrected      class1 False; removes False; recovery False (gain -0.083/+0.000); no extra false False
+  decision V4s_magnitude_rician_temporal  class1 False; removes False; recovery False (gain +0.000/+0.000); no extra false True
+  V0 at ceiling (>= 0.95): {'A1_D19': True, 'A2_D49': True}; line-170 branch 1 flagged by: none; acquisition comparison justified: {'V0_baseline': False, 'V1_thermal_disc': False, 'V2_bounded_baseline': False, 'V3_bretthorst': False}
+  NOTE: region draws use the auditor's own RNG stream; MC SE of a 400-region proportion is <= 0.025.
+
+=== Stage B 5. Mask erosion (stored full-mask fits re-aggregated)
+  cortical_GM depth 0: retention median 1.000 min 1.000; opposite 76
+  cortical_GM depth 1: retention median 0.077 min 0.035; opposite 78; Class 2; b0 ratio 0.971, vi diff +0.0287
+  cortical_GM depth 2: retention median 0.000 min 0.000; opposite None; Class 2; b0 ratio 0.900, vi diff -0.0056
+  caudate depth 0: retention median 1.000 min 1.000; opposite 73
+  caudate depth 1: retention median 0.328 min 0.151; opposite 71; Class 1; b0 ratio 0.957, vi diff +0.0682
+  caudate depth 2: retention median 0.037 min 0.000; opposite None; Class 2; b0 ratio 1.016, vi diff +0.0229
+  putamen depth 0: retention median 1.000 min 1.000; opposite 51
+  putamen depth 1: retention median 0.407 min 0.279; opposite 64; Class 1; b0 ratio 0.988, vi diff +0.0426
+  putamen depth 2: retention median 0.089 min 0.018; opposite 72; Class 2; b0 ratio 0.998, vi diff +0.0371
+  cerebellar_cortex depth 0: retention median 1.000 min 1.000; opposite 52
+  cerebellar_cortex depth 1: retention median 0.572 min 0.528; opposite 50; Class 1; b0 ratio 1.078, vi diff +0.0392
+  cerebellar_cortex depth 2: retention median 0.239 min 0.201; opposite 43; Class 2; b0 ratio 1.066, vi diff +0.0200
+
+wrote C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\reconciliation\audits\cdmd_estimator_audit_v2_blind_2026-12\independent_branches.json; total 523 s
+integrity failures: A 0, B 16
