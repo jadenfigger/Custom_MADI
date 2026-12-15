@@ -1,6 +1,7 @@
 # CDMD voxel-level estimator audit v2 (RDR §4.1 steps 1–4) · 2026-12-14
-- **Status:** `active`, halted at the Stage A gate (STOP-T) on 2026-12-15 and awaiting a PI ruling. Stage B was not
-  run. The PI replied `approved, run` on 2026-12-14, and Stage A ran from commit 6531f8f (3.06 h of the 4.5 h cap).
+- **Status:** `active`, with Stage B paused (see below).
+  - The Stage A gate first returned STOP-T. After the PI approved deviations 1–2 it reads CONTINUE.
+  - The PI replied `approved, run` on 2026-12-14, and Stage A ran from commit 6531f8f (3.06 h of the 4.5 h cap).
   - Locked read-only: `prereg.md` SHA-256 ed0fe97accc8ca523588c844aa0b56af4636c9519364d385f13dfeecb4e84823.
   - Locked read-only: `config/audit_config.json` SHA-256 47f8ba623964541197c6cf9cee5c8abf1e9da8df19516428d02bf32918584018.
 - **PAUSED 2026-12-15 (PI request), Stage B partly done.**
