@@ -1,0 +1,23 @@
+{
+ "n_public": 927,
+ "n_local": 915,
+ "missing_locally": {
+  "derivatives/preproc/sub-01/ses-01/anat/sub-01_ses-01_space-T1w_desc-dktaparcaseg_dseg.nii.gz": 420698,
+  "derivatives/preproc/sub-01/ses-01/dwi/sub-01_ses-01_from-T1w_to-dwi_mode-image_xfm.mat": 195,
+  "derivatives/preproc/sub-01/ses-01/dwi/sub-01_ses-01_from-dwi_to-T1w_mode-image_xfm.mat": 195,
+  "derivatives/preproc/sub-01/ses-01/dwi/sub-01_ses-01_space-dwi_desc-dktaparcaseg_dseg.nii.gz": 70547,
+  "derivatives/preproc/sub-01/ses-02/anat/sub-01_ses-02_space-T1w_desc-dktaparcaseg_dseg.nii.gz": 420166,
+  "derivatives/preproc/sub-01/ses-02/dwi/sub-01_ses-02_from-T1w_to-dwi_mode-image_xfm.mat": 194,
+  "derivatives/preproc/sub-01/ses-02/dwi/sub-01_ses-02_from-dwi_to-T1w_mode-image_xfm.mat": 193,
+  "derivatives/preproc/sub-01/ses-02/dwi/sub-01_ses-02_space-dwi_desc-dktaparcaseg_dseg.nii.gz": 70836,
+  "derivatives/preproc/sub-02/ses-01/anat/sub-02_ses-01_space-T1w_desc-dktaparcaseg_dseg.nii.gz": 434842,
+  "derivatives/preproc/sub-02/ses-01/dwi/sub-02_ses-01_from-dwi_to-T1w_mode-image_xfm.mat": 192,
+  "derivatives/preproc/sub-02/ses-01/dwi/sub-02_ses-01_space-dwi_desc-dktaparcaseg_dseg.nii.gz": 73556,
+  "derivatives/preproc/sub-02/ses-02/anat/sub-02_ses-02_space-T1w_desc-dktaparcaseg_dseg.nii.gz": 433931
+ },
+ "local_only": {},
+ "size_mismatch": {},
+ "missing_by_top_folder": {
+  "derivatives": 12
+ }
+}
