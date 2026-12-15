@@ -11,9 +11,11 @@
     the 8 h cap.
   - `verify --stage B` gives **INTEGRITY: FAIL (16)**: NaN `V4_magnitude_rician` values at zero-magnitude voxels.
     V4 is Class 2; no Class 1 array is affected. See `REPORT.md` and `diagnose_v4_nonfinite_output.txt`.
-  - A PI ruling is needed: accept the failures as Class 2 only, or authorize deviation 3 (`DEVIATIONS.md`).
-  - PI briefing: `pi_briefs/2026-12-15_PI_BRIEFING_2.md`. It classifies this as a major phase, needing a Stage 1 blind
-    audit before any RDR change.
+  - **PI rulings 2026-12-15** (RDR "PI rulings · 2026-12-15 · CDMD estimator audit v2"): Stage B accepted as
+    executed; the 16 failures are Class 2 only (V4 invalid as computed; no verifier change, no refit; deviation 3 not
+    authorized). Deviations 1–2 and the Stage B pause and resume are entered as rulings.
+  - PI briefing: `pi_briefs/2026-12-15_PI_BRIEFING_2.md`. The PI ruled the outcome a milestone: Stage 1 blind audit,
+    then Stage 2 reconciliation; no RDR change before `accept RDR update`.
 - **Scientific question:** Does the regional-proxy mechanism (the high-b response with opposite sign in A1 and A2,
   carried by geometry redistribution) survive voxelwise estimation and regional-median aggregation? Is nuisance
   attribution defensible? Do one-factor estimation changes improve known-change recovery without adding false
@@ -38,5 +40,5 @@
   - V4 is invalid as computed (NaN at zero-magnitude voxels).
   - V1s, V2s, V4u, V4s, the SNR association and low-retention erosion levels.
 - **Folded into `research_decision_record.md`?** `no`
-- **Safe to archive?** `no` (awaiting PI review and the integrity ruling)
+- **Safe to archive?** `no` (awaiting the Stage 1 blind audit and Stage 2 reconciliation)
 - **Owner / last updated:** Claude Code · 2026-12-15

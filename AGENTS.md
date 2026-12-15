@@ -12,7 +12,7 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 | Need | Go to |
 |---|---|
 | Decisions and current plan | [`research_decision_record.md`](research_decision_record.md) (root; append-only; agents add `status: proposed` only, the PI sets `accepted`) |
-| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-14_PI_BRIEFING.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
+| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-15_PI_BRIEFING_2.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
 | How to run audits, sweeps, briefings, new studies | [`docs/agent_workflows/`](docs/agent_workflows/README.md) |
 | Phase 1 dictionary screen (classes 1/2/3) | [`analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md`](analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md) |
 | Stage 1 blind audit of Phase 1 | [`analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md`](analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md) (+ locked `independent_branches.json`) |
@@ -46,7 +46,7 @@ Before citing a number, re-derive it from the executed outputs and cite path + l
 `docs/papers/extracted/` is the primary ground truth for decisive claims → `docs/literature/distilled/` holds quote-verified
 per-paper records → `docs/literature/master_distilled*.md` is a compiled search index only, never sole authority for a pivot.
 
-## Current audited project state (as of 2026-12-14)
+## Current audited project state (as of 2026-12-15)
 
 - **Phase 1 is closed** as an internal, non-confirmatory simulation screen. The mixed practical triplet
   **P** (19 ms b2400/b6000, 49 ms b9850) is retained as the baseline. **SIX confirmation is withheld**
@@ -78,7 +78,7 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   inspection only; zero image-intensity reads, signal extraction or model fitting. Block 1 stays closed; no new
   MC simulations, human protocol recommendations, or fitting/outcome inspection of ds008771.
   Audit complete: [`analysis/2026-12-14_ds008771_metadata_audit/REPORT.md`](analysis/2026-12-14_ds008771_metadata_audit/REPORT.md).
-- **PI ruling 2026-12-14 (ds008771 closed; CDMD estimator audit authorized, not yet run):** the metadata audit is
+- **PI ruling 2026-12-14 (ds008771 closed; CDMD estimator audit authorized):** the metadata audit is
   closed (main `5e8fb04`); Uhl's Corner subset is the Fig. 5C definition (274 directions). Future ds008771
   predictions are locked blind to our own refit/ordering/refusal outcomes, acknowledging Uhl's published CV
   summaries. ds008771 image reads and fitting stay **unauthorized**.
@@ -87,6 +87,15 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   `data/subjects/cdmd/` as a narrow exception to the standing rule below. Local compute, zero new MC, no picking
   widths/masks/priors to maximize human agreement, do not silently enable the 0.015 trust floor. Stop for review
   and briefing.
+- **PI rulings 2026-12-15 (CDMD estimator audit v2 → milestone review):** the audit ran as
+  [`analysis/2026-12-14_cdmd_estimator_audit_v2/`](analysis/2026-12-14_cdmd_estimator_audit_v2/) (v1 abandoned
+  before launch). Entered as rulings: deviation 1 (per-output replay tolerances in the verifier) with Stage B
+  continuation, deviation 2 (verifier robustness only), and the Stage B pause and resume. Stage B is accepted as
+  executed; the 16 integrity failures in the magnitude Rician variant V4 are **Class 2 only** (V4 invalid as computed;
+  no verifier change, no refit; deviation 3 not authorized). The outcome is a **milestone**: Stage 1 blind audit, then
+  Stage 2 reconciliation; no RDR change from this audit before `accept RDR update`. No claim is adopted or retracted
+  yet; the §4.1 decision stays unrecorded. All prior limits stand (zero new MC, no ds008771 reads/fitting, no step 5,
+  no human protocol recommendation).
 
 ## Historical archives — do not treat as active plans
 
