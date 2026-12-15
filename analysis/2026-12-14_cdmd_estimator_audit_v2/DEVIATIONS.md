@@ -52,3 +52,23 @@
     - `gate/stage_A_gate.json` was byte-identical before and after.
     - The committed Stage A output is kept as the record of the gate-writing run, so its `V:<line>` citations stay
       valid.
+
+- **2026-12-15 — Stage B pause and resume (no change to the frozen plan).**
+  - **Pause:** on PI request, Stage B was stopped cleanly between jobs at 12,281 s, after 126 completed jobs
+    (`run_log_stageB.txt`). Every job had its `.npz` and `.json` completion marker; no partial output remained.
+  - **Resume:** on the PI's instruction it was restarted with the same command, logging to a new file
+    (`run_log_stageB_resume.txt`) so the original log was kept. It ran 13:25–14:03 local time. The 126 finished jobs
+    were skipped by the provenance check, and the remaining 22 (controlsB and 21 erosion) ran.
+  - **Cap:** the runner's 8 h wall cap counts from each launch, so the resumed launch was wrapped in a 16,400 s
+    watchdog to keep the total under the 8 h prereg cap. Total Stage B time was 14,557 s (4.04 h); the watchdog did
+    not fire.
+  - **Unchanged:** no run code, config, prereg, library or completed raw output.
+- **2026-12-15 — post-run diagnostic (read-only, not preregistered).**
+  - `verify_cdmd_audit_v2.py --stage B` reported `INTEGRITY: FAIL (16)`: non-finite `V4_magnitude_rician` values in
+    16 variants jobs (`verify_cdmd_audit_v2_stageB_output.txt:778-793`).
+  - `diagnose_v4_nonfinite.py` was added to characterize them. It reads `raw/B/variants/` only: no fitting, no writes
+    to `raw/` or `gate/`, and no change to the verifier. Its output is `diagnose_v4_nonfinite_output.txt`.
+  - The verifier was not edited and was not re-run.
+- **Proposed for a PI ruling, not applied (deviation 3):** exclude voxels with `s0_mag ≤ 0` from the magnitude
+  variants (V4, V4u, V4s) in the verifier, and re-verify Stage B from the existing raw outputs with no refit.
+  V4 stays Class 2 either way. Reasoning is in `REPORT.md`.

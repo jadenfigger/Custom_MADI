@@ -1,0 +1,860 @@
+# verify_cdmd_audit_v2 stage B (C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\raw)
+config_sha256: 47f8ba623964541197c6cf9cee5c8abf1e9da8df19516428d02bf32918584018
+code_sha256: d6db1ab8b654064c92ddba9eac1184bd6b62fc33e0ff6bf7a0758733c2d7560b
+library_sha256: f51d845f12aee8f0396378ac61b003f80230cfbc64a5cfa217a993640ef89d0f
+expected_candidates: 74613
+Stage A gate: CONTINUE (mechanism SURVIVES)
+
+## Noise calibration (raw/A/noise)
+scan            thermal sigma/S0 (cortex)  temporal sigma/S0  ratio
+sub-001_ses-01  0.0321                     0.0463             0.69
+sub-001_ses-02  0.0317                     0.0522             0.61
+sub-002_ses-01  0.0277                     0.0440             0.63
+sub-002_ses-02  0.0285                     0.0465             0.61
+sub-003_ses-01  0.0265                     0.0442             0.60
+sub-003_ses-02  0.0313                     0.0489             0.64
+sub-004_ses-01  0.0311                     0.0521             0.60
+sub-004_ses-02  0.0324                     0.0625             0.52
+sub-005_ses-01  0.0297                     0.0485             0.61
+sub-005_ses-02  0.0296                     0.0436             0.68
+sub-006_ses-01  0.0300                     0.0579             0.52
+sub-006_ses-02  0.0307                     0.0472             0.65
+sub-007_ses-01  0.0300                     0.0454             0.66
+sub-007_ses-02  0.0317                     0.0474             0.67
+sub-008_ses-01  0.0384                     0.0552             0.70
+sub-009_ses-01  0.0269                     0.0532             0.51
+sub-010_ses-01  0.0254                     0.0440             0.58
+sub-011_ses-01  0.0260                     0.0426             0.61
+sub-012_ses-01  0.0367                     0.0613             0.60
+sub-013_ses-01  0.0305                     0.0485             0.63
+sub-014_ses-01  0.0296                     0.0433             0.68
+Rician-averaging bound sub-009: q95 over cortex voxels of gap / shell-mean noise SD
+  jensen_D19_b2400       second-order 0.048   direct (noise-inflated, conservative) 0.251
+  jensen_D19_b4750       second-order 0.209   direct (noise-inflated, conservative) 1.097
+  jensen_D19_b6000       second-order 0.251   direct (noise-inflated, conservative) 1.243
+  jensen_D49_b2300       second-order 0.038   direct (noise-inflated, conservative) 0.149
+  jensen_D49_b4250       second-order 0.232   direct (noise-inflated, conservative) 1.135
+  jensen_D49_b6750       second-order 0.214   direct (noise-inflated, conservative) 1.369
+Rician-averaging bound sub-012: q95 over cortex voxels of gap / shell-mean noise SD
+  jensen_D19_b2400       second-order 0.025   direct (noise-inflated, conservative) 0.242
+  jensen_D19_b4750       second-order 0.025   direct (noise-inflated, conservative) 0.833
+  jensen_D19_b6000       second-order 0.000   direct (noise-inflated, conservative) 0.922
+  jensen_D49_b2300       second-order 0.019   direct (noise-inflated, conservative) 0.160
+  jensen_D49_b4250       second-order 0.041   direct (noise-inflated, conservative) 0.806
+  jensen_D49_b6750       second-order 0.000   direct (noise-inflated, conservative) 1.004
+V4 magnitude comparison class: Class 2 (exploratory)
+
+## Step 1 replay (raw/A/replay, full masks)
+max replay error: k_io 1.56e-11 s^-1, rho rel 5.94e-13, V rel 5.94e-13, v_i 4.01e-13
+CSV coverage: 112/112 first-visit rows, 112/112 repeat-table rows; max |median - CSV| 4.98e-05 s^-1
+fitted-shell direction-count deviations: [('sub-002_ses-02_A1_D19', '19', '6000', 60)]
+
+region             A1 vs A2 first-visit opposite pairs (full masks)
+cortical_GM        (76, 91)
+caudate            (73, 91)
+putamen            (51, 91)
+cerebellar_cortex  (52, 91)
+
+cortical_GM repeat statistics, all 7 repeats vs excluding sub-002_ses-02
+  all  A1_D19: n 7 shift +0.832 s_w 0.845 margin 2.342 repeat opposite (1, 21)
+  all  A2_D49: n 7 shift -1.283 s_w 1.031 margin 2.857 repeat opposite (1, 21)
+  all  cross A1.1 vs A2.2 (20, 21), A2.1 vs A1.2 (20, 21)
+  excl A1_D19: n 6 shift +0.926 s_w 0.909 margin 2.521 repeat opposite (0, 15)
+  excl A2_D49: n 6 shift -1.244 s_w 1.024 margin 2.838 repeat opposite (1, 15)
+  excl cross A1.1 vs A2.2 (14, 15), A2.1 vs A1.2 (15, 15)
+
+per-scan cortical medians (s^-1): scan A1 A2
+  sub-001 ses-01 62.290 59.322
+  sub-002 ses-01 59.023 63.412
+  sub-003 ses-01 57.976 63.440
+  sub-004 ses-01 59.621 63.337
+  sub-005 ses-01 54.951 65.626
+  sub-006 ses-01 60.405 61.584
+  sub-007 ses-01 60.681 59.859
+  sub-008 ses-01 60.043 63.441
+  sub-009 ses-01 59.035 60.501
+  sub-010 ses-01 58.795 63.062
+  sub-011 ses-01 58.341 63.629
+  sub-012 ses-01 64.570 55.159
+  sub-013 ses-01 60.071 61.208
+  sub-014 ses-01 62.926 60.541
+  sub-001 ses-02 62.748 57.864
+  sub-002 ses-02 59.288 61.899
+  sub-003 ses-02 59.628 62.300
+  sub-004 ses-02 59.817 60.702
+  sub-005 ses-02 57.220 64.805
+  sub-006 ses-02 60.084 61.400
+  sub-007 ses-02 61.984 58.631
+
+## Nested sampling convergence (cortex, from the full-mask replay)
+prefix   256: max |median - full| over first-visit scan-arms 2.772 s^-1; A1/A2 opposite (62, 91)
+prefix  1024: max |median - full| over first-visit scan-arms 1.225 s^-1; A1/A2 opposite (71, 91)
+prefix  4096: max |median - full| over first-visit scan-arms 0.687 s^-1; A1/A2 opposite (79, 91)
+work prefix 4096: criterion |median - full| <= 1.0 and opposite within 5 of full (76, 91): PASS
+
+## Step 2 perturbations (B/perturb_cortex)
+
+cortical_GM: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  s0_add+0.001         opposite (78, 91)
+    A1 [-0.54 -0.70 -0.74 -0.68 -0.76 -0.79 -0.57 -0.62 -0.76 -0.79 -0.87 -0.69 -0.67 -0.59] pos 0/14
+    A2 [+0.52 +0.48 +0.50 +0.46 +0.49 +0.50 +0.50 +0.47 +0.52 +0.55 +0.48 +0.46 +0.48 +0.48] pos 14/14
+  s0_add-0.001         opposite (78, 91)
+    A1 [+0.59 +0.76 +0.60 +0.71 +0.79 +0.68 +0.64 +0.76 +0.70 +0.74 +0.82 +0.59 +0.67 +0.60] pos 14/14
+    A2 [-0.45 -0.50 -0.50 -0.51 -0.53 -0.48 -0.42 -0.54 -0.49 -0.53 -0.59 -0.44 -0.51 -0.48] pos 0/14
+  s0_frac+0.01         opposite (80, 91)
+    A1 [-1.13 -1.20 -1.30 -1.24 -1.52 -1.45 -1.03 -1.15 -1.37 -1.46 -1.50 -1.19 -1.41 -1.07] pos 0/14
+    A2 [+1.03 +0.89 +0.97 +0.86 +0.98 +0.93 +1.00 +0.95 +1.01 +1.05 +0.97 +0.80 +0.88 +0.81] pos 14/14
+  s0_frac-0.01         opposite (75, 91)
+    A1 [+1.09 +1.43 +1.12 +1.22 +1.37 +1.24 +0.94 +1.32 +1.26 +1.31 +1.47 +1.02 +1.22 +1.04] pos 14/14
+    A2 [-1.01 -0.95 -0.87 -0.92 -0.96 -0.88 -0.92 -0.90 -0.85 -1.02 -1.09 -0.86 -1.01 -0.84] pos 0/14
+  s1_add+0.001         opposite (79, 91)
+    A1 [+0.36 +0.61 +0.47 +0.64 +0.68 +0.57 +0.45 +0.66 +0.62 +0.58 +0.67 +0.47 +0.49 +0.54] pos 14/14
+    A2 [-0.75 -0.78 -0.77 -0.78 -0.82 -0.73 -0.74 -0.79 -0.81 -0.80 -0.80 -0.77 -0.80 -0.76] pos 0/14
+  s1_add-0.001         opposite (79, 91)
+    A1 [-0.44 -0.56 -0.58 -0.60 -0.64 -0.56 -0.40 -0.52 -0.59 -0.62 -0.70 -0.49 -0.55 -0.61] pos 0/14
+    A2 [+0.73 +0.73 +0.76 +0.78 +0.74 +0.76 +0.77 +0.77 +0.77 +0.79 +0.78 +0.77 +0.75 +0.76] pos 14/14
+  s1_frac+0.01         opposite (78, 91)
+    A1 [+0.18 +0.38 +0.21 +0.32 +0.38 +0.32 +0.28 +0.42 +0.30 +0.35 +0.44 +0.27 +0.27 +0.25] pos 14/14
+    A2 [-0.51 -0.51 -0.53 -0.55 -0.52 -0.50 -0.49 -0.56 -0.55 -0.54 -0.59 -0.57 -0.57 -0.55] pos 0/14
+  s1_frac-0.01         opposite (78, 91)
+    A1 [-0.16 -0.30 -0.34 -0.31 -0.38 -0.40 -0.20 -0.27 -0.34 -0.38 -0.49 -0.29 -0.29 -0.27] pos 0/14
+    A2 [+0.60 +0.49 +0.54 +0.50 +0.50 +0.53 +0.55 +0.48 +0.59 +0.56 +0.51 +0.54 +0.51 +0.51] pos 14/14
+  all_add+0.001        opposite (80, 91)
+    A1 [+0.74 +0.94 +0.73 +0.93 +0.98 +0.96 +0.77 +1.02 +0.94 +0.95 +1.04 +0.84 +0.84 +0.88] pos 14/14
+    A2 [-0.86 -0.91 -0.92 -0.92 -0.92 -0.84 -0.83 -0.91 -0.90 -0.88 -0.89 -0.82 -0.88 -0.89] pos 0/14
+  all_add-0.001        opposite (79, 91)
+    A1 [-0.77 -0.92 -0.91 -0.90 -0.96 -0.97 -0.75 -0.87 -0.91 -0.99 -1.09 -0.93 -0.89 -0.87] pos 0/14
+    A2 [+0.85 +0.85 +0.92 +0.93 +0.89 +0.88 +0.88 +0.89 +0.90 +0.91 +0.89 +0.84 +0.84 +0.87] pos 14/14
+
+Attribution of the regional-median change (Shapley over P between-band, pi within-band, mu conditional rate)
+  s0_add+0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.001, range -0.102..+0.102; median-of-voxel Shapley P +0.321 pi -0.719 mu -0.268
+  s0_add+0.001         A1_D19 w0.02_zero total med -0.693 | P +0.342 pi -0.735 mu -0.309 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 11/14 | overlap 0.9901 drift 2.43e-05 occupancy 22
+  s0_add+0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.013, range -0.052..+0.052; median-of-voxel Shapley P +0.130 pi +0.646 mu -0.248
+  s0_add+0.001         A2_D49 w0.02_zero total med +0.486 | P +0.133 pi +0.638 mu -0.277 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9906 drift 2.32e-05 occupancy 20
+  s0_add-0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.010, range -0.067..+0.078; median-of-voxel Shapley P -0.325 pi +0.717 mu +0.269
+  s0_add-0.001         A1_D19 w0.02_zero total med +0.689 | P -0.345 pi +0.725 mu +0.315 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 10/14 | overlap 0.9900 drift 2.41e-05 occupancy 22
+  s0_add-0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.003, range -0.059..+0.085; median-of-voxel Shapley P -0.132 pi -0.637 mu +0.247
+  s0_add-0.001         A2_D49 w0.02_zero total med -0.500 | P -0.139 pi -0.637 mu +0.270 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9904 drift 2.30e-05 occupancy 20
+  s0_frac+0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.150, range -0.289..+0.102; median-of-voxel Shapley P +0.602 pi -1.265 mu -0.508
+  s0_frac+0.01         A1_D19 w0.02_zero total med -1.269 | P +0.654 pi -1.427 mu -0.506 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9825 drift 4.46e-05 occupancy 22
+  s0_frac+0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.014, range -0.109..+0.135; median-of-voxel Shapley P +0.248 pi +1.153 mu -0.449
+  s0_frac+0.01         A2_D49 w0.02_zero total med +0.960 | P +0.240 pi +1.174 mu -0.455 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9828 drift 4.59e-05 occupancy 20
+  s0_frac-0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.051, range -0.161..+0.182; median-of-voxel Shapley P -0.623 pi +1.246 mu +0.512
+  s0_frac-0.01         A1_D19 w0.02_zero total med +1.228 | P -0.714 pi +1.433 mu +0.511 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 12/14 | overlap 0.9820 drift 4.37e-05 occupancy 22
+  s0_frac-0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.026, range -0.144..+0.073; median-of-voxel Shapley P -0.258 pi -1.116 mu +0.446
+  s0_frac-0.01         A2_D49 w0.02_zero total med -0.924 | P -0.248 pi -1.135 mu +0.451 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9824 drift 4.51e-05 occupancy 20
+  s1_add+0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.056, range -0.124..+0.054; median-of-voxel Shapley P -0.258 pi +0.985 mu -0.158
+  s1_add+0.001         A1_D19 w0.02_zero total med +0.572 | P -0.273 pi +1.019 mu -0.169 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9916 drift 2.11e-05 occupancy 22
+  s1_add+0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.050, range -0.098..-0.006; median-of-voxel Shapley P -0.088 pi -0.459 mu -0.171
+  s1_add+0.001         A2_D49 w0.02_zero total med -0.782 | P -0.100 pi -0.503 mu -0.179 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9935 drift 1.43e-05 occupancy 20
+  s1_add-0.001         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.045, range -0.024..+0.169; median-of-voxel Shapley P +0.253 pi -0.988 mu +0.157
+  s1_add-0.001         A1_D19 w0.02_zero total med -0.571 | P +0.266 pi -1.001 mu +0.170 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9917 drift 2.14e-05 occupancy 22
+  s1_add-0.001         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.039, range -0.007..+0.081; median-of-voxel Shapley P +0.084 pi +0.457 mu +0.172
+  s1_add-0.001         A2_D49 w0.02_zero total med +0.766 | P +0.093 pi +0.478 mu +0.185 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9936 drift 1.43e-05 occupancy 20
+  s1_frac+0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.026, range -0.096..+0.078; median-of-voxel Shapley P -0.182 pi +0.587 mu -0.107
+  s1_frac+0.01         A1_D19 w0.02_zero total med +0.308 | P -0.206 pi +0.632 mu -0.114 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9943 drift 1.50e-05 occupancy 22
+  s1_frac+0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.021, range -0.051..+0.071; median-of-voxel Shapley P -0.066 pi -0.318 mu -0.115
+  s1_frac+0.01         A2_D49 w0.02_zero total med -0.543 | P -0.066 pi -0.354 mu -0.116 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9956 drift 1.07e-05 occupancy 20
+  s1_frac-0.01         A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.029, range -0.114..+0.122; median-of-voxel Shapley P +0.179 pi -0.592 mu +0.107
+  s1_frac-0.01         A1_D19 w0.02_zero total med -0.305 | P +0.202 pi -0.629 mu +0.107 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9944 drift 1.50e-05 occupancy 22
+  s1_frac-0.01         A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.003, range -0.039..+0.072; median-of-voxel Shapley P +0.064 pi +0.318 mu +0.116
+  s1_frac-0.01         A2_D49 w0.02_zero total med +0.519 | P +0.067 pi +0.336 mu +0.118 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9957 drift 1.07e-05 occupancy 20
+  all_add+0.001        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.023, range -0.076..+0.132; median-of-voxel Shapley P -0.144 pi +1.614 mu -0.546
+  all_add+0.001        A1_D19 w0.02_zero total med +0.936 | P -0.150 pi +1.710 mu -0.614 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9938 drift 3.38e-05 occupancy 22
+  all_add+0.001        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.062, range -0.089..-0.001; median-of-voxel Shapley P -0.058 pi -0.204 mu -0.524
+  all_add+0.001        A2_D49 w0.02_zero total med -0.888 | P -0.069 pi -0.244 mu -0.570 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 0/14 | overlap 0.9944 drift 1.82e-05 occupancy 20
+  all_add-0.001        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.032, range -0.150..+0.083; median-of-voxel Shapley P +0.143 pi -1.607 mu +0.546
+  all_add-0.001        A1_D19 w0.02_zero total med -0.911 | P +0.142 pi -1.685 mu +0.609 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9939 drift 3.39e-05 occupancy 22
+  all_add-0.001        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.047, range -0.007..+0.075; median-of-voxel Shapley P +0.058 pi +0.204 mu +0.532
+  all_add-0.001        A2_D49 w0.02_zero total med +0.883 | P +0.062 pi +0.240 mu +0.574 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 0/14 | overlap 0.9947 drift 1.82e-05 occupancy 20
+
+## Step 2 perturbations (B/perturb_controls)
+
+caudate: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (73, 91)
+    A1 [+0.54 +1.08 +0.95 +0.81 +1.02 +0.97 +0.91 +0.88 +0.77 +1.05 +0.95 +1.01 +1.05 +0.74] pos 14/14
+    A2 [-0.33 -0.64 -0.58 -0.49 -0.52 -0.53 -0.49 -0.54 -0.55 -0.58 -0.56 -0.49 -0.59 -0.31] pos 0/14
+  hiB_add-0.001        opposite (73, 91)
+    A1 [-0.76 -1.09 -0.82 -0.86 -1.01 -0.91 -0.97 -0.72 -0.92 -0.84 -1.07 -1.04 -1.10 -0.68] pos 0/14
+    A2 [+0.31 +0.54 +0.54 +0.56 +0.60 +0.56 +0.56 +0.55 +0.58 +0.51 +0.64 +0.47 +0.60 +0.38] pos 14/14
+  hiB_frac+0.01        opposite (73, 91)
+    A1 [+0.28 +0.71 +0.63 +0.52 +0.69 +0.70 +0.64 +0.59 +0.47 +0.75 +0.39 +0.65 +0.64 +0.35] pos 14/14
+    A2 [-0.15 -0.30 -0.30 -0.24 -0.24 -0.28 -0.20 -0.24 -0.23 -0.25 -0.24 -0.25 -0.31 -0.14] pos 0/14
+  hiB_frac-0.01        opposite (72, 91)
+    A1 [-0.49 -0.83 -0.50 -0.51 -0.67 -0.61 -0.59 -0.46 -0.55 -0.45 -0.55 -0.69 -0.62 -0.42] pos 0/14
+    A2 [+0.15 +0.25 +0.27 +0.29 +0.26 +0.28 +0.29 +0.25 +0.29 +0.26 +0.26 +0.26 +0.31 +0.18] pos 14/14
+  baseline_frac+0.01   opposite (74, 91)
+    A1 [+0.18 +0.35 +0.31 +0.25 +0.30 +0.30 +0.31 +0.27 +0.29 +0.42 +0.36 +0.31 +0.33 +0.22] pos 14/14
+    A2 [-0.03 -0.26 -0.16 -0.08 -0.10 -0.12 -0.00 -0.11 -0.12 -0.15 -0.11 -0.19 -0.24 +0.04] pos 1/14
+  baseline_frac-0.01   opposite (72, 91)
+    A1 [-0.26 -0.41 -0.30 -0.18 -0.35 -0.35 -0.32 -0.24 -0.37 -0.24 -0.36 -0.31 -0.34 -0.22] pos 0/14
+    A2 [-0.03 +0.13 +0.26 +0.14 +0.25 +0.21 +0.16 +0.08 +0.17 +0.04 +0.21 +0.15 +0.28 -0.00] pos 12/14
+  s0_add+0.001         opposite (73, 91)
+    A1 [-0.41 -0.71 -0.49 -0.41 -0.51 -0.47 -0.63 -0.35 -0.51 -0.37 -0.60 -0.59 -0.68 -0.32] pos 0/14
+    A2 [+0.28 +0.46 +0.55 +0.49 +0.55 +0.51 +0.47 +0.43 +0.52 +0.40 +0.56 +0.45 +0.55 +0.37] pos 14/14
+  s0_add-0.001         opposite (73, 91)
+    A1 [+0.20 +0.69 +0.55 +0.40 +0.62 +0.51 +0.45 +0.47 +0.41 +0.67 +0.58 +0.51 +0.60 +0.36] pos 14/14
+    A2 [-0.36 -0.56 -0.47 -0.39 -0.40 -0.46 -0.38 -0.46 -0.44 -0.46 -0.45 -0.45 -0.54 -0.27] pos 0/14
+  s0_frac+0.01         opposite (73, 91)
+    A1 [-0.73 -1.32 -1.04 -0.93 -1.16 -1.02 -1.03 -0.74 -1.14 -1.01 -1.39 -1.14 -1.44 -0.52] pos 0/14
+    A2 [+0.62 +0.96 +1.03 +0.95 +1.14 +1.09 +0.74 +0.82 +1.06 +0.83 +1.07 +0.82 +1.13 +0.71] pos 14/14
+  s0_frac-0.01         opposite (72, 91)
+    A1 [+0.47 +1.21 +1.07 +0.74 +1.06 +0.97 +1.01 +0.84 +0.89 +1.37 +1.18 +1.01 +1.29 +0.65] pos 14/14
+    A2 [-0.71 -1.18 -0.96 -0.87 -0.95 -0.95 -0.92 -0.85 -0.91 -1.05 -0.95 -0.87 -1.02 -0.67] pos 0/14
+  s1_add+0.001         opposite (73, 91)
+    A1 [-0.11 +0.30 +0.26 +0.21 +0.41 +0.24 +0.29 +0.16 +0.16 +0.35 +0.37 +0.25 +0.30 +0.10] pos 13/14
+    A2 [-0.59 -0.78 -0.74 -0.67 -0.67 -0.68 -0.71 -0.73 -0.70 -0.71 -0.71 -0.68 -0.71 -0.56] pos 0/14
+  s1_add-0.001         opposite (73, 91)
+    A1 [-0.10 -0.41 -0.14 -0.18 -0.37 -0.12 -0.28 -0.08 -0.29 -0.06 -0.40 -0.34 -0.35 -0.02] pos 0/14
+    A2 [+0.54 +0.68 +0.69 +0.70 +0.71 +0.70 +0.71 +0.74 +0.73 +0.66 +0.79 +0.69 +0.73 +0.62] pos 14/14
+  s1_frac+0.01         opposite (73, 91)
+    A1 [-0.18 +0.26 +0.18 +0.08 +0.25 +0.16 +0.08 +0.11 -0.01 +0.25 +0.22 +0.20 +0.23 +0.01] pos 12/14
+    A2 [-0.50 -0.68 -0.61 -0.50 -0.44 -0.54 -0.52 -0.54 -0.52 -0.54 -0.51 -0.62 -0.59 -0.39] pos 0/14
+  s1_frac-0.01         opposite (72, 91)
+    A1 [-0.06 -0.30 -0.05 -0.07 -0.14 -0.08 -0.21 +0.02 -0.15 -0.02 -0.27 -0.24 -0.28 +0.00] pos 2/14
+    A2 [+0.46 +0.54 +0.61 +0.60 +0.57 +0.61 +0.66 +0.53 +0.57 +0.45 +0.60 +0.61 +0.67 +0.48] pos 14/14
+  all_add+0.001        opposite (72, 91)
+    A1 [+0.17 +0.79 +0.63 +0.66 +0.78 +0.66 +0.74 +0.61 +0.54 +0.74 +0.77 +0.70 +0.74 +0.51] pos 14/14
+    A2 [-0.61 -0.79 -0.79 -0.72 -0.79 -0.75 -0.74 -0.80 -0.78 -0.84 -0.88 -0.69 -0.77 -0.61] pos 0/14
+  all_add-0.001        opposite (73, 91)
+    A1 [-0.46 -0.78 -0.56 -0.65 -0.83 -0.64 -0.73 -0.48 -0.70 -0.55 -0.87 -0.80 -0.80 -0.39] pos 0/14
+    A2 [+0.63 +0.79 +0.79 +0.80 +0.82 +0.77 +0.76 +0.80 +0.78 +0.84 +0.88 +0.68 +0.77 +0.66] pos 14/14
+
+putamen: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (45, 91)
+    A1 [+0.50 +0.45 +0.71 +0.71 +0.52 +0.54 +0.20 +0.56 +0.64 +0.51 +0.78 +0.56 +0.32 +0.27] pos 14/14
+    A2 [-0.25 -0.32 -0.41 -0.39 -0.38 -0.39 -0.20 -0.46 -0.33 -0.45 -0.45 -0.27 -0.37 -0.18] pos 0/14
+  hiB_add-0.001        opposite (53, 91)
+    A1 [-0.52 -0.55 -0.76 -0.68 -0.63 -0.59 -0.41 -0.61 -0.60 -0.66 -0.72 -0.76 -0.74 -0.42] pos 0/14
+    A2 [+0.30 +0.34 +0.42 +0.41 +0.39 +0.41 +0.20 +0.48 +0.38 +0.47 +0.46 +0.30 +0.34 +0.19] pos 14/14
+  hiB_frac+0.01        opposite (47, 91)
+    A1 [+0.41 +0.29 +0.49 +0.48 +0.38 +0.37 +0.20 +0.41 +0.45 +0.40 +0.49 +0.43 +0.22 +0.14] pos 14/14
+    A2 [-0.16 -0.23 -0.23 -0.23 -0.25 -0.24 -0.16 -0.26 -0.21 -0.28 -0.24 -0.18 -0.29 -0.16] pos 0/14
+  hiB_frac-0.01        opposite (52, 91)
+    A1 [-0.41 -0.42 -0.49 -0.48 -0.47 -0.44 -0.31 -0.42 -0.41 -0.50 -0.44 -0.56 -0.51 -0.27] pos 0/14
+    A2 [+0.20 +0.22 +0.23 +0.24 +0.21 +0.23 +0.14 +0.27 +0.24 +0.27 +0.29 +0.23 +0.19 +0.16] pos 14/14
+  baseline_frac+0.01   opposite (50, 91)
+    A1 [+0.18 +0.15 +0.23 +0.21 +0.12 +0.16 +0.18 +0.21 +0.17 +0.20 +0.21 +0.22 +0.23 +0.23] pos 14/14
+    A2 [-0.04 -0.10 -0.13 -0.15 -0.14 -0.12 -0.05 -0.12 -0.07 -0.19 -0.15 -0.05 -0.20 +0.00] pos 1/14
+  baseline_frac-0.01   opposite (51, 91)
+    A1 [-0.19 -0.17 -0.22 -0.25 -0.28 -0.19 -0.15 -0.20 -0.19 -0.22 -0.24 -0.25 -0.25 -0.18] pos 0/14
+    A2 [+0.06 +0.13 +0.13 +0.16 +0.11 +0.17 +0.02 +0.11 +0.11 +0.22 +0.14 +0.10 +0.11 +0.03] pos 14/14
+  s0_add+0.001         opposite (52, 91)
+    A1 [-0.15 -0.18 -0.36 -0.30 -0.26 -0.17 -0.09 -0.23 -0.22 -0.27 -0.32 -0.34 -0.30 -0.07] pos 0/14
+    A2 [+0.40 +0.41 +0.41 +0.45 +0.44 +0.42 +0.33 +0.46 +0.42 +0.51 +0.51 +0.42 +0.39 +0.30] pos 14/14
+  s0_add-0.001         opposite (48, 91)
+    A1 [+0.15 +0.05 +0.34 +0.29 +0.08 +0.13 -0.02 +0.20 +0.23 +0.16 +0.37 +0.13 -0.05 +0.01] pos 12/14
+    A2 [-0.32 -0.37 -0.45 -0.42 -0.44 -0.48 -0.31 -0.45 -0.40 -0.45 -0.45 -0.31 -0.44 -0.22] pos 0/14
+  s0_frac+0.01         opposite (54, 91)
+    A1 [-0.20 -0.41 -0.79 -0.46 -0.43 -0.46 -0.17 -0.50 -0.56 -0.39 -0.79 -0.49 -0.67 -0.25] pos 0/14
+    A2 [+0.87 +0.90 +1.02 +0.93 +0.91 +1.02 +0.70 +1.02 +0.93 +1.13 +0.98 +0.96 +0.87 +0.66] pos 14/14
+  s0_frac-0.01         opposite (46, 91)
+    A1 [+0.13 +0.24 +0.72 +0.55 +0.37 +0.30 -0.05 +0.36 +0.37 +0.32 +0.73 +0.42 +0.19 +0.03] pos 13/14
+    A2 [-0.74 -0.83 -0.91 -0.93 -0.87 -0.88 -0.69 -0.94 -0.85 -1.03 -1.06 -0.78 -0.96 -0.60] pos 0/14
+  s1_add+0.001         opposite (49, 91)
+    A1 [-0.18 -0.30 +0.02 -0.04 -0.23 -0.24 -0.42 -0.17 -0.12 -0.20 +0.05 -0.21 -0.39 -0.32] pos 2/14
+    A2 [-0.50 -0.50 -0.63 -0.58 -0.62 -0.63 -0.45 -0.59 -0.57 -0.63 -0.62 -0.46 -0.56 -0.38] pos 0/14
+  s1_add-0.001         opposite (52, 91)
+    A1 [+0.23 +0.13 -0.00 +0.04 +0.11 +0.18 +0.30 +0.13 +0.09 +0.07 +0.03 +0.02 +0.07 +0.26] pos 13/14
+    A2 [+0.51 +0.52 +0.64 +0.62 +0.60 +0.63 +0.43 +0.64 +0.60 +0.65 +0.65 +0.53 +0.48 +0.48] pos 14/14
+  s1_frac+0.01         opposite (46, 91)
+    A1 [-0.26 -0.34 -0.01 -0.05 -0.25 -0.26 -0.49 -0.21 -0.14 -0.22 +0.04 -0.27 -0.45 -0.44] pos 1/14
+    A2 [-0.44 -0.53 -0.60 -0.59 -0.58 -0.60 -0.51 -0.57 -0.55 -0.58 -0.59 -0.50 -0.58 -0.44] pos 0/14
+  s1_frac-0.01         opposite (52, 91)
+    A1 [+0.23 +0.19 +0.03 +0.08 +0.10 +0.20 +0.40 +0.14 +0.13 +0.15 +0.06 +0.09 +0.11 +0.26] pos 14/14
+    A2 [+0.57 +0.55 +0.58 +0.58 +0.57 +0.61 +0.52 +0.61 +0.60 +0.63 +0.59 +0.55 +0.52 +0.54] pos 14/14
+  all_add+0.001        opposite (46, 91)
+    A1 [+0.15 +0.09 +0.43 +0.38 +0.19 +0.16 -0.19 +0.19 +0.31 +0.17 +0.45 +0.18 -0.07 -0.03] pos 11/14
+    A2 [-0.40 -0.44 -0.62 -0.55 -0.56 -0.57 -0.35 -0.60 -0.54 -0.63 -0.62 -0.41 -0.50 -0.29] pos 0/14
+  all_add-0.001        opposite (53, 91)
+    A1 [-0.17 -0.20 -0.47 -0.33 -0.29 -0.23 -0.02 -0.24 -0.30 -0.29 -0.43 -0.40 -0.36 -0.04] pos 0/14
+    A2 [+0.48 +0.48 +0.61 +0.57 +0.53 +0.63 +0.36 +0.64 +0.57 +0.64 +0.66 +0.43 +0.44 +0.35] pos 14/14
+
+cerebellar_cortex: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (56, 91)
+    A1 [+0.03 +0.00 +0.09 -0.04 +0.09 +0.01 +0.10 -0.02 -0.07 +0.08 -0.01 -0.01 +0.12 -0.00] pos 8/14
+    A2 [-0.07 -0.11 -0.13 -0.16 -0.18 -0.12 -0.14 -0.08 -0.17 -0.15 -0.08 -0.13 -0.13 -0.06] pos 0/14
+  hiB_add-0.001        opposite (56, 91)
+    A1 [-0.07 +0.01 -0.09 -0.03 -0.11 -0.06 -0.16 -0.04 +0.01 -0.13 -0.03 -0.02 -0.14 +0.01] pos 3/14
+    A2 [+0.06 +0.12 +0.14 +0.18 +0.19 +0.11 +0.14 +0.08 +0.15 +0.14 +0.08 +0.12 +0.15 +0.08] pos 14/14
+  hiB_frac+0.01        opposite (56, 91)
+    A1 [+0.01 +0.01 +0.08 -0.05 +0.09 +0.00 +0.11 -0.03 -0.09 +0.09 -0.02 -0.02 +0.13 -0.02] pos 8/14
+    A2 [-0.08 -0.10 -0.11 -0.17 -0.20 -0.10 -0.14 -0.09 -0.16 -0.14 -0.08 -0.15 -0.13 -0.07] pos 0/14
+  hiB_frac-0.01        opposite (55, 91)
+    A1 [+0.01 -0.00 -0.07 +0.00 -0.17 -0.05 -0.15 -0.04 +0.02 -0.15 -0.02 -0.01 -0.13 +0.03] pos 4/14
+    A2 [+0.05 +0.11 +0.13 +0.15 +0.20 +0.10 +0.15 +0.08 +0.14 +0.15 +0.08 +0.11 +0.14 +0.09] pos 14/14
+  baseline_frac+0.01   opposite (54, 91)
+    A1 [+0.10 +0.04 +0.11 -0.01 +0.02 +0.05 +0.04 +0.01 +0.06 +0.01 +0.05 +0.02 +0.05 +0.02] pos 13/14
+    A2 [-0.01 -0.02 -0.04 -0.09 -0.14 -0.07 -0.09 -0.05 -0.10 -0.13 -0.04 -0.07 -0.07 +0.00] pos 1/14
+  baseline_frac-0.01   opposite (56, 91)
+    A1 [-0.16 -0.02 -0.09 -0.05 -0.04 -0.08 -0.03 -0.04 -0.06 -0.03 -0.02 -0.02 -0.04 -0.02] pos 0/14
+    A2 [-0.05 +0.06 +0.09 +0.06 +0.18 +0.07 +0.10 +0.05 +0.10 +0.12 +0.04 +0.07 +0.09 +0.04] pos 13/14
+  s0_add+0.001         opposite (56, 91)
+    A1 [+0.21 +0.31 +0.25 +0.32 +0.28 +0.28 +0.24 +0.32 +0.32 +0.25 +0.31 +0.34 +0.22 +0.34] pos 14/14
+    A2 [+0.21 +0.29 +0.31 +0.30 +0.34 +0.30 +0.31 +0.28 +0.31 +0.33 +0.27 +0.28 +0.31 +0.26] pos 14/14
+  s0_add-0.001         opposite (55, 91)
+    A1 [-0.23 -0.33 -0.23 -0.35 -0.30 -0.29 -0.26 -0.34 -0.34 -0.30 -0.32 -0.34 -0.21 -0.34] pos 0/14
+    A2 [-0.22 -0.26 -0.28 -0.29 -0.33 -0.28 -0.29 -0.29 -0.32 -0.33 -0.28 -0.26 -0.29 -0.23] pos 0/14
+  s0_frac+0.01         opposite (56, 91)
+    A1 [+0.51 +0.86 +0.62 +0.94 +0.73 +0.71 +0.69 +0.87 +0.93 +0.57 +0.80 +0.96 +0.56 +0.95] pos 14/14
+    A2 [+0.55 +0.74 +0.87 +0.82 +1.08 +0.84 +0.88 +0.78 +0.85 +0.95 +0.73 +0.83 +0.82 +0.74] pos 14/14
+  s0_frac-0.01         opposite (52, 91)
+    A1 [-0.67 -0.93 -0.63 -1.00 -0.92 -0.86 -0.77 -1.00 -0.95 -0.79 -0.86 -1.07 -0.70 -1.00] pos 0/14
+    A2 [-0.60 -0.73 -0.75 -0.82 -1.01 -0.78 -0.82 -0.78 -0.80 -0.94 -0.70 -0.78 -0.79 -0.65] pos 0/14
+  s1_add+0.001         opposite (57, 91)
+    A1 [-0.58 -0.64 -0.59 -0.65 -0.62 -0.63 -0.58 -0.65 -0.68 -0.61 -0.63 -0.65 -0.57 -0.62] pos 0/14
+    A2 [-0.41 -0.42 -0.44 -0.43 -0.44 -0.44 -0.41 -0.44 -0.45 -0.44 -0.43 -0.44 -0.42 -0.38] pos 0/14
+  s1_add-0.001         opposite (54, 91)
+    A1 [+0.53 +0.65 +0.59 +0.65 +0.60 +0.61 +0.58 +0.63 +0.64 +0.59 +0.63 +0.65 +0.57 +0.65] pos 14/14
+    A2 [+0.40 +0.44 +0.45 +0.43 +0.43 +0.45 +0.41 +0.40 +0.45 +0.46 +0.43 +0.41 +0.43 +0.40] pos 14/14
+  s1_frac+0.01         opposite (54, 91)
+    A1 [-0.80 -0.90 -0.81 -1.03 -1.03 -0.90 -0.93 -0.99 -0.94 -0.90 -0.86 -1.00 -0.80 -0.95] pos 0/14
+    A2 [-0.54 -0.57 -0.59 -0.58 -0.68 -0.62 -0.62 -0.63 -0.63 -0.69 -0.63 -0.57 -0.60 -0.56] pos 0/14
+  s1_frac-0.01         opposite (57, 91)
+    A1 [+0.74 +0.91 +0.80 +0.94 +1.02 +0.87 +0.96 +0.96 +0.94 +0.86 +0.88 +0.97 +0.76 +0.95] pos 14/14
+    A2 [+0.49 +0.59 +0.63 +0.56 +0.70 +0.60 +0.61 +0.62 +0.63 +0.66 +0.60 +0.57 +0.61 +0.61] pos 14/14
+  all_add+0.001        opposite (57, 91)
+    A1 [-0.29 -0.31 -0.26 -0.33 -0.23 -0.30 -0.19 -0.32 -0.36 -0.25 -0.31 -0.32 -0.22 -0.31] pos 0/14
+    A2 [-0.26 -0.26 -0.27 -0.28 -0.27 -0.27 -0.24 -0.23 -0.29 -0.26 -0.23 -0.28 -0.25 -0.22] pos 0/14
+  all_add-0.001        opposite (54, 91)
+    A1 [+0.23 +0.33 +0.26 +0.31 +0.21 +0.26 +0.18 +0.28 +0.31 +0.21 +0.30 +0.31 +0.20 +0.33] pos 14/14
+    A2 [+0.24 +0.28 +0.29 +0.31 +0.26 +0.29 +0.25 +0.24 +0.29 +0.28 +0.23 +0.29 +0.27 +0.23] pos 14/14
+
+## Step 2 perturbations (B/perturb_repeat)
+
+cortical_GM: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (17, 21)
+    A1 [+0.96 +1.11 +1.10 +1.01 +1.10 +1.00 +1.09] pos 7/7
+    A2 [-0.55 -0.59 -0.61 -0.60 -0.63 -0.66 -0.56] pos 0/7
+  hiB_add-0.001        opposite (19, 21)
+    A1 [-0.89 -1.13 -1.06 -1.02 -1.15 -0.99 -1.00] pos 0/7
+    A2 [+0.56 +0.57 +0.57 +0.60 +0.60 +0.63 +0.61] pos 7/7
+  hiB_frac+0.01        opposite (17, 21)
+    A1 [+0.45 +0.53 +0.54 +0.41 +0.47 +0.51 +0.53] pos 7/7
+    A2 [-0.23 -0.22 -0.20 -0.23 -0.22 -0.27 -0.23] pos 0/7
+  hiB_frac-0.01        opposite (18, 21)
+    A1 [-0.49 -0.53 -0.47 -0.47 -0.57 -0.44 -0.53] pos 0/7
+    A2 [+0.25 +0.19 +0.19 +0.20 +0.21 +0.28 +0.26] pos 7/7
+  baseline_frac+0.01   opposite (18, 21)
+    A1 [+0.33 +0.37 +0.40 +0.37 +0.39 +0.42 +0.35] pos 7/7
+    A2 [-0.12 -0.14 -0.18 -0.12 -0.18 -0.25 -0.18] pos 0/7
+  baseline_frac-0.01   opposite (18, 21)
+    A1 [-0.32 -0.42 -0.33 -0.43 -0.54 -0.40 -0.33] pos 0/7
+    A2 [+0.16 +0.13 +0.11 +0.14 +0.19 +0.21 +0.17] pos 7/7
+  s0_add+0.001         opposite (18, 21)
+    A1 [-0.48 -0.78 -0.69 -0.70 -0.79 -0.62 -0.71] pos 0/7
+    A2 [+0.48 +0.44 +0.43 +0.51 +0.49 +0.53 +0.52] pos 7/7
+  s0_add-0.001         opposite (19, 21)
+    A1 [+0.61 +0.70 +0.69 +0.71 +0.72 +0.65 +0.67] pos 7/7
+    A2 [-0.45 -0.46 -0.50 -0.49 -0.50 -0.55 -0.52] pos 0/7
+  s0_frac+0.01         opposite (18, 21)
+    A1 [-1.06 -1.40 -1.21 -1.27 -1.42 -1.17 -1.34] pos 0/7
+    A2 [+0.96 +0.85 +0.82 +0.88 +0.90 +1.00 +0.93] pos 7/7
+  s0_frac-0.01         opposite (17, 21)
+    A1 [+1.03 +1.29 +1.25 +1.16 +1.38 +1.08 +1.23] pos 7/7
+    A2 [-0.94 -0.94 -0.97 -0.86 -0.92 -0.99 -1.02] pos 0/7
+  s1_add+0.001         opposite (19, 21)
+    A1 [+0.42 +0.64 +0.60 +0.64 +0.60 +0.48 +0.50] pos 7/7
+    A2 [-0.73 -0.74 -0.77 -0.79 -0.78 -0.79 -0.73] pos 0/7
+  s1_add-0.001         opposite (18, 21)
+    A1 [-0.36 -0.61 -0.59 -0.66 -0.62 -0.49 -0.53] pos 0/7
+    A2 [+0.72 +0.77 +0.71 +0.79 +0.77 +0.78 +0.82] pos 7/7
+  s1_frac+0.01         opposite (18, 21)
+    A1 [+0.21 +0.32 +0.34 +0.35 +0.33 +0.27 +0.28] pos 7/7
+    A2 [-0.52 -0.49 -0.55 -0.54 -0.52 -0.61 -0.61] pos 0/7
+  s1_frac-0.01         opposite (18, 21)
+    A1 [-0.10 -0.41 -0.33 -0.35 -0.40 -0.22 -0.32] pos 0/7
+    A2 [+0.55 +0.51 +0.48 +0.54 +0.50 +0.56 +0.61] pos 7/7
+  all_add+0.001        opposite (19, 21)
+    A1 [+0.79 +0.94 +0.96 +0.99 +0.97 +0.86 +0.90] pos 7/7
+    A2 [-0.82 -0.88 -0.87 -0.90 -0.89 -0.87 -0.80] pos 0/7
+  all_add-0.001        opposite (18, 21)
+    A1 [-0.72 -1.00 -0.92 -0.97 -1.00 -0.81 -0.90] pos 0/7
+    A2 [+0.85 +0.90 +0.85 +0.88 +0.88 +0.85 +0.91] pos 7/7
+
+caudate: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (15, 21)
+    A1 [+0.57 +1.05 +1.04 +0.89 +0.81 +0.97 +0.68] pos 7/7
+    A2 [-0.36 -0.61 -0.55 -0.41 -0.41 -0.52 -0.37] pos 0/7
+  hiB_add-0.001        opposite (16, 21)
+    A1 [-0.57 -0.78 -1.21 -1.01 -0.86 -1.03 -0.69] pos 0/7
+    A2 [+0.41 +0.47 +0.58 +0.47 +0.58 +0.56 +0.47] pos 7/7
+  hiB_frac+0.01        opposite (15, 21)
+    A1 [+0.33 +0.60 +0.61 +0.56 +0.39 +0.71 +0.34] pos 7/7
+    A2 [-0.18 -0.31 -0.30 -0.21 -0.22 -0.26 -0.16] pos 0/7
+  hiB_frac-0.01        opposite (17, 21)
+    A1 [-0.33 -0.50 -0.74 -0.67 -0.47 -0.71 -0.38] pos 0/7
+    A2 [+0.14 +0.19 +0.32 +0.23 +0.31 +0.28 +0.24] pos 7/7
+  baseline_frac+0.01   opposite (15, 21)
+    A1 [+0.17 +0.29 +0.29 +0.28 +0.13 +0.22 +0.17] pos 7/7
+    A2 [+0.10 -0.23 -0.16 -0.06 -0.07 -0.13 +0.09] pos 2/7
+  baseline_frac-0.01   opposite (17, 21)
+    A1 [-0.16 -0.36 -0.29 -0.22 -0.12 -0.24 -0.14] pos 0/7
+    A2 [-0.08 +0.12 +0.19 +0.05 +0.22 +0.16 +0.04] pos 6/7
+  s0_add+0.001         opposite (18, 21)
+    A1 [-0.12 -0.33 -0.71 -0.58 -0.42 -0.54 -0.18] pos 0/7
+    A2 [+0.28 +0.39 +0.51 +0.42 +0.51 +0.51 +0.39] pos 7/7
+  s0_add-0.001         opposite (15, 21)
+    A1 [+0.14 +0.58 +0.64 +0.46 +0.33 +0.52 +0.21] pos 7/7
+    A2 [-0.23 -0.56 -0.51 -0.40 -0.37 -0.44 -0.30] pos 0/7
+  s0_frac+0.01         opposite (16, 21)
+    A1 [-0.32 -0.98 -1.31 -0.91 -0.91 -1.15 -0.51] pos 0/7
+    A2 [+0.80 +1.01 +0.91 +0.81 +0.98 +0.95 +0.79] pos 7/7
+  s0_frac-0.01         opposite (15, 21)
+    A1 [+0.45 +1.18 +0.99 +0.96 +0.79 +0.89 +0.58] pos 7/7
+    A2 [-0.56 -1.11 -0.91 -0.84 -0.75 -0.94 -0.68] pos 0/7
+  s1_add+0.001         opposite (15, 21)
+    A1 [-0.18 +0.27 +0.39 +0.14 +0.18 +0.14 +0.06] pos 6/7
+    A2 [-0.57 -0.70 -0.68 -0.63 -0.62 -0.65 -0.58] pos 0/7
+  s1_add-0.001         opposite (15, 21)
+    A1 [+0.06 -0.12 -0.52 -0.29 -0.28 -0.26 -0.10] pos 1/7
+    A2 [+0.68 +0.67 +0.69 +0.62 +0.71 +0.70 +0.65] pos 7/7
+  s1_frac+0.01         opposite (15, 21)
+    A1 [-0.22 +0.23 +0.29 +0.09 +0.11 +0.12 -0.06] pos 5/7
+    A2 [-0.39 -0.64 -0.58 -0.50 -0.46 -0.54 -0.44] pos 0/7
+  s1_frac-0.01         opposite (16, 21)
+    A1 [+0.11 +0.00 -0.33 -0.18 -0.11 -0.15 -0.02] pos 2/7
+    A2 [+0.45 +0.46 +0.57 +0.49 +0.61 +0.58 +0.54] pos 7/7
+  all_add+0.001        opposite (15, 21)
+    A1 [+0.29 +0.76 +0.80 +0.60 +0.64 +0.59 +0.40] pos 7/7
+    A2 [-0.70 -0.83 -0.72 -0.71 -0.76 -0.70 -0.66] pos 0/7
+  all_add-0.001        opposite (16, 21)
+    A1 [-0.33 -0.57 -0.95 -0.68 -0.74 -0.64 -0.51] pos 0/7
+    A2 [+0.70 +0.82 +0.76 +0.68 +0.79 +0.76 +0.76] pos 7/7
+
+putamen: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (8, 21)
+    A1 [+0.60 +0.62 +0.57 +0.55 +0.43 +0.68 +0.40] pos 7/7
+    A2 [-0.29 -0.40 -0.38 -0.29 -0.31 -0.34 -0.14] pos 0/7
+  hiB_add-0.001        opposite (11, 21)
+    A1 [-0.51 -0.59 -0.73 -0.56 -0.57 -0.63 -0.36] pos 0/7
+    A2 [+0.31 +0.42 +0.35 +0.31 +0.31 +0.35 +0.14] pos 7/7
+  hiB_frac+0.01        opposite (10, 21)
+    A1 [+0.47 +0.47 +0.39 +0.35 +0.27 +0.56 +0.29] pos 7/7
+    A2 [-0.19 -0.24 -0.22 -0.18 -0.22 -0.23 -0.13] pos 0/7
+  hiB_frac-0.01        opposite (12, 21)
+    A1 [-0.36 -0.44 -0.47 -0.40 -0.42 -0.42 -0.23] pos 0/7
+    A2 [+0.21 +0.28 +0.19 +0.17 +0.20 +0.21 +0.11] pos 7/7
+  baseline_frac+0.01   opposite (8, 21)
+    A1 [+0.25 +0.25 +0.19 +0.17 +0.19 +0.22 +0.16] pos 7/7
+    A2 [-0.06 -0.13 -0.11 -0.03 -0.07 -0.11 -0.00] pos 0/7
+  baseline_frac-0.01   opposite (9, 21)
+    A1 [-0.23 -0.18 -0.18 -0.16 -0.25 -0.14 -0.20] pos 0/7
+    A2 [+0.14 +0.16 +0.07 +0.06 +0.13 +0.09 +0.01] pos 7/7
+  s0_add+0.001         opposite (11, 21)
+    A1 [-0.17 -0.17 -0.32 -0.19 -0.17 -0.20 -0.01] pos 0/7
+    A2 [+0.39 +0.46 +0.37 +0.38 +0.40 +0.37 +0.27] pos 7/7
+  s0_add-0.001         opposite (9, 21)
+    A1 [+0.21 +0.24 +0.17 +0.17 +0.02 +0.26 +0.11] pos 7/7
+    A2 [-0.35 -0.46 -0.43 -0.34 -0.37 -0.39 -0.25] pos 0/7
+  s0_frac+0.01         opposite (12, 21)
+    A1 [-0.28 -0.42 -0.55 -0.33 -0.39 -0.57 -0.16] pos 0/7
+    A2 [+0.92 +0.96 +0.81 +0.81 +0.95 +0.91 +0.59] pos 7/7
+  s0_frac-0.01         opposite (10, 21)
+    A1 [+0.50 +0.47 +0.35 +0.35 +0.13 +0.59 +0.15] pos 7/7
+    A2 [-0.72 -0.96 -0.84 -0.73 -0.74 -0.85 -0.59] pos 0/7
+  s1_add+0.001         opposite (9, 21)
+    A1 [-0.13 -0.12 -0.14 -0.13 -0.27 -0.07 -0.21] pos 0/7
+    A2 [-0.48 -0.62 -0.65 -0.53 -0.58 -0.57 -0.41] pos 0/7
+  s1_add-0.001         opposite (11, 21)
+    A1 [+0.20 +0.16 +0.01 +0.15 +0.17 +0.16 +0.34] pos 7/7
+    A2 [+0.53 +0.58 +0.59 +0.57 +0.54 +0.55 +0.41] pos 7/7
+  s1_frac+0.01         opposite (9, 21)
+    A1 [-0.14 -0.13 -0.17 -0.18 -0.34 -0.10 -0.30] pos 0/7
+    A2 [-0.49 -0.67 -0.57 -0.50 -0.54 -0.53 -0.45] pos 0/7
+  s1_frac-0.01         opposite (11, 21)
+    A1 [+0.23 +0.20 +0.06 +0.19 +0.23 +0.18 +0.44] pos 7/7
+    A2 [+0.58 +0.62 +0.52 +0.57 +0.60 +0.56 +0.47] pos 7/7
+  all_add+0.001        opposite (9, 21)
+    A1 [+0.26 +0.30 +0.25 +0.23 +0.04 +0.36 +0.07] pos 7/7
+    A2 [-0.41 -0.51 -0.58 -0.48 -0.49 -0.52 -0.31] pos 0/7
+  all_add-0.001        opposite (12, 21)
+    A1 [-0.14 -0.21 -0.39 -0.25 -0.17 -0.28 +0.02] pos 1/7
+    A2 [+0.49 +0.56 +0.56 +0.50 +0.47 +0.53 +0.31] pos 7/7
+
+cerebellar_cortex: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (5, 21)
+    A1 [-0.01 +0.03 +0.06 +0.03 +0.13 +0.01 +0.06] pos 6/7
+    A2 [-0.11 -0.12 -0.13 -0.15 -0.16 -0.13 -0.09] pos 0/7
+  hiB_add-0.001        opposite (7, 21)
+    A1 [-0.04 -0.09 -0.09 -0.11 -0.17 -0.02 -0.08] pos 0/7
+    A2 [+0.11 +0.11 +0.14 +0.18 +0.16 +0.14 +0.09] pos 7/7
+  hiB_frac+0.01        opposite (6, 21)
+    A1 [-0.02 +0.02 +0.01 +0.01 +0.17 +0.01 +0.07] pos 6/7
+    A2 [-0.09 -0.11 -0.12 -0.15 -0.17 -0.14 -0.10] pos 0/7
+  hiB_frac-0.01        opposite (8, 21)
+    A1 [-0.02 -0.08 -0.10 -0.11 -0.22 -0.03 -0.08] pos 0/7
+    A2 [+0.10 +0.10 +0.14 +0.16 +0.18 +0.13 +0.10] pos 7/7
+  baseline_frac+0.01   opposite (7, 21)
+    A1 [+0.11 +0.05 +0.02 +0.01 -0.00 +0.03 +0.01] pos 6/7
+    A2 [-0.02 -0.06 -0.08 -0.05 -0.15 -0.11 -0.07] pos 0/7
+  baseline_frac-0.01   opposite (8, 21)
+    A1 [-0.11 -0.07 -0.07 -0.01 -0.02 +0.01 -0.05] pos 1/7
+    A2 [+0.03 +0.02 +0.11 +0.09 +0.18 +0.13 +0.06] pos 7/7
+  s0_add+0.001         opposite (8, 21)
+    A1 [+0.25 +0.25 +0.26 +0.27 +0.24 +0.33 +0.27] pos 7/7
+    A2 [+0.26 +0.26 +0.31 +0.29 +0.34 +0.33 +0.28] pos 7/7
+  s0_add-0.001         opposite (7, 21)
+    A1 [-0.29 -0.30 -0.30 -0.33 -0.27 -0.32 -0.30] pos 0/7
+    A2 [-0.25 -0.28 -0.31 -0.28 -0.32 -0.31 -0.28] pos 0/7
+  s0_frac+0.01         opposite (9, 21)
+    A1 [+0.66 +0.67 +0.70 +0.68 +0.72 +0.88 +0.75] pos 7/7
+    A2 [+0.62 +0.66 +0.92 +0.81 +1.10 +0.92 +0.81] pos 7/7
+  s0_frac-0.01         opposite (6, 21)
+    A1 [-0.71 -0.77 -0.85 -0.83 -0.86 -0.98 -0.90] pos 0/7
+    A2 [-0.65 -0.69 -0.86 -0.79 -0.97 -0.91 -0.80] pos 0/7
+  s1_add+0.001         opposite (5, 21)
+    A1 [-0.62 -0.65 -0.61 -0.63 -0.61 -0.67 -0.61] pos 0/7
+    A2 [-0.41 -0.42 -0.43 -0.44 -0.42 -0.42 -0.42] pos 0/7
+  s1_add-0.001         opposite (7, 21)
+    A1 [+0.57 +0.59 +0.60 +0.59 +0.59 +0.64 +0.62] pos 7/7
+    A2 [+0.40 +0.40 +0.43 +0.43 +0.42 +0.46 +0.41] pos 7/7
+  s1_frac+0.01         opposite (6, 21)
+    A1 [-0.80 -0.88 -0.90 -0.92 -1.00 -0.98 -0.95] pos 0/7
+    A2 [-0.56 -0.58 -0.66 -0.54 -0.72 -0.66 -0.66] pos 0/7
+  s1_frac-0.01         opposite (8, 21)
+    A1 [+0.76 +0.81 +0.85 +0.90 +0.97 +0.98 +0.93] pos 7/7
+    A2 [+0.55 +0.55 +0.63 +0.57 +0.70 +0.68 +0.62] pos 7/7
+  all_add+0.001        opposite (5, 21)
+    A1 [-0.34 -0.30 -0.26 -0.29 -0.22 -0.30 -0.26] pos 0/7
+    A2 [-0.26 -0.26 -0.26 -0.30 -0.25 -0.24 -0.22] pos 0/7
+  all_add-0.001        opposite (7, 21)
+    A1 [+0.31 +0.26 +0.25 +0.22 +0.20 +0.28 +0.27] pos 7/7
+    A2 [+0.26 +0.25 +0.27 +0.30 +0.25 +0.27 +0.22] pos 7/7
+
+## Step 3 nuisance attribution (raw/B/step3; references rebuilt here, pairwise leave-two-out)
+
+cortical_GM: ordinary A1/A2 opposite (79, 91)
+  A8-weight check (own A8 geometry weights x arm conditional rates): opposite (2, 91)
+  adverse control, full geometry freezing at the prior geometry marginal (RDR §2): opposite (10, 91)
+  w0.02_zero A8 band weights opposite (73, 91) | A1-A2 band overlap 0.823 drift 0.0005 occupancy 22
+    cutoff 0.001  retain_own             cross-arm reference opposite 12/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 12/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 17/91, median unsupported mass 0.0042
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 14/91, median unsupported mass 0.0042
+    cutoff 0.05   retain_own             cross-arm reference opposite 79/91, median unsupported mass 0.9445
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 6/91, median unsupported mass 0.9445
+  w0.02_half A8 band weights opposite (70, 91) | A1-A2 band overlap 0.822 drift 0.0005 occupancy 21
+    cutoff 0.001  retain_own             cross-arm reference opposite 15/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 15/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 15/91, median unsupported mass 0.0055
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 15/91, median unsupported mass 0.0055
+    cutoff 0.05   retain_own             cross-arm reference opposite 79/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_zero A8 band weights opposite (67, 91) | A1-A2 band overlap 0.811 drift 0.0004 occupancy 36
+    cutoff 0.001  retain_own             cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 44/91, median unsupported mass 0.0370
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 17/91, median unsupported mass 0.0370
+    cutoff 0.05   retain_own             cross-arm reference opposite 79/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_half A8 band weights opposite (66, 91) | A1-A2 band overlap 0.807 drift 0.0004 occupancy 37
+    cutoff 0.001  retain_own             cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 49/91, median unsupported mass 0.0394
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 15/91, median unsupported mass 0.0394
+    cutoff 0.05   retain_own             cross-arm reference opposite 79/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.04_zero A8 band weights opposite (75, 91) | A1-A2 band overlap 0.825 drift 0.0008 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 49/91, median unsupported mass 0.0646
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 12/91, median unsupported mass 0.0646
+  w0.04_half A8 band weights opposite (75, 91) | A1-A2 band overlap 0.825 drift 0.0009 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 13/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 13/91, median unsupported mass 0.0007
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 14/91, median unsupported mass 0.0007
+    cutoff 0.05   retain_own             cross-arm reference opposite 50/91, median unsupported mass 0.0784
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 15/91, median unsupported mass 0.0784
+
+caudate: ordinary A1/A2 opposite (73, 91)
+  A8-weight check (own A8 geometry weights x arm conditional rates): opposite (4, 91)
+  adverse control, full geometry freezing at the prior geometry marginal (RDR §2): opposite (8, 91)
+  w0.02_zero A8 band weights opposite (52, 91) | A1-A2 band overlap 0.833 drift 0.0005 occupancy 21
+    cutoff 0.001  retain_own             cross-arm reference opposite 20/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 20/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 20/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 20/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 73/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.02_half A8 band weights opposite (49, 91) | A1-A2 band overlap 0.833 drift 0.0005 occupancy 20
+    cutoff 0.001  retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 20/91, median unsupported mass 0.0001
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0001
+    cutoff 0.05   retain_own             cross-arm reference opposite 73/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_zero A8 band weights opposite (49, 91) | A1-A2 band overlap 0.822 drift 0.0004 occupancy 35
+    cutoff 0.001  retain_own             cross-arm reference opposite 22/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 22/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 34/91, median unsupported mass 0.0232
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 20/91, median unsupported mass 0.0232
+    cutoff 0.05   retain_own             cross-arm reference opposite 73/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_half A8 band weights opposite (49, 91) | A1-A2 band overlap 0.818 drift 0.0004 occupancy 35
+    cutoff 0.001  retain_own             cross-arm reference opposite 24/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 24/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 34/91, median unsupported mass 0.0365
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 20/91, median unsupported mass 0.0365
+    cutoff 0.05   retain_own             cross-arm reference opposite 73/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.04_zero A8 band weights opposite (50, 91) | A1-A2 band overlap 0.835 drift 0.0008 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 36/91, median unsupported mass 0.0525
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 17/91, median unsupported mass 0.0525
+  w0.04_half A8 band weights opposite (52, 91) | A1-A2 band overlap 0.835 drift 0.0008 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 19/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 19/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 19/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 19/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 34/91, median unsupported mass 0.0648
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 19/91, median unsupported mass 0.0648
+
+putamen: ordinary A1/A2 opposite (51, 91)
+  A8-weight check (own A8 geometry weights x arm conditional rates): opposite (0, 91)
+  adverse control, full geometry freezing at the prior geometry marginal (RDR §2): opposite (6, 91)
+  w0.02_zero A8 band weights opposite (21, 91) | A1-A2 band overlap 0.808 drift 0.0006 occupancy 20
+    cutoff 0.001  retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 20/91, median unsupported mass 0.0075
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0075
+    cutoff 0.05   retain_own             cross-arm reference opposite 47/91, median unsupported mass 0.5714
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 23/91, median unsupported mass 0.5714
+  w0.02_half A8 band weights opposite (21, 91) | A1-A2 band overlap 0.809 drift 0.0006 occupancy 20
+    cutoff 0.001  retain_own             cross-arm reference opposite 22/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 22/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0086
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 20/91, median unsupported mass 0.0086
+    cutoff 0.05   retain_own             cross-arm reference opposite 45/91, median unsupported mass 0.5785
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 16/91, median unsupported mass 0.5785
+  w0.01_zero A8 band weights opposite (23, 91) | A1-A2 band overlap 0.802 drift 0.0004 occupancy 34
+    cutoff 0.001  retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 23/91, median unsupported mass 0.0357
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 19/91, median unsupported mass 0.0357
+    cutoff 0.05   retain_own             cross-arm reference opposite 51/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_half A8 band weights opposite (22, 91) | A1-A2 band overlap 0.798 drift 0.0004 occupancy 34
+    cutoff 0.001  retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 20/91, median unsupported mass 0.0352
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 19/91, median unsupported mass 0.0352
+    cutoff 0.05   retain_own             cross-arm reference opposite 51/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.04_zero A8 band weights opposite (20, 91) | A1-A2 band overlap 0.810 drift 0.0008 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 20/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.1005
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 19/91, median unsupported mass 0.1005
+  w0.04_half A8 band weights opposite (21, 91) | A1-A2 band overlap 0.811 drift 0.0010 occupancy 12
+    cutoff 0.001  retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 21/91, median unsupported mass 0.0005
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 21/91, median unsupported mass 0.0005
+    cutoff 0.05   retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.0608
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 20/91, median unsupported mass 0.0608
+
+cerebellar_cortex: ordinary A1/A2 opposite (57, 91)
+  A8-weight check (own A8 geometry weights x arm conditional rates): opposite (4, 91)
+  adverse control, full geometry freezing at the prior geometry marginal (RDR §2): opposite (10, 91)
+  w0.02_zero A8 band weights opposite (25, 91) | A1-A2 band overlap 0.756 drift 0.0007 occupancy 18
+    cutoff 0.001  retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 26/91, median unsupported mass 0.0018
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 24/91, median unsupported mass 0.0018
+    cutoff 0.05   retain_own             cross-arm reference opposite 38/91, median unsupported mass 0.4838
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 26/91, median unsupported mass 0.4838
+  w0.02_half A8 band weights opposite (24, 91) | A1-A2 band overlap 0.757 drift 0.0009 occupancy 18
+    cutoff 0.001  retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 26/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 34/91, median unsupported mass 0.4743
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 27/91, median unsupported mass 0.4743
+  w0.01_zero A8 band weights opposite (20, 91) | A1-A2 band overlap 0.749 drift 0.0006 occupancy 29
+    cutoff 0.001  retain_own             cross-arm reference opposite 24/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 24/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 24/91, median unsupported mass 0.0514
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0514
+    cutoff 0.05   retain_own             cross-arm reference opposite 57/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.01_half A8 band weights opposite (20, 91) | A1-A2 band overlap 0.750 drift 0.0006 occupancy 29
+    cutoff 0.001  retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 24/91, median unsupported mass 0.0579
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 24/91, median unsupported mass 0.0579
+    cutoff 0.05   retain_own             cross-arm reference opposite 57/91, median unsupported mass 1.0000
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 0/91, median unsupported mass 1.0000
+  w0.04_zero A8 band weights opposite (24, 91) | A1-A2 band overlap 0.759 drift 0.0012 occupancy 11
+    cutoff 0.001  retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.05   retain_own             cross-arm reference opposite 23/91, median unsupported mass 0.0859
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 27/91, median unsupported mass 0.0859
+  w0.04_half A8 band weights opposite (26, 91) | A1-A2 band overlap 0.760 drift 0.0013 occupancy 11
+    cutoff 0.001  retain_own             cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.001  renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0000
+    cutoff 0.01   retain_own             cross-arm reference opposite 26/91, median unsupported mass 0.0018
+    cutoff 0.01   renormalize_supported  cross-arm reference opposite 24/91, median unsupported mass 0.0018
+    cutoff 0.05   retain_own             cross-arm reference opposite 23/91, median unsupported mass 0.0957
+    cutoff 0.05   renormalize_supported  cross-arm reference opposite 25/91, median unsupported mass 0.0957
+
+cortex primary ('w0.02_zero', 0.01, 'retain_own'): 17/91 opposite; range over all bins/cutoffs/treatments 0-79 -> attribution UNSTABLE
+
+## Dictionary controls (A/controlsA) - internal estimator validation only
+  RDR §2 A1_D19 20-25: positive 307/369 median +2.28 (expected 307, +2.28)
+  RDR §2 A1_D19 50-60: positive 307/369 median +1.57 (expected 307, +1.57)
+  RDR §2 A1_D19 60-70: positive 301/369 median +1.25 (expected 301, +1.25)
+  RDR §2 A1_D19 70-80: positive 296/369 median +0.87 (expected 296, +0.87)
+  RDR §2 A2_D49 20-25: positive 331/369 median +3.63 (expected 331, +3.63)
+  RDR §2 A2_D49 50-60: positive 345/369 median +2.38 (expected 345, +2.38)
+  RDR §2 A2_D49 60-70: positive 344/369 median +1.84 (expected 344, +1.84)
+  RDR §2 A2_D49 70-80: positive 342/369 median +1.46 (expected 342, +1.46)
+  A1_D19 V0_baseline                    REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.262/0.264 | false gaps random 0.018 v_i-shift 0.998 (median shift -5.57) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.665 70->60 0.660 median step +1.96 | |dK|>margin across geometry 0.868 noise-only 0.449 | Spearman(K, v_i) -0.216
+  A1_D19 V0_baseline@temporal           REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.258/0.260 | false gaps random 0.007 v_i-shift 0.993 (median shift -4.90) | half steps 60->65 1.000 65->70 0.998
+                                        voxel: 60->70 0.639 70->60 0.635 median step +2.19 | |dK|>margin across geometry 0.879 noise-only 0.612 | Spearman(K, v_i) -0.210
+  A2_D49 V0_baseline                    REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.068/0.070 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.20) | half steps 60->65 0.998 65->70 0.998
+                                        voxel: 60->70 0.733 70->60 0.732 median step +2.38 | |dK|>margin across geometry 0.833 noise-only 0.404 | Spearman(K, v_i) -0.029
+  A2_D49 V0_baseline@temporal           REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.098/0.097 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.26) | half steps 60->65 0.995 65->70 0.998
+                                        voxel: 60->70 0.673 70->60 0.669 median step +2.35 | |dK|>margin across geometry 0.843 noise-only 0.573 | Spearman(K, v_i) -0.023
+
+## Dictionary controls (B/controlsB) - internal estimator validation only
+  A1_D19 V1_thermal_disc                REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.283/0.284 | false gaps random 0.028 v_i-shift 0.995 (median shift -5.87) | half steps 60->65 0.998 65->70 1.000
+                                        voxel: 60->70 0.665 70->60 0.660 median step +2.11 | |dK|>margin across geometry 0.873 noise-only 0.483 | Spearman(K, v_i) -0.216
+  A1_D19 V2_bounded_baseline            REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.255/0.261 | false gaps random 0.015 v_i-shift 0.995 (median shift -5.47) | half steps 60->65 0.998 65->70 1.000
+                                        voxel: 60->70 0.664 70->60 0.659 median step +1.96 | |dK|>margin across geometry 0.868 noise-only 0.453 | Spearman(K, v_i) -0.215
+  A1_D19 V3_bretthorst                  REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.206/0.204 | false gaps random 0.013 v_i-shift 0.290 (median shift -1.85) | half steps 60->65 0.983 65->70 0.938
+                                        voxel: 60->70 0.592 70->60 0.590 median step +1.76 | |dK|>margin across geometry 0.890 noise-only 0.751 | Spearman(K, v_i) -0.063
+  A1_D19 V4_magnitude_rician            REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.082/0.084 | false gaps random 0.000 v_i-shift 0.282 (median shift -2.06) | half steps 60->65 0.995 65->70 0.985
+                                        voxel: 60->70 0.650 70->60 0.648 median step +0.85 | |dK|>margin across geometry 0.749 noise-only 0.235 | Spearman(K, v_i) -0.204
+  A1_D19 V1s_disc_half                  REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.367/0.361 | false gaps random 0.048 v_i-shift 0.998 (median shift -6.75) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.656 70->60 0.654 median step +2.77 | |dK|>margin across geometry 0.895 noise-only 0.652 | Spearman(K, v_i) -0.209
+  A1_D19 V1s_disc_double                REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.158/0.159 | false gaps random 0.000 v_i-shift 0.995 (median shift -4.16) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.679 70->60 0.678 median step +1.20 | |dK|>margin across geometry 0.813 noise-only 0.210 | Spearman(K, v_i) -0.234
+  A1_D19 V2s_bounded_5pct               REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.254/0.261 | false gaps random 0.015 v_i-shift 0.995 (median shift -5.35) | half steps 60->65 0.998 65->70 1.000
+                                        voxel: 60->70 0.664 70->60 0.659 median step +1.95 | |dK|>margin across geometry 0.867 noise-only 0.452 | Spearman(K, v_i) -0.213
+  A1_D19 V4u_magnitude_uncorrected      REGION: 60->70 correct 0.917 70->60 correct 0.877 slope 0.047/0.046 | false gaps random 0.000 v_i-shift 0.033 (median shift -1.34) | half steps 60->65 0.620 65->70 0.838
+                                        voxel: 60->70 0.638 70->60 0.639 median step +2.51 | |dK|>margin across geometry 0.888 noise-only 0.558 | Spearman(K, v_i) -0.115
+  A1_D19 V4s_magnitude_rician_temporal  REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.101/0.100 | false gaps random 0.003 v_i-shift 0.640 (median shift -2.60) | half steps 60->65 0.990 65->70 0.998
+                                        voxel: 60->70 0.686 70->60 0.687 median step +0.53 | |dK|>margin across geometry 0.718 noise-only 0.191 | Spearman(K, v_i) -0.172
+  A1_D19 CSF f=0    voxel median bias vs f=0 +0.00 s^-1 (dictionary-wide median shift +0.00), voxel |dK| > margin vs f=0 0.000; REGION 60->70 1.000 70->60 1.000 slope 0.238
+  A1_D19 CSF f=0.05 voxel median bias vs f=0 +0.39 s^-1 (dictionary-wide median shift +0.84), voxel |dK| > margin vs f=0 0.114; REGION 60->70 1.000 70->60 1.000 slope 0.242
+  A1_D19 CSF f=0.1  voxel median bias vs f=0 +0.78 s^-1 (dictionary-wide median shift +1.64), voxel |dK| > margin vs f=0 0.236; REGION 60->70 1.000 70->60 1.000 slope 0.231
+  A1_D19 CSF f=0.2  voxel median bias vs f=0 +1.58 s^-1 (dictionary-wide median shift +3.48), voxel |dK| > margin vs f=0 0.490; REGION 60->70 1.000 70->60 1.000 slope 0.211
+  A2_D49 V1_thermal_disc                REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.077/0.076 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.28) | half steps 60->65 0.995 65->70 0.998
+                                        voxel: 60->70 0.730 70->60 0.730 median step +2.48 | |dK|>margin across geometry 0.838 noise-only 0.426 | Spearman(K, v_i) -0.019
+  A2_D49 V2_bounded_baseline            REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.065/0.065 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.19) | half steps 60->65 0.985 65->70 1.000
+                                        voxel: 60->70 0.728 70->60 0.727 median step +2.40 | |dK|>margin across geometry 0.835 noise-only 0.424 | Spearman(K, v_i) -0.026
+  A2_D49 V3_bretthorst                  REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.179/0.182 | false gaps random 0.000 v_i-shift 0.000 (median shift -0.11) | half steps 60->65 0.990 65->70 0.970
+                                        voxel: 60->70 0.650 70->60 0.648 median step +2.41 | |dK|>margin across geometry 0.873 noise-only 0.633 | Spearman(K, v_i) -0.073
+  A2_D49 V4_magnitude_rician            REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.198/0.198 | false gaps random 0.003 v_i-shift 0.343 (median shift -2.47) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.746 70->60 0.747 median step +1.34 | |dK|>margin across geometry 0.742 noise-only 0.215 | Spearman(K, v_i) -0.106
+  A2_D49 V1s_disc_half                  REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.129/0.130 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.80) | half steps 60->65 0.998 65->70 1.000
+                                        voxel: 60->70 0.705 70->60 0.701 median step +2.95 | |dK|>margin across geometry 0.864 noise-only 0.570 | Spearman(K, v_i) +0.037
+  A2_D49 V1s_disc_double                REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.059/0.059 | false gaps random 0.000 v_i-shift 0.003 (median shift -0.85) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.789 70->60 0.789 median step +1.59 | |dK|>margin across geometry 0.796 noise-only 0.167 | Spearman(K, v_i) -0.124
+  A2_D49 V2s_bounded_5pct               REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.064/0.065 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.19) | half steps 60->65 0.993 65->70 1.000
+                                        voxel: 60->70 0.729 70->60 0.728 median step +2.39 | |dK|>margin across geometry 0.834 noise-only 0.421 | Spearman(K, v_i) -0.026
+  A2_D49 V4u_magnitude_uncorrected      REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.187/0.179 | false gaps random 0.005 v_i-shift 0.005 (median shift -0.91) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.727 70->60 0.725 median step +1.44 | |dK|>margin across geometry 0.712 noise-only 0.192 | Spearman(K, v_i) +0.003
+  A2_D49 V4s_magnitude_rician_temporal  REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.138/0.137 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.09) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.688 70->60 0.688 median step +0.47 | |dK|>margin across geometry 0.590 noise-only 0.137 | Spearman(K, v_i) +0.007
+  A2_D49 CSF f=0    voxel median bias vs f=0 +0.00 s^-1 (dictionary-wide median shift +0.00), voxel |dK| > margin vs f=0 0.000; REGION 60->70 1.000 70->60 1.000 slope 0.075
+  A2_D49 CSF f=0.05 voxel median bias vs f=0 +0.15 s^-1 (dictionary-wide median shift -0.00), voxel |dK| > margin vs f=0 0.055; REGION 60->70 1.000 70->60 1.000 slope 0.065
+  A2_D49 CSF f=0.1  voxel median bias vs f=0 +0.32 s^-1 (dictionary-wide median shift +0.04), voxel |dK| > margin vs f=0 0.094; REGION 60->70 1.000 70->60 1.000 slope 0.066
+  A2_D49 CSF f=0.2  voxel median bias vs f=0 +0.72 s^-1 (dictionary-wide median shift +0.15), voxel |dK| > margin vs f=0 0.240; REGION 60->70 1.000 70->60 1.000 slope 0.067
+
+## Step 4 estimation variants (cortex, work prefix)
+  FAIL: variants/sub-004_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-004_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-005_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-005_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-006_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-006_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-007_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-007_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-008_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-008_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-009_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-009_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-010_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-010_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-012_ses-01_A1_D19: non-finite values in V4_magnitude_rician
+  FAIL: variants/sub-012_ses-01_A2_D49: non-finite values in V4_magnitude_rician
+cortical voxels with a non-positive shell signal (V2/V3 free-S0 amplitude exclusion can apply): median 0.0000, max 0.0007 of voxels per scan-arm
+V0_baseline                      first-visit opposite (79, 91) (leave-one-person-out 66-71/78), Spearman -0.868 | A1 shift +1.17 s_w 1.07 margin 2.98 | A2 shift -1.27 s_w 1.06 margin 2.94
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.263, A2 0.069; false gaps A1 0.998, A2 0.000 | removes inversion False, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V1_thermal_disc                  first-visit opposite (74, 91) (leave-one-person-out 61-67/78), Spearman -0.785 | A1 shift +0.91 s_w 0.84 margin 2.33 | A2 shift -1.44 s_w 1.11 margin 3.07
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.283, A2 0.076; false gaps A1 0.995, A2 0.000 | removes inversion False, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V2_bounded_baseline              first-visit opposite (78, 91) (leave-one-person-out 65-70/78), Spearman -0.851 | A1 shift +1.17 s_w 1.07 margin 2.97 | A2 shift -1.26 s_w 1.05 margin 2.91
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.258, A2 0.065; false gaps A1 0.995, A2 0.000 | removes inversion False, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V3_bretthorst                    first-visit opposite (62, 91) (leave-one-person-out 49-57/78), Spearman -0.473 | A1 shift +1.12 s_w 1.35 margin 3.73 | A2 shift -0.60 s_w 0.61 margin 1.70
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.205, A2 0.181; false gaps A1 0.290, A2 0.000 | removes inversion False, improves recovery False, no extra false gaps True [Class 1]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V4_magnitude_rician              first-visit opposite (10, 91) (leave-one-person-out 6-10/78), Spearman +nan
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.083, A2 0.198; false gaps A1 0.282, A2 0.343 | removes inversion True, improves recovery False, no extra false gaps False [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V1s_disc_half                    first-visit opposite (82, 91) (leave-one-person-out 69-73/78), Spearman -0.908 | A1 shift +1.64 s_w 1.75 margin 4.84 | A2 shift -1.56 s_w 1.23 margin 3.40
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.364, A2 0.129; false gaps A1 0.998, A2 0.000 | removes inversion False, improves recovery True, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V1s_disc_double                  first-visit opposite (74, 91) (leave-one-person-out 61-68/78), Spearman -0.780 | A1 shift +0.29 s_w 0.61 margin 1.68 | A2 shift -0.65 s_w 0.69 margin 1.91
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.158, A2 0.059; false gaps A1 0.995, A2 0.003 | removes inversion False, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V2s_bounded_5pct                 first-visit opposite (78, 91) (leave-one-person-out 65-70/78), Spearman -0.851 | A1 shift +1.16 s_w 1.07 margin 2.96 | A2 shift -1.26 s_w 1.05 margin 2.90
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.258, A2 0.065; false gaps A1 0.995, A2 0.000 | removes inversion False, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+V4u_magnitude_uncorrected        first-visit opposite (80, 91) (leave-one-person-out 67-71/78), Spearman -0.886
+    region-level controls: recovery A1 0.897, A2 1.000; slope A1 0.046, A2 0.183; false gaps A1 0.033, A2 0.005 | removes inversion False, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): True
+V4s_magnitude_rician_temporal    first-visit opposite (85, 91) (leave-one-person-out 72-75/78), Spearman -0.947
+    region-level controls: recovery A1 1.000, A2 1.000; slope A1 0.101, A2 0.137; false gaps A1 0.640, A2 0.000 | removes inversion False, improves recovery False, no extra false gaps True [Class 2]
+    acquisition comparison justified by this estimator's controls (recovery >= 0.80 and geometry-shift false gaps <= 0.05, both arms): False
+
+## Baseline SNR vs A1-A2 cortical difference (Class 2, descriptive; head position/motion metadata unavailable)
+  sub-001 SNR(b0, cortex)   31.1   A1-A2 median +2.968 s^-1
+  sub-002 SNR(b0, cortex)   36.1   A1-A2 median -4.389 s^-1
+  sub-003 SNR(b0, cortex)   37.7   A1-A2 median -5.464 s^-1
+  sub-004 SNR(b0, cortex)   32.1   A1-A2 median -3.716 s^-1
+  sub-005 SNR(b0, cortex)   33.6   A1-A2 median -10.674 s^-1
+  sub-006 SNR(b0, cortex)   33.3   A1-A2 median -1.179 s^-1
+  sub-007 SNR(b0, cortex)   33.4   A1-A2 median +0.821 s^-1
+  sub-008 SNR(b0, cortex)   26.0   A1-A2 median -3.398 s^-1
+  sub-009 SNR(b0, cortex)   37.2   A1-A2 median -1.466 s^-1
+  sub-010 SNR(b0, cortex)   39.3   A1-A2 median -4.267 s^-1
+  sub-011 SNR(b0, cortex)   38.5   A1-A2 median -5.288 s^-1
+  sub-012 SNR(b0, cortex)   27.2   A1-A2 median +9.411 s^-1
+  sub-013 SNR(b0, cortex)   32.8   A1-A2 median -1.137 s^-1
+  sub-014 SNR(b0, cortex)   33.8   A1-A2 median +2.385 s^-1
+  Spearman -0.578 (n = 14)
+
+## Mask erosion (stored full-mask fits; no refit)
+  cortical_GM        erosion 0: retained median 1.000 (min 1.000); opposite (76, 91)
+  cortical_GM        erosion 1 [Class 2: retention < 25 %]: retained median 0.081 (min 0.035); opposite (78, 91); retained/removed b0 ratio 0.973, v_i retained - removed +0.029
+  cortical_GM        erosion 2 [Class 2: retention < 25 %]: retained median 0.000 (min 0.000); opposite n/a (empty); retained/removed b0 ratio 0.905, v_i retained - removed +0.008
+  caudate            erosion 0: retained median 1.000 (min 1.000); opposite (73, 91)
+  caudate            erosion 1 [Class 1]: retained median 0.322 (min 0.151); opposite (71, 91); retained/removed b0 ratio 0.959, v_i retained - removed +0.065
+  caudate            erosion 2 [Class 2: retention < 25 %]: retained median 0.042 (min 0.000); opposite n/a (empty); retained/removed b0 ratio 1.012, v_i retained - removed +0.021
+  putamen            erosion 0: retained median 1.000 (min 1.000); opposite (51, 91)
+  putamen            erosion 1 [Class 1]: retained median 0.410 (min 0.279); opposite (64, 91); retained/removed b0 ratio 0.989, v_i retained - removed +0.043
+  putamen            erosion 2 [Class 2: retention < 25 %]: retained median 0.092 (min 0.018); opposite (72, 91); retained/removed b0 ratio 0.997, v_i retained - removed +0.040
+  cerebellar_cortex  erosion 0: retained median 1.000 (min 1.000); opposite (52, 91)
+  cerebellar_cortex  erosion 1 [Class 1]: retained median 0.560 (min 0.528); opposite (50, 91); retained/removed b0 ratio 1.077, v_i retained - removed +0.038
+  cerebellar_cortex  erosion 2 [Class 2: retention < 25 %]: retained median 0.235 (min 0.201); opposite (43, 91); retained/removed b0 ratio 1.071, v_i retained - removed +0.022
+
+## Step 3 attribution UNSTABLE; Stage A mechanism SURVIVES
+Step 3 unstable or Stage A mechanism not SURVIVES -> record RDR line 170 'retract that mechanism': True
+
+INTEGRITY: FAIL (16)

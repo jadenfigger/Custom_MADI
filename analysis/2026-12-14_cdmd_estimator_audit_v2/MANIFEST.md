@@ -14,8 +14,8 @@
   - `raw/B/variants/`, for the Class 1 variants V0–V4 only. V4 counts as Class 1 only if the averaging bound passes;
   - `raw/B/controls/controlsB` (Class 1 variants and CSF mixtures);
   - `raw/B/erosion/`, at levels whose median retention is ≥ 25 %.
-- **Verifier outputs:** `verify_stageA_output.txt` and `verify_stageB_output.txt`, the sections computed from the
-  above.
+- **Verifier outputs:** `verify_cdmd_audit_v2_stageA_output.txt` and `verify_cdmd_audit_v2_stageB_output.txt`, the
+  sections computed from the above.
 
 **Class 2 (exploratory, preregistered as non-decisive).**
 - Variants V1s (σ_d × 0.5, × 2), V2s (±5 %), V4u (uncorrected magnitude) and V4s (Rician at the temporal σ).
@@ -24,10 +24,11 @@
 - Erosion levels with retention < 25 %.
 - The baseline-SNR association.
 - Half-step (60↔65, 65↔70) control rows.
-- Any analysis added after approval, logged in `DEVIATIONS.md` and reported apart.
+- Any analysis added after approval, logged in `DEVIATIONS.md` and reported apart: `diagnose_stopT_reference_state.py`
+  (Stage A) and `diagnose_v4_nonfinite.py` (Stage B), with their `_output.txt` files.
 
 **Class 3 (derived or infrastructure).**
-- `REPORT.md`, `STATUS.md`, `run_log_stage*.txt`.
+- `REPORT.md`, `STATUS.md`, `DEVIATIONS.md`, `run_log_stage*.txt` (including `run_log_stageB_resume.txt`).
 - The smoke outputs `raw_smoke/` (with `config/smoke_config.json`, a test fixture never used for results) and
   `gate/stage_A_gate_smoke.json`.
 - `tests/`.
