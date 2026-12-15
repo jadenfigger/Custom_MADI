@@ -82,7 +82,7 @@ Points are (b in s/mm², Δ in ms). Machine-readable copy: `subsets.json`. Per-v
 - **Corner is ambiguous in the publication.** §2.6 says it takes "the lowest and highest b-values at the
   shortest and longest Δ". Fig. 5C shows all six b-values at Δ = 45. The figure's stated count (274) matches
   its dots. The preprint repeats the prose. The authors' XAI repository defines only the full protocol.
-  Recommendation: use the figure's version and record the choice before any fit.
+  **PI choice, 2026-12-14 (in session): use the figure's version** (Fig. 5C, 274 DWIs), as in `subsets.json`.
 - **Mid-Range:** the Fig. 5D title says "Shortest Δ", but its points and §2.6 say Δ = 27. The preprint's
   "b = 1, 2, 12.5" at Δ = 45 names a shell that was not acquired; the figure shows 2500.
 - sub-08 cannot form Corner or Mid-Range.
