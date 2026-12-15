@@ -54,8 +54,8 @@ fitting.
 | V | — | ≤ 4.1e-15 | D:34 |
 | v_i | — | ≤ 4.1e-15 | D:35 |
 
-- The differing voxels are the last 1–3 voxels of each mask (D:2–29). These are consistent with the final partial
-  512-voxel chunk.
+- The differing voxels are the last 1–3 voxels of each mask (D:2–29). Their cause is not established. Some passing jobs (66,632 and 68,860 voxels)
+  also end in a partial 512-voxel chunk and show zero difference.
 - No regional median changes (median-change column of D:2–29).
 - 0/28 jobs fail the replay tolerances preregistered in prereg §3: k_io abs 1e-6, ρ/V relative 1e-9, v_i abs 1e-9
   (D:37). 12/28 fail the verifier's absolute check (D:36).
@@ -138,7 +138,7 @@ fitting.
   redistribution happens among geometries in the same v_i band. The between-band term P is the v_i-packing shift
   proper.
   - In A1, P has the opposite sign to the total at every bin width (−0.19 to −0.23; V:120–125).
-  - Band overlap is ≥ 0.991, with v_i drift ~2–4e-5 (V:120–146).
+  - Band overlap is ≥ 0.991, with v_i drift 1.50–3.83e-5 (V:120–146).
   - So the mechanism survives as geometry redistribution, but **not** as a shift between v_i (packing) bands.
 - **Baseline perturbation `baseline_frac±0.01`.** It moves A1 through the conditional rate μ: geometry has the total's
   sign in 0/14 scans (V:156, 160; μ +0.678 / −0.687). It moves A2 through geometry: 14/14 (V:158, 162).
@@ -157,7 +157,8 @@ fitting.
   | Random false gaps | 0.018 | 0.000 | V:268, 272 |
   | v_i-shift false gaps | **0.998** (median shift −5.57 s⁻¹) | 0.000 (+0.20 s⁻¹) | V:268, 272 |
 
-  - The slope is strongly shrunk toward the prior, especially in A2.
+  - The regional-median slope is below 1, especially in A2 (0.07, so a true 10 s⁻¹ step moves the median by about
+    0.7 s⁻¹), although the median voxel step is +2.38 s⁻¹ (V:273). These outputs do not establish the cause.
   - In A1 a v_i difference between regions alone produces an apparent k_io difference beyond the margin in almost
     every pair.
 - **@temporal σ:** results are similar (V:270, 274).
@@ -186,8 +187,8 @@ fitting.
 
 ## What could not be checked
 
-- **Cause of the floating-point differences.** The diagnosis places them in the trailing partial chunk. Their root
-  cause (BLAS blocking for a different batch shape) is inferred, not traced.
+- **Cause of the floating-point differences.** The diagnosis locates them in the last 1–3 voxels of six masks. Their root
+  cause is not traced, and partial-chunk position alone does not explain them.
 - **Verifier RuntimeWarning (V:1–2).** It is a 0/0 in a relative-error array at `verify_cdmd_audit_v2.py:317`.
   Every relative column actually reported (ρ, V) is finite (V:49), so the 0/0 sits in a column judged by absolute
   error.
