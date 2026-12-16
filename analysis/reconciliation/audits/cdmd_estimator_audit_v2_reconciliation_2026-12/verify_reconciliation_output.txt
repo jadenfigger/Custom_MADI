@@ -1,0 +1,15 @@
+{'V0_baseline': {'opposite': 79}, 'V1_thermal_disc': {'opposite': 74}, 'V2_bounded_baseline': {'opposite': 78}, 'V3_bretthorst': {'opposite': 62}} 16
+0.2505431751435158 0.1555371123875282
+[0, 79] {'opposite': 17, 'median_unsupported': 0.00367176671975211} {'cortical_GM': 2} {'cortical_GM': 10}
+0.001 False 12 15
+0.001 True 12 15
+0.01 False 13 49
+0.01 True 13 17
+0.05 False 0 79
+0.05 True 0 79
+V0_baseline [(1.0, 0.25887563842901357, 1.0), (1.0, 0.06838056669813497, 0.0)]
+V1_thermal_disc [(1.0, 0.2802321971227393, 1.0), (1.0, 0.0757153496516274, 0.0)]
+V2_bounded_baseline [(1.0, 0.25459623138854537, 1.0), (1.0, 0.06516372834917021, 0.0)]
+V3_bretthorst [(1.0, 0.20569123562737773, 0.295), (1.0, 0.18300454961173215, 0.0)]
+[] {'V0_baseline': False, 'V1_thermal_disc': False, 'V2_bounded_baseline': False, 'V3_bretthorst': False}
+{'hiB_add+0.001': {'A1': 14, 'A2': 14}, 'hiB_add-0.001': {'A1': 14, 'A2': 14}} [{'scheme': 'w0.02_zero', 'pass_': True, 'counts': {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}}, {'scheme': 'w0.02_half', 'pass_': True, 'counts': {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}}, {'scheme': 'w0.01_zero', 'pass_': True, 'counts': {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}}, {'scheme': 'w0.01_half', 'pass_': True, 'counts': {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}}, {'scheme': 'w0.04_zero', 'pass_': True, 'counts': {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}}, {'scheme': 'w0.04_half', 'pass_': True, 'counts': {'hiB_add+0.001|A1_D19': 14, 'hiB_add+0.001|A2_D49': 14, 'hiB_add-0.001|A1_D19': 14, 'hiB_add-0.001|A2_D49': 14}}]

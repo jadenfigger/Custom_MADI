@@ -1,0 +1,56 @@
+{
+ "decision": "CONTINUE",
+ "reasons": [],
+ "mechanism": "SURVIVES",
+ "m1_sign_survival": true,
+ "m2_schemes": 6,
+ "m3_between_band_stable": true,
+ "opposite_under_interventions": [
+  [
+   76,
+   "hiB_add+0.001",
+   "full mask"
+  ],
+  [
+   77,
+   "hiB_add-0.001",
+   "full mask"
+  ],
+  [
+   78,
+   "hiB_frac+0.01",
+   "prefix 4096"
+  ],
+  [
+   79,
+   "hiB_frac-0.01",
+   "prefix 4096"
+  ],
+  [
+   76,
+   "baseline_frac+0.01",
+   "prefix 4096"
+  ],
+  [
+   78,
+   "baseline_frac-0.01",
+   "prefix 4096"
+  ]
+ ],
+ "fullmask_opposite": {
+  "hiB_add+0.001": [
+   76,
+   91
+  ],
+  "hiB_add-0.001": [
+   77,
+   91
+  ]
+ },
+ "v4_class1": false,
+ "sampling_ok": true,
+ "validation_ok": true,
+ "projected_stage_B_hours": 5.988321505485197,
+ "integrity_failures": [],
+ "stage_A_outputs_sha256": "d7529d93909993977e60d6e98b3a60256a356c6378a3674559331c277a5013ab"
+}

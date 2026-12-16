@@ -1,0 +1,271 @@
+C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\verify_cdmd_audit_v2.py:327: RuntimeWarning: invalid value encountered in divide
+  rel = (np.abs(a["replay"] - stv) / np.abs(stv)).max(0)
+# verify_cdmd_audit_v2 stage A (C:\Miscellaneous\Coding_Projects\Python\mri_processing\processing\madi_gpu\Custom_MADI\analysis\2026-12-14_cdmd_estimator_audit_v2\raw)
+config_sha256: 47f8ba623964541197c6cf9cee5c8abf1e9da8df19516428d02bf32918584018
+code_sha256: d6db1ab8b654064c92ddba9eac1184bd6b62fc33e0ff6bf7a0758733c2d7560b
+library_sha256: f51d845f12aee8f0396378ac61b003f80230cfbc64a5cfa217a993640ef89d0f
+expected_candidates: 74613
+
+## Noise calibration (raw/A/noise)
+scan            thermal sigma/S0 (cortex)  temporal sigma/S0  ratio
+sub-001_ses-01  0.0321                     0.0463             0.69
+sub-001_ses-02  0.0317                     0.0522             0.61
+sub-002_ses-01  0.0277                     0.0440             0.63
+sub-002_ses-02  0.0285                     0.0465             0.61
+sub-003_ses-01  0.0265                     0.0442             0.60
+sub-003_ses-02  0.0313                     0.0489             0.64
+sub-004_ses-01  0.0311                     0.0521             0.60
+sub-004_ses-02  0.0324                     0.0625             0.52
+sub-005_ses-01  0.0297                     0.0485             0.61
+sub-005_ses-02  0.0296                     0.0436             0.68
+sub-006_ses-01  0.0300                     0.0579             0.52
+sub-006_ses-02  0.0307                     0.0472             0.65
+sub-007_ses-01  0.0300                     0.0454             0.66
+sub-007_ses-02  0.0317                     0.0474             0.67
+sub-008_ses-01  0.0384                     0.0552             0.70
+sub-009_ses-01  0.0269                     0.0532             0.51
+sub-010_ses-01  0.0254                     0.0440             0.58
+sub-011_ses-01  0.0260                     0.0426             0.61
+sub-012_ses-01  0.0367                     0.0613             0.60
+sub-013_ses-01  0.0305                     0.0485             0.63
+sub-014_ses-01  0.0296                     0.0433             0.68
+Rician-averaging bound sub-009: q95 over cortex voxels of gap / shell-mean noise SD
+  jensen_D19_b2400       second-order 0.048   direct (noise-inflated, conservative) 0.251
+  jensen_D19_b4750       second-order 0.209   direct (noise-inflated, conservative) 1.097
+  jensen_D19_b6000       second-order 0.251   direct (noise-inflated, conservative) 1.243
+  jensen_D49_b2300       second-order 0.038   direct (noise-inflated, conservative) 0.149
+  jensen_D49_b4250       second-order 0.232   direct (noise-inflated, conservative) 1.135
+  jensen_D49_b6750       second-order 0.214   direct (noise-inflated, conservative) 1.369
+Rician-averaging bound sub-012: q95 over cortex voxels of gap / shell-mean noise SD
+  jensen_D19_b2400       second-order 0.025   direct (noise-inflated, conservative) 0.242
+  jensen_D19_b4750       second-order 0.025   direct (noise-inflated, conservative) 0.833
+  jensen_D19_b6000       second-order 0.000   direct (noise-inflated, conservative) 0.922
+  jensen_D49_b2300       second-order 0.019   direct (noise-inflated, conservative) 0.160
+  jensen_D49_b4250       second-order 0.041   direct (noise-inflated, conservative) 0.806
+  jensen_D49_b6750       second-order 0.000   direct (noise-inflated, conservative) 1.004
+V4 magnitude comparison class: Class 2 (exploratory)
+
+## Step 1 replay (raw/A/replay, full masks)
+max replay error: k_io 1.56e-11 s^-1, rho rel 5.94e-13, V rel 5.94e-13, v_i 4.01e-13
+CSV coverage: 112/112 first-visit rows, 112/112 repeat-table rows; max |median - CSV| 4.98e-05 s^-1
+fitted-shell direction-count deviations: [('sub-002_ses-02_A1_D19', '19', '6000', 60)]
+
+region             A1 vs A2 first-visit opposite pairs (full masks)
+cortical_GM        (76, 91)
+caudate            (73, 91)
+putamen            (51, 91)
+cerebellar_cortex  (52, 91)
+
+cortical_GM repeat statistics, all 7 repeats vs excluding sub-002_ses-02
+  all  A1_D19: n 7 shift +0.832 s_w 0.845 margin 2.342 repeat opposite (1, 21)
+  all  A2_D49: n 7 shift -1.283 s_w 1.031 margin 2.857 repeat opposite (1, 21)
+  all  cross A1.1 vs A2.2 (20, 21), A2.1 vs A1.2 (20, 21)
+  excl A1_D19: n 6 shift +0.926 s_w 0.909 margin 2.521 repeat opposite (0, 15)
+  excl A2_D49: n 6 shift -1.244 s_w 1.024 margin 2.838 repeat opposite (1, 15)
+  excl cross A1.1 vs A2.2 (14, 15), A2.1 vs A1.2 (15, 15)
+
+per-scan cortical medians (s^-1): scan A1 A2
+  sub-001 ses-01 62.290 59.322
+  sub-002 ses-01 59.023 63.412
+  sub-003 ses-01 57.976 63.440
+  sub-004 ses-01 59.621 63.337
+  sub-005 ses-01 54.951 65.626
+  sub-006 ses-01 60.405 61.584
+  sub-007 ses-01 60.681 59.859
+  sub-008 ses-01 60.043 63.441
+  sub-009 ses-01 59.035 60.501
+  sub-010 ses-01 58.795 63.062
+  sub-011 ses-01 58.341 63.629
+  sub-012 ses-01 64.570 55.159
+  sub-013 ses-01 60.071 61.208
+  sub-014 ses-01 62.926 60.541
+  sub-001 ses-02 62.748 57.864
+  sub-002 ses-02 59.288 61.899
+  sub-003 ses-02 59.628 62.300
+  sub-004 ses-02 59.817 60.702
+  sub-005 ses-02 57.220 64.805
+  sub-006 ses-02 60.084 61.400
+  sub-007 ses-02 61.984 58.631
+
+## Nested sampling convergence (cortex, from the full-mask replay)
+prefix   256: max |median - full| over first-visit scan-arms 2.772 s^-1; A1/A2 opposite (62, 91)
+prefix  1024: max |median - full| over first-visit scan-arms 1.225 s^-1; A1/A2 opposite (71, 91)
+prefix  4096: max |median - full| over first-visit scan-arms 0.687 s^-1; A1/A2 opposite (79, 91)
+work prefix 4096: criterion |median - full| <= 1.0 and opposite within 5 of full (76, 91): PASS
+
+## Step 2 perturbations (A/perturb)
+
+cortical_GM: signed change of the regional median, perturbed - reference (s^-1), per scan; opposite pairs
+  hiB_add+0.001        opposite (78, 91)
+    A1 [+0.96 +1.14 +0.93 +1.04 +1.11 +1.05 +1.01 +1.11 +1.07 +1.14 +1.19 +1.00 +1.01 +1.00] pos 14/14
+    A2 [-0.56 -0.61 -0.61 -0.62 -0.66 -0.60 -0.52 -0.65 -0.60 -0.64 -0.68 -0.52 -0.63 -0.59] pos 0/14
+  hiB_add-0.001        opposite (79, 91)
+    A1 [-0.87 -1.05 -1.07 -1.04 -1.06 -1.12 -0.99 -0.97 -1.07 -1.19 -1.25 -1.07 -1.06 -0.93] pos 0/14
+    A2 [+0.62 +0.61 +0.60 +0.60 +0.63 +0.62 +0.59 +0.59 +0.59 +0.63 +0.62 +0.53 +0.59 +0.58] pos 14/14
+  hiB_frac+0.01        opposite (78, 91)
+    A1 [+0.52 +0.59 +0.43 +0.51 +0.50 +0.53 +0.52 +0.53 +0.54 +0.59 +0.58 +0.51 +0.56 +0.46] pos 14/14
+    A2 [-0.21 -0.21 -0.21 -0.23 -0.25 -0.24 -0.18 -0.24 -0.22 -0.23 -0.28 -0.24 -0.24 -0.21] pos 0/14
+  hiB_frac-0.01        opposite (79, 91)
+    A1 [-0.49 -0.47 -0.52 -0.43 -0.51 -0.55 -0.49 -0.45 -0.52 -0.62 -0.61 -0.58 -0.51 -0.43] pos 0/14
+    A2 [+0.27 +0.16 +0.19 +0.22 +0.22 +0.24 +0.26 +0.22 +0.24 +0.23 +0.22 +0.20 +0.20 +0.19] pos 14/14
+  baseline_frac+0.01   opposite (76, 91)
+    A1 [+0.38 +0.43 +0.42 +0.37 +0.50 +0.33 +0.40 +0.44 +0.40 +0.45 +0.48 +0.32 +0.46 +0.28] pos 14/14
+    A2 [-0.09 -0.18 -0.16 -0.19 -0.23 -0.14 -0.11 -0.19 -0.14 -0.23 -0.28 -0.08 -0.18 -0.14] pos 0/14
+  baseline_frac-0.01   opposite (78, 91)
+    A1 [-0.34 -0.43 -0.44 -0.38 -0.50 -0.45 -0.40 -0.36 -0.46 -0.46 -0.52 -0.34 -0.38 -0.32] pos 0/14
+    A2 [+0.19 +0.15 +0.20 +0.16 +0.21 +0.15 +0.20 +0.14 +0.18 +0.24 +0.19 +0.09 +0.15 +0.11] pos 14/14
+
+Attribution of the regional-median change (Shapley over P between-band, pi within-band, mu conditional rate)
+  hiB_add+0.001        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.068, range +0.021..+0.171; median-of-voxel Shapley P -0.221 pi +1.333 mu -0.123
+  hiB_add+0.001        A1_D19 w0.02_zero total med +1.048 | P -0.232 pi +1.407 mu -0.124 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9917 drift 2.57e-05 occupancy 22
+  hiB_add+0.001        A1_D19 w0.02_half total med +1.048 | P -0.228 pi +1.407 mu -0.123 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9918 drift 2.45e-05 occupancy 22
+  hiB_add+0.001        A1_D19 w0.01_zero total med +1.048 | P -0.198 pi +1.375 mu -0.125 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9913 drift 1.65e-05 occupancy 36
+  hiB_add+0.001        A1_D19 w0.01_half total med +1.048 | P -0.189 pi +1.375 mu -0.125 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9912 drift 1.66e-05 occupancy 36
+  hiB_add+0.001        A1_D19 w0.04_zero total med +1.048 | P -0.233 pi +1.411 mu -0.124 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9917 drift 3.32e-05 occupancy 13
+  hiB_add+0.001        A1_D19 w0.04_half total med +1.048 | P -0.233 pi +1.408 mu -0.125 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9917 drift 3.83e-05 occupancy 13
+  hiB_add+0.001        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.029, range -0.064..+0.045; median-of-voxel Shapley P -0.100 pi -0.373 mu -0.108
+  hiB_add+0.001        A2_D49 w0.02_zero total med -0.609 | P -0.108 pi -0.394 mu -0.111 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9913 drift 2.25e-05 occupancy 20
+  hiB_add+0.001        A2_D49 w0.02_half total med -0.609 | P -0.111 pi -0.391 mu -0.111 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9913 drift 1.99e-05 occupancy 20
+  hiB_add+0.001        A2_D49 w0.01_zero total med -0.609 | P -0.121 pi -0.381 mu -0.112 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9910 drift 1.50e-05 occupancy 36
+  hiB_add+0.001        A2_D49 w0.01_half total med -0.609 | P -0.116 pi -0.385 mu -0.111 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9911 drift 1.61e-05 occupancy 37
+  hiB_add+0.001        A2_D49 w0.04_zero total med -0.609 | P -0.105 pi -0.397 mu -0.111 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9914 drift 3.39e-05 occupancy 11
+  hiB_add+0.001        A2_D49 w0.04_half total med -0.609 | P -0.104 pi -0.398 mu -0.111 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9915 drift 3.80e-05 occupancy 12
+  hiB_add-0.001        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.087, range -0.221..+0.019; median-of-voxel Shapley P +0.219 pi -1.325 mu +0.121
+  hiB_add-0.001        A1_D19 w0.02_zero total med -1.063 | P +0.227 pi -1.403 mu +0.127 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9919 drift 2.57e-05 occupancy 22
+  hiB_add-0.001        A1_D19 w0.02_half total med -1.063 | P +0.225 pi -1.404 mu +0.127 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9920 drift 2.47e-05 occupancy 22
+  hiB_add-0.001        A1_D19 w0.01_zero total med -1.063 | P +0.196 pi -1.371 mu +0.126 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9914 drift 1.65e-05 occupancy 36
+  hiB_add-0.001        A1_D19 w0.01_half total med -1.063 | P +0.198 pi -1.367 mu +0.125 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9913 drift 1.67e-05 occupancy 36
+  hiB_add-0.001        A1_D19 w0.04_zero total med -1.063 | P +0.230 pi -1.410 mu +0.126 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9919 drift 3.31e-05 occupancy 13
+  hiB_add-0.001        A1_D19 w0.04_half total med -1.063 | P +0.227 pi -1.405 mu +0.127 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9919 drift 3.78e-05 occupancy 13
+  hiB_add-0.001        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.002, range -0.019..+0.079; median-of-voxel Shapley P +0.100 pi +0.384 mu +0.109
+  hiB_add-0.001        A2_D49 w0.02_zero total med +0.600 | P +0.105 pi +0.385 mu +0.115 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9917 drift 2.24e-05 occupancy 20
+  hiB_add-0.001        A2_D49 w0.02_half total med +0.600 | P +0.106 pi +0.383 mu +0.115 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9917 drift 1.99e-05 occupancy 20
+  hiB_add-0.001        A2_D49 w0.01_zero total med +0.600 | P +0.118 pi +0.371 mu +0.115 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9913 drift 1.50e-05 occupancy 36
+  hiB_add-0.001        A2_D49 w0.01_half total med +0.600 | P +0.113 pi +0.376 mu +0.115 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9915 drift 1.61e-05 occupancy 37
+  hiB_add-0.001        A2_D49 w0.04_zero total med +0.600 | P +0.103 pi +0.388 mu +0.115 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9918 drift 3.35e-05 occupancy 11
+  hiB_add-0.001        A2_D49 w0.04_half total med +0.600 | P +0.102 pi +0.389 mu +0.115 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9919 drift 3.76e-05 occupancy 12
+  hiB_frac+0.01        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.102, range +0.049..+0.159; median-of-voxel Shapley P -0.113 pi +0.619 mu -0.058
+  hiB_frac+0.01        A1_D19 w0.02_zero total med +0.525 | P -0.132 pi +0.734 mu -0.062 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9961 drift 1.30e-05 occupancy 22
+  hiB_frac+0.01        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.026, range -0.081..+0.027; median-of-voxel Shapley P -0.040 pi -0.121 mu -0.041
+  hiB_frac+0.01        A2_D49 w0.02_zero total med -0.231 | P -0.039 pi -0.150 mu -0.040 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9968 drift 8.68e-06 occupancy 20
+  hiB_frac-0.01        A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median -0.097, range -0.187..-0.014; median-of-voxel Shapley P +0.113 pi -0.620 mu +0.057
+  hiB_frac-0.01        A1_D19 w0.02_zero total med -0.512 | P +0.120 pi -0.720 mu +0.064 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9961 drift 1.30e-05 occupancy 22
+  hiB_frac-0.01        A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.026, range -0.041..+0.067; median-of-voxel Shapley P +0.040 pi +0.122 mu +0.041
+  hiB_frac-0.01        A2_D49 w0.02_zero total med +0.222 | P +0.037 pi +0.148 mu +0.039 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9968 drift 8.67e-06 occupancy 20
+  baseline_frac+0.01   A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.009, range -0.059..+0.055; median-of-voxel Shapley P -0.314 pi +0.090 mu +0.671
+  baseline_frac+0.01   A1_D19 w0.02_zero total med +0.413 | P -0.310 pi +0.057 mu +0.678 | geometry(P+pi) same sign as total 0/14, |mu| < |P+pi| 0/14 | overlap 0.9913 drift 3.40e-05 occupancy 22
+  baseline_frac+0.01   A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median +0.007, range -0.067..+0.063; median-of-voxel Shapley P -0.146 pi -0.633 mu +0.593
+  baseline_frac+0.01   A2_D49 w0.02_zero total med -0.170 | P -0.137 pi -0.634 mu +0.599 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9897 drift 2.98e-05 occupancy 20
+  baseline_frac-0.01   A1_D19 regional-median (aggregation) effect = d median - median of voxel d: median +0.010, range -0.064..+0.045; median-of-voxel Shapley P +0.317 pi -0.102 mu -0.677
+  baseline_frac-0.01   A1_D19 w0.02_zero total med -0.413 | P +0.325 pi -0.062 mu -0.687 | geometry(P+pi) same sign as total 0/14, |mu| < |P+pi| 0/14 | overlap 0.9912 drift 3.47e-05 occupancy 22
+  baseline_frac-0.01   A2_D49 regional-median (aggregation) effect = d median - median of voxel d: median -0.030, range -0.069..+0.028; median-of-voxel Shapley P +0.147 pi +0.652 mu -0.602
+  baseline_frac-0.01   A2_D49 w0.02_zero total med +0.171 | P +0.142 pi +0.637 mu -0.615 | geometry(P+pi) same sign as total 14/14, |mu| < |P+pi| 14/14 | overlap 0.9895 drift 3.06e-05 occupancy 20
+
+## Full-mask perturbation responses (raw/A/validate + raw/A/fullmask) vs work prefix
+scan     arm    intervention          full-mask d   prefix-4096 d
+  sub-001 A1_D19 hiB_add+0.001        +0.856        +0.959
+  sub-001 A1_D19 hiB_add-0.001        -0.850        -0.875
+  sub-001 A2_D49 hiB_add+0.001        -0.572        -0.563
+  sub-001 A2_D49 hiB_add-0.001        +0.572        +0.619
+  sub-002 A1_D19 hiB_add+0.001        +1.127        +1.140
+  sub-002 A1_D19 hiB_add-0.001        -1.147        -1.053
+  sub-002 A2_D49 hiB_add+0.001        -0.630        -0.607
+  sub-002 A2_D49 hiB_add-0.001        +0.622        +0.612
+  sub-003 A1_D19 hiB_add+0.001        +1.016        +0.927
+  sub-003 A1_D19 hiB_add-0.001        -1.029        -1.070
+  sub-003 A2_D49 hiB_add+0.001        -0.629        -0.612
+  sub-003 A2_D49 hiB_add-0.001        +0.631        +0.598
+  sub-004 A1_D19 hiB_add+0.001        +1.062        +1.044
+  sub-004 A1_D19 hiB_add-0.001        -1.083        -1.040
+  sub-004 A2_D49 hiB_add+0.001        -0.599        -0.618
+  sub-004 A2_D49 hiB_add-0.001        +0.630        +0.601
+  sub-005 A1_D19 hiB_add+0.001        +1.084        +1.113
+  sub-005 A1_D19 hiB_add-0.001        -1.094        -1.062
+  sub-005 A2_D49 hiB_add+0.001        -0.637        -0.658
+  sub-005 A2_D49 hiB_add-0.001        +0.643        +0.625
+  sub-006 A1_D19 hiB_add+0.001        +1.045        +1.052
+  sub-006 A1_D19 hiB_add-0.001        -1.061        -1.116
+  sub-006 A2_D49 hiB_add+0.001        -0.599        -0.598
+  sub-006 A2_D49 hiB_add-0.001        +0.592        +0.617
+  sub-007 A1_D19 hiB_add+0.001        +0.942        +1.013
+  sub-007 A1_D19 hiB_add-0.001        -0.954        -0.987
+  sub-007 A2_D49 hiB_add+0.001        -0.606        -0.521
+  sub-007 A2_D49 hiB_add-0.001        +0.611        +0.585
+  sub-008 A1_D19 hiB_add+0.001        +1.068        +1.113
+  sub-008 A1_D19 hiB_add-0.001        -1.076        -0.969
+  sub-008 A2_D49 hiB_add+0.001        -0.637        -0.650
+  sub-008 A2_D49 hiB_add-0.001        +0.628        +0.593
+  sub-009 A1_D19 baseline_frac+0.01   +0.417        +0.403
+  sub-009 A1_D19 baseline_frac-0.01   -0.423        -0.456
+  sub-009 A1_D19 hiB_add+0.001        +1.097        +1.068
+  sub-009 A1_D19 hiB_add-0.001        -1.072        -1.073
+  sub-009 A1_D19 hiB_frac+0.01        +0.520        +0.537
+  sub-009 A1_D19 hiB_frac-0.01        -0.508        -0.520
+  sub-009 A2_D49 baseline_frac+0.01   -0.164        -0.143
+  sub-009 A2_D49 baseline_frac-0.01   +0.186        +0.185
+  sub-009 A2_D49 hiB_add+0.001        -0.606        -0.602
+  sub-009 A2_D49 hiB_add-0.001        +0.624        +0.590
+  sub-009 A2_D49 hiB_frac+0.01        -0.237        -0.221
+  sub-009 A2_D49 hiB_frac-0.01        +0.240        +0.242
+  sub-010 A1_D19 hiB_add+0.001        +1.121        +1.143
+  sub-010 A1_D19 hiB_add-0.001        -1.112        -1.186
+  sub-010 A2_D49 hiB_add+0.001        -0.635        -0.643
+  sub-010 A2_D49 hiB_add-0.001        +0.637        +0.625
+  sub-011 A1_D19 hiB_add+0.001        +1.133        +1.190
+  sub-011 A1_D19 hiB_add-0.001        -1.117        -1.248
+  sub-011 A2_D49 hiB_add+0.001        -0.613        -0.682
+  sub-011 A2_D49 hiB_add-0.001        +0.631        +0.619
+  sub-012 A1_D19 baseline_frac+0.01   +0.285        +0.320
+  sub-012 A1_D19 baseline_frac-0.01   -0.305        -0.342
+  sub-012 A1_D19 hiB_add+0.001        +0.996        +1.002
+  sub-012 A1_D19 hiB_add-0.001        -0.998        -1.072
+  sub-012 A1_D19 hiB_frac+0.01        +0.510        +0.515
+  sub-012 A1_D19 hiB_frac-0.01        -0.509        -0.579
+  sub-012 A2_D49 baseline_frac+0.01   -0.071        -0.081
+  sub-012 A2_D49 baseline_frac-0.01   +0.075        +0.089
+  sub-012 A2_D49 hiB_add+0.001        -0.499        -0.515
+  sub-012 A2_D49 hiB_add-0.001        +0.511        +0.527
+  sub-012 A2_D49 hiB_frac+0.01        -0.220        -0.237
+  sub-012 A2_D49 hiB_frac-0.01        +0.211        +0.195
+  sub-013 A1_D19 hiB_add+0.001        +1.098        +1.011
+  sub-013 A1_D19 hiB_add-0.001        -1.073        -1.065
+  sub-013 A2_D49 hiB_add+0.001        -0.607        -0.632
+  sub-013 A2_D49 hiB_add-0.001        +0.609        +0.590
+  sub-014 A1_D19 hiB_add+0.001        +0.926        +1.000
+  sub-014 A1_D19 hiB_add-0.001        -0.970        -0.931
+  sub-014 A2_D49 hiB_add+0.001        -0.579        -0.586
+  sub-014 A2_D49 hiB_add-0.001        +0.583        +0.578
+median |prefix d - full d| = 0.023 (criterion <= 0.1), max 0.130
+  hiB_add+0.001 A1_D19: proxy-direction sign in 14/14 (full mask) vs 14/14 (prefix)
+  hiB_add+0.001 A2_D49: proxy-direction sign in 14/14 (full mask) vs 14/14 (prefix)
+  hiB_add+0.001: A1/A2 opposite pairs after intervention (76, 91) (full mask) vs (78, 91) (prefix)
+  hiB_add-0.001 A1_D19: proxy-direction sign in 14/14 (full mask) vs 14/14 (prefix)
+  hiB_add-0.001 A2_D49: proxy-direction sign in 14/14 (full mask) vs 14/14 (prefix)
+  hiB_add-0.001: A1/A2 opposite pairs after intervention (77, 91) (full mask) vs (79, 91) (prefix)
+full-mask validation: PASS
+
+## Dictionary controls (A/controlsA) - internal estimator validation only
+  RDR §2 A1_D19 20-25: positive 307/369 median +2.28 (expected 307, +2.28)
+  RDR §2 A1_D19 50-60: positive 307/369 median +1.57 (expected 307, +1.57)
+  RDR §2 A1_D19 60-70: positive 301/369 median +1.25 (expected 301, +1.25)
+  RDR §2 A1_D19 70-80: positive 296/369 median +0.87 (expected 296, +0.87)
+  RDR §2 A2_D49 20-25: positive 331/369 median +3.63 (expected 331, +3.63)
+  RDR §2 A2_D49 50-60: positive 345/369 median +2.38 (expected 345, +2.38)
+  RDR §2 A2_D49 60-70: positive 344/369 median +1.84 (expected 344, +1.84)
+  RDR §2 A2_D49 70-80: positive 342/369 median +1.46 (expected 342, +1.46)
+  A1_D19 V0_baseline                    REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.262/0.264 | false gaps random 0.018 v_i-shift 0.998 (median shift -5.57) | half steps 60->65 1.000 65->70 1.000
+                                        voxel: 60->70 0.665 70->60 0.660 median step +1.96 | |dK|>margin across geometry 0.868 noise-only 0.449 | Spearman(K, v_i) -0.216
+  A1_D19 V0_baseline@temporal           REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.258/0.260 | false gaps random 0.007 v_i-shift 0.993 (median shift -4.90) | half steps 60->65 1.000 65->70 0.998
+                                        voxel: 60->70 0.639 70->60 0.635 median step +2.19 | |dK|>margin across geometry 0.879 noise-only 0.612 | Spearman(K, v_i) -0.210
+  A2_D49 V0_baseline                    REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.068/0.070 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.20) | half steps 60->65 0.998 65->70 0.998
+                                        voxel: 60->70 0.733 70->60 0.732 median step +2.38 | |dK|>margin across geometry 0.833 noise-only 0.404 | Spearman(K, v_i) -0.029
+  A2_D49 V0_baseline@temporal           REGION: 60->70 correct 1.000 70->60 correct 1.000 slope 0.098/0.097 | false gaps random 0.000 v_i-shift 0.000 (median shift +0.26) | half steps 60->65 0.995 65->70 0.998
+                                        voxel: 60->70 0.673 70->60 0.669 median step +2.35 | |dK|>margin across geometry 0.843 noise-only 0.573 | Spearman(K, v_i) -0.023
+
+## Mechanism classification: opposite-sign response on full masks True, geometry-dominated attribution in 6/6 bin schemes, between-band sign stable across schemes True -> SURVIVES
+A1/A2 cortical opposite pairs under each uniform intervention: [(76, 'hiB_add+0.001', 'full mask'), (77, 'hiB_add-0.001', 'full mask'), (78, 'hiB_frac+0.01', 'prefix 4096'), (79, 'hiB_frac-0.01', 'prefix 4096'), (76, 'baseline_frac+0.01', 'prefix 4096'), (78, 'baseline_frac-0.01', 'prefix 4096')]
+projected Stage B wall time 5.99 h (cap 8.0 h)
+
+## STAGE A GATE: CONTINUE []
+
+INTEGRITY: PASS

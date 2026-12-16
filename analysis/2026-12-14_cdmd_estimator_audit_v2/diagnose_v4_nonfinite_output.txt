@@ -1,0 +1,42 @@
+# diagnose_v4_nonfinite (read-only; raw/B/variants)
+job                     n_vox  nonfinite_rows  kind  others_finite_there  s0_mag<=0 there  s0_mag there (min..max)  signal_mag min there  s0_mag median (all)  np.median(V4 k_io)
+sub-001_ses-01_A1_D19    4096               0  -     -                    -                -                        -                         369.94           58.669
+sub-001_ses-01_A2_D49    4096               0  -     -                    -                -                        -                         369.94           67.968
+sub-002_ses-01_A1_D19    4096               0  -     -                    -                -                        -                         410.88           55.318
+sub-002_ses-01_A2_D49    4096               0  -     -                    -                -                        -                         410.88           68.775
+sub-003_ses-01_A1_D19    4096               0  -     -                    -                -                        -                         395.69           55.484
+sub-003_ses-01_A2_D49    4096               0  -     -                    -                -                        -                         395.69           68.930
+sub-004_ses-01_A1_D19    4096              12  nan   True                  12/12                   0..0                        0                377.48           nan
+sub-004_ses-01_A2_D49    4096              12  nan   True                  12/12                   0..0                        0                377.48           nan
+sub-005_ses-01_A1_D19    4096               4  nan   True                   4/4                    0..0                        0                332.97           nan
+sub-005_ses-01_A2_D49    4096               4  nan   True                   4/4                    0..0                        0                332.97           nan
+sub-006_ses-01_A1_D19    4096               4  nan   True                   4/4                    0..0                        0                340.04           nan
+sub-006_ses-01_A2_D49    4096               4  nan   True                   4/4                    0..0                        0                340.04           nan
+sub-007_ses-01_A1_D19    4096              72  nan   True                  72/72                   0..0                        0                329.78           nan
+sub-007_ses-01_A2_D49    4096              72  nan   True                  72/72                   0..0                        0                329.78           nan
+sub-008_ses-01_A1_D19    4096               2  nan   True                   2/2                    0..0                        0                350.46           nan
+sub-008_ses-01_A2_D49    4096               2  nan   True                   2/2                    0..0                        0                350.46           nan
+sub-009_ses-01_A1_D19    4096               1  nan   True                   1/1                    0..0                        0                392.24           nan
+sub-009_ses-01_A2_D49    4096               1  nan   True                   1/1                    0..0                        0                392.24           nan
+sub-010_ses-01_A1_D19    4096               3  nan   True                   3/3                    0..0                        0                419.47           nan
+sub-010_ses-01_A2_D49    4096               3  nan   True                   3/3                    0..0                        0                419.47           nan
+sub-011_ses-01_A1_D19    4096               0  -     -                    -                -                        -                         422.46           55.205
+sub-011_ses-01_A2_D49    4096               0  -     -                    -                -                        -                         422.46           68.637
+sub-012_ses-01_A1_D19    4096               2  nan   True                   2/2                    0..0                        0                361.62           nan
+sub-012_ses-01_A2_D49    4096               2  nan   True                   2/2                    0..0                        0                361.62           nan
+sub-013_ses-01_A1_D19    4096               0  -     -                    -                -                        -                         364.11           58.547
+sub-013_ses-01_A2_D49    4096               0  -     -                    -                -                        -                         364.11           67.352
+sub-014_ses-01_A1_D19    4096               0  -     -                    -                -                        -                         416.28           59.040
+sub-014_ses-01_A2_D49    4096               0  -     -                    -                -                        -                         416.28           67.796
+
+sub-004: non-finite voxel set identical in A1 and A2: True
+sub-005: non-finite voxel set identical in A1 and A2: True
+sub-006: non-finite voxel set identical in A1 and A2: True
+sub-007: non-finite voxel set identical in A1 and A2: True
+sub-008: non-finite voxel set identical in A1 and A2: True
+sub-009: non-finite voxel set identical in A1 and A2: True
+sub-010: non-finite voxel set identical in A1 and A2: True
+sub-012: non-finite voxel set identical in A1 and A2: True
+
+first visits whose verifier V4 per-scan median is finite in both arms: 6/14 (sub-001, sub-002, sub-003, sub-011, sub-013, sub-014)
+pairs the verifier's opposite count can compare (NaN comparisons count as not opposite): 15/91

@@ -13,6 +13,7 @@ Fill every `<…>` before launching. `<STUDY>` is the study folder, `<AUDIT_DIR>
 
 | Situation | Route |
 |---|---|
+| **Exploratory sprint (Track 0)** — anything in `analysis/sandbox/**` | **Never this workflow.** Sandbox results graduate only through a clean confirmatory re-run ([`exploratory_sprint.md`](exploratory_sprint.md#graduation-promote-by-clean-re-run-never-by-retroactive-audit)). |
 | **Operational check-in** — a benchmark or intermediate block inside an accepted plan | PI briefing ([`pi_catchup_briefing.md`](pi_catchup_briefing.md)) → `record PI ruling: ...` ([`pi_signoff_and_sync.md`](pi_signoff_and_sync.md) Mode A). **Not** this workflow. |
 | **Major phase / milestone** — adopting or killing a claim, closing a gate, or pivoting the RDR | **This workflow:** Stage 1 blind audit → Stage 2 reconciliation → [After Stage 2](#after-stage-2-launcher) → `accept RDR update`. Use different model families for Stage 1 and Stage 2 where possible. |
 
@@ -79,7 +80,8 @@ If the study has no manifest, Stage 1's first job is to write one (as a proposal
 > read-only `git` (`log`, `show`, `status`, `ls-files`, `check-ignore`, `diff`).
 > **Write only to:** `<AUDIT_DIR>/`. Do not commit, push, stash, reset or switch branches.
 > **Forbidden:** `AGENTS.md`, `CLAUDE.md`, any `MEMORY.md` or memory directory,
-> `research_decision_record.md`, `pi_briefs/**`, `PI_WORKFLOW_GUIDE.md`, `analysis/reconciliation/working_notes/`, other
+> `research_decision_record.md`, `pi_briefs/**`, `PI_WORKFLOW_GUIDE.md`, `analysis/reconciliation/working_notes/`,
+> `analysis/sandbox/**` (exploratory sprint notes, including any the study grew out of), other
 > audits, historical strategy folders (see `AGENTS.md` list, supplied here verbatim: <list>),
 > `data/subjects/**`, `**/truth_secret/**`, `**/truth_cache/**`, and anything not listed as allowed.
 >

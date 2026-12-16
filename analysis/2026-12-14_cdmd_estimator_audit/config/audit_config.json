@@ -1,0 +1,40 @@
+{
+  "study": "2026-12-14_cdmd_estimator_audit",
+  "authority": "research_decision_record.md:357-374 (PI rulings 2026-12-14, item 4: RDR §4.1 steps 1-4); spec text research_decision_record.md:158-170",
+  "library": "data/libraries/madi_cdmd_d8_D19-49_rhoV2x.npz",
+  "stored_fits": "analysis/cdmd_cohort/finegrid/fits",
+  "stored_fitter": "analysis/cdmd_cohort/finegrid/fit_gm_cohort.py",
+  "estimator": {
+    "sigma_m": 0.010934,
+    "vi_min": 0.40,
+    "vi_max": 0.99,
+    "include_free_water": false,
+    "s0": "fixed (mean of the arm input's b=0 volumes, fit_data default)",
+    "trust_floor": null,
+    "chunk": 400
+  },
+  "arms": {"A1_D19": [19], "A2_D49": [49], "A8_all": [19, 49]},
+  "primary_arms": ["A1_D19", "A2_D49"],
+  "stored_region_index": {"cortical_GM": 0, "caudate": 1, "putamen": 2, "hippocampus": 3, "cerebellar_cortex": 4},
+  "regions": ["cortical_GM", "caudate", "putamen", "cerebellar_cortex"],
+  "first_visits": {"ses": "ses-01", "subjects": 14},
+  "repeats": {"ses": "ses-02", "subjects": 7},
+  "missing_direction_scan": {"sub": "sub-002", "ses": "ses-02", "source": "analysis/cdmd_cohort/outputs/shell_deviations.csv"},
+  "step1": {
+    "pilot_n": 256,
+    "nested_n": [256, 1024, 4096],
+    "strata": "x-median x y-median x 4 z-quantile slabs (16), radical-inverse order within stratum, round-robin across strata",
+    "tolerance": {"kio_abs": 1e-6, "vi_abs": 1e-9, "rho_rel": 1e-9, "V_rel": 1e-9, "regional_median_vs_csv_abs": 6e-5}
+  },
+  "step2": {
+    "voxels": "full region masks (all four regions)",
+    "interventions": {
+      "shell_additive": [-0.001, 0.001],
+      "shell_fractional": [-0.01, 0.01],
+      "baseline_fractional": [-0.01, 0.01],
+      "all_shell_additive": [-0.001, 0.001]
+    },
+    "baseline_note": "baseline +x% means S0 multiplied by (1+x), i.e. every normalized shell divided by (1+x)"
+  },
+  "steps_3_4_status": "specification proposed in prereg.md section 5; runners written only after PI approval"
+}

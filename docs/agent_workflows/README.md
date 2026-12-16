@@ -10,6 +10,7 @@ Routing for the current project state lives in [`AGENTS.md`](../../AGENTS.md); d
 |---|---|---|---|
 | **1. Root governance** | `research_decision_record.md`, `pi_briefs/`, `PI_WORKFLOW_GUIDE.md`, `AGENTS.md`, `CLAUDE.md`, `docs/agent_workflows/`, `docs/provenance/` | The decision record, dated PI briefings, the PI cheat sheet, routing and operating rules, provenance logs | Agents propose (diffs, `status: proposed` entries); the PI accepts (via [`pi_signoff_and_sync.md`](pi_signoff_and_sync.md)) |
 | **2. Active exploration** | `analysis/<YYYY-MM-DD_slug>/` (older folders keep their existing names) | One folder per investigation: code, configs, results, reports, and a `STATUS.md` from [`STATUS_TEMPLATE.md`](STATUS_TEMPLATE.md) | Agents, freely, inside the folder they were assigned |
+| **2a. Sandbox** (un-audited sub-zone) | `analysis/sandbox/<YYYY-MM-DD_slug>/` on branch `sandbox/<slug>-YYYY-MM` | Track 0 exploratory sprints: scripts, `LAB_NOTES.md`, `TRIAGE_MEMO.md`, a `STATUS.md` stamped `Track: exploratory`. Class 2 only; never sealed, audited or folded into the decision record ([`exploratory_sprint.md`](exploratory_sprint.md)) | Agents, freely, inside the sprint folder |
 | **3. Historical archive** | `archive/` | Finished or abandoned investigations and superseded plans, kept for provenance | Only through an approved [housekeeping sweep](housekeeping_archive_sweep.md) |
 
 Sealed/preregistered studies (anything with a `prereg.md` or `gate/GO.json`) are read-only once run:
@@ -19,7 +20,8 @@ never edit their `src/`, `tests/`, `config/`, `cli.py` or `prereg.md`.
 
 **Agents act without asking:**
 - Reading anything not denied in `.claude/settings.json` or by `AGENTS.md`.
-- Creating a new `analysis/<YYYY-MM-DD_slug>/` folder with a `STATUS.md`, and writing code/results inside it.
+- Creating a new `analysis/<YYYY-MM-DD_slug>/` folder with a `STATUS.md`, and writing code/results inside it
+  (or, on a `start exploratory sprint` trigger, an `analysis/sandbox/<YYYY-MM-DD_slug>/` folder).
 - Re-running tests and read-only verification scripts (`PYTHONDONTWRITEBYTECODE=1`, `pytest -p no:cacheprovider`).
 - Writing proposals: a dossier, a `proposed_rdr_patch.diff`, a dry-run move plan, a new dated briefing in `pi_briefs/`.
 - Local commits on a non-`main` branch when the task says to commit.
@@ -61,3 +63,4 @@ Each workflow file is a self-contained prompt. To use one:
 | [`blind_audit_toggle.ps1`](blind_audit_toggle.ps1) | `-Hide` / `-Restore` / `-Status` routing context around a Stage 1 blind audit |
 | [`pi_catchup_briefing.md`](pi_catchup_briefing.md) | The PI needs a plain-English update (adds a dated briefing in `pi_briefs/`) |
 | [`literature_pipeline.md`](literature_pipeline.md) | Adding papers, grounding a question in the literature, or auditing the corpus and its preprints |
+| [`exploratory_sprint.md`](exploratory_sprint.md) | `start exploratory sprint: <topic>` / `summarize sprint`: a 1–7 day Track 0 sandbox for generating and screening hypotheses; winners graduate only by a clean re-run |

@@ -1,0 +1,277 @@
+{
+ "study": "2026-12-14_cdmd_estimator_audit_v2 SMOKE CONFIG (test fixture; never used for results)",
+ "supersedes": "analysis/2026-12-14_cdmd_estimator_audit (commit 6150cfd), never launched",
+ "authority": "research_decision_record.md:357-369 (PI rulings 2026-12-14 item 4: RDR \u00a74.1 steps 1-4); spec research_decision_record.md:158-170; bins research_decision_record.md:151",
+ "library": "data/libraries/madi_cdmd_d8_D19-49_rhoV2x.npz",
+ "stored_fits": "analysis/cdmd_cohort/finegrid/fits",
+ "estimator": {
+  "sigma_m": 0.010934,
+  "vi_min": 0.4,
+  "vi_max": 0.99,
+  "include_free_water": false,
+  "s0": "fixed: mean of the arm's averaged b=0",
+  "trust_floor": null
+ },
+ "arms": {
+  "A1_D19": [
+   19
+  ],
+  "A2_D49": [
+   49
+  ],
+  "A8_all": [
+   19,
+   49
+  ]
+ },
+ "primary_arms": [
+  "A1_D19",
+  "A2_D49"
+ ],
+ "stored_region_index": {
+  "cortical_GM": 0,
+  "caudate": 1,
+  "putamen": 2,
+  "hippocampus": 3,
+  "cerebellar_cortex": 4
+ },
+ "regions": [
+  "cortical_GM",
+  "caudate"
+ ],
+ "smoke": true,
+ "replay_n": 512,
+ "validate_n": 1024,
+ "control_limit": 40,
+ "first_visits": 3,
+ "repeats": 2,
+ "missing_direction_scan": [
+  "sub-002",
+  "ses-02"
+ ],
+ "reference_csv": {
+  "first": "analysis/cdmd_cohort/pi_update/sd_region_medians_allrois_rhoV2x.csv",
+  "repeat": "analysis/cdmd_cohort/abstract/table1_retest_medians_rhoV2x.csv"
+ },
+ "rdr_margins": {
+  "A1_D19": 2.34,
+  "A2_D49": 2.86
+ },
+ "sampling": {
+  "prefixes": [
+   64,
+   128,
+   256
+  ],
+  "work_prefix": 256,
+  "validation_subjects": [
+   "sub-002"
+  ],
+  "validation_rule": "numpy default_rng(20261214).choice(14, 2, replace=False) + 1, drawn before any Stage A output"
+ },
+ "tolerance": {
+  "replay_kio_abs": 1e-06,
+  "replay_vi_abs": 1e-09,
+  "replay_rho_rel": 1e-09,
+  "replay_V_rel": 1e-09,
+  "csv_median_abs": 6e-05,
+  "closure_abs": 1e-08,
+  "reconstruction_abs": 1e-08,
+  "independent_numpy_kio_abs": 1e-08
+ },
+ "interventions": {
+  "stage_A": [
+   "hiB_add+0.001",
+   "hiB_add-0.001",
+   "hiB_frac+0.01",
+   "hiB_frac-0.01",
+   "baseline_frac+0.01",
+   "baseline_frac-0.01"
+  ],
+  "stage_B_extra": [
+   "s0_add+0.001",
+   "s0_add-0.001",
+   "s0_frac+0.01",
+   "s0_frac-0.01",
+   "s1_add+0.001",
+   "s1_add-0.001",
+   "s1_frac+0.01",
+   "s1_frac-0.01",
+   "all_add+0.001",
+   "all_add-0.001"
+  ],
+  "validation_full_mask": [
+   "hiB_add+0.001",
+   "hiB_add-0.001",
+   "hiB_frac+0.01",
+   "hiB_frac-0.01",
+   "baseline_frac+0.01",
+   "baseline_frac-0.01"
+  ],
+  "fullmask_all_first_visits": [
+   "hiB_add+0.001",
+   "hiB_add-0.001"
+  ]
+ },
+ "attribution": {
+  "widths": [
+   0.02,
+   0.01,
+   0.04
+  ],
+  "primary_width": 0.02,
+  "domain": [
+   0.4,
+   0.99
+  ],
+  "verification_voxels": 32
+ },
+ "step3": {
+  "support_cutoffs": [
+   0.001,
+   0.01,
+   0.05
+  ],
+  "primary_cutoff": 0.01,
+  "unsupported_treatments": [
+   "retain_own",
+   "renormalize_supported"
+  ],
+  "primary_treatment": "retain_own",
+  "reference_pool": "first visits of the other 12 participants, A1 and A2 equal weight, same region"
+ },
+ "calibration": {
+  "sigma_summary": "analysis/cdmd_cohort/outputs/sigma/sigma_summary.csv",
+  "s0_check_rel": 0.0001,
+  "temporal_check_rel": 0.05
+ },
+ "variants": {
+  "class1": [
+   "V0_baseline",
+   "V1_thermal_disc",
+   "V2_bounded_baseline",
+   "V3_bretthorst",
+   "V4_magnitude_rician"
+  ],
+  "class2": [
+   "V1s_disc_half",
+   "V1s_disc_double",
+   "V2s_bounded_5pct",
+   "V4u_magnitude_uncorrected",
+   "V4s_magnitude_rician_temporal"
+  ],
+  "magnitude_scans": "first"
+ },
+ "controls": {
+  "original_library": "data/libraries/madi_cdmd_d8_D19-49.npz",
+  "rdr2_steps": [
+   [
+    20,
+    25
+   ],
+   [
+    50,
+    60
+   ],
+   [
+    60,
+    70
+   ],
+   [
+    70,
+    80
+   ]
+  ],
+  "rdr2_expected": {
+   "A1_D19": {
+    "20-25": [
+     307,
+     2.28
+    ],
+    "50-60": [
+     307,
+     1.57
+    ],
+    "60-70": [
+     301,
+     1.25
+    ],
+    "70-80": [
+     296,
+     0.87
+    ]
+   },
+   "A2_D49": {
+    "20-25": [
+     331,
+     3.63
+    ],
+    "50-60": [
+     345,
+     2.38
+    ],
+    "60-70": [
+     344,
+     1.84
+    ],
+    "70-80": [
+     342,
+     1.46
+    ]
+   }
+  },
+  "rates": [
+   60,
+   65,
+   70
+  ],
+  "replicates": 2,
+  "seed": 20261214,
+  "constant_rate_pairs": 2000,
+  "csf_fractions": [
+   0.0,
+   0.05,
+   0.1,
+   0.2
+  ]
+ },
+ "gate": {
+  "sample_median_abs": 1.0,
+  "sample_opposite_abs": 5,
+  "validation_median_abs_diff": 0.1,
+  "validation_sign_count_abs": 1,
+  "validation_opposite_abs": 5,
+  "control_regions": 400,
+  "control_region_voxels": 1024,
+  "recovery_ceiling": 0.95,
+  "slope_gain": 0.25,
+  "mechanism_min_scans": 12,
+  "mechanism_min_schemes": 5,
+  "redirect_max_opposite": 45,
+  "step3_unstable_range": 15,
+  "step3_unsupported_max": 0.1,
+  "recovery_gain": 0.05,
+  "false_gap_increase": 0.01,
+  "variant_cost_units": 28,
+  "control_cost_units": 28
+ },
+ "erosion_levels": [
+  1,
+  2
+ ],
+ "jensen": {
+  "subjects": [
+   "sub-002"
+  ],
+  "class1_if_q95_gap_below_fraction_of_shell_noise": 0.25
+ },
+ "caps": {
+  "stage_A_wall_hours": 4.5,
+  "stage_B_wall_hours": 8,
+  "max_parallel_processes": 1,
+  "torch_threads": 8,
+  "raw_disk_gb": 8,
+  "retries": 0,
+  "min_free_disk_gb": 3
+ }
+}

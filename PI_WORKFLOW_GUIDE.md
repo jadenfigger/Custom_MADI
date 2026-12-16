@@ -7,7 +7,8 @@ One-page cheat sheet. Full routing: [`AGENTS.md`](AGENTS.md). Workflows: [`docs/
 | Zone | Path | Who edits it |
 |---|---|---|
 | **Governance** | [`research_decision_record.md`](research_decision_record.md) (RDR), [`pi_briefs/`](pi_briefs/) (dated briefings), [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md), [`docs/agent_workflows/`](docs/agent_workflows/README.md), [`docs/INDEX.md`](docs/INDEX.md) | Agents draft; **only you approve** RDR changes (you reply `apply`) |
-| **Active exploration** | `analysis/<YYYY-MM-DD_slug>/` with a `STATUS.md` | Agents, inside their assigned folder |
+| **Active exploration** | `analysis/<YYYY-MM-DD_slug>/` with a `STATUS.md` (formal investigations) | Agents, inside their assigned folder |
+| ↳ **Sandbox** (un-audited) | `analysis/sandbox/<YYYY-MM-DD_slug>/` on branch `sandbox/<slug>-YYYY-MM` (Track 0 sprints; Class 2 only, never enters the RDR) | Agents, freely, inside the sprint folder |
 | **Archive** | `archive/` (+ legacy dirs listed in `AGENTS.md`) | Only through an approved housekeeping sweep |
 
 Agents never read `data/subjects/**`, `**/truth_secret/**`, `**/truth_cache/**` (`.claude/settings.json`), nor `analysis/adaptive_protocol/node_modules/`.
@@ -29,13 +30,16 @@ normal direct answer — no workflow.
 | `run literature pipeline Mode A on <DOIs/URLs or docs/papers/uploads/>` | Adds papers (full text only) |
 | `run literature pipeline Mode B on <question>` | Grounds a question in the primary literature |
 | `run literature pipeline Mode C` | Audits the corpus and upgrades preprints |
+| `start exploratory sprint: <topic> [cap/budget]` | Opens (or continues) a Track 0 sandbox in `analysis/sandbox/<YYYY-MM-DD_slug>/` on `sandbox/<slug>-YYYY-MM`: fast local probes, each with an inline physics sanity check, logged in `LAB_NOTES.md`. Local CPU, no new production MC, no cluster/scanner unless your trigger says so. No RDR impact |
+| `summarize sprint` | Writes the ≤1-page `TRIAGE_MEMO.md`: Kill / Park / 1–2 candidates for graduation |
 
-**Check-in or major phase?**
+**Which track? (3-tier research ladder)**
 
-| Situation | Route |
-|---|---|
-| **Operational check-in** — a benchmark or intermediate block inside an accepted plan (costs, convergence, one capped block) | Briefing (`start the next test` writes one; else `refresh PI briefing`) → `record PI ruling: ...`. No blind audit. |
-| **Major phase / milestone** — adopting or killing a claim, closing a gate, or pivoting the RDR | `run Stage 1 blind audit on <folder>` → `run Stage 2 reconciliation on <folder>` (ideally different model families) → fresh briefing → `accept RDR update`. |
+| Track | Situation | Route |
+|---|---|---|
+| **0 · Exploratory sprint** | Hypothesis generation, toy physics, estimator prototyping; local and lightweight | `start exploratory sprint: <topic>` → `summarize sprint`. No audit, no briefing per probe, **no RDR impact**. Winners graduate only via `record PI ruling: ...` → `start the next test` in a fresh folder ([`exploratory_sprint.md`](docs/agent_workflows/exploratory_sprint.md)). |
+| **1 · Operational check-in** | A benchmark or intermediate block inside an accepted plan (costs, convergence, one capped block) | Briefing (`start the next test` writes one; else `refresh PI briefing`) → `record PI ruling: ...`. No blind audit. |
+| **2 · Major phase / milestone** | Adopting or killing a claim, closing a gate, fitting held-out human data, or pivoting the RDR | `run Stage 1 blind audit on <folder>` → `run Stage 2 reconciliation on <folder>` (ideally different model families) → fresh briefing → `accept RDR update`. |
 
 Never let the agent that ran an experiment decide what it means.
 
@@ -58,7 +62,8 @@ git merge --no-ff <branch>    # only after you have verified and accepted the br
 ```
 
 ```
-Run git checkout -b exp/<slug>-YYYY-MM before typing start the next test.
+Run git checkout -b exp/<slug>-YYYY-MM before typing start the next test
+(or git checkout -b sandbox/<slug>-YYYY-MM before typing start exploratory sprint).
 
 Run git status --short and git commit yourself when the agent finishes (or have the agent print the exact commit command for you).
 ```
@@ -67,6 +72,8 @@ Run git status --short and git commit yourself when the agent finishes (or have 
 
 1. **Numbers before prose:** trust a result only when a standalone `verify_*.py` recomputes it from raw files.
 2. **Preregistered vs. exploratory stays split** (Class 1 / 2 / 3 in each study's `MANIFEST.md`).
+   Sandbox probes (Track 0) are encouraged for fast discovery, each with an inline physics sanity check,
+   but they are Class 2 only and enter the RDR solely by graduating through a clean confirmatory re-run.
 3. **Primary papers beat distilled notes:** `docs/literature/master_distilled.md` is a search index only;
    check decisive claims in `docs/papers/extracted/` or `docs/papers/raw_fetched/`.
 4. **Always check for false success:** how could the winner look good in-bank yet fail on real data?

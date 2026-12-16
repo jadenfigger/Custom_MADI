@@ -367,3 +367,34 @@ The PI reviewed [the second 2026-12-14 briefing](pi_briefs/2026-12-14_PI_BRIEFIN
 5. **Hard cap.** Local compute only. Zero new Monte Carlo simulations. Zero fitting or reading of ds008771 signals.
 6. **Analysis limits.** No maximizing human agreement to pick widths, masks or priors. Do not silently enable the 0.015 trust floor.
 7. **Stop.** Stop for review and briefing.
+
+### PI rulings · 2026-12-15 · CDMD estimator audit v2
+
+These record instructions the PI gave on 2026-12-15 during the [CDMD estimator audit v2](analysis/2026-12-14_cdmd_estimator_audit_v2/), which runs under item 4 of the previous block. Items 1–3 were applied that day and are logged in the study's `DEVIATIONS.md`. They are entered here as rulings so that the record carries their authority.
+
+1. **Deviation 1 and Stage B continuation.** After the Stage A briefing ([2026-12-15](pi_briefs/2026-12-15_PI_BRIEFING.md)) the PI replied "Approve and continue for stage B". This authorized deviation 1: the two reference-versus-replay checks in the verifier use the preregistration's §3 per-output replay tolerances instead of one absolute tolerance on all outputs, and Stage A is re-verified from its existing raw outputs with no refit. It authorized Stage B only if the regenerated Stage A gate read CONTINUE. It changed no run code, configuration, preregistration, raw output or decision rule.
+2. **Deviation 2.** While Stage B was running the PI asked to "also fix the verifier". This authorized robustness changes to the verifier only: no division of zero by zero in the Step 1 replay error, failure messages that state their size, and a read-only `--no-gate` re-check option, with tests. It changed no tolerance, gate or Stage B decision rule, and did not interrupt Stage B.
+3. **Stage B pause and resume.** At the PI's request Stage B was paused cleanly between jobs, then resumed on the PI's instruction with the same command, skipping completed jobs, with the total kept within the preregistered 8 h Stage B cap. No run code, configuration, preregistration, library or completed raw output changed.
+4. **Stage B accepted as executed.** Stage B of the CDMD estimator audit v2 is accepted as executed. The 16 integrity failures in the magnitude Rician variant (V4) are ruled Class 2 only: V4 is recorded as invalid as computed. There is no verifier change and no refit. Deviation 3 is not authorized.
+5. **Treat the outcome as a milestone.** Run the Stage 1 blind audit, then the Stage 2 reconciliation, under [the milestone workflow](docs/agent_workflows/milestone_reconciliation.md). No decision-record change follows from this audit before the PI replies `accept RDR update` on a proposed patch.
+6. **Boundaries unchanged.** This ruling adopts or retracts no claim and records no answer to the §4.1 decision. All boundaries of the previous block stay in force: zero new Monte Carlo simulations, no ds008771 image reads or fitting, no step 5 (prediction), no human protocol recommendation, and no maximizing human agreement to pick widths, masks or priors.
+
+### 2026-12-15 | CDMD estimator audit v2 | Section 4.1 steps 1–4
+
+status: accepted
+
+[Stage 2 dossier](analysis/reconciliation/audits/cdmd_estimator_audit_v2_reconciliation_2026-12/reconciliation_dossier.md) §§2–3 gives the executed sources, class boundaries and checks. [Stage 1 output](analysis/reconciliation/audits/cdmd_estimator_audit_v2_blind_2026-12/verify_output.txt) lines 80–97, 145–185, 191–194 and 204–243 support the following proposed decisions.
+
+- Retain the observed cortical A1/A2 ranking inversion and the local geometry-mediated response to a high-b signal perturbation. Retract the claim that the preregistered cross-arm packing-band nuisance attribution robustly explains the between-person inversion. The Class 1 cross-arm reference gives 17/91 opposite pairs at the primary setting but 0–79 over the frozen grid. Poor support can erase differences. Geometry redistribution remains plausible. The audit does not establish which human ordering is biologically correct, whether one rate applies across windows, or whether missing tissue physics causes the inversion. Failure of the tested processing changes does not establish estimator adequacy.
+- Pursue no tested processing change first. V0–V3 give 79, 74, 78 and 62 opposite pairs out of 91 on the nested sample. None clears the joint rule. Withhold the acquisition comparison for these estimators. Even V3 gives an A1 fixed-rate geometry false-gap fraction of 0.295 against 0.05 in the independent regional recomputation of internal dictionary controls.
+- V4 remains Class 2 and invalid as computed. No exploratory sensitivity or derived summary votes. Calibrated magnitude and biological ordering remain unresolved.
+- Hold. Preserve Phase 1 and all previous limits. No new work is authorized, including the optional stored-array diagnostic, decision-rule testing, further Monte Carlo, ds008771 image access or fitting, step 5 or human protocol advice.
+
+### PI rulings · 2026-12-16
+
+The PI reviewed [PI briefing 3](pi_briefs/2026-12-15_PI_BRIEFING_3.md) and the [Stage 2 dossier](analysis/reconciliation/audits/cdmd_estimator_audit_v2_reconciliation_2026-12/reconciliation_dossier.md) and replied `accept RDR update` with a wording refinement. These rulings resolve the dossier's §7 `[BLOCKER - NEEDS PI DECISION]` on the §4.1 decision.
+
+1. **Accept the scoped retraction and Hold.** The entry above is accepted with the PI's wording for the first two sentences of its first bullet and the PI's added scope clarification at the end of that bullet. Its numerical evidence and the statement that geometry redistribution remains plausible are unchanged from the proposed patch. The Stage 2 dossier and its `proposed_rdr_patch.diff` stay as committed.
+2. **Other decisions unchanged.** No tested processing change is pursued, the acquisition comparison stays withheld for these estimators, and V4 remains Class 2 and invalid as computed. Phase 1 and all prior limits stand.
+3. **No follow-up authorized.** This entry authorizes no follow-up, including the optional stored-array support diagnostic (dossier §6). Decision-rule testing, further Monte Carlo simulations, ds008771 image access or fitting, step 5 and human protocol advice stay unauthorized. No new research direction is adopted. Subject-data permissions are unchanged.
+4. **Track 0 unaffected.** The [exploratory sprint workflow](docs/agent_workflows/exploratory_sprint.md) stays as is. A separate sandbox trigger can authorize ordinary synthetic exploration within its fences. It cannot reopen closed studies, run the held-out predictions, test the frozen refusal rules, or supply evidence for this entry.
