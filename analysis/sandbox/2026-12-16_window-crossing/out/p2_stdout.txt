@@ -1,0 +1,175 @@
+k60 share where mixture exceeds P30: flux 0.400, r(0-19) 0.515, r(19-49) 0.778
+  -> band where r(0-19) says mixture faster but r(19-49) says P30 faster: [0.515, 0.778)
+  chosen crossing specimen Mx = {10: 0.35, 60: 0.65} (band midpoint, chosen before signals)
+
+=== T19_common (delta 8, Delta 19, b [1500.0, 4750.0, 6000.0]); pure lattice monotone in k per shell: [True, True, True]
+   pure templates S: k0: 0.4062,0.2688,0.2321; k10: 0.3569,0.2158,0.1845; k30: 0.2808,0.1431,0.1202; k60: 0.2062,0.0816,0.0672
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/22.0/0.0/2/0; P10: 10/29.7/0.1/5/0; P30: 30/48.1/12.0/15/12; P60: 60/77.4/38.9/55/40
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS1500=-14.03e-3(z-20.1)  dS4750=-18.66e-3(z-40.3)  dS6000=-17.03e-3(z-39.8)  lattice=+0.00[0.00/0.00]  free=+6.31[1.00/0.00]  proxy=+4.67[1.00/0.00]  best_free=-12.00[0.00/1.00]  best_proxy=+5.00[1.00/0.00]  lat_lab=30/30  lat_margin=52.66/32.26  free_abs=48.12/41.81  proxy_abs=12.05/7.38
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS1500=-6.51e-3(z-9.3)  dS4750=-11.94e-3(z-26.1)  dS6000=-11.16e-3(z-26.3)  lattice=+0.00[0.00/0.00]  free=+4.18[1.00/0.00]  proxy=+2.80[1.00/0.00]  best_free=-15.00[0.01/0.99]  best_proxy=+3.00[1.00/0.00]  lat_lab=30/30  lat_margin=52.66/44.29  free_abs=48.12/43.94  proxy_abs=12.05/9.25
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS1500=+16.07e-3(z+22.7)  dS4750=+8.19e-3(z+17.7)  dS6000=+6.44e-3(z+15.0)  lattice=+0.00[0.00/0.00]  free=-2.85[0.00/1.00]  proxy=-3.41[0.00/1.00]  best_free=-13.00[0.00/1.00]  best_proxy=-3.00[0.00/1.00]  lat_lab=30/30  lat_margin=52.66/35.56  free_abs=48.12/50.98  proxy_abs=12.05/15.46
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS1500=+23.60e-3(z+32.9)  dS4750=+14.90e-3(z+31.9)  dS6000=+12.30e-3(z+28.3)  lattice=+0.00[0.00/0.00]  free=-5.71[0.00/1.00]  proxy=-5.71[0.00/1.00]  best_free=-25.00[0.00/1.00]  best_proxy=-6.00[0.00/1.00]  lat_lab=30/30  lat_margin=52.66/24.81  free_abs=48.12/53.83  proxy_abs=12.05/17.76
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS1500=-23.81e-3(z-34.3)  dS4750=-31.88e-3(z-75.7)  dS6000=-29.27e-3(z-74.2)  lattice=+0.00[0.00/0.00]  free=+9.82[1.00/0.00]  proxy=+7.66[1.00/0.00]  best_free=-1.00[0.03/0.97]  best_proxy=+8.00[1.00/0.00]  lat_lab=30/30  lat_margin=52.66/11.42  free_abs=48.12/38.30  proxy_abs=12.05/4.39
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS1500=+30.11e-3(z+167.4)  dS4750=+26.84e-3(z+189.7)  dS6000=+23.46e-3(z+185.4)  lattice=+0.00[0.00/0.00]  free=-9.16[0.00/1.00]  proxy=-8.08[0.00/1.00]  best_free=-1.00[0.00/0.99]  best_proxy=-8.00[0.00/1.00]  lat_lab=30/30  lat_margin=32.26/35.56  free_abs=41.81/50.98  proxy_abs=7.38/15.46
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS1500=-9.78e-3(z-21.2)  dS4750=-13.23e-3(z-37.5)  dS6000=-12.24e-3(z-39.5)  lattice=+0.00[0.00/0.00]  free=+3.51[1.00/0.00]  proxy=+2.99[1.00/0.00]  best_free=+11.00[1.00/0.00]  best_proxy=+3.00[1.00/0.00]  lat_lab=30/30  lat_margin=32.26/11.42  free_abs=41.81/38.30  proxy_abs=7.38/4.39
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS1500=-1.01e-3(z-1.0)  dS4750=-0.71e-3(z-1.4)  dS6000=-0.55e-3(z-1.1)  lattice=+0.00[0.00/0.00]  free=+0.25[0.93/0.07]  proxy=+0.24[0.92/0.08]  best_free=+0.00[0.27/0.00]  best_proxy=+0.00[0.00/0.00]  lat_lab=30/30  lat_margin=52.04/53.28  free_abs=48.25/48.00  proxy_abs=12.16/11.93
+
+=== T49_common (delta 8, Delta 49, b [1500.0, 4750.0, 6000.0]); pure lattice monotone in k per shell: [True, True, True]
+   pure templates S: k0: 0.4448,0.3739,0.3553; k10: 0.3491,0.2420,0.2248; k30: 0.2363,0.1069,0.0946; k60: 0.1557,0.0358,0.0292
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/3.9/0.0/2/0; P10: 10/10.7/5.4/11/5; P30: 30/27.3/23.0/28/23; P60: 60/51.6/51.6/50/50
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS1500=-34.64e-3(z-47.7)  dS4750=-52.18e-3(z-100.7)  dS6000=-51.63e-3(z-110.9)  lattice=+0.00[0.00/0.00]  free=+8.00[1.00/0.00]  proxy=+8.48[1.00/0.00]  best_free=+12.00[1.00/0.00]  best_proxy=+9.00[1.00/0.00]  lat_lab=30/30  lat_margin=68.04/49.46  free_abs=27.29/19.29  proxy_abs=23.03/14.55
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS1500=-24.98e-3(z-34.6)  dS4750=-41.90e-3(z-82.0)  dS6000=-41.88e-3(z-91.5)  lattice=+0.00[0.00/0.00]  free=+6.56[1.00/0.00]  proxy=+6.93[1.00/0.00]  best_free=+8.00[1.00/0.00]  best_proxy=+7.00[1.00/0.00]  lat_lab=30/30  lat_margin=68.04/80.81  free_abs=27.29/20.73  proxy_abs=23.03/16.10
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS1500=+4.00e-3(z+5.6)  dS4750=-11.07e-3(z-22.4)  dS6000=-12.61e-3(z-28.7)  lattice=+0.00[0.00/0.00]  free=+1.89[1.00/0.00]  proxy=+1.40[1.00/0.00]  best_free=+5.00[0.91/0.00]  best_proxy=+2.00[1.00/0.00]  lat_lab=30/30  lat_margin=68.04/78.84  free_abs=27.29/25.40  proxy_abs=23.03/21.63
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS1500=+13.66e-3(z+18.9)  dS4750=-0.79e-3(z-1.6)  dS6000=-2.86e-3(z-6.6)  lattice=+0.00[0.00/0.00]  free=+0.15[0.96/0.04]  proxy=-0.85[0.00/1.00]  best_free=+2.00[0.91/0.09]  best_proxy=-1.00[0.00/1.00]  lat_lab=30/30  lat_margin=68.04/60.87  free_abs=27.29/27.14  proxy_abs=23.03/23.88
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS1500=-63.51e-3(z-77.3)  dS4750=-97.79e-3(z-166.6)  dS6000=-97.59e-3(z-188.0)  lattice=+20.00[1.00/0.00]  free=+13.20[1.00/0.00]  proxy=+13.72[1.00/0.00]  best_free=+13.00[1.00/0.00]  best_proxy=+14.00[1.00/0.00]  lat_lab=30/10  lat_margin=68.04/79.34  free_abs=27.29/14.09  proxy_abs=23.03/9.31
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS1500=+38.64e-3(z+266.1)  dS4750=+41.11e-3(z+504.9)  dS6000=+39.02e-3(z+452.9)  lattice=+0.00[0.00/0.00]  free=-6.11[0.00/1.00]  proxy=-7.08[0.00/1.00]  best_free=-7.00[0.00/1.00]  best_proxy=-7.00[0.00/1.00]  lat_lab=30/30  lat_margin=49.46/78.84  free_abs=19.29/25.40  proxy_abs=14.55/21.63
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS1500=-28.87e-3(z-52.7)  dS4750=-45.62e-3(z-105.8)  dS6000=-45.95e-3(z-111.2)  lattice=+20.00[1.00/0.00]  free=+5.20[1.00/0.00]  proxy=+5.24[1.00/0.00]  best_free=+1.00[1.00/0.00]  best_proxy=+5.00[1.00/0.00]  lat_lab=30/10  lat_margin=49.46/79.34  free_abs=19.29/14.09  proxy_abs=14.55/9.31
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS1500=-1.97e-3(z-1.8)  dS4750=-2.17e-3(z-4.1)  dS6000=-1.75e-3(z-3.5)  lattice=+0.00[0.00/0.00]  free=+0.42[1.00/0.00]  proxy=+0.45[1.00/0.00]  best_free=-5.00[0.00/0.93]  best_proxy=+0.00[0.05/0.00]  lat_lab=30/30  lat_margin=66.25/69.83  free_abs=27.50/27.08  proxy_abs=23.25/22.81
+
+=== A1_D19 (delta 8, Delta 19, b [2400.0, 4750.0, 6000.0]); pure lattice monotone in k per shell: [True, True, True]
+   pure templates S: k0: 0.3527,0.2688,0.2321; k10: 0.2970,0.2158,0.1845; k30: 0.2147,0.1431,0.1202; k60: 0.1387,0.0816,0.0672
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/27.0/0.0/15/0; P10: 10/34.8/0.1/5/0; P30: 30/53.4/11.3/40/11; P60: 60/82.9/37.3/75/35
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS2400=-17.79e-3(z-27.7)  dS4750=-18.66e-3(z-40.3)  dS6000=-17.03e-3(z-39.8)  lattice=+0.00[0.00/0.00]  free=+6.45[1.00/0.00]  proxy=+4.80[1.00/0.00]  best_free=+13.00[0.93/0.07]  best_proxy=+5.00[1.00/0.00]  lat_lab=30/30  lat_margin=52.98/33.57  free_abs=53.37/46.92  proxy_abs=11.26/6.45
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS2400=-9.88e-3(z-15.5)  dS4750=-11.94e-3(z-26.1)  dS6000=-11.16e-3(z-26.3)  lattice=+0.00[0.00/0.00]  free=+4.44[1.00/0.00]  proxy=+3.02[1.00/0.00]  best_free=+11.00[0.91/0.09]  best_proxy=+3.00[1.00/0.00]  lat_lab=30/30  lat_margin=52.98/46.25  free_abs=53.37/48.93  proxy_abs=11.26/8.24
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS2400=+13.83e-3(z+21.3)  dS4750=+8.19e-3(z+17.7)  dS6000=+6.44e-3(z+15.0)  lattice=+0.00[0.00/0.00]  free=-2.73[0.00/1.00]  proxy=-2.99[0.00/1.00]  best_free=+12.00[0.85/0.14]  best_proxy=-3.00[0.00/1.00]  lat_lab=30/30  lat_margin=52.98/37.12  free_abs=53.37/56.10  proxy_abs=11.26/14.25
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS2400=+21.74e-3(z+32.9)  dS4750=+14.90e-3(z+31.9)  dS6000=+12.30e-3(z+28.3)  lattice=+0.00[0.00/0.00]  free=-5.47[0.00/1.00]  proxy=-5.21[0.00/1.00]  best_free=-25.00[0.38/0.45]  best_proxy=-5.00[0.00/1.00]  lat_lab=30/30  lat_margin=52.98/26.05  free_abs=53.37/58.84  proxy_abs=11.26/16.46
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS2400=-30.24e-3(z-47.8)  dS4750=-31.88e-3(z-75.7)  dS6000=-29.27e-3(z-74.2)  lattice=+0.00[0.00/0.00]  free=+10.28[1.00/0.00]  proxy=+7.80[1.00/0.00]  best_free=+24.00[1.00/0.00]  best_proxy=+8.00[1.00/0.00]  lat_lab=30/30  lat_margin=52.98/10.37  free_abs=53.37/43.09  proxy_abs=11.26/3.46
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS2400=+31.62e-3(z+179.9)  dS4750=+26.84e-3(z+189.7)  dS6000=+23.46e-3(z+185.4)  lattice=+0.00[0.00/0.00]  free=-9.17[0.00/1.00]  proxy=-7.79[0.00/1.00]  best_free=-1.00[0.00/1.00]  best_proxy=-8.00[0.00/1.00]  lat_lab=30/30  lat_margin=33.57/37.12  free_abs=46.92/56.10  proxy_abs=6.45/14.25
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS2400=-12.45e-3(z-26.9)  dS4750=-13.23e-3(z-37.5)  dS6000=-12.24e-3(z-39.5)  lattice=+0.00[0.00/0.00]  free=+3.83[1.00/0.00]  proxy=+3.00[1.00/0.00]  best_free=+11.00[0.98/0.02]  best_proxy=+3.00[1.00/0.00]  lat_lab=30/30  lat_margin=33.57/10.37  free_abs=46.92/43.09  proxy_abs=6.45/3.46
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS2400=-0.95e-3(z-1.1)  dS4750=-0.71e-3(z-1.4)  dS6000=-0.55e-3(z-1.1)  lattice=+0.00[0.00/0.00]  free=+0.24[0.90/0.10]  proxy=+0.22[0.94/0.06]  best_free=-16.00[0.05/0.57]  best_proxy=+0.00[0.02/0.00]  lat_lab=30/30  lat_margin=52.37/53.59  free_abs=53.49/53.25  proxy_abs=11.37/11.15
+
+=== A2_D49 (delta 8, Delta 49, b [2300.0, 4250.0, 6750.0]); pure lattice monotone in k per shell: [True, True, True]
+   pure templates S: k0: 0.4159,0.3816,0.3445; k10: 0.2990,0.2500,0.2159; k30: 0.1685,0.1136,0.0891; k60: 0.0860,0.0400,0.0266
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/5.3/0.0/4/0; P10: 10/12.4/5.4/12/5; P30: 30/29.9/23.0/28/23; P60: 60/57.5/51.4/50/50
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS2300=-44.43e-3(z-71.8)  dS4250=-51.94e-3(z-97.0)  dS6750=-50.90e-3(z-115.2)  lattice=+0.00[0.00/0.00]  free=+8.73[1.00/0.00]  proxy=+8.58[1.00/0.00]  best_free=+12.00[1.00/0.00]  best_proxy=+9.00[1.00/0.00]  lat_lab=30/30  lat_margin=69.26/51.30  free_abs=29.87/21.14  proxy_abs=22.97/14.39
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS2300=-33.81e-3(z-55.2)  dS4250=-41.47e-3(z-78.5)  dS6750=-41.47e-3(z-95.6)  lattice=+0.00[0.00/0.00]  free=+7.21[1.00/0.00]  proxy=+7.06[1.00/0.00]  best_free=+8.00[0.95/0.00]  best_proxy=+7.00[1.00/0.00]  lat_lab=30/30  lat_margin=69.26/84.85  free_abs=29.87/22.65  proxy_abs=22.97/15.90
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS2300=-1.93e-3(z-3.2)  dS4250=-10.07e-3(z-19.7)  dS6750=-13.17e-3(z-31.6)  lattice=+0.00[0.00/0.00]  free=+2.18[1.00/0.00]  proxy=+1.68[1.00/0.00]  best_free=+5.00[0.64/0.15]  best_proxy=+2.00[1.00/0.00]  lat_lab=30/30  lat_margin=69.26/83.67  free_abs=29.87/27.69  proxy_abs=22.97/21.29
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS2300=+8.70e-3(z+14.5)  dS4250=+0.39e-3(z+0.8)  dS6750=-3.74e-3(z-9.1)  lattice=+0.00[0.00/0.00]  free=+0.04[0.66/0.34]  proxy=-0.51[0.00/1.00]  best_free=+0.00[0.00/0.36]  best_proxy=+0.00[0.00/0.00]  lat_lab=30/30  lat_margin=69.26/64.97  free_abs=29.87/29.83  proxy_abs=22.97/23.48
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS2300=-82.11e-3(z-113.7)  dS4250=-97.03e-3(z-158.8)  dS6750=-96.65e-3(z-198.0)  lattice=+20.00[1.00/0.00]  free=+14.42[1.00/0.00]  proxy=+13.81[1.00/0.00]  best_free=+13.00[1.00/0.00]  best_proxy=+14.00[1.00/0.00]  lat_lab=30/10  lat_margin=69.26/89.81  free_abs=29.87/15.45  proxy_abs=22.97/9.16
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS2300=+42.51e-3(z+350.4)  dS4250=+41.87e-3(z+506.7)  dS6750=+37.73e-3(z+422.9)  lattice=+0.00[0.00/0.00]  free=-6.56[0.00/1.00]  proxy=-6.90[0.00/1.00]  best_free=-7.00[0.00/1.00]  best_proxy=-7.00[0.00/1.00]  lat_lab=30/30  lat_margin=51.30/83.67  free_abs=21.14/27.69  proxy_abs=14.39/21.29
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS2300=-37.68e-3(z-72.3)  dS4250=-45.09e-3(z-101.9)  dS6750=-45.75e-3(z-113.5)  lattice=+20.00[1.00/0.00]  free=+5.68[1.00/0.00]  proxy=+5.23[1.00/0.00]  best_free=+1.00[1.00/0.00]  best_proxy=+5.00[1.00/0.00]  lat_lab=30/10  lat_margin=51.30/89.81  free_abs=21.14/15.45  proxy_abs=14.39/9.16
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS2300=-2.11e-3(z-2.7)  dS4250=-2.28e-3(z-4.2)  dS6750=-1.51e-3(z-3.1)  lattice=+0.00[0.00/0.00]  free=+0.46[1.00/0.00]  proxy=+0.43[1.00/0.00]  best_free=-2.00[0.00/1.00]  best_proxy=+0.00[0.16/0.00]  lat_lab=30/30  lat_margin=67.44/71.09  free_abs=30.10/29.64  proxy_abs=23.19/22.75
+
+=== X_A2list_D19 (delta 8, Delta 19, b [2300.0, 4250.0, 6750.0]); pure lattice monotone in k per shell: [True, True, True]
+   pure templates S: k0: 0.3573,0.2845,0.2118; k10: 0.3019,0.2299,0.1677; k30: 0.2198,0.1541,0.1087; k60: 0.1436,0.0891,0.0605
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/24.1/0.0/1/0; P10: 10/32.6/0.1/5/0; P30: 30/52.7/11.6/24/11; P60: 60/83.0/37.7/55/35
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS2300=-17.52e-3(z-26.9)  dS4250=-19.03e-3(z-39.8)  dS6750=-15.76e-3(z-39.6)  lattice=+0.00[0.00/0.00]  free=+6.69[1.00/0.00]  proxy=+4.76[1.00/0.00]  best_free=-2.00[0.13/0.87]  best_proxy=+4.00[1.00/0.00]  lat_lab=30/30  lat_margin=53.05/33.45  free_abs=52.74/46.05  proxy_abs=11.59/6.83
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS2300=-9.61e-3(z-14.8)  dS4250=-11.99e-3(z-25.3)  dS6750=-10.40e-3(z-26.2)  lattice=+0.00[0.00/0.00]  free=+4.55[1.00/0.00]  proxy=+2.96[1.00/0.00]  best_free=+2.00[0.93/0.07]  best_proxy=+3.00[1.00/0.00]  lat_lab=30/30  lat_margin=53.05/46.00  free_abs=52.74/48.19  proxy_abs=11.59/8.63
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS2300=+14.13e-3(z+21.4)  dS4250=+9.12e-3(z+19.1)  dS6750=+5.69e-3(z+14.1)  lattice=+0.00[0.00/0.00]  free=-2.95[0.00/1.00]  proxy=-3.09[0.00/1.00]  best_free=-4.00[0.00/1.00]  best_proxy=-4.00[0.00/1.00]  lat_lab=30/30  lat_margin=53.05/36.79  free_abs=52.74/55.69  proxy_abs=11.59/14.68
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS2300=+22.04e-3(z+32.8)  dS4250=+16.16e-3(z+33.4)  dS6750=+11.05e-3(z+27.0)  lattice=+0.00[0.00/0.00]  free=-5.81[0.00/1.00]  proxy=-5.32[0.00/1.00]  best_free=-16.00[0.00/1.00]  best_proxy=-6.00[0.00/1.00]  lat_lab=30/30  lat_margin=53.05/25.76  free_abs=52.74/58.55  proxy_abs=11.59/16.91
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS2300=-29.78e-3(z-46.2)  dS4250=-32.48e-3(z-74.0)  dS6750=-27.22e-3(z-73.1)  lattice=+0.00[0.00/0.00]  free=+10.66[1.00/0.00]  proxy=+7.75[1.00/0.00]  best_free=+8.00[1.00/0.00]  best_proxy=+7.00[1.00/0.00]  lat_lab=30/30  lat_margin=53.05/10.83  free_abs=52.74/42.08  proxy_abs=11.59/3.84
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS2300=+31.65e-3(z+178.4)  dS4250=+28.15e-3(z+192.8)  dS6750=+21.45e-3(z+184.2)  lattice=+0.00[0.00/0.00]  free=-9.64[0.00/1.00]  proxy=-7.85[0.00/1.00]  best_free=-2.00[0.00/1.00]  best_proxy=-8.00[0.00/1.00]  lat_lab=30/30  lat_margin=33.45/36.79  free_abs=46.05/55.69  proxy_abs=6.83/14.68
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS2300=-12.25e-3(z-26.3)  dS4250=-13.45e-3(z-36.5)  dS6750=-11.46e-3(z-40.9)  lattice=+0.00[0.00/0.00]  free=+3.97[1.00/0.00]  proxy=+3.00[1.00/0.00]  best_free=+10.00[1.00/0.00]  best_proxy=+3.00[1.00/0.00]  lat_lab=30/30  lat_margin=33.45/10.83  free_abs=46.05/42.08  proxy_abs=6.83/3.84
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS2300=-0.97e-3(z-1.1)  dS4250=-0.75e-3(z-1.4)  dS6750=-0.43e-3(z-0.9)  lattice=+0.00[0.00/0.00]  free=+0.27[0.90/0.10]  proxy=+0.22[0.92/0.08]  best_free=+0.00[0.44/0.01]  best_proxy=+1.00[0.69/0.01]  lat_lab=30/30  lat_margin=52.45/53.66  free_abs=52.88/52.61  proxy_abs=11.70/11.48
+
+=== X_A1list_D49 (delta 8, Delta 49, b [2400.0, 4750.0, 6000.0]); pure lattice monotone in k per shell: [True, True, True]
+   pure templates S: k0: 0.4136,0.3739,0.3553; k10: 0.2950,0.2420,0.2248; k30: 0.1633,0.1069,0.0946; k60: 0.0811,0.0358,0.0292
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/5.2/0.0/4/0; P10: 10/12.3/5.4/11/5; P30: 30/29.6/22.9/23/23; P60: 60/57.1/51.4/50/50
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS2400=-45.26e-3(z-74.5)  dS4750=-52.18e-3(z-100.7)  dS6000=-51.63e-3(z-110.9)  lattice=+0.00[0.00/0.00]  free=+8.63[1.00/0.00]  proxy=+8.62[1.00/0.00]  best_free=+5.00[1.00/0.00]  best_proxy=+9.00[1.00/0.00]  lat_lab=30/30  lat_margin=69.24/51.37  free_abs=29.56/20.93  proxy_abs=22.94/14.32
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS2400=-34.58e-3(z-57.5)  dS4750=-41.90e-3(z-82.0)  dS6000=-41.88e-3(z-91.5)  lattice=+0.00[0.00/0.00]  free=+7.13[1.00/0.00]  proxy=+7.12[1.00/0.00]  best_free=+0.00[0.45/0.00]  best_proxy=+7.00[1.00/0.00]  lat_lab=30/30  lat_margin=69.24/85.37  free_abs=29.56/22.43  proxy_abs=22.94/15.82
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS2400=-2.57e-3(z-4.4)  dS4750=-11.07e-3(z-22.4)  dS6000=-12.61e-3(z-28.7)  lattice=+0.00[0.00/0.00]  free=+2.17[1.00/0.00]  proxy=+1.76[1.00/0.00]  best_free=+0.00[0.44/0.03]  best_proxy=+2.00[1.00/0.00]  lat_lab=30/30  lat_margin=69.24/84.50  free_abs=29.56/27.39  proxy_abs=22.94/21.18
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS2400=+8.11e-3(z+13.8)  dS4750=-0.79e-3(z-1.6)  dS6000=-2.86e-3(z-6.6)  lattice=+0.00[0.00/0.00]  free=+0.08[0.79/0.21]  proxy=-0.41[0.00/1.00]  best_free=-5.00[0.01/0.56]  best_proxy=+0.00[0.00/0.00]  lat_lab=30/30  lat_margin=69.24/65.70  free_abs=29.56/29.48  proxy_abs=22.94/23.35
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS2400=-83.69e-3(z-117.9)  dS4750=-97.79e-3(z-166.6)  dS6000=-97.59e-3(z-188.0)  lattice=+20.00[1.00/0.00]  free=+14.25[1.00/0.00]  proxy=+13.85[1.00/0.00]  best_free=+7.00[1.00/0.00]  best_proxy=+14.00[1.00/0.00]  lat_lab=30/10  lat_margin=69.24/92.54  free_abs=29.56/15.31  proxy_abs=22.94/9.09
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS2400=+42.69e-3(z+361.3)  dS4750=+41.11e-3(z+504.9)  dS6000=+39.02e-3(z+452.9)  lattice=+0.00[0.00/0.00]  free=-6.46[0.00/1.00]  proxy=-6.86[0.00/1.00]  best_free=-5.00[0.00/1.00]  best_proxy=-7.00[0.00/1.00]  lat_lab=30/30  lat_margin=51.37/84.50  free_abs=20.93/27.39  proxy_abs=14.32/21.18
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS2400=-38.43e-3(z-74.4)  dS4750=-45.62e-3(z-105.8)  dS6000=-45.95e-3(z-111.2)  lattice=+20.00[1.00/0.00]  free=+5.62[1.00/0.00]  proxy=+5.23[1.00/0.00]  best_free=+2.00[0.96/0.00]  best_proxy=+5.00[1.00/0.00]  lat_lab=30/10  lat_margin=51.37/92.54  free_abs=20.93/15.31  proxy_abs=14.32/9.09
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS2400=-2.13e-3(z-2.8)  dS4750=-2.17e-3(z-4.1)  dS6000=-1.75e-3(z-3.5)  lattice=+0.00[0.00/0.00]  free=+0.44[1.00/0.00]  proxy=+0.44[1.00/0.00]  best_free=-5.00[0.00/1.00]  best_proxy=+0.00[0.23/0.00]  lat_lab=30/30  lat_margin=67.39/71.10  free_abs=29.78/29.34  proxy_abs=23.16/22.72
+
+=== N19_native (delta 8, Delta 19, b [1500.0, 6000.0]); pure lattice monotone in k per shell: [True, True]
+   pure templates S: k0: 0.4062,0.2321; k10: 0.3569,0.1845; k30: 0.2808,0.1202; k60: 0.2062,0.0672
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/26.0/0.0/17/0; P10: 10/33.3/0.4/5/0; P30: 30/51.3/13.4/60/13; P60: 60/81.4/40.8/95/40
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS1500=-14.03e-3(z-20.1)  dS6000=-17.03e-3(z-39.8)  lattice=+0.00[0.00/0.00]  free=+6.27[1.00/0.00]  proxy=+4.44[1.00/0.00]  best_free=+15.00[0.88/0.12]  best_proxy=+4.00[1.00/0.00]  lat_lab=30/30  lat_margin=36.57/21.78  free_abs=51.35/45.07  proxy_abs=13.35/8.91
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS1500=-6.51e-3(z-9.3)  dS6000=-11.16e-3(z-26.3)  lattice=+0.00[0.00/0.00]  free=+4.15[1.00/0.00]  proxy=+2.50[1.00/0.00]  best_free=+30.00[0.88/0.12]  best_proxy=+2.00[1.00/0.00]  lat_lab=30/30  lat_margin=36.57/29.72  free_abs=51.35/47.20  proxy_abs=13.35/10.85
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS1500=+16.07e-3(z+22.7)  dS6000=+6.44e-3(z+15.0)  lattice=+0.00[0.00/0.00]  free=-2.88[0.00/1.00]  proxy=-3.88[0.00/1.00]  best_free=+5.00[0.88/0.12]  best_proxy=-4.00[0.00/1.00]  lat_lab=30/30  lat_margin=36.57/23.68  free_abs=51.35/54.22  proxy_abs=13.35/17.23
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS1500=+23.60e-3(z+32.9)  dS6000=+12.30e-3(z+28.3)  lattice=+0.00[0.00/0.00]  free=-5.68[0.00/1.00]  proxy=-6.26[0.00/1.00]  best_free=+10.00[0.88/0.12]  best_proxy=-6.00[0.00/1.00]  lat_lab=30/30  lat_margin=36.57/16.38  free_abs=51.35/57.03  proxy_abs=13.35/19.61
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS1500=-23.81e-3(z-34.3)  dS6000=-29.27e-3(z-74.2)  lattice=+0.00[0.00/0.00]  free=+9.93[1.00/0.00]  proxy=+7.33[1.00/0.00]  best_free=+44.00[0.88/0.12]  best_proxy=+7.00[1.00/0.00]  lat_lab=30/30  lat_margin=36.57/8.98  free_abs=51.35/41.42  proxy_abs=13.35/6.03
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS1500=+30.11e-3(z+167.4)  dS6000=+23.46e-3(z+185.4)  lattice=+0.00[0.00/0.00]  free=-9.15[0.00/1.00]  proxy=-8.32[0.00/1.00]  best_free=-10.00[0.45/0.55]  best_proxy=-8.00[0.00/1.00]  lat_lab=30/30  lat_margin=21.78/23.68  free_abs=45.07/54.22  proxy_abs=8.91/17.23
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS1500=-9.78e-3(z-21.2)  dS6000=-12.24e-3(z-39.5)  lattice=+0.00[0.00/0.00]  free=+3.65[1.00/0.00]  proxy=+2.89[1.00/0.00]  best_free=+29.00[1.00/0.00]  best_proxy=+3.00[1.00/0.00]  lat_lab=30/30  lat_margin=21.78/8.98  free_abs=45.07/41.42  proxy_abs=8.91/6.03
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS1500=-1.01e-3(z-1.0)  dS6000=-0.55e-3(z-1.1)  lattice=+0.00[0.00/0.00]  free=+0.23[0.90/0.10]  proxy=+0.25[0.89/0.11]  best_free=+0.00[0.24/0.13]  best_proxy=+0.00[0.16/0.00]  lat_lab=30/30  lat_margin=36.13/37.01  free_abs=51.46/51.23  proxy_abs=13.48/13.23
+
+=== N49_native (delta 8, Delta 49, b [1500.0, 6000.0]); pure lattice monotone in k per shell: [True, True]
+   pure templates S: k0: 0.4448,0.3553; k10: 0.3491,0.2248; k30: 0.2363,0.0946; k60: 0.1557,0.0292
+   pure eval fits (lattice/free/proxy/bestfree/bestproxy): P0: 0/4.3/0.0/5/0; P10: 10/11.2/5.5/13/6; P30: 30/28.2/23.3/28/23; P60: 60/59.4/52.1/50/50
+   pair=P30-Ma60  flux=-0.05(z-1)  w0_19=+4.99(z+57)  w19_49=+13.72(z+120)  dS1500=-34.64e-3(z-47.7)  dS6000=-51.63e-3(z-110.9)  lattice=+0.00[0.00/0.00]  free=+8.26[1.00/0.00]  proxy=+8.25[1.00/0.00]  best_free=+12.00[0.98/0.02]  best_proxy=+8.00[1.00/0.00]  lat_lab=30/30  lat_margin=46.28/33.25  free_abs=28.19/19.93  proxy_abs=23.31/15.07
+   pair=P30-Ma55  flux=-2.54(z-42)  w0_19=+2.88(z+32)  w19_49=+12.61(z+109)  dS1500=-24.98e-3(z-34.6)  dS6000=-41.88e-3(z-91.5)  lattice=+0.00[0.00/0.00]  free=+6.72[1.00/0.00]  proxy=+6.63[1.00/0.00]  best_free=+8.00[0.82/0.18]  best_proxy=+6.00[1.00/0.00]  lat_lab=30/30  lat_margin=46.28/52.98  free_abs=28.19/21.47  proxy_abs=23.31/16.68
+   pair=P30-Mb40  flux=-10.04(z-155)  w0_19=-4.04(z-39)  w19_49=+8.33(z+69)  dS1500=+4.00e-3(z+5.6)  dS6000=-12.61e-3(z-28.7)  lattice=+0.00[0.00/0.00]  free=+1.81[1.00/0.00]  proxy=+0.88[1.00/0.00]  best_free=+5.00[0.80/0.18]  best_proxy=+1.00[1.00/0.00]  lat_lab=30/30  lat_margin=46.28/50.49  free_abs=28.19/26.37  proxy_abs=23.31/22.43
+   pair=P30-Mx  flux=-12.54(z-187)  w0_19=-6.56(z-59)  w19_49=+6.46(z+52)  dS1500=+13.66e-3(z+18.9)  dS6000=-2.86e-3(z-6.6)  lattice=+0.00[0.00/0.00]  free=-0.19[0.03/0.97]  proxy=-1.49[0.00/1.00]  best_free=+2.00[0.80/0.20]  best_proxy=-2.00[0.00/1.00]  lat_lab=30/30  lat_margin=46.28/38.64  free_abs=28.19/28.38  proxy_abs=23.31/24.80
+   pair=P30-Mc50  flux=-0.00(z-0)  w0_19=+8.04(z+86)  w19_49=+21.88(z+205)  dS1500=-63.51e-3(z-77.3)  dS6000=-97.59e-3(z-188.0)  lattice=+20.00[1.00/0.00]  free=+13.61[1.00/0.00]  proxy=+13.48[1.00/0.00]  best_free=+13.00[0.98/0.00]  best_proxy=+13.00[1.00/0.00]  lat_lab=30/10  lat_margin=46.28/44.02  free_abs=28.19/14.58  proxy_abs=23.31/9.83
+   pair=Ma60-Mb40  flux=-9.99(z-643)  w0_19=-9.03(z-259)  w19_49=-5.39(z-209)  dS1500=+38.64e-3(z+266.1)  dS6000=+39.02e-3(z+452.9)  lattice=+0.00[0.00/0.00]  free=-6.45[0.00/1.00]  proxy=-7.36[0.00/1.00]  best_free=-7.00[0.00/1.00]  best_proxy=-7.00[0.00/1.00]  lat_lab=30/30  lat_margin=33.25/50.49  free_abs=19.93/26.37  proxy_abs=15.07/22.43
+   pair=Ma60-Mc50  flux=+0.04(z+1)  w0_19=+3.04(z+64)  w19_49=+8.16(z+217)  dS1500=-28.87e-3(z-52.7)  dS6000=-45.95e-3(z-111.2)  lattice=+20.00[1.00/0.00]  free=+5.35[1.00/0.00]  proxy=+5.24[1.00/0.00]  best_free=+1.00[0.98/0.00]  best_proxy=+5.00[1.00/0.00]  lat_lab=30/10  lat_margin=33.25/44.02  free_abs=19.93/14.58  proxy_abs=15.07/9.83
+   pair=P30A-P30B  flux=+0.22(z+4)  w0_19=+0.15(z+1)  w19_49=+0.37(z+2)  dS1500=-1.97e-3(z-1.8)  dS6000=-1.75e-3(z-3.5)  lattice=+0.00[0.00/0.00]  free=+0.40[1.00/0.00]  proxy=+0.44[1.00/0.00]  best_free=-9.00[0.32/0.58]  best_proxy=+0.00[0.00/0.00]  lat_lab=30/30  lat_margin=45.14/47.42  free_abs=28.39/27.99  proxy_abs=23.53/23.10
+
+CHECKS
+  PASS  template/eval disjoint
+  PASS  T19_common: candidate count == vi-window non-FW entries (18819)
+  PASS  T19_common: candidate columns == library vectors[pair-major cols] 
+  PASS  T19_common: library b0 columns == 1
+  PASS  T19_common: q == stored weights (sum match)
+  PASS  T19_common: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  T19_common: direct V0 == core.fit row 0
+  PASS  T19_common: direct V0 == core.fit row 1
+  PASS  T19_common: direct V0 == core.fit row 2
+  PASS  T19_common: lattice template recovers all 4 pure eval components
+  PASS  T49_common: candidate count == vi-window non-FW entries (18819)
+  PASS  T49_common: candidate columns == library vectors[pair-major cols] 
+  PASS  T49_common: library b0 columns == 1
+  PASS  T49_common: q == stored weights (sum match)
+  PASS  T49_common: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  T49_common: direct V0 == core.fit row 0
+  PASS  T49_common: direct V0 == core.fit row 1
+  PASS  T49_common: direct V0 == core.fit row 2
+  PASS  T49_common: lattice template recovers all 4 pure eval components
+  PASS  A1_D19: candidate count == vi-window non-FW entries (18819)
+  PASS  A1_D19: candidate columns == library vectors[pair-major cols] 
+  PASS  A1_D19: library b0 columns == 1
+  PASS  A1_D19: q == stored weights (sum match)
+  PASS  A1_D19: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  A1_D19: direct V0 == core.fit row 0
+  PASS  A1_D19: direct V0 == core.fit row 1
+  PASS  A1_D19: direct V0 == core.fit row 2
+  PASS  A1_D19: lattice template recovers all 4 pure eval components
+  PASS  A2_D49: candidate count == vi-window non-FW entries (18819)
+  PASS  A2_D49: candidate columns == library vectors[pair-major cols] 
+  PASS  A2_D49: library b0 columns == 1
+  PASS  A2_D49: q == stored weights (sum match)
+  PASS  A2_D49: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  A2_D49: direct V0 == core.fit row 0
+  PASS  A2_D49: direct V0 == core.fit row 1
+  PASS  A2_D49: direct V0 == core.fit row 2
+  PASS  A2_D49: lattice template recovers all 4 pure eval components
+  PASS  X_A2list_D19: candidate count == vi-window non-FW entries (18819)
+  PASS  X_A2list_D19: candidate columns == library vectors[pair-major cols] 
+  PASS  X_A2list_D19: library b0 columns == 1
+  PASS  X_A2list_D19: q == stored weights (sum match)
+  PASS  X_A2list_D19: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  X_A2list_D19: direct V0 == core.fit row 0
+  PASS  X_A2list_D19: direct V0 == core.fit row 1
+  PASS  X_A2list_D19: direct V0 == core.fit row 2
+  PASS  X_A2list_D19: lattice template recovers all 4 pure eval components
+  PASS  X_A1list_D49: candidate count == vi-window non-FW entries (18819)
+  PASS  X_A1list_D49: candidate columns == library vectors[pair-major cols] 
+  PASS  X_A1list_D49: library b0 columns == 1
+  PASS  X_A1list_D49: q == stored weights (sum match)
+  PASS  X_A1list_D49: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  X_A1list_D49: direct V0 == core.fit row 0
+  PASS  X_A1list_D49: direct V0 == core.fit row 1
+  PASS  X_A1list_D49: direct V0 == core.fit row 2
+  PASS  X_A1list_D49: lattice template recovers all 4 pure eval components
+  PASS  N19_native: candidate count == vi-window non-FW entries (18819)
+  PASS  N19_native: candidate columns == library vectors[pair-major cols] 
+  PASS  N19_native: library b0 columns == 1
+  PASS  N19_native: q == stored weights (sum match)
+  PASS  N19_native: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  N19_native: direct V0 == core.fit row 0
+  PASS  N19_native: direct V0 == core.fit row 1
+  PASS  N19_native: direct V0 == core.fit row 2
+  PASS  N19_native: lattice template recovers all 4 pure eval components
+  PASS  N49_native: candidate count == vi-window non-FW entries (18819)
+  PASS  N49_native: candidate columns == library vectors[pair-major cols] 
+  PASS  N49_native: library b0 columns == 1
+  PASS  N49_native: q == stored weights (sum match)
+  PASS  N49_native: proxy node rho=896238 V=0.5087 vi=0.456 log-dist=0.001 < 0.05
+  PASS  N49_native: direct V0 == core.fit row 0
+  PASS  N49_native: direct V0 == core.fit row 1
+  PASS  N49_native: direct V0 == core.fit row 2
+  PASS  N49_native: lattice template recovers all 4 pure eval components
+ALL CHECKS PASS
