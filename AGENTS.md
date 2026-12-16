@@ -33,13 +33,16 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 | `run Stage 1 blind audit on <folder>` / `run Stage 2 reconciliation on <folder>` | [`docs/agent_workflows/milestone_reconciliation.md`](docs/agent_workflows/milestone_reconciliation.md) |
 | `run housekeeping dry run` | [`docs/agent_workflows/housekeeping_archive_sweep.md`](docs/agent_workflows/housekeeping_archive_sweep.md) |
 | `run literature pipeline Mode A/B/C ...` | [`docs/agent_workflows/literature_pipeline.md`](docs/agent_workflows/literature_pipeline.md) |
+| `start exploratory sprint: <topic> [cap/budget]` / `summarize sprint` | [`docs/agent_workflows/exploratory_sprint.md`](docs/agent_workflows/exploratory_sprint.md) (Track 0; no RDR impact) |
 
 **Triggers are conditional.** When the PI asks a normal question, wants to discuss results, or explores an
 idea without invoking a trigger, respond directly with zero workflow boilerplate. Standing rules below
 still apply.
 
 **Evidence tiers (cite in this order):** executed outputs on disk → accepted decisions and preregistrations →
-agent proposals (dossiers, `status: proposed` entries) → working notes (`analysis/reconciliation/working_notes/`).
+agent proposals (dossiers, `status: proposed` entries) → working notes (`analysis/reconciliation/working_notes/`)
+and exploratory sandboxes (`analysis/sandbox/**`, their executed outputs included). This lowest tier is
+un-audited and Class 2 hypothesis-generating only: never cite it as Class 1 or use it to support an RDR verdict.
 Before citing a number, re-derive it from the executed outputs and cite path + line.
 
 **Literature evidence tiers** (workflow: [`docs/agent_workflows/literature_pipeline.md`](docs/agent_workflows/literature_pipeline.md)):
@@ -106,8 +109,10 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
 
 ## Standing rules
 
-- New investigations go in `analysis/<YYYY-MM-DD_slug>/` with a `STATUS.md` from
-  [`docs/agent_workflows/STATUS_TEMPLATE.md`](docs/agent_workflows/STATUS_TEMPLATE.md).
+- New formal investigations go in `analysis/<YYYY-MM-DD_slug>/` with a `STATUS.md` from
+  [`docs/agent_workflows/STATUS_TEMPLATE.md`](docs/agent_workflows/STATUS_TEMPLATE.md). Exploratory
+  sprints go in `analysis/sandbox/<YYYY-MM-DD_slug>/` on branch `sandbox/<slug>-YYYY-MM` (`Track: exploratory`;
+  [`exploratory_sprint.md`](docs/agent_workflows/exploratory_sprint.md)); they graduate only by a clean re-run.
 - Run Python with `PYTHONDONTWRITEBYTECODE=1` and pytest with `-p no:cacheprovider`; leave no `__pycache__`
   or `.pytest_cache`.
 - Edit root `research_decision_record.md` **only** via
