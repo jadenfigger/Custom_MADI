@@ -16,6 +16,11 @@
     authorized). Deviations 1–2 and the Stage B pause and resume are entered as rulings.
   - PI briefing: `pi_briefs/2026-12-15_PI_BRIEFING_2.md`. The PI ruled the outcome a milestone: Stage 1 blind audit,
     then Stage 2 reconciliation; no RDR change before `accept RDR update`.
+- **Milestone review complete; RDR entry accepted 2026-12-16.**
+  - Stage 1 blind audit: `analysis/reconciliation/audits/cdmd_estimator_audit_v2_blind_2026-12/`. Stage 2
+    reconciliation: `analysis/reconciliation/audits/cdmd_estimator_audit_v2_reconciliation_2026-12/`.
+  - RDR "2026-12-15 | CDMD estimator audit v2 | Section 4.1 steps 1–4" is `status: accepted` with
+    "PI rulings · 2026-12-16": scoped retraction and **Hold**; no follow-up authorized.
 - **Scientific question:** Does the regional-proxy mechanism (the high-b response with opposite sign in A1 and A2,
   carried by geometry redistribution) survive voxelwise estimation and regional-median aggregation? Is nuisance
   attribution defensible? Do one-factor estimation changes improve known-change recovery without adding false
@@ -39,6 +44,6 @@
   Exploratory (Class 2), reported apart:
   - V4 is invalid as computed (NaN at zero-magnitude voxels).
   - V1s, V2s, V4u, V4s, the SNR association and low-retention erosion levels.
-- **Folded into `research_decision_record.md`?** `no`
-- **Safe to archive?** `no` (awaiting the Stage 1 blind audit and Stage 2 reconciliation)
-- **Owner / last updated:** Claude Code · 2026-12-15
+- **Folded into `research_decision_record.md`?** `yes` (accepted 2026-12-16; RDR "PI rulings · 2026-12-16")
+- **Safe to archive?** `no` (not yet assessed; needs an approved housekeeping sweep)
+- **Owner / last updated:** Claude Code · 2026-12-16
