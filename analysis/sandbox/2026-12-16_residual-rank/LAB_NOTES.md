@@ -55,3 +55,8 @@
 - **Hypothesis:** n/a. TRIAGE_MEMO.md written from entries 16:33–16:47; STATUS → complete. Committed: scripts, notes, memo, status, small JSON summaries. NOT committed: `out/p12_pairs_*.csv` (per-pair work tables, regenerable from `p12_size_packing.py`). Total wall time ≈ 21 min by system clock, within the 75 min cap; 1 process, ≤ 6 threads; folder 1.3 MB.
 - **Sanity check:** n/a
 - **Verdict:** n/a
+
+## 2026-12-16 16:51 · closeout correction
+- **Hypothesis:** n/a. Correction to 16:50: the small JSON summaries in `out/` were NOT committed. The repo `.gitignore:57` (`analysis/**/*.json`) ignores them; they were not force-added. Commit `a038e8f` holds scripts, STATUS, LAB_NOTES and TRIAGE_MEMO only. All `out/` files stay local and are regenerable from the committed scripts with the logged commands and seeds.
+- **Sanity check:** n/a
+- **Verdict:** n/a
