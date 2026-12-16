@@ -94,3 +94,7 @@ analysis/astra_campaign/*/raw/
 !/archive/
 /archive/*
 !/archive/board_2026-12/
+
+# local run outputs of the 2026-12-14 studies (never committed)
+analysis/2026-12-14_cdmd_estimator_audit/raw/
+analysis/2026-12-14_refusal_block1_repeat/raw/

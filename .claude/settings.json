@@ -3,7 +3,7 @@
     "deny": [
       "Read(./**/truth_secret/**)",
       "Read(./**/truth_cache/**)",
-      "Read(./data/subjects/**)"
+      "Read(data/subjects/connectome2_ds008771/**)"
     ]
   }
 }
