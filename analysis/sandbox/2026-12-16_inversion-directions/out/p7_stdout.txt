@@ -1,0 +1,4 @@
+k20 A1 corr(true vi, E[vi]) 0.655 slope 0.387 E[vi] range 0.441-0.966 | corr(logV) 0.986 | p(true g) median 0.009 | p(|dvi|<.02) median 0.072 | K median 60.27
+k20 A2 corr(true vi, E[vi]) 0.750 slope 0.492 E[vi] range 0.440-0.969 | corr(logV) 0.944 | p(true g) median 0.009 | p(|dvi|<.02) median 0.129 | K median 48.52
+k60 A1 corr(true vi, E[vi]) 0.611 slope 0.307 E[vi] range 0.457-0.957 | corr(logV) 0.963 | p(true g) median 0.010 | p(|dvi|<.02) median 0.072 | K median 69.37
+k60 A2 corr(true vi, E[vi]) 0.595 slope 0.268 E[vi] range 0.552-0.967 | corr(logV) 0.935 | p(true g) median 0.008 | p(|dvi|<.02) median 0.075 | K median 69.42
