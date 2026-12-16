@@ -12,7 +12,7 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 | Need | Go to |
 |---|---|
 | Decisions and current plan | [`research_decision_record.md`](research_decision_record.md) (root; append-only; agents add `status: proposed` only, the PI sets `accepted`) |
-| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-15_PI_BRIEFING_2.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
+| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-15_PI_BRIEFING_3.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
 | How to run audits, sweeps, briefings, new studies | [`docs/agent_workflows/`](docs/agent_workflows/README.md) |
 | Phase 1 dictionary screen (classes 1/2/3) | [`analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md`](analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md) |
 | Stage 1 blind audit of Phase 1 | [`analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md`](analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md) (+ locked `independent_branches.json`) |
