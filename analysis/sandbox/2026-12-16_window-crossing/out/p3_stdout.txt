@@ -1,0 +1,69 @@
+cumulative escape -log P(t)/t (eval): Ma55: c19 26.55 c49 20.64; Ma60: c19 24.43 c49 19.14; Mb40: c19 33.47 c49 25.94; Mc50: c19 21.39 c49 12.96; Mx: c19 35.99 c49 28.06; P30: c19 29.43 c49 29.47; P30A: c19 29.50 c49 29.61; P30B: c19 29.35 c49 29.33
+
+=== T19_common: pure eval recovery {0: np.float64(0.0), 10: np.float64(10.0), 30: np.float64(29.7), 60: np.float64(59.9)} -> PASS (|err|<=1)
+   apparent k: Ma55 27.0, Ma60 25.1, Mb40 34.5, Mc50 21.8, Mx 37.7, P30 29.7, P30A 29.8, P30B 29.6
+   P30-Ma60: lat_interp +4.6 [1.00/0.00] sd 0.14
+   P30-Ma55: lat_interp +2.7 [1.00/0.00] sd 0.14
+   P30-Mb40: lat_interp -4.8 [0.00/1.00] sd 0.19
+   P30-Mx: lat_interp -8.0 [0.00/1.00] sd 0.20
+   P30-Mc50: lat_interp +7.9 [1.00/0.00] sd 0.13
+   Ma60-Mb40: lat_interp -9.4 [0.00/1.00] sd 0.10
+   Ma60-Mc50: lat_interp +3.3 [1.00/0.00] sd 0.10
+   P30A-P30B: lat_interp +0.2 [0.86/0.02] sd 0.15
+
+=== T49_common: pure eval recovery {0: np.float64(0.0), 10: np.float64(10.0), 30: np.float64(29.8), 60: np.float64(59.7)} -> PASS (|err|<=1)
+   apparent k: Ma55 24.0, Ma60 22.5, Mb40 28.7, Mc50 16.0, Mx 31.2, P30 29.8, P30A 30.0, P30B 29.7
+   P30-Ma60: lat_interp +7.3 [1.00/0.00] sd 0.09
+   P30-Ma55: lat_interp +5.8 [1.00/0.00] sd 0.09
+   P30-Mb40: lat_interp +1.1 [1.00/0.00] sd 0.09
+   P30-Mx: lat_interp -1.4 [0.00/1.00] sd 0.11
+   P30-Mc50: lat_interp +13.8 [1.00/0.00] sd 0.10
+   Ma60-Mb40: lat_interp -6.2 [0.00/1.00] sd 0.05
+   Ma60-Mc50: lat_interp +6.5 [1.00/0.00] sd 0.08
+   P30A-P30B: lat_interp +0.3 [1.00/0.00] sd 0.12
+
+=== A1_D19: pure eval recovery {0: np.float64(0.0), 10: np.float64(10.0), 30: np.float64(29.8), 60: np.float64(59.9)} -> PASS (|err|<=1)
+   apparent k: Ma55 26.8, Ma60 25.0, Mb40 34.2, Mc50 21.5, Mx 37.4, P30 29.8, P30A 29.9, P30B 29.7
+   P30-Ma60: lat_interp +4.8 [1.00/0.00] sd 0.13
+   P30-Ma55: lat_interp +3.0 [1.00/0.00] sd 0.13
+   P30-Mb40: lat_interp -4.4 [0.00/1.00] sd 0.19
+   P30-Mx: lat_interp -7.6 [0.00/1.00] sd 0.20
+   P30-Mc50: lat_interp +8.3 [1.00/0.00] sd 0.12
+   Ma60-Mb40: lat_interp -9.2 [0.00/1.00] sd 0.10
+   Ma60-Mc50: lat_interp +3.5 [1.00/0.00] sd 0.10
+   P30A-P30B: lat_interp +0.2 [0.87/0.02] sd 0.15
+
+=== A2_D49: pure eval recovery {0: np.float64(0.0), 10: np.float64(10.0), 30: np.float64(29.8), 60: np.float64(59.7)} -> PASS (|err|<=1)
+   apparent k: Ma55 23.9, Ma60 22.4, Mb40 28.6, Mc50 15.8, Mx 30.5, P30 29.8, P30A 30.0, P30B 29.7
+   P30-Ma60: lat_interp +7.4 [1.00/0.00] sd 0.09
+   P30-Ma55: lat_interp +5.9 [1.00/0.00] sd 0.09
+   P30-Mb40: lat_interp +1.2 [1.00/0.00] sd 0.08
+   P30-Mx: lat_interp -0.7 [0.00/1.00] sd 0.11
+   P30-Mc50: lat_interp +14.0 [1.00/0.00] sd 0.10
+   Ma60-Mb40: lat_interp -6.2 [0.00/1.00] sd 0.03
+   Ma60-Mc50: lat_interp +6.6 [1.00/0.00] sd 0.08
+   P30A-P30B: lat_interp +0.3 [1.00/0.00] sd 0.11
+
+=== N19_native: pure eval recovery {0: np.float64(0.0), 10: np.float64(10.0), 30: np.float64(29.6), 60: np.float64(59.9)} -> PASS (|err|<=1)
+   apparent k: Ma55 27.2, Ma60 25.3, Mb40 34.9, Mc50 22.2, Mx 38.0, P30 29.6, P30A 29.7, P30B 29.5
+   P30-Ma60: lat_interp +4.3 [1.00/0.00] sd 0.15
+   P30-Ma55: lat_interp +2.4 [1.00/0.00] sd 0.15
+   P30-Mb40: lat_interp -5.3 [0.00/1.00] sd 0.20
+   P30-Mx: lat_interp -8.4 [0.00/1.00] sd 0.21
+   P30-Mc50: lat_interp +7.4 [1.00/0.00] sd 0.14
+   Ma60-Mb40: lat_interp -9.6 [0.00/1.00] sd 0.10
+   Ma60-Mc50: lat_interp +3.1 [1.00/0.00] sd 0.11
+   P30A-P30B: lat_interp +0.2 [0.82/0.07] sd 0.18
+
+=== N49_native: pure eval recovery {0: np.float64(0.0), 10: np.float64(10.0), 30: np.float64(29.8), 60: np.float64(59.8)} -> PASS (|err|<=1)
+   apparent k: Ma55 24.3, Ma60 22.7, Mb40 29.0, Mc50 16.5, Mx 32.1, P30 29.8, P30A 30.0, P30B 29.7
+   P30-Ma60: lat_interp +7.1 [1.00/0.00] sd 0.10
+   P30-Ma55: lat_interp +5.5 [1.00/0.00] sd 0.10
+   P30-Mb40: lat_interp +0.8 [1.00/0.00] sd 0.10
+   P30-Mx: lat_interp -2.3 [0.00/1.00] sd 0.12
+   P30-Mc50: lat_interp +13.3 [1.00/0.00] sd 0.11
+   Ma60-Mb40: lat_interp -6.3 [0.00/1.00] sd 0.05
+   Ma60-Mc50: lat_interp +6.2 [1.00/0.00] sd 0.09
+   P30A-P30B: lat_interp +0.3 [1.00/0.00] sd 0.14
+
+ALL CHECKS PASS
