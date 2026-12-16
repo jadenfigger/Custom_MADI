@@ -49,7 +49,7 @@ Before citing a number, re-derive it from the executed outputs and cite path + l
 `docs/papers/extracted/` is the primary ground truth for decisive claims → `docs/literature/distilled/` holds quote-verified
 per-paper records → `docs/literature/master_distilled*.md` is a compiled search index only, never sole authority for a pivot.
 
-## Current audited project state (as of 2026-12-15)
+## Current audited project state (as of 2026-12-16)
 
 - **Phase 1 is closed** as an internal, non-confirmatory simulation screen. The mixed practical triplet
   **P** (19 ms b2400/b6000, 49 ms b9850) is retained as the baseline. **SIX confirmation is withheld**
@@ -99,6 +99,18 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   Stage 2 reconciliation; no RDR change from this audit before `accept RDR update`. No claim is adopted or retracted
   yet; the §4.1 decision stays unrecorded. All prior limits stand (zero new MC, no ds008771 reads/fitting, no step 5,
   no human protocol recommendation).
+- **CDMD estimator audit v2 entry `status: accepted`** (PI rulings 2026-12-16, after Stage 1/2 milestone review;
+  dossier `analysis/reconciliation/audits/cdmd_estimator_audit_v2_reconciliation_2026-12/`). §4.1 answered:
+  **retain** the observed cortical A1/A2 ranking inversion and the local geometry-mediated high-b perturbation
+  response; **retract** the claim that the preregistered cross-arm packing-band nuisance attribution robustly
+  explains the between-person inversion (17/91 opposite at the primary setting, 0–79 over the frozen grid;
+  geometry redistribution remains plausible). No tested processing change pursued (V0–V3: 79/74/78/62 of 91;
+  none clears the joint rule); acquisition comparison withheld for these estimators (V3 A1 false-gap 0.295 vs 0.05). V4 stays
+  Class 2, invalid as computed. Not established: biologically correct ordering, one rate across windows, missing
+  tissue physics, estimator adequacy. **Hold:** nothing authorized, including the optional stored-array support
+  diagnostic; all prior limits stand; subject-data permissions unchanged. Track 0 sprints may explore synthetically
+  within their fences but cannot reopen closed studies, run held-out predictions, test the frozen refusal rules,
+  or supply evidence for this entry.
 
 ## Historical archives — do not treat as active plans
 
