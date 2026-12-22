@@ -1,12 +1,14 @@
 # Custom MADI findings index
 
-Repository snapshot, December 9, 2026. Entries checked against the saved sources and figure links reviewed.
+Repository snapshot, December 9, 2026 for entries 001–110 (checked against the saved sources and figure links reviewed). Last updated December 17, 2026: entries 111–125 and four dated amendment lines were added after an audit described under Coverage.
 
 Expand any finding to see the result, how it was tested, and links to the methods and evidence. Links point to the underlying CSV, JSON, NPZ, fit, or run archive where available. Some early studies have only a saved report, validation record or executable calculation. The Figures list links to relevant plots or visual checks where available. It uses one format per figure and labels related illustrations as context. Entries based on tabular or technical records may have evidence links alone.
 
 **Reading conventions.** δ is pulse width and Δ is pulse separation. CDMD and C2 refer to the CDMD and Connectome 2.0 acquisitions or their simulated timing layouts. Efflux refers to the rate defined by the model in the entry. Scaled residual scores use each study’s stated normalization. Mixed shell sets, regions and repeated processing versions can share data. A shell groups measurements with the same nominal b-value and timing. S₀ is the baseline signal used for normalization. A likelihood profile records the best fit at each value of a parameter, and a posterior summarizes fitted candidates with weights from the data and prior. A narrower fitted interval, agreement across timing and recovery of the physical quantity are separate outcomes.
 
 **Coverage.** This index follows the numerical and scientific record across the repository, including null results, failed checks and historical side studies. It groups repeated variants and includes links to their full tables. It excludes routine build messages, each individual voxel or candidate, and plans with no recorded output. The catalog summarizes saved evidence. Earlier reanalyses are identified where cited.
+
+**December 17, 2026 audit scope.** Entries 111–125 cover work dated December 10–16 that the December 9 snapshot could not include: the Phase 1 dictionary screen, astra studies A, B and C, the Option 3 Block 1 runs, the ds008771 metadata work, CDMD estimator audit v2, the Williamson DEXSY feasibility audit, four December 16 Class 2 sandboxes and the exchange-identifiability campaign documents. Primary reports, verifier outputs and decision-record rulings were read for each. Entries 001–110 were not re-audited line by line. They were only spot-checked for omissions by scripted search for study folders and report files that the index never names, and by reading the decision record. Briefings in `pi_briefs/`, workflow documents, the earlier post-abstract agent reports, council-review drafts and raw logs are not indexed as findings. Existing entries were not edited except for dated amendment lines. Where this index and another record disagree, the entry says so and does not choose between them.
 
 ## Contents
 
@@ -20,6 +22,7 @@ Expand any finding to see the result, how it was tested, and links to the method
 - [Connected-cell Sol experiment](#connected-cell-sol-experiment)
 - [Glioma, edema and rodent FSE](#glioma-edema-and-rodent-fse)
 - [Technical records and evidence boundaries](#technical-records-and-evidence-boundaries)
+- [Work since December 9 and a December 17 audit of omissions](#work-since-december-9-and-a-december-17-audit-of-omissions)
 
 ## Simulation library, geometry and computation
 
@@ -348,6 +351,8 @@ Method references — [fisher_phase3.md](../docs/fisher_phases/fisher_phase3.md)
 - [Fisher eigenspectrum maps](../docs/provenance/figures/fisher_phase3/fig3_1_spectrum_maps_full_stored_domain.png)
 - [Profiled versus full views](../docs/figures/fisher_07_profiled_vs_full.png)
 
+
+**Amendment, December 17, 2026.** Later exploratory and internal-screen records describe a similar near-degeneracy between a rate step and a packing change in the dictionary: entry 111 (Phase 1 screen, non-confirmatory) and entry 120 (E-DIR sandbox, Class 2, median |cos| 0.96 for a 60→70 step against a packing step in the noise metric). They use different metrics and designs from this Fisher analysis, so they are cross-references and not confirmations.
 </details>
 
 <details>
@@ -788,6 +793,8 @@ Method references — [RESULTS_DIRECTORY.md](../analysis/cdmd_cohort/RESULTS_DIR
 - [Repeatability alongside information](../analysis/cdmd_cohort/abstract/figures_v3/fig4_repeatability_info.png)
 - [Agreement and contrast](../analysis/cdmd_cohort/abstract/figures/fig3_agreement_contrast.png)
 
+
+**Amendment, December 17, 2026.** Entry 118 (CDMD estimator audit v2, accepted into the decision record on 2026-12-16 with a scoped retraction and Hold) adds voxelwise replay, perturbation and attribution checks on the cortical A1/A2 ordering. See that entry and `analysis/2026-12-14_cdmd_estimator_audit_v2/REPORT.md`.
 </details>
 
 <details>
@@ -2261,6 +2268,8 @@ Method references — [connected cell validation design](../analysis/connected_c
 
 - [Measured lattice flux and fitted rate](../analysis/connected_cell_validation/stage2/out/fig3_exchange.png)
 
+
+**Amendment, December 17, 2026.** Entry 123 (E-WIN sandbox, Class 2) uses a saved sphere-lattice with imposed pure and mixed rates and reports that fitted rates followed first-exit escape rather than flux in that lattice. It is one geometry with no noise and does not change the 1.382 ratio above, which remains specific to this entry's lattice and step.
 </details>
 
 <details>
@@ -2613,6 +2622,8 @@ Method references — [MADI_reconciled_assessment_2026-12-06.md](../docs/MADI_re
 - [Independent review composite](../analysis/independent_review_2026_12_06/evidence.png)
 - [Later connected-cell series](../analysis/independent_review_2026_12_06/connected_results/length_series.png)
 
+
+**Amendment, December 17, 2026.** Entries 111–125 record the later December 10–16 work (Phase 1 screen, astra studies, Block 1, ds008771 metadata, CDMD audit v2, sandboxes and campaign documents). Those records postdate this entry and bear on the same questions. Whether they supersede any interpretation in the older syntheses above is not decided here, and those syntheses were not edited.
 </details>
 
 <details>
@@ -2630,5 +2641,349 @@ Method references — [preflight readme](../analysis/priority1_audits/preflight/
 
 - [inputs.csv](../analysis/priority1_audits/preflight/inputs.csv)
 - [metrics.json](../analysis/priority1_audits/preflight/metrics.json)
+
+</details>
+
+## Work since December 9 and a December 17 audit of omissions
+
+Added December 17, 2026. Entries 111–125 are new. Each entry keeps the evidence class stated by its source. Phase 1 is an internal, non-confirmatory screen. The astra studies report preregistered frozen-rule verdicts on synthetic data only. The sandbox entries are Class 2 exploratory. The dataset, literature and design-review entries are assessments or proposals and contain no new measurement. Nothing here is a human or biological finding. Where one record disagrees with another, both are listed and the entry says it needs review.
+
+<details>
+<summary>111. The Phase 1 dictionary screen found rate steps often have an equal-rate geometry rival at primary precision</summary>
+
+An internal, non-confirmatory, internally preregistered screen used only the existing MADI dictionary (369 supported geometries × 51 labels × 20 columns). It asked whether 192-DWI designs can separate a 60→70 s⁻¹ outward-rate step from an equal-rate change of geometry. At primary precision (thermal SD 0.005 at 64 directions, n_eff = 16), no design separated more than about 44% of rate steps from their nearest adjacent-geometry rival at d_crit = 2.49 (worst stratum, EVAL rows). Worst-stratum fractions were 0.427 for SIX (19 ms {2400, 4750, 6000} and 49 ms {2300, 4250, 6750}, 32 directions each) and for A3, 0.367 for the practical triplet T_19-2400_19-6000_49-9850 and 0.355 for the conventional triplet. Matching-bound ceilings on the average correct-call rate were 0.70–0.79 for original designs at n16 and 0.78–0.93 at n64. The production posterior mean realized worst-stratum correct-call rates of 0.000–0.147 at a calibrated 2.5% false-call cutoff (SIX 0.067, A3 0.011, practical triplet 0.114). SIX beat the selected triplets by +0.060 and +0.035 in worst fraction, below the preregistered 0.10 margin, and 27 of 30 triplets lie within 0.10 of SIX. The report recommends not funding a six-shell confirmation and states that the acquisition is not the limiting factor.
+
+**How it was tested**
+
+Experiment A searched exhaustively for the nearest rival across two samples using a whitened distance, over 31 noise scenarios, and computed matching-bound ceilings. Experiment B ran the production posterior mean on noiseless signals and on 200 noise draws per entry, with a cutoff calibrated on CAL null rows. Development rows were split CAL / SEL / EVAL, and the 8-geometry highlighted row (V = 0.95464 pL) was held out until selection was frozen. Numerical checks covered Monte Carlo variance injection (worst fractions changed by ≤ 0.03), PCHIP on S versus on log S (no change at three decimals) and refined-grid rivals (BROAD worst fractions fell 0.03–0.05 for SIX, A3 and the triplets). All 7 decision-record controls reproduced. Branch outcomes in the report: 1 six-shell advantage No; 2 triplet equivalent Yes; 3 estimator failure No (as written); 4 indistinguishable No; 5 and 6 No; 7 simple contrast adequate "Degenerate".
+
+**Status differences needing review.** The accepted decision-record entry "2026-12-13 · Directional resolution after the Phase 1 screen" (research_decision_record.md, "Class 1 · Close the allocation screen") states that Branch 3 is false under the disclosed information gate while the standalone sign clause would trigger. It states that Branch 7 fails (worst correct 0 for the direct contrast versus 0.12426 for P REF and 0.11438 for P ORD) rather than being degenerate. It also gives n16 worst ceilings of 0.66928–0.79417, where the final report gives 0.70–0.79. The final report predates that entry. Both are recorded here unadjudicated.
+
+**Limits stated by the source.** Truth, rivals and the estimator library share one simulator, Monte Carlo realization and b-interpolation. Only b = 0, 1500 and 6000 are exact simulated columns; other b values are interpolated. The k_io label is the MADI I Eq. 5 ensemble outward rate, not a two-way exchange rate, 1/⟨τ_i⟩ or AXR. The report makes no generalization to human cortex.
+
+Method references — [prereg.md](../analysis/reconciliation/phase1_dictionary_screen/prereg.md) · [MANIFEST.md](../analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md)
+
+**Evidence**
+
+- [final.md](../analysis/reconciliation/phase1_dictionary_screen/reports/final.md)
+- [decision.json](../analysis/reconciliation/phase1_dictionary_screen/reports/decision.json)
+- [branches.json](../analysis/reconciliation/phase1_dictionary_screen/results/report/branches.json)
+- [Stage 1 blind audit](../analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md)
+- [Stage 2 reconciliation dossier](../analysis/reconciliation/audits/reconciliation_2026-12/reconciliation_dossier.md)
+- [research_decision_record.md](../research_decision_record.md)
+
+</details>
+
+<details>
+<summary>112. Adding a Δ19 ms b = 1500 shell modestly raised information in the dictionary screen, as a post-freeze exploratory amendment</summary>
+
+Amendment A1 was written after the original selections were frozen and after outcome tables had been displayed, so the report states that it is not an independent evaluation. All 20 equal-budget (192-DWI) b1500 designs improved on their originals by +0.03 to +0.05 in worst-stratum fraction and +0.03 to +0.07 in ceiling. The four-shell design A2+1500 (19 ms/1500 ×32, 49 ms/2300 ×32, 49 ms/4250 ×64, 49 ms/6750 ×64) scored worst fraction 0.473, worst ceiling 0.821 and worst correct-call 0.197 at false-call 0.032, against SIX at 0.427, 0.783 and 0.067. The worst correct-call rate stayed far below the ceilings. After global re-optimization other rivals replaced the eliminated one: only 5–16% of cases the reference left below d_crit became separated. The ADC screen ln(S0/S1500)/1500 ≤ 1.5 × 10⁻³ mm²/s acted as a cell-volume filter. It retained 52% of development geometries at k = 60, 100% of the smallest-V tertile and 0% of the largest. Retention fell from 52.4% to 49.9% as k rose from 60 to 70 s⁻¹, and inclusion flipped between paired samples in up to 4.5% of steps, comparable to the 5% false-call budget (noiseless diagnostic only; the noisy screen was not tested).
+
+**How it was tested**
+
+Twenty designs were run through Experiments A, B and noisy fits, with sensitivity checks on the strongest three (Monte Carlo injection gave 0.477 ± 0.013 for A2+1500; the refined-grid BROAD fraction was 0.418 against 0.375 for SIX) and a shell-contribution analysis. The report names the strongest remaining reason the advantage could fail: a real-tissue model residual of order 10⁻² at b1500 would swamp the response being exploited, and truth and rivals come from the same simulator.
+
+**Status.** The decision record treats A1 as Class 2 only (it never votes on a preregistered branch; research_decision_record.md, "Post hoc evidence" and "Class 2 only" paragraphs). It also reports Cnv+1500r19-3450 at 0.21260 versus 0.19725 EVAL ORD and A4+1500 slipping from 0.07707 to 0.07657. Those two figures were taken from the record and were not re-derived here.
+
+Method references — [final.md §7](../analysis/reconciliation/phase1_dictionary_screen/reports/final.md)
+
+**Evidence**
+
+- [final.md](../analysis/reconciliation/phase1_dictionary_screen/reports/final.md)
+- [amend_contributions_summary.csv](../analysis/reconciliation/phase1_dictionary_screen/results/report/amend_contributions_summary.csv)
+- [local_sensitivity.csv](../analysis/reconciliation/phase1_dictionary_screen/results/amendment/local_sensitivity.csv)
+
+</details>
+
+<details>
+<summary>113. Study A: a joint rank-and-time test exposed multiple spatial modes in sealed tubes where separate-curve fits almost never rejected</summary>
+
+Frozen verdict SUPPORTED on synthetic sealed tubes. Joint minus separate rejection was Δ = 0.722 (stratified paired bootstrap 95% CI 0.718–0.725; 5000 resamples), equal-weighted over 36 fixed geometries at σ = 0.004. Mean conservative joint rejection was 0.739 and separate-family rejection 0.017. The null-size gate passed (largest simultaneous Wilson upper bound 0.031 against a limit of 0.08). Power collapsed at L = 96 µm, D = 1 µm²/ms (joint 0.115). In the best-scalar-fit case the noiseless shared-rate residual was 4.46 χ² units against a 54-dof null of about 54, so a sealed zero-permeability tube is observationally indistinguishable from a single-rate scalar fit there. The fitted rate is an effective mixture rate (median k̂ was 1.1–11.7 × λ₁) and must not be read as an exchange time.
+
+**How it was tested**
+
+An analytic reflecting-tube generator, an independent finite-volume check, 243 shards of 1000 draws per case and a 24-check local verification gate (the first attempt passed 22/24, and two defects, V09 and V13, were fixed before GO). Uncompensated detector-specific relaxation made true single-mode nulls reject 86% (joint) and 58% (separate) of the time, a technical rejection. With exact compensation null rejection returned to 1.4% and the tube excess (0.70 versus 0.02) persisted. The added-mode sensitivity grid reached power ≥ 0.80 at α = 0.08 for the joint test and nowhere in the grid for the separate family.
+
+**Limits stated by the source.** Every conclusion depends on instantaneous local filters. A rejection shows multiplicity, not its cause (production tubes had zero membrane transfer), and non-rejection does not establish one clock. There is no tissue claim. The reporting module `src/ashared/report.py` was written after GO (reporting only, as stated by the source).
+
+Method references — [A_shared_clock.md](../analysis/astra_campaign/A_shared_clock.md) · [prereg.md](../analysis/astra_campaign/A_shared_clock/prereg.md)
+
+**Evidence**
+
+- [final.md](../analysis/astra_campaign/A_shared_clock/reports/final.md)
+- [verdict.json](../analysis/astra_campaign/A_shared_clock/reports/verdict.json)
+- [null_sizes.csv](../analysis/astra_campaign/A_shared_clock/derived/null_sizes.csv)
+- [sensitivity.csv](../analysis/astra_campaign/A_shared_clock/derived/sensitivity.csv)
+- [verification.json](../analysis/astra_campaign/A_shared_clock/gate/verification.json)
+
+**Figures**
+
+- [Power and size](../analysis/astra_campaign/A_shared_clock/figures/fig2_power_and_size.png)
+- [Power surface](../analysis/astra_campaign/A_shared_clock/figures/fig3_power_surface.png)
+
+</details>
+
+<details>
+<summary>114. Study B: a narrow-pulse fitting advantage was contradicted, with the coarsest finite-pulse solver scoring best</summary>
+
+Frozen primary verdict CONTRADICTED (equivalence within ±0.02): G = E[ℓ_F★ − ℓ_N] at SNR 50 was −0.0069 (95% CI −0.0133 to −0.0016). The mechanistic claim that coarse discretization alone creates the advantage was NOT SUPPORTED (F2−N = −0.0207, F2−F★ = −0.0138). The coarse F2 propagator scored slightly better than both N and F★, which the report reads as a better-biased estimator on sparse noisy observations rather than a numerical reversal. Noiseless τ bias was 2.7% (N), 4.9% (F2), 0.34% (F8) and about 3×10⁻⁶ (F★). At SNR 50 every arm missed τ by a typical factor near e. About 62% of fits sat at some bound and about 22% at a τ bound, so arm differences are about 1–2% of the total error. Maximum forward-signal error was 3.4×10⁻³ (N), 2.9×10⁻³ (F2), 1.9×10⁻⁴ (F8) and 1.5×10⁻⁷ (F★) against the DOP853 reference. Costs per evaluation with Jacobian were 354, 1,629, 5,415 and 10,468 µs. Absolute τ accuracy was strongly support-dependent (expanded bounds changed τ̂ in 58% of fits), while the N-versus-F★ comparison was not (G = −0.0096).
+
+**How it was tested**
+
+128 scrambled-Sobol truths × (1 noiseless + 16 at SNR 50 + 16 at SNR 100) = 4,224 vectors and four arms (16,896 primary fits, 0 failed), computed on Sol (Linux) and replayed on the Windows PC (max difference 2.2×10⁻¹⁶). An audit subset (T000–T015) checked 48 starts, expanded bounds, a 70:30 mixture, N_eff and duplicate-noise runs. The first release, r01, failed before producing science because of a 1-ULP libm difference at T000 (archived). Some accounting logs (`jobs-final.txt`, canary `seff`, array `seff`) are missing, and the report states this does not affect any scientific check. Per-slice intervals are exploratory because only point estimates were preregistered.
+
+Method references — [B_solver_audit.md](../analysis/astra_campaign/B_solver_audit.md) · [prereg.md](../analysis/astra_campaign/B_solver_audit/prereg.md)
+
+**Evidence**
+
+- [final.md](../analysis/astra_campaign/B_solver_audit/reports/review_r02_v1/final.md)
+- [decision.json](../analysis/astra_campaign/B_solver_audit/reports/review_r02_v1/decision.json)
+- [arm_summary_recomputed.csv](../analysis/astra_campaign/B_solver_audit/reports/review_r02_v1/tables/arm_summary_recomputed.csv)
+- [paired_contrasts.csv](../analysis/astra_campaign/B_solver_audit/reports/review_r02_v1/tables/paired_contrasts.csv)
+- [Superseded r01 record](../analysis/astra_campaign/B_solver_audit/archive/r01_pre_linux_ulp_fix_2026-12-12/WHY.md)
+
+**Figures**
+
+- [Error versus cost](../analysis/astra_campaign/B_solver_audit/reports/review_r02_v1/figures/R1_continuum_error_vs_cost.png)
+- [Paired loss differences](../analysis/astra_campaign/B_solver_audit/reports/review_r02_v1/figures/R2_paired_loss_differences.png)
+
+</details>
+
+<details>
+<summary>115. Study C: waveform AB cut permeability-rate error but left two sealed false-call intervals unresolved against the 5% limit</summary>
+
+Reviewed decision inconclusive. Mean absolute outward-rate error was 0.81721 s⁻¹ for repeated DDE (D), 0.37567 s⁻¹ for AB and 0.38728 s⁻¹ for repeated A (AA). AB reduced error by 54.03% against D (paired 97.5% interval 53.52–54.52%) but by only 3.00% against AA (1.97–4.01%). AB detected every high-permeability draw in cases 6–9 and 16–19 (1,000/1,000). Sealed AB false calls were 5.3% (interval 3.61–7.72%) in case 0 and 3.9% (2.49–6.06%) in case 10, so the 5% upper limit was unresolved in those two cases. The pooled fraction was 132/4,000 (3.3%). All eight robustness-panel combined decisions were inconclusive, and at the loud SD 0.01 the AA comparison interval was −3.38 to 3.31%.
+
+**How it was tested**
+
+An idealized 12 × 12 µm reflecting 2-D box with an internal septum and slit (permeability set through the slit width), an imposed outward rate a = 125P, synthetic waveforms A, B, D and AA at 20 shots, a 126-node interpolation library, and 2,000 independent sealed validation draws per substrate to set arm-specific cutoffs. The Sol return passed 83 signed gate checks, three stage seals and 7,620 shard checks, and all 60,000 primary fits resolved. An exploratory interpolation comparison found RMS discrepancy 0.00498 (coarse library) and 0.00440 (dense widths) against refined signals, larger than the primary noise SD. The signed report flagged all three numerical refits as not meeting every support criterion. Post-unblinding profile analyses are labeled exploratory in the source.
+
+**Limits stated by the source.** This is an idealized 2-D slit with fixed membrane area and equal diffusivities. The report makes no scanner-feasibility, tissue-specificity or biological-rate claim. The missing scheduler summary is documented in provenance.md.
+
+Method references — [C_neck_wall.md](../analysis/astra_campaign/C_neck_wall.md) · [prereg.md](../analysis/astra_campaign/C_neck_wall/prereg.md)
+
+**Evidence**
+
+- [final.md](../analysis/astra_campaign/C_neck_wall/reports/review01/final.md)
+- [decision.json](../analysis/astra_campaign/C_neck_wall/reports/review01/decision.json)
+- [summary.csv](../analysis/astra_campaign/C_neck_wall/reports/review01/summary.csv)
+- [cases.csv](../analysis/astra_campaign/C_neck_wall/reports/review01/cases.csv)
+- [provenance.md](../analysis/astra_campaign/C_neck_wall/reports/review01/provenance.md)
+
+**Figures**
+
+- [Decision and per-case intervals](../analysis/astra_campaign/C_neck_wall/reports/review01/decision.png)
+- [Robustness panels](../analysis/astra_campaign/C_neck_wall/reports/review01/robustness.png)
+
+</details>
+
+<details>
+<summary>116. Option 3 Block 1 and its independent repeat completed cleanly as an operational benchmark with no accuracy or false-call result</summary>
+
+Block 1 (three geometries × rates 60, 65 and 70 s⁻¹ × two time steps = 18 batches, capped) ran in 145.47 s with raw output of 102,699,959 bytes. Maximum occupancy drift was 0.0263672, the largest coarse-minus-fine signal change was 0.02138693 (node 177, 65 s⁻¹), and no review flag was raised. The independent repeat (fresh layout seeds 46121400 + node and walker seeds 56121400 + node) ran in 142.08 s. Its maximum occupancy drift was 0.0251465 (below the 0.03 screen) and its largest coarse-minus-fine change was 0.01928384 (below 0.025). The largest repeat-minus-Block-1 signal difference over 18 cases and 9 shells was 0.01362729 (descriptive, no threshold). Neither run supports a convergence, classification-accuracy or false-call conclusion. A single shared layout per node and unmatched Brownian paths across resolutions leave sampling noise and discretization inseparable, and occupancy is only a flux proxy.
+
+**How it was tested**
+
+A verifier matched recorded input hashes, schedule and raw trajectory dimensions, recalculated the rate calibration, checked for escapes and rebuilt signals from raw trajectories. GPU high-water and process-only GPU memory were not measured. The Block 1 report records a procedural departure: git denied index.lock creation, so the scheduled pre-run commit did not happen, and a temporary bundle was removed at the PI's request. The decision record rules this study closed ("PI rulings · 2026-12-14 · after the repeat": Hold, two runs on record, no larger precision study, no decision-rule testing).
+
+Method references — [Block 1 prereg.md](../analysis/2026-12-14_refusal_block1/prereg.md) · [repeat prereg.md](../analysis/2026-12-14_refusal_block1_repeat/prereg.md)
+
+**Evidence**
+
+- [Block 1 REPORT.md](../analysis/2026-12-14_refusal_block1/REPORT.md)
+- [verify_block1_output.txt](../analysis/2026-12-14_refusal_block1/verify_block1_output.txt)
+- [Repeat REPORT.md](../analysis/2026-12-14_refusal_block1_repeat/REPORT.md)
+- [verify_block1_repeat_output.txt](../analysis/2026-12-14_refusal_block1_repeat/verify_block1_repeat_output.txt)
+
+</details>
+
+<details>
+<summary>117. The ds008771 metadata work confirmed version, visit completeness and subset definitions, and found an ambiguous Corner definition</summary>
+
+A December 13 manifest and a December 14 read-only audit (metadata, sidecars and NIfTI headers only; no intensities, signals or fits) found OpenNeuro ds008771 v1.0.5 locally. 915 of the 927 listed files are present and 12 small derivative files (segmentations and transforms for sub-01 and sub-02) are missing. The manifest records S3 403 AccessDenied for those 12, and the audit records 0 size differences against the public listing. Raw diffusion data are complete for all 15 visits (sub-01 to sub-07 two sessions each at 2.0 mm; sub-08 one session at about 1.6 mm with 4× the directions). The 2-mm visits match the published shell table (500 DWIs; 15 (b, Δ) points). TE is 66 ms. δ = 5 ms is in no sidecar (it comes from the paper and the authors' code). Raw b-values jitter by up to ±50 s/mm². The paper's prose and its Fig. 5C disagree about Corner, and the PI chose Fig. 5C (274 DWIs, recorded 2026-12-14). XAI-reduced (250 DWIs), Corner and Mid-Range (274 each) can all be built from the 14 test–retest visits. All three include (b = 12500, Δ = 45), which lies above the library's b grid of 0–12000. Uhl et al. report results for these subsets on this cohort, and search output displayed some of them, so a future prediction can be blind only to this project's own refit.
+
+**How it was tested**
+
+The manifest verified each file against its snapshot hash (915 verified). The audit script compares the local copy with the public S3 listing and GitHub tags and rebuilds each subset per visit. The audit states what it did not verify: file integrity beyond size, and δ and TE against scanner DICOM. Data access was limited to dataset text files, participant IDs, diffusion JSON, bval, bvec and .delta files, and the first 348 decompressed bytes of each NIfTI.
+
+**Status.** This is a metadata and dataset-feasibility record. The decision record closes the audit and keeps ds008771 image reads and fitting unauthorized (research_decision_record.md, "PI rulings · 2026-12-14 · ds008771 audit closure and CDMD voxel-level estimator audit").
+
+Method references — [Manifest REPORT.md](../analysis/2026-12-13_ds008771_manifest/REPORT.md) · [Audit REPORT.md](../analysis/2026-12-14_ds008771_metadata_audit/REPORT.md)
+
+**Evidence**
+
+- [shell_table.csv](../analysis/2026-12-13_ds008771_manifest/shell_table.csv)
+- [visit_completeness.csv](../analysis/2026-12-13_ds008771_manifest/visit_completeness.csv)
+- [subset_availability.csv](../analysis/2026-12-13_ds008771_manifest/subset_availability.csv)
+- [audit_metadata_output.json](../analysis/2026-12-14_ds008771_metadata_audit/audit_metadata_output.json)
+- [compare_public_listing_output.json](../analysis/2026-12-14_ds008771_metadata_audit/compare_public_listing_output.json)
+- [subsets.json](../analysis/2026-12-14_ds008771_metadata_audit/subsets.json)
+- [check_subsets_output.txt](../analysis/2026-12-14_ds008771_metadata_audit/check_subsets_output.txt)
+
+</details>
+
+<details>
+<summary>118. The CDMD voxel-level estimator audit v2 left the A1/A2 inversion in place, found nuisance attribution unstable and found no estimator change that helps</summary>
+
+Stages A and B ran to completion (Stage A 11,023 s under a 4.5 h cap; Stage B 14,557 s under an 8 h cap). Class 1 results: the mechanism survived Stage A (gate CONTINUE; 76/91 cortical opposite pairs on full masks; M2 held in 6/6 bin schemes). Nuisance attribution was UNSTABLE. The cross-arm-reference opposite count was 17/91 at the primary setting but ranged 0–79/91 over schemes × cutoffs × treatments (limit 15), with the A8-weight check at 2/91 and the full-geometry-freezing adverse control at 10/91. No Class 1 estimation variant removed the inversion. Opposite counts out of 91 were V0 79, V1 74, V2 78 and V3 62, so line-170 branch 1 was not flagged and the acquisition comparison was not justified for any Class 1 estimator (V0 region-level geometry-shift false gaps were 0.998 in A1 and 0.000 in A2; V3 lowered A1 to 0.290). The verifier recorded "retract that mechanism": True. Control regions showed the same pattern at lower counts (caudate 72–74, putamen 45–54, cerebellar cortex 52–57 of 91 across interventions). In Class 2, variant V4 (magnitude Rician) is invalid as computed because of NaN posteriors at voxels whose magnitude baseline is exactly 0. The integrity check reports `INTEGRITY: FAIL (16)`, which the PI ruled Class 2 only. V1s, V2s, V4u, V4s, a baseline-SNR association (Spearman −0.578, n = 14) and low-retention erosion levels are exploratory and kept apart.
+
+**How it was tested**
+
+A preregistered, local-compute, no-new-Monte-Carlo audit of the stored estimator on `data/subjects/cdmd/` outputs, with a verifier whose line numbers the report cites in `verify_cdmd_audit_v2_stageB_output.txt`. The source of the zero magnitude values was not traced, and the Step 3 instability could not be attributed to support versus binning. A first scaffold, `analysis/2026-12-14_cdmd_estimator_audit/`, was abandoned before launch (it contradicted RDR §3 line 151 and its config disagreed with its prereg). It is kept as provenance with no Class 1 output. Two verifier deviations and a Stage B pause and resume were PI-approved.
+
+**Status.** The decision record entry "2026-12-15 | CDMD estimator audit v2 | Section 4.1 steps 1–4" is `status: accepted` after the PI rulings of 2026-12-16 (scoped retraction and Hold; no follow-up authorized).
+
+**Needs review.** The accepted entry quotes an A1 fixed-rate geometry false-gap fraction for V3 of 0.295 from an independent regional recomputation, while the study report and STATUS give 0.290 (verifier lines 722 and 736). The two records are listed here unadjudicated.
+
+Method references — [prereg.md](../analysis/2026-12-14_cdmd_estimator_audit_v2/prereg.md) · [STATUS.md](../analysis/2026-12-14_cdmd_estimator_audit_v2/STATUS.md)
+
+**Evidence**
+
+- [REPORT.md](../analysis/2026-12-14_cdmd_estimator_audit_v2/REPORT.md)
+- [verify_cdmd_audit_v2_stageA_output.txt](../analysis/2026-12-14_cdmd_estimator_audit_v2/verify_cdmd_audit_v2_stageA_output.txt)
+- [verify_cdmd_audit_v2_stageB_output.txt](../analysis/2026-12-14_cdmd_estimator_audit_v2/verify_cdmd_audit_v2_stageB_output.txt)
+- [diagnose_v4_nonfinite_output.txt](../analysis/2026-12-14_cdmd_estimator_audit_v2/diagnose_v4_nonfinite_output.txt)
+- [Stage 1 blind audit](../analysis/reconciliation/audits/cdmd_estimator_audit_v2_blind_2026-12/cdmd_estimator_audit_v2_blind_audit.md)
+- [Stage 2 reconciliation dossier](../analysis/reconciliation/audits/cdmd_estimator_audit_v2_reconciliation_2026-12/reconciliation_dossier.md)
+- [research_decision_record.md](../research_decision_record.md)
+
+</details>
+
+<details>
+<summary>119. The Williamson 2019 DEXSY feasibility audit found usable data but advised revising the proposed shared-recovery test</summary>
+
+A dataset-feasibility audit with verdict REVISE. No exchange model was fitted, no rank, singular value or residual was computed, and no hypothesis test was run on the experimental signals. The primary eLife file holds unnormalized real-channel echo sums for six fixed spinal cords × 3 repeats × 4 mixing times (0.2, 4, 20 and 160 ms) on 21 × 21 grids, plus four delipidated (Triton-X) cords with identical timing. Three features would let the test as briefed reject for technical reasons. The aCSF bath has T₁ 1870 ms against 972 ms for cord (about 8.2% differential decay over 160 ms). The mixing-time grids were acquired over about 8 h in an unrecorded order. Per-point noise is about 0.1–0.8% of I₀ (an upper bound). The report derives that rank ≤ 2 holds for any two-pool system regardless of pool T₁ and T₂, and that three or more pools, zero-permeability restriction modes and non-exchanging pools violate it. Rejection is therefore the expected outcome on physical grounds, and the four mixing times resolve extra modes only between about 6 and 250 s⁻¹. It recommends a symmetric rank-2 subspace test with a bath mask fixed by physics (b₁+b₂ ≤ 4.28 ms/µm², 13 entries), the delipidated cords as negative control, synthetic calibration before opening the signals, and stated abandonment criteria. Integrity flags (cord 20190118 set 0 at 0.2 ms; 20181212 set 1 at 160 ms; delipidated cord 20190111) are recorded and not acted on.
+
+**How it was tested**
+
+An inspection script read file structure, coordinates, header values and raw amplitudes (`inspection_output.txt`). The derivations are analytic and were not simulated. The report notes that several literature statements rest on fetched pages that were partly truncated or model-summarized. The acquisition order and the enc1/enc2 axis assignment are not recorded in the files. The report calls the comparison genuinely new but incremental. The data live under `data/external/williamson_2019_dexsy/` and are gitignored.
+
+**Status.** Research advice only. The decision record's Hold is unchanged and no analysis is authorized.
+
+Method references — [FEASIBILITY_REPORT.md](../analysis/2026-12-16_williamson_dexsy_feasibility/FEASIBILITY_REPORT.md)
+
+**Evidence**
+
+- [FEASIBILITY_REPORT.md](../analysis/2026-12-16_williamson_dexsy_feasibility/FEASIBILITY_REPORT.md)
+- [inspection_output.txt](../analysis/2026-12-16_williamson_dexsy_feasibility/inspection_output.txt)
+- [data_manifest.json](../analysis/2026-12-16_williamson_dexsy_feasibility/data_manifest.json)
+- [inspect_dataset.py](../analysis/2026-12-16_williamson_dexsy_feasibility/inspect_dataset.py)
+
+</details>
+
+<details>
+<summary>120. E-DIR sandbox: in the noiseless bank a rate step is nearly parallel to a packing decrease, and no single nuisance reverses A1 and A2 in most geometries</summary>
+
+Class 2 exploratory only (noiseless V0 on the original grid, 369 geometries × labels 20, 40, 60 and 90, equal grid weight, no calibrated noise). At k = 60, with the weaker arm responding by at least 0.1 s⁻¹, opposite-sign A1/A2 responses occurred in 84/369 geometries for a +0.001 high-b offset, 86–87 for size/density trades, 65 for a ρ+1 packing step, 55 for the rate step and 27–28 for denominator or free-water changes. None occurred at V > 10 pL. The 60→70 step had median |cos| 0.96 with a packing step in the noise metric. A packing decrease of about Δv_i −0.057 left 0.27 of the rate distance (q90 0.87), and the figure of 3.1 noise SDs is illustrative at an assumed σ_vol of 0.03. Measurement-only mimics of the rate step needed about 15% denominator error, f ≈ 0.16 free water, or cancelling offsets about 35× the test size. A single linear packing law fit with R² 0.11 and 0.23 (A1, A2), no better than a log-V control (0.08 and 0.24).
+
+**How it was tested**
+
+Replay checks: core replay 3e-13, finite difference 6e-8, and the RDR §2 control reproduced. The triage memo lists parked and unexplained items, including a local ΔE[v_i] far below the cross-geometry slope. Limits stated by the source: dictionary entries share Monte Carlo noise and five of six shells are b-interpolated, and no population frequency, human offset or biological ordering is established.
+
+**Status.** Class 2 sandbox, un-audited, no RDR impact, and it cannot support a Class 1 claim. The near-degeneracy of rate and packing is of the same kind as the profiled weak direction in entry 014 and the Phase 1 screen in entry 111. That is a note for the reader, not a verified equivalence.
+
+Method references — [LAB_NOTES.md](../analysis/sandbox/2026-12-16_inversion-directions/LAB_NOTES.md) · [TRIAGE_MEMO.md](../analysis/sandbox/2026-12-16_inversion-directions/TRIAGE_MEMO.md)
+
+**Evidence**
+
+- [analyze_orig.txt](../analysis/sandbox/2026-12-16_inversion-directions/out/analyze_orig.txt)
+- [analyze_x2.txt](../analysis/sandbox/2026-12-16_inversion-directions/out/analyze_x2.txt)
+- [opp_per_noise_k60.txt](../analysis/sandbox/2026-12-16_inversion-directions/out/opp_per_noise_k60.txt)
+
+</details>
+
+<details>
+<summary>121. E-COH sandbox: person-level cell-size variation at constant true rate produced repeatable, opposing arm rankings in synthetic cohorts</summary>
+
+Class 2 hypothesis-generating only. Synthetic cohorts (14 people, 7 repeats, 128 single-node voxels per person, 8 cohorts per law) were fit with V0 on the original grid. With constant true rate k = 60 and cell-size variation (L2, matched-target packing), arm spreads were s_b 3.00/2.62 s⁻¹ with repeat Spearman 0.88/0.93, cross-arm r_s −0.43 (interval −0.71 to +0.15) and 61.5 of 91 pairs opposite. All resolved pairs were spurious (57 and 51.5 per arm), and the joint band was met in 1/8 cohorts. Noiseless A1 K is U-shaped in V (median 59.5 s⁻¹ near 2.57 pL) while A2 rises monotonically. A prediction written before the run held: a 6 pL size centre gave cross r_s +0.98 (N0) and +0.95 (N1), and a 0.7 pL centre gave −0.42. The pattern survived 256 voxels and the rhoV2x refit. The memo kills shared within-visit noise (cross-arm noise correlation +0.11), persistent denominator error, and the rate-only, packing-only and independent rate-plus-packing laws. A persistent additive high-b offset (L5, SD 0.002) gave the cleanest noiseless inversion (cross −0.83, 8/8 joint) but reached 0/8 under thermal noise and is parked. Conditioning on each voxel's true geometry improved rate ordering (r_s 0.92–0.99) but not bias in L2 (conditional SD 3.8–6.4).
+
+**How it was tested**
+
+Verified V0 core, cohorts counted rather than pooled, and 2× grid and 256-voxel repeats. Limits stated by the source: the U minimum lies on a sparse 369-geometry grid, two of A1's three shells are b-interpolated, rhoV2x shares the same simulations, and the human cross-arm value of −0.82 lies beyond this law's median. It shows the mechanism is sufficient in the bank, not that it is the human cause.
+
+Method references — [LAB_NOTES.md](../analysis/sandbox/2026-12-16_cohort-inversion/LAB_NOTES.md) · [TRIAGE_MEMO.md](../analysis/sandbox/2026-12-16_cohort-inversion/TRIAGE_MEMO.md)
+
+**Evidence**
+
+- [p1_main_stdout.txt](../analysis/sandbox/2026-12-16_cohort-inversion/out/p1_main_stdout.txt)
+- [p2_stdout.txt](../analysis/sandbox/2026-12-16_cohort-inversion/out/p2_stdout.txt)
+- [p4_stdout.txt](../analysis/sandbox/2026-12-16_cohort-inversion/out/p4_stdout.txt)
+- [p5_grid_stdout.txt](../analysis/sandbox/2026-12-16_cohort-inversion/out/p5_grid_stdout.txt)
+
+</details>
+
+<details>
+<summary>122. E-RES sandbox: repeatable, agreeing V0 fits can report false exchange gaps with no observable misfit warning</summary>
+
+Class 2 only (synthetic, in-bank V0 on the original library). At constant k = 60 and matched packing (v_i 0.69–0.71) size alone moved K_A1 from 39 to 81 (trough 58.8 at 2.87 pL) while K_A2 rose roughly monotonically. The 2.9 versus 57 pL gap was concordant (A1 +22.5, A2 +13.5), at least 7× the clean 60→70 step responses of 1.25 and 1.84. Of 1,650 pairs, 1,146 gave concordant false gaps. Absolute misfit, unused-shell prediction, nine-shell loss and timing compatibility each missed 1,084–1,112 of those 1,146 and alarmed on 16–27 of 504 undamaged pairs, which is the null rate. AUC for true versus false gaps was 0.46–0.55 for those warnings and 0.50–0.54 for per-arm D_opp. A pooled shared-k profile gave gap 0 on constant-k nulls and +10 on true steps in 11/12 group fits at σ 0.06. It erased or flipped steps at the first sampled level of 2% free water, 2% baseline error or 0.005 offset, and 10% mixtures created a required false gap. The memo calls this an inverse crime, because every voxel sits on a bank node.
+
+**How it was tested**
+
+The infrastructure matched the audit core to 5e-13 and reproduced the RDR §2 table. Limits stated by the source: one seed for P4, three levels per nuisance family, and synthetic σ values rather than calibrations. Nothing identifies the cause of the human inversion, and nothing is protocol advice.
+
+Method references — [LAB_NOTES.md](../analysis/sandbox/2026-12-16_residual-rank/LAB_NOTES.md) · [TRIAGE_MEMO.md](../analysis/sandbox/2026-12-16_residual-rank/TRIAGE_MEMO.md)
+
+**Evidence**
+
+- [p12_R25_s0.06.json](../analysis/sandbox/2026-12-16_residual-rank/out/p12_R25_s0.06.json)
+- [a12_R25_s0.06.json](../analysis/sandbox/2026-12-16_residual-rank/out/a12_R25_s0.06.json)
+- [a12b_R25_s0.06.json](../analysis/sandbox/2026-12-16_residual-rank/out/a12b_R25_s0.06.json)
+
+</details>
+
+<details>
+<summary>123. E-WIN sandbox: in a fixed lattice the order of a pure intermediate-rate substrate and a two-rate mixture changed with the window, and fitted rates followed escape rather than flux</summary>
+
+Class 2 only: saved sphere-lattice runs (R 5 µm, v_i 0.452, D 3 µm²/ms; pure k 0, 10, 30 and 60 and noncommunicating mixtures; δ 8 ms, Δ 19/49 ms) at simulation precision, with no measurement noise, no T₂ weighting and one geometry. The k60 share at which a mixture of k10 and k60 overtakes P30 was 0.40 by flux, 0.52 by r(0–19), 0.52–0.55 for Δ19 shells and fits, 0.58–0.67 for Δ49 shells and 0.62–0.66 for Δ49 fits, 0.69 for cumulative 0–49 escape and 0.78 for r(19–49). In the band of k60 share about 0.52–0.62 the A1 and A2 arms ordered the pair oppositely. Every shell and posterior-mean fit followed escape, not flux, at both Δ. No δ 8 / Δ ≤ 49 quantity tracked the 19–49 crossing at 0.78. The Δ49 gaps of 1–2 s⁻¹ are only a few times the identical-pair floor (signals ≤ 2.3×10⁻³, fits ≤ 0.46 s⁻¹). All 26 physics checks and all signal and estimator checks passed.
+
+**How it was tested**
+
+Replays of the saved runs under the audit core. Limits stated by the source: one lattice and one D, equal-diffusivity noncommunicating mixtures, five of six A1/A2 bank columns b-interpolated, and no bearing on neuronal exchange or the cortical inversion.
+
+Method references — [LAB_NOTES.md](../analysis/sandbox/2026-12-16_window-crossing/LAB_NOTES.md) · [TRIAGE_MEMO.md](../analysis/sandbox/2026-12-16_window-crossing/TRIAGE_MEMO.md)
+
+**Evidence**
+
+- [p4_stdout.txt](../analysis/sandbox/2026-12-16_window-crossing/out/p4_stdout.txt)
+- [LAB_NOTES.md](../analysis/sandbox/2026-12-16_window-crossing/LAB_NOTES.md)
+
+</details>
+
+<details>
+<summary>124. The exchange-identifiability campaign produced design reviews, a reconciliation and a synthesis, which are proposals, not findings</summary>
+
+Tracked under a proposal label. The campaign folder holds the review packet, six independent reviewer reports (R1–R6), a December 16 reconciliation, an independent synthesis, a campaign synthesis and four experiment prompts (E-DIR, E-COH, E-RES and E-WIN). The reconciliation states that it is an agent proposal (evidence tier 3) that records no ruling and authorizes nothing, and that its only computation was a read-only correlation on a stored Class 2 summary. It lists that all six reviewers ran without shell or Python, and that library S(0)=1, prior-weight use and whether the refined grid keeps the original nodes remain unverified. Several statements in these documents point to other records, for example `analysis/two_delta_hypotheses/outputs/a2_profile_sets.csv` and the verifier output behind entry 118, and were not independently re-derived in this audit. The synthesis proposes, as a direction, a controlled physical comparison of water-transport change against structural change, with a one-to-two researcher-week feasibility assessment. It is advice and not a result.
+
+**Needs review.** The campaign README (state "prepared 2026-12-16; no reviewer launched"; `reviews/` and `reconciliation/` listed as empty) no longer matches the folder, which now contains six reviewer reports and the reconciliation files. The README is a status table and the later files are the record; both are listed unadjudicated.
+
+Method references — [README.md](../docs/research_campaigns/exchange_identifiability_2026-12/README.md) · [review_packet.md](../docs/research_campaigns/exchange_identifiability_2026-12/review_packet.md)
+
+**Evidence**
+
+- [reconciliation_2026-12-16.md](../docs/research_campaigns/exchange_identifiability_2026-12/reconciliation/reconciliation_2026-12-16.md)
+- [independent_synthesis.md](../docs/research_campaigns/exchange_identifiability_2026-12/reconciliation/independent_synthesis.md)
+- [exchange_identifiability_synthesis.md](../docs/research_campaigns/exchange_identifiability_2026-12/synthesis/exchange_identifiability_synthesis.md)
+- [MADI_research_prompts_2026-12-16.md](../docs/MADI_research_prompts_2026-12-16.md)
+
+</details>
+
+<details>
+<summary>125. Two December 16 literature and dataset searches found no public pairing of MRI exchange signals with an independent transport reference, and the second pass revised the first</summary>
+
+External literature and dataset-feasibility assessments with no repository computation. The physical-validation search found no public dataset that pairs MRI or NMR exchange signals with an independently measured water permeability or residence time on the same specimen. Its one independent comparison, Obata 2018 (diffusion MRI versus CARS in CHO cells with and without AQP4), agrees only in rank, with convention-matched times differing by 1.4–1.7×, and its data are available only on request. Four decision-relevant papers (Thelwall, Ibata, Yao and the Papaioannou phantoms) were unread when it ended, and it ranks three possible studies. The deep literature investigation, in a second pass after full-text reading, says the strict version of that conclusion holds but that two red-cell studies come close. Latour 1994 used four packed samples, and identical membranes gave 6.3 versus 11.0 × 10⁻³ cm/s once packing changed. Thelwall 2002 varied ghost-cell packing fourfold, with residence time 20.5–23.7 ms against an independent manganese value of 17–19 ms, while a two-compartment model on the same data gave 10.0–16.1 ms. Both documents label themselves research advice that authorizes nothing and leave the Hold standing.
+
+**Needs review.** The physical-validation recommendation lists Thelwall 2002 as unread and conditional ("What would change this recommendation"), while the deep literature synthesis later reads it in full and treats it as a usable crossed dataset. The study ranking in the first document may therefore be superseded. Both are recorded unadjudicated. Decisive claims should be checked against `docs/papers/extracted/` before use. The quote-verified status of each paper was not re-checked in this audit.
+
+Method references — [SEARCH_LOG.md](../docs/research_campaigns/exchange_identifiability_2026-12/physical_validation_search/SEARCH_LOG.md) · [SEARCH_PROGRESS.md](../docs/research_campaigns/exchange_identifiability_2026-12/deep_literature_investigation/SEARCH_PROGRESS.md)
+
+**Evidence**
+
+- [RESEARCH_RECOMMENDATION.md](../docs/research_campaigns/exchange_identifiability_2026-12/physical_validation_search/RESEARCH_RECOMMENDATION.md)
+- [LITERATURE_ASSESSMENT.md](../docs/research_campaigns/exchange_identifiability_2026-12/physical_validation_search/LITERATURE_ASSESSMENT.md)
+- [DATASET_INVENTORY.md](../docs/research_campaigns/exchange_identifiability_2026-12/physical_validation_search/DATASET_INVENTORY.md)
+- [RESEARCH_SYNTHESIS.md](../docs/research_campaigns/exchange_identifiability_2026-12/deep_literature_investigation/RESEARCH_SYNTHESIS.md)
+- [NEW_EVIDENCE.md](../docs/research_campaigns/exchange_identifiability_2026-12/deep_literature_investigation/NEW_EVIDENCE.md)
+- [DATASET_OPPORTUNITIES.md](../docs/research_campaigns/exchange_identifiability_2026-12/deep_literature_investigation/DATASET_OPPORTUNITIES.md)
+- [ACCESS_NEEDED.md](../docs/research_campaigns/exchange_identifiability_2026-12/deep_literature_investigation/ACCESS_NEEDED.md)
 
 </details>

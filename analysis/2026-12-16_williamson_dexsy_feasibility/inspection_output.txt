@@ -1,0 +1,373 @@
+# Williamson 2019 DEXSY feasibility audit: structural inspection
+python 3.11.9, numpy 2.1.0, scipy 1.14.1
+
+## File integrity
+elife-51101-fig3-data1-v2.mat: bytes=805862 sha256=62ec8eecc1b3d01ebfbb75a0ad5a8c386aad4a9c3bdf8a0dfa0f6bd19d1f4080
+   header: MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Mon Feb 11 17:14:31 2019
+   whosmat: [('S', (1, 10), 'struct')]
+elife-51101-fig4-data1-v2.mat: bytes=23893 sha256=4c611a4ead2bcab70c569e30fef70698ad83d94a4e0ff59ad3a6305f5a879fd5
+   header: MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Tue Aug 27 10:45:46 2019
+   whosmat: [('S', (1, 5), 'struct')]
+elife-51101-fig1-data1-v2.mat: bytes=2451 sha256=25ced18d23545b32566c96f7e0f4f1fa9728491d9b95c6783fd5cad46ae57c4e
+   header: MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Wed May 29 11:24:36 2019
+   whosmat: [('S', (1, 5), 'struct')]
+elife-51101-fig1-data2-v2.mat: bytes=26257 sha256=a02292e8db720293db6225f0df457be85b655ce354f547104cddc28321cbcdf6
+   header: MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Mon Feb 11 18:55:58 2019
+   whosmat: [('S', (1, 5), 'struct')]
+elife-51101-fig2-data1-v2.mat: bytes=68517 sha256=98cacdd862f34fcca45f4e46d21cea584fa953e4d1e8ef969ba7f8626cec35f7
+   header: MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Mon Mar 18 15:08:51 2019
+   whosmat: [('S', (1, 174), 'struct')]
+elife-51101-fig6-data1-v2.mat: bytes=7366 sha256=185bdaae62da0f620ebf891fa5ad80fc2c6438d93a89f2cb772c08deffead98f
+   header: MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Tue Aug 27 10:33:51 2019
+   whosmat: [('S', (1, 20), 'struct')]
+elife-51101-fig7-data1-v2.mat: bytes=23051 sha256=1931648b7bf8bd8ab98050f411580b862a52442c1d6ecbbee9edb645c886d5e1
+   header: MATLAB 5.0 MAT-file, Platform: PCWIN64, Created on: Fri Feb 22 13:36:45 2019
+   whosmat: [('S', (1, 58), 'struct')]
+
+## Figure 3 full layout (first element; layout uniformity reported)
+S: cell/struct-array shape=(1, 10) n=10
+  distinct element layouts: 2
+  S[0]: struct fields=['sample', 'taulist1', 'taulist2', 'b1Axis', 'b2Axis', 'MixingTimelist', 'set']
+    sample: ndarray shape=(1,) dtype=<U25 kind=U value=['SpinalCord_Fixed_20181207']
+    taulist1: ndarray shape=(21, 1) dtype=float64 kind=f finite=21/21
+    taulist2: ndarray shape=(21, 1) dtype=float64 kind=f finite=21/21
+    b1Axis: ndarray shape=(21, 1) dtype=float64 kind=f finite=21/21
+    b2Axis: ndarray shape=(21, 1) dtype=float64 kind=f finite=21/21
+    MixingTimelist: ndarray shape=(1, 4) dtype=float64 kind=f finite=4/4
+    set: cell/struct-array shape=(1, 3) n=3
+      distinct element layouts: 1
+      set[0]: struct fields=['MixingTime']
+        MixingTime: cell/struct-array shape=(1, 4) n=4
+          distinct element layouts: 1
+          MixingTime[0]: struct fields=['I', 'ImagI', 'SNR']
+            I: ndarray shape=(21, 21) dtype=float64 kind=f finite=441/441
+            ImagI: ndarray shape=(21, 21) dtype=float64 kind=f finite=441/441
+            SNR: ndarray shape=(1, 1) dtype=float64 kind=f finite=1/1
+
+## Figure 3 source data: full 2-D DEXSY
+S shape=(1, 10)  (struct array; one element per specimen)
+
+### Encoding coordinates (specimen 0)
+taulist1 = [0.2   0.36  0.514 0.669 0.824 0.979 1.133 1.288 1.443 1.598 1.752 1.907 2.062 2.217 2.371 2.526 2.681 2.836 2.99  3.145 3.3  ]
+taulist2 = [0.213 0.373 0.527 0.682 0.837 0.992 1.146 1.301 1.456 1.611 1.765 1.92  2.075 2.23  2.384 2.539 2.694 2.849 3.003 3.158 3.313]
+diff(taulist1) unique (rounded 1e-9): [0.154 0.155 0.16 ]
+diff(taulist2) unique (rounded 1e-9): [0.154 0.155 0.16 ]
+taulist2 - taulist1 unique (rounded 1e-9): [0.013]
+b1Axis = [8.898800e-02 5.189780e-01 1.510535e+00 3.330580e+00 6.223334e+00 1.043733e+01 1.617824e+01 2.376780e+01 3.342262e+01 4.539121e+01 5.981964e+01 7.714247e+01
+ 9.752309e+01 1.212100e+02 1.482641e+02 1.792840e+02 2.143542e+02 2.537232e+02 2.973412e+02 3.460218e+02 3.997452e+02]
+b2Axis = [1.074930e-01 5.772553e-01 1.628071e+00 3.528536e+00 6.522556e+00 1.085867e+01 1.674154e+01 2.449477e+01 3.433409e+01 4.650804e+01 6.116114e+01 7.873089e+01
+ 9.937926e+01 1.233548e+02 1.507163e+02 1.820663e+02 2.174875e+02 2.572283e+02 3.012364e+02 3.503304e+02 4.044881e+02]
+if tau in ms: b1Axis / [(2/3)gamma^2 G^2 tau^3 in s/m^2] range [9.95933e-10, 9.95933e-10]; b2: [9.95933e-10, 9.95933e-10]
+if tau in s: b1Axis / [(2/3)gamma^2 G^2 tau^3 in s/m^2] range [9.95933e-19, 9.95933e-19]; b2: [9.95933e-19, 9.95933e-19]
+coordinates identical across specimens: True
+
+### Specimen / repeat / mixing-time inventory
+idx | sample | MixingTimelist (ms) | n_sets | n_tm per set
+0 | SpinalCord_Fixed_20181207 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+1 | SpinalCord_Fixed_20181214 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+2 | SpinalCord_Fixed_20190104 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+3 | SpinalCord_Fixed_20190118 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+4 | SpinalCord_Fixed_20190125 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+5 | SpinalCord_Fixed_20190129 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+6 | SpinalCord_FixedTritonX10_20181217 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+7 | SpinalCord_FixedTritonX10_20181220 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+8 | SpinalCord_FixedTritonX10_20190111 | [0.2, 4.0, 20.0, 160.0] | 3 | [4, 4, 4]
+9 | SpinalCord_FixedTritonX_20181212 | [0.2, 4.0, 20.0, 160.0] | 2 | [4, 4]
+
+### Per-grid structural summary (no cross-mixing-time comparison)
+spec rep tmidx tm_ms | shape dtype complex | finite I/Q | I[0,0] | argmax(I) | max(I) | n(I<0) | mean(ImagI) | sd(ImagI) | stored SNR | hash16
+ 0 0 0    0.2 | (21, 21) float64 False | 441/441 | 4454.276290 | (0, 0) | 4454.276290 |   0 | -4.01056 | 13.20118 | [21.58191818222426] | 0207b472308ea673
+ 0 0 1    4.0 | (21, 21) float64 False | 441/441 | 4496.836190 | (0, 0) | 4496.836190 |   1 | -2.35414 | 9.66221 | [22.381727336687632] | 0944d0e2328af43d
+ 0 0 2   20.0 | (21, 21) float64 False | 441/441 | 4404.417430 | (0, 0) | 4404.417430 |  10 | -1.36757 | 7.92638 | [22.628216568156457] | 0de3eebff4379a79
+ 0 0 3  160.0 | (21, 21) float64 False | 441/441 | 3598.685640 | (0, 0) | 3598.685640 |  43 | -0.42581 | 7.64813 | [18.0613549181887] | b449ca27c592605f
+ 0 1 0    0.2 | (21, 21) float64 False | 441/441 | 4620.105680 | (0, 0) | 4620.105680 |   0 | -0.23089 | 7.83546 | [22.69405901053778] | 16d898402286c9e2
+ 0 1 1    4.0 | (21, 21) float64 False | 441/441 | 4598.027570 | (0, 0) | 4598.027570 |   1 | +0.71055 | 8.91759 | [22.926740177320642] | af3d968f4ba62925
+ 0 1 2   20.0 | (21, 21) float64 False | 441/441 | 4486.979820 | (0, 0) | 4486.979820 |  30 | +1.52421 | 10.79975 | [22.679644887087314] | eb78e46758d0274c
+ 0 1 3  160.0 | (21, 21) float64 False | 441/441 | 3625.059180 | (0, 0) | 3625.059180 |  95 | +1.73691 | 7.82130 | [18.412246397523827] | 8675b531bc548d5e
+ 0 2 0    0.2 | (21, 21) float64 False | 441/441 | 4679.592490 | (0, 0) | 4679.592490 |   5 | +3.83560 | 12.17534 | [22.78578591291701] | a85bcadb3c489a3e
+ 0 2 1    4.0 | (21, 21) float64 False | 441/441 | 4660.487810 | (0, 0) | 4660.487810 |  21 | +4.85005 | 13.91550 | [23.279794554096462] | 061d237db50a0d63
+ 0 2 2   20.0 | (21, 21) float64 False | 441/441 | 4520.978970 | (0, 0) | 4520.978970 |  33 | +4.05688 | 13.85187 | [22.827441875152427] | 2dd73f461995e850
+ 0 2 3  160.0 | (21, 21) float64 False | 441/441 | 3692.766840 | (0, 0) | 3692.766840 |  75 | +3.36421 | 13.28548 | [18.532062267387666] | c983c05f83709056
+ 1 0 0    0.2 | (21, 21) float64 False | 441/441 | 5069.521160 | (0, 0) | 5069.521160 |   0 | +10.74809 | 22.98150 | [25.369144022179487] | 5a52dc8aabd26af1
+ 1 0 1    4.0 | (21, 21) float64 False | 441/441 | 5010.132050 | (0, 0) | 5010.132050 |   0 | +10.29073 | 24.47338 | [24.305686354903052] | acddf6baeb3c816e
+ 1 0 2   20.0 | (21, 21) float64 False | 441/441 | 4858.798680 | (0, 0) | 4858.798680 |   1 | +9.13288 | 25.23454 | [23.622110392401495] | 67d22dd600607699
+ 1 0 3  160.0 | (21, 21) float64 False | 441/441 | 3938.959730 | (0, 0) | 3938.959730 |  14 | +7.13776 | 21.40336 | [19.57729644678471] | cc8926b26d0ba83e
+ 1 1 0    0.2 | (21, 21) float64 False | 441/441 | 4990.513810 | (0, 0) | 4990.513810 |   0 | +14.03110 | 28.55929 | [23.869499843292367] | 048e8bad2cb062c7
+ 1 1 1    4.0 | (21, 21) float64 False | 441/441 | 4942.332520 | (0, 0) | 4942.332520 |   0 | +12.50900 | 28.91982 | [23.70063766680239] | 56831a8c0e9b9cba
+ 1 1 2   20.0 | (21, 21) float64 False | 441/441 | 4768.283420 | (0, 0) | 4768.283420 |   2 | +10.67641 | 28.99768 | [23.84092570350405] | 6b57d4c94c3f2d91
+ 1 1 3  160.0 | (21, 21) float64 False | 441/441 | 3869.595250 | (0, 0) | 3869.595250 |  15 | +7.73325 | 23.74938 | [19.42621485109012] | d31c04eae52cc170
+ 1 2 0    0.2 | (21, 21) float64 False | 441/441 | 4834.980570 | (0, 0) | 4834.980570 |   0 | +15.20148 | 31.06778 | [22.709333773012474] | 0149d16ca7dc0567
+ 1 2 1    4.0 | (21, 21) float64 False | 441/441 | 4777.623420 | (0, 0) | 4777.623420 |   0 | +13.80193 | 31.21646 | [23.032346540475416] | 2640edc3c3f33237
+ 1 2 2   20.0 | (21, 21) float64 False | 441/441 | 4611.831920 | (0, 0) | 4611.831920 |   2 | +11.45651 | 30.20190 | [22.977571290374087] | db0493204e09ef59
+ 1 2 3  160.0 | (21, 21) float64 False | 441/441 | 3740.343710 | (0, 0) | 3740.343710 |  23 | +8.58373 | 25.83456 | [18.211299295695095] | 1f128d7b4f455acb
+ 2 0 0    0.2 | (21, 21) float64 False | 441/441 | 4250.372030 | (0, 0) | 4250.372030 |   1 | -2.61519 | 8.22499 | [20.90873478194803] | 8449a129bd5387c2
+ 2 0 1    4.0 | (21, 21) float64 False | 441/441 | 4249.041840 | (0, 0) | 4249.041840 |   6 | -1.72898 | 8.01936 | [21.33498027294244] | b2e43efca9deb8a9
+ 2 0 2   20.0 | (21, 21) float64 False | 441/441 | 4126.394710 | (0, 0) | 4126.394710 |  31 | -1.92128 | 7.82035 | [20.912090789954213] | 22640967ab585b9c
+ 2 0 3  160.0 | (21, 21) float64 False | 441/441 | 3410.766070 | (0, 0) | 3410.766070 |  63 | -0.89819 | 6.34206 | [17.81928486056939] | 6a082efa7d8b8fca
+ 2 1 0    0.2 | (21, 21) float64 False | 441/441 | 4258.444890 | (0, 0) | 4258.444890 |   1 | -2.23319 | 7.18021 | [21.577141268836144] | 57e827abab77b0f7
+ 2 1 1    4.0 | (21, 21) float64 False | 441/441 | 4227.489470 | (0, 0) | 4227.489470 |   3 | -1.25658 | 7.33126 | [21.747658042574525] | fe543c2eb8668206
+ 2 1 2   20.0 | (21, 21) float64 False | 441/441 | 4112.279370 | (0, 0) | 4112.279370 |  21 | -1.84851 | 6.76960 | [20.92689740003573] | 9b7f866d81c335cb
+ 2 1 3  160.0 | (21, 21) float64 False | 441/441 | 3406.815160 | (0, 0) | 3406.815160 |  38 | -1.09219 | 6.21881 | [17.277761865678382] | 0793fdcfc67789ad
+ 2 2 0    0.2 | (21, 21) float64 False | 441/441 | 4225.671000 | (0, 0) | 4225.671000 |   0 | -1.41398 | 6.89305 | [20.947971754699278] | 87d023cb81b1e04d
+ 2 2 1    4.0 | (21, 21) float64 False | 441/441 | 4197.306130 | (0, 0) | 4197.306130 |   0 | -1.53065 | 6.91969 | [21.464292391231307] | 7f7e3bca53bab1a4
+ 2 2 2   20.0 | (21, 21) float64 False | 441/441 | 4078.495070 | (0, 0) | 4078.495070 |   6 | -1.99246 | 6.67497 | [21.04783066099767] | c574a2bbfd43c212
+ 2 2 3  160.0 | (21, 21) float64 False | 441/441 | 3386.544210 | (0, 0) | 3386.544210 |  55 | -1.06297 | 5.99031 | [17.070178328870995] | 1e762ceafe87eeac
+ 3 0 0    0.2 | (21, 21) float64 False | 441/441 | 4590.849900 | (0, 0) | 4590.849900 |   1 | +5.41339 | 20.96915 | [23.156982530235542] | d69edd977b67f3bf
+ 3 0 1    4.0 | (21, 21) float64 False | 441/441 | 4984.975340 | (0, 0) | 4984.975340 |   0 | -2.85338 | 9.04508 | [25.06593977909208] | 3ddd72e48f1e08dc
+ 3 0 2   20.0 | (21, 21) float64 False | 441/441 | 4833.721440 | (0, 0) | 4833.721440 |   7 | -2.46269 | 7.95827 | [24.550407682574] | a1e3c838c9b97c03
+ 3 0 3  160.0 | (21, 21) float64 False | 441/441 | 3985.976040 | (0, 0) | 3985.976040 |  17 | -1.68691 | 7.26036 | [19.54585142240558] | 30e36b7c0a094c6e
+ 3 1 0    0.2 | (21, 21) float64 False | 441/441 | 4951.703620 | (0, 0) | 4951.703620 |   0 | -2.89071 | 7.24599 | [25.087285683942206] | f2397b2c3b725596
+ 3 1 1    4.0 | (21, 21) float64 False | 441/441 | 4943.312430 | (0, 0) | 4943.312430 |   0 | -1.63688 | 7.23902 | [24.68282117593532] | 9cc9228f606afb9c
+ 3 1 2   20.0 | (21, 21) float64 False | 441/441 | 4798.613400 | (0, 0) | 4798.613400 |   3 | -1.73262 | 7.08225 | [23.664996484051642] | 0655d4ee1df52a51
+ 3 1 3  160.0 | (21, 21) float64 False | 441/441 | 3972.032560 | (0, 0) | 3972.032560 |  36 | -1.11677 | 6.44392 | [19.767802790471837] | 5836da4a0091216e
+ 3 2 0    0.2 | (21, 21) float64 False | 441/441 | 4944.218360 | (0, 0) | 4944.218360 |   0 | -1.64557 | 6.95697 | [25.366303472343176] | 2531efedbdaec943
+ 3 2 1    4.0 | (21, 21) float64 False | 441/441 | 4924.822260 | (0, 0) | 4924.822260 |   1 | -1.77873 | 9.35702 | [24.43050674079093] | 3ad84f5fdc1c4289
+ 3 2 2   20.0 | (21, 21) float64 False | 441/441 | 4810.620680 | (0, 0) | 4810.620680 |   6 | -0.84163 | 9.76317 | [24.496120138481583] | db1acb8ac8240e86
+ 3 2 3  160.0 | (21, 21) float64 False | 441/441 | 4008.241390 | (0, 0) | 4008.241390 |  33 | -1.15586 | 6.73300 | [20.30127945165212] | ef094860bbaa0334
+ 4 0 0    0.2 | (21, 21) float64 False | 441/441 | 4904.411100 | (0, 0) | 4904.411100 |   0 | +1.16657 | 4.81334 | [25.7616922770757] | 47b307e7dd210fc2
+ 4 0 1    4.0 | (21, 21) float64 False | 441/441 | 4873.367570 | (0, 0) | 4873.367570 |   0 | +2.62810 | 6.70428 | [24.693067498786103] | 34f73f50f09bc8c3
+ 4 0 2   20.0 | (21, 21) float64 False | 441/441 | 4747.567940 | (0, 0) | 4747.567940 |   0 | +3.07861 | 9.17706 | [23.910503400752532] | a32f18e34d92ec90
+ 4 0 3  160.0 | (21, 21) float64 False | 441/441 | 3887.453430 | (0, 0) | 3887.453430 |  11 | +2.51915 | 8.71716 | [19.63795922244103] | 1f30760cd7bb0c8a
+ 4 1 0    0.2 | (21, 21) float64 False | 441/441 | 4903.782100 | (0, 0) | 4903.782100 |   0 | +5.81144 | 11.62977 | [24.4031301329185] | 1543b4a7adc59e97
+ 4 1 1    4.0 | (21, 21) float64 False | 441/441 | 4868.532940 | (0, 0) | 4868.532940 |   0 | +4.98263 | 12.20852 | [24.610997152749814] | a5627572213c2b4b
+ 4 1 2   20.0 | (21, 21) float64 False | 441/441 | 4735.364800 | (0, 0) | 4735.364800 |   1 | +4.04951 | 11.52053 | [23.9393241579789] | e82b2a1156c3fbe8
+ 4 1 3  160.0 | (21, 21) float64 False | 441/441 | 3891.416610 | (0, 0) | 3891.416610 |   9 | +3.23012 | 10.30129 | [19.90183908364093] | 7e3630ece1d11db2
+ 4 2 0    0.2 | (21, 21) float64 False | 441/441 | 4894.481540 | (0, 0) | 4894.481540 |   0 | +6.61590 | 12.78080 | [24.278379742445292] | 1c52731eeda4a0e2
+ 4 2 1    4.0 | (21, 21) float64 False | 441/441 | 4870.752790 | (0, 0) | 4870.752790 |   0 | +5.41115 | 13.03248 | [23.82373659694191] | d29730ba3a235012
+ 4 2 2   20.0 | (21, 21) float64 False | 441/441 | 4723.025420 | (0, 0) | 4723.025420 |   1 | +5.01160 | 12.65388 | [23.528235458253274] | 0f23dac657f9445a
+ 4 2 3  160.0 | (21, 21) float64 False | 441/441 | 3884.858690 | (0, 0) | 3884.858690 |   6 | +3.89354 | 10.66745 | [19.971204682658193] | 00a3144ad5fd2faa
+ 5 0 0    0.2 | (21, 21) float64 False | 441/441 | 5007.845640 | (0, 0) | 5007.845640 |   0 | +2.19332 | 9.65653 | [25.06729653722834] | 018f32020d70d7a8
+ 5 0 1    4.0 | (21, 21) float64 False | 441/441 | 4998.507440 | (0, 0) | 4998.507440 |   2 | +1.87137 | 8.99477 | [24.659347691200967] | 025fde2ac20f91e2
+ 5 0 2   20.0 | (21, 21) float64 False | 441/441 | 4849.661350 | (0, 0) | 4849.661350 |   0 | +1.77573 | 9.75905 | [24.776987323067026] | 621aec50df985b4e
+ 5 0 3  160.0 | (21, 21) float64 False | 441/441 | 3992.852130 | (0, 0) | 3992.852130 |   7 | +0.86848 | 5.46755 | [20.3051613696281] | e84fae87d50c2ab8
+ 5 1 0    0.2 | (21, 21) float64 False | 441/441 | 5058.924890 | (0, 0) | 5058.924890 |   0 | +1.21095 | 5.27273 | [26.06233373243047] | 2ae7a7e1d9451bb0
+ 5 1 1    4.0 | (21, 21) float64 False | 441/441 | 5028.397270 | (0, 0) | 5028.397270 |   0 | +0.73928 | 4.62512 | [24.829097773959337] | 45221b0f1e53b411
+ 5 1 2   20.0 | (21, 21) float64 False | 441/441 | 4902.219780 | (0, 0) | 4902.219780 |   0 | +0.31963 | 4.65905 | [25.265696539586244] | f4068c0a3825ecbc
+ 5 1 3  160.0 | (21, 21) float64 False | 441/441 | 4020.379150 | (0, 0) | 4020.379150 |   7 | +0.56359 | 4.37011 | [20.922999134181808] | 5ad9d494c033c3da
+ 5 2 0    0.2 | (21, 21) float64 False | 441/441 | 5070.197960 | (0, 0) | 5070.197960 |   0 | +1.22878 | 4.72897 | [25.587754137713823] | af4de1b4b6799344
+ 5 2 1    4.0 | (21, 21) float64 False | 441/441 | 5037.657930 | (0, 0) | 5037.657930 |   0 | +0.87410 | 4.86528 | [25.711083917882927] | 90e53d15396ce3fa
+ 5 2 2   20.0 | (21, 21) float64 False | 441/441 | 4887.697850 | (0, 0) | 4887.697850 |   1 | +0.91555 | 4.87956 | [24.80493060362359] | f35ec9871eae9691
+ 5 2 3  160.0 | (21, 21) float64 False | 441/441 | 4001.720890 | (0, 0) | 4001.720890 |   6 | +1.02714 | 4.63422 | [20.35907124283744] | 56f914af9d030c82
+ 6 0 0    0.2 | (21, 21) float64 False | 441/441 | 4283.331670 | (0, 0) | 4283.331670 |   0 | +2.22503 | 6.33557 | [20.790049396453664] | 0297c47241b13371
+ 6 0 1    4.0 | (21, 21) float64 False | 441/441 | 4246.851290 | (0, 0) | 4246.851290 |   0 | +2.24498 | 7.03321 | [21.545345849144105] | 3cf095b9cee6f8db
+ 6 0 2   20.0 | (21, 21) float64 False | 441/441 | 4093.153220 | (0, 0) | 4093.153220 |   0 | +1.53199 | 6.91333 | [20.91317148678438] | eb067b4353fe492a
+ 6 0 3  160.0 | (21, 21) float64 False | 441/441 | 3391.192800 | (0, 0) | 3391.192800 |   1 | +0.81930 | 6.13090 | [16.584534482131886] | 9553041e5f921772
+ 6 1 0    0.2 | (21, 21) float64 False | 441/441 | 4225.967500 | (0, 0) | 4225.967500 |   0 | +2.32369 | 5.51468 | [21.28654763064357] | ed34ac94ffe49d88
+ 6 1 1    4.0 | (21, 21) float64 False | 441/441 | 4211.872030 | (0, 0) | 4211.872030 |   0 | +2.22802 | 5.44375 | [21.093316445543184] | e66114d432b5951b
+ 6 1 2   20.0 | (21, 21) float64 False | 441/441 | 4102.397710 | (0, 0) | 4102.397710 |   0 | +1.81642 | 5.54343 | [20.954657469537544] | 05bff7d74da6cee9
+ 6 1 3  160.0 | (21, 21) float64 False | 441/441 | 3418.123030 | (0, 0) | 3418.123030 |   0 | +0.47397 | 5.09314 | [17.06942057807615] | 8972a256def6d37f
+ 6 2 0    0.2 | (21, 21) float64 False | 441/441 | 4211.142380 | (0, 0) | 4211.142380 |   0 | +2.26533 | 5.81647 | [21.562649026167854] | e7e63b88e65b2c76
+ 6 2 1    4.0 | (21, 21) float64 False | 441/441 | 4188.745870 | (0, 0) | 4188.745870 |   0 | +3.09486 | 7.22180 | [21.55884158424938] | dc6dfdac3c2da3ac
+ 6 2 2   20.0 | (21, 21) float64 False | 441/441 | 4063.897650 | (0, 0) | 4063.897650 |   0 | +2.66276 | 6.75436 | [20.197523596010612] | 07d1f447e0dcbe0c
+ 6 2 3  160.0 | (21, 21) float64 False | 441/441 | 3370.319820 | (0, 0) | 3370.319820 |   1 | +1.07343 | 6.53245 | [17.134991201433216] | db745241729d82cd
+ 7 0 0    0.2 | (21, 21) float64 False | 441/441 | 3992.339870 | (0, 0) | 3992.339870 |   0 | -0.50721 | 11.93574 | [19.722856435713133] | 3f833380562a5257
+ 7 0 1    4.0 | (21, 21) float64 False | 441/441 | 4074.735830 | (0, 0) | 4074.735830 |   0 | -1.15531 | 8.93229 | [20.80524722957977] | fed10e49cb2122c3
+ 7 0 2   20.0 | (21, 21) float64 False | 441/441 | 3967.597380 | (0, 0) | 3967.597380 |   0 | -0.49393 | 5.99905 | [19.80654820472943] | 6e43a25a45698586
+ 7 0 3  160.0 | (21, 21) float64 False | 441/441 | 3378.329830 | (0, 0) | 3378.329830 |  94 | -0.06885 | 6.60865 | [16.92705955832718] | 02f25447932e0fab
+ 7 1 0    0.2 | (21, 21) float64 False | 441/441 | 4008.180940 | (0, 0) | 4008.180940 |   0 | +0.39262 | 5.54870 | [20.207299440954657] | 8901db65acf8df40
+ 7 1 1    4.0 | (21, 21) float64 False | 441/441 | 3973.935590 | (0, 0) | 3973.935590 |   0 | +0.44635 | 5.29388 | [19.0461097682319] | 73d2444cebdb7582
+ 7 1 2   20.0 | (21, 21) float64 False | 441/441 | 3883.152820 | (0, 0) | 3883.152820 |   0 | +0.53472 | 5.71694 | [18.556991963959007] | 2a5424e1901c2851
+ 7 1 3  160.0 | (21, 21) float64 False | 441/441 | 3336.663080 | (0, 0) | 3336.663080 | 105 | +0.27078 | 5.72911 | [15.242793123270669] | bca4621b472c2bc2
+ 7 2 0    0.2 | (21, 21) float64 False | 441/441 | 3981.539350 | (0, 0) | 3981.539350 |   0 | +0.78417 | 6.02926 | [19.175239266398446] | f8d3e99c33e1efa5
+ 7 2 1    4.0 | (21, 21) float64 False | 441/441 | 3982.386660 | (0, 0) | 3982.386660 |   0 | +1.06698 | 5.92576 | [19.52708838645371] | 08278e5b1ee71987
+ 7 2 2   20.0 | (21, 21) float64 False | 441/441 | 3890.358330 | (0, 0) | 3890.358330 |   0 | +0.36562 | 6.31037 | [18.351458317218103] | 5908080908e3cb75
+ 7 2 3  160.0 | (21, 21) float64 False | 441/441 | 3316.793510 | (0, 0) | 3316.793510 |  78 | +0.72923 | 6.20851 | [15.214278990140722] | 8702ff0292f16092
+ 8 0 0    0.2 | (21, 21) float64 False | 441/441 | 3555.234950 | (0, 0) | 3555.234950 |   1 | -0.32947 | 11.98031 | [17.46413897204922] | d14511138b1ef805
+ 8 0 1    4.0 | (21, 21) float64 False | 441/441 | 3695.076980 | (0, 0) | 3695.076980 |  11 | +0.05716 | 8.24153 | [18.88641815364766] | b4c60f8a4a01dd0b
+ 8 0 2   20.0 | (21, 21) float64 False | 441/441 | 3673.317310 | (0, 0) | 3673.317310 |  54 | -2.40217 | 18.97714 | [19.024616242482498] | a18e4a747e989c8f
+ 8 0 3  160.0 | (21, 21) float64 False | 441/441 | 3289.821200 | (0, 0) | 3289.821200 | 186 | -1.30216 | 17.46327 | [16.707579245849356] | a7cb2b151e74f359
+ 8 1 0    0.2 | (21, 21) float64 False | 441/441 | 3822.130190 | (0, 0) | 3822.130190 | 103 | -1.13043 | 13.26395 | [19.40697128333547] | b054ca013609ed95
+ 8 1 1    4.0 | (21, 21) float64 False | 441/441 | 3797.573540 | (0, 0) | 3797.573540 | 107 | +2.86503 | 32.73840 | [19.14628138919601] | 790169b1264014da
+ 8 1 2   20.0 | (21, 21) float64 False | 441/441 | 3729.732160 | (0, 0) | 3729.732160 |  29 | +1.87626 | 35.15557 | [19.55654381544702] | 2190d7a873c84767
+ 8 1 3  160.0 | (21, 21) float64 False | 441/441 | 3276.068770 | (0, 0) | 3276.068770 | 129 | +0.11097 | 31.41012 | [16.7035067669229] | e863d9cbf4d726fc
+ 8 2 0    0.2 | (21, 21) float64 False | 441/441 | 3829.970560 | (0, 0) | 3829.970560 |   2 | +2.19732 | 30.59271 | [19.998286967568905] | d38809ad0811bcfa
+ 8 2 1    4.0 | (21, 21) float64 False | 441/441 | 3832.474380 | (0, 0) | 3832.474380 |   5 | -0.07600 | 16.80761 | [19.59324160997619] | 966d8cf84ec5af6d
+ 8 2 2   20.0 | (21, 21) float64 False | 441/441 | 3768.765090 | (0, 0) | 3768.765090 |  33 | +0.56311 | 14.74703 | [18.723668986606356] | 7c16c9fa4e951d29
+ 8 2 3  160.0 | (21, 21) float64 False | 441/441 | 3325.462370 | (0, 0) | 3325.462370 | 121 | +0.97125 | 14.37057 | [16.970504210656944] | 49120df51229a1a1
+ 9 0 0    0.2 | (21, 21) float64 False | 441/441 | 4920.974480 | (0, 0) | 4920.974480 |   0 | -2.47839 | 7.72235 | [23.99682888128624] | 432742961cd096fc
+ 9 0 1    4.0 | (21, 21) float64 False | 441/441 | 4846.543790 | (0, 0) | 4846.543790 |   1 | -3.07595 | 12.57791 | [24.1162799652098] | 16423095d27c7ff5
+ 9 0 2   20.0 | (21, 21) float64 False | 441/441 | 4647.111830 | (0, 0) | 4647.111830 |   0 | -4.90733 | 11.33416 | [23.42914647404181] | bac116504f6f891f
+ 9 0 3  160.0 | (21, 21) float64 False | 441/441 | 3694.417630 | (0, 0) | 3694.417630 |  36 | -2.01545 | 8.03469 | [18.590401494912538] | f74174fbce6f3fcc
+ 9 1 0    0.2 | (21, 21) float64 False | 441/441 | 4893.509720 | (0, 0) | 4893.509720 |   0 | -2.79047 | 7.49855 | [24.667211008971044] | 0b5f169a16ec5bea
+ 9 1 1    4.0 | (21, 21) float64 False | 441/441 | 4852.562090 | (0, 0) | 4852.562090 |   0 | -0.89396 | 7.16441 | [24.52594629587155] | a08f33328aa5335d
+ 9 1 2   20.0 | (21, 21) float64 False | 441/441 | 4695.553800 | (0, 0) | 4695.553800 |   0 | +0.68340 | 7.85965 | [23.44376275145762] | fda04a9d64a0ce2b
+ 9 1 3  160.0 | (21, 21) float64 False | 441/441 | 3761.000890 | (0, 0) | 3761.000890 |  51 | -0.55823 | 70.74063 | [18.6263774795993] | c8dc9bf942a99ebd
+
+Total grids: 116; distinct (I,ImagI) payloads: 116; duplicated payloads: {}
+I[0,0] == 1 exactly in 0/116 grids; pooled range of I[0,0] over all grids [3276.068770, 5070.197960]
+argmax(I) at (0,0) in 116 / 116 grids
+
+## Figure 4 source data: rapid (four-point) exchange, per-element detail
+[0] sample=['SpinalCord_Fixed_20181207'] MixingTimelist=[0.2, 1.0, 2.0, 4.0, 7.0, 10.0, 20.0, 40.0, 80.0, 160.0] nIdecay=[10] IntList shape=(3, 10)
+    IntList (row = point index?, col = tm):
+[[0.02 0.08 0.1  0.2  0.3  0.3  1.   2.   4.   8.  ]
+ [0.02 0.08 0.1  0.2  0.3  0.3  1.   2.   4.   8.  ]
+ [0.02 0.08 0.1  0.2  0.3  0.3  1.   2.   4.   8.  ]]
+    T: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      T[0]: struct fields=['Temperature', 'I', 'exchFrac1', 'exchFrac_noNorm', 'exchFrac_I123', 'Idecay', 'IdecayInt', 'IdecayIntRect']
+        Temperature: ndarray shape=(1,) dtype=<U3 kind=U value=['25C']
+        I: ndarray shape=(3, 10, 4) dtype=float64 kind=f finite=120/120
+        exchFrac1: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+        exchFrac_noNorm: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+        exchFrac_I123: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+        Idecay: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+        IdecayInt: ndarray shape=(3, 1) dtype=float64 kind=f finite=3/3
+        IdecayIntRect: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+[1] sample=['SpinalCord_Fixed_20181214'] MixingTimelist=[0.2, 1.0, 2.0, 4.0, 7.0, 10.0, 20.0, 40.0, 80.0, 160.0, 300.0] nIdecay=[10] IntList shape=(3, 10)
+    T: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      T[0]: struct fields=['Temperature', 'I', 'I_300', 'I_301', 'I_first4', 'exchFrac1', 'exchFrac_noNorm', 'exchFrac_I123', 'Idecay', 'IdecayInt', 'IdecayIntRect']
+        Temperature: ndarray shape=(1,) dtype=<U3 kind=U value=['25C']
+        I: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_300: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_301: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_first4: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        exchFrac1: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_noNorm: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_I123: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        Idecay: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        IdecayInt: ndarray shape=(3, 1) dtype=float64 kind=f finite=3/3
+        IdecayIntRect: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+[2] sample=['SpinalCord_Fixed_20190118'] MixingTimelist=[0.2, 1.0, 2.0, 4.0, 7.0, 10.0, 20.0, 40.0, 80.0, 160.0, 300.0] nIdecay=[10] IntList shape=(3, 10)
+    T: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      T[0]: struct fields=['Temperature', 'I', 'I_300', 'I_301', 'I_first4', 'exchFrac1', 'exchFrac_noNorm', 'exchFrac_I123', 'Idecay', 'IdecayInt', 'IdecayIntRect']
+        Temperature: ndarray shape=(1,) dtype=<U3 kind=U value=['25C']
+        I: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_300: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_301: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_first4: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        exchFrac1: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_noNorm: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_I123: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        Idecay: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        IdecayInt: ndarray shape=(3, 1) dtype=float64 kind=f finite=3/3
+        IdecayIntRect: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+[3] sample=['SpinalCord_Fixed_20190125'] MixingTimelist=[0.2, 1.0, 2.0, 4.0, 7.0, 10.0, 20.0, 40.0, 80.0, 160.0, 300.0] nIdecay=[10] IntList shape=(3, 10)
+    T: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      T[0]: struct fields=['Temperature', 'I', 'I_300', 'I_301', 'I_first4', 'exchFrac1', 'exchFrac_noNorm', 'exchFrac_I123', 'Idecay', 'IdecayInt', 'IdecayIntRect']
+        Temperature: ndarray shape=(1,) dtype=<U3 kind=U value=['25C']
+        I: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_300: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_301: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_first4: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        exchFrac1: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_noNorm: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_I123: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        Idecay: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        IdecayInt: ndarray shape=(3, 1) dtype=float64 kind=f finite=3/3
+        IdecayIntRect: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+[4] sample=['SpinalCord_Fixed_20190129'] MixingTimelist=[0.2, 1.0, 2.0, 4.0, 7.0, 10.0, 20.0, 40.0, 80.0, 160.0, 300.0] nIdecay=[10] IntList shape=(3, 10)
+    T: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      T[0]: struct fields=['Temperature', 'I', 'I_300', 'I_301', 'I_first4', 'exchFrac1', 'exchFrac_noNorm', 'exchFrac_I123', 'Idecay', 'IdecayInt', 'IdecayIntRect']
+        Temperature: ndarray shape=(1,) dtype=<U3 kind=U value=['25C']
+        I: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_300: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_301: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        I_first4: ndarray shape=(3, 11, 4) dtype=float64 kind=f finite=132/132
+        exchFrac1: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_noNorm: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        exchFrac_I123: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        Idecay: ndarray shape=(3, 11) dtype=float64 kind=f finite=33/33
+        IdecayInt: ndarray shape=(3, 1) dtype=float64 kind=f finite=3/3
+        IdecayIntRect: ndarray shape=(3, 10) dtype=float64 kind=f finite=30/30
+
+## elife-51101-fig1-data1-v2.mat
+S: cell/struct-array shape=(1, 5) n=5
+  distinct element layouts: 1
+  S[0]: struct fields=['sample', 'T']
+    sample: ndarray shape=(1,) dtype=<U5 kind=U value=['dry_1']
+    T: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      T[0]: struct fields=['cond', 'b', 'I', 'SNR']
+        cond: ndarray shape=(1, 1) dtype=uint8 kind=u value=[1]
+        b: ndarray shape=(43, 1) dtype=float64 kind=f finite=43/43
+        I: ndarray shape=(43, 1) dtype=float64 kind=f finite=43/43
+        SNR: ndarray shape=(1, 1) dtype=float64 kind=f finite=1/1
+  [0] sample = ['dry_1']
+  [1] sample = ['wet_2']
+  [2] sample = ['dry_3']
+  [3] sample = ['dry_3_newCenter']
+  [4] sample = ['ACSF_4_normalCenter']
+
+## elife-51101-fig1-data2-v2.mat
+S: cell/struct-array shape=(1, 5) n=5
+  distinct element layouts: 2
+  S[0]: struct fields=['sample', 'SEdec_200pt', 'SEdec']
+    sample: ndarray shape=(1,) dtype=<U25 kind=U value=['SpinalCord_Fixed_20190104']
+    SEdec_200pt: cell/struct-array shape=(1, 3) n=3
+      distinct element layouts: 1
+      SEdec_200pt[0]: struct fields=['b', 'I', 'SNR']
+        b: ndarray shape=(200, 1) dtype=float64 kind=f finite=200/200
+        I: ndarray shape=(200, 1) dtype=float64 kind=f finite=200/200
+        SNR: ndarray shape=(1, 1) dtype=float64 kind=f finite=1/1
+    SEdec: cell/struct-array shape=(1, 3) n=3
+      distinct element layouts: 1
+      SEdec[0]: struct fields=['b', 'I', 'SNR']
+        b: ndarray shape=(22, 1) dtype=float64 kind=f finite=22/22
+        I: ndarray shape=(22, 1) dtype=float64 kind=f finite=22/22
+        SNR: ndarray shape=(1, 1) dtype=float64 kind=f finite=1/1
+  [0] sample = ['SpinalCord_Fixed_20190104']
+  [1] sample = ['SpinalCord_Fixed_20190125']
+  [2] sample = ['SpinalCord_Fixed_20190129']
+  [3] sample = ['ACSF_25C_20190205']
+  [4] sample = ['ACSF_7C_20190205']
+
+## elife-51101-fig2-data1-v2.mat
+S: cell/struct-array shape=(1, 174) n=174
+  distinct element layouts: 1
+  S[0]: struct fields=['SEdec']
+    SEdec: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      SEdec[0]: struct fields=['b', 'I', 'SNR']
+        b: ndarray shape=(43, 1) dtype=float64 kind=f finite=43/43
+        I: ndarray shape=(43, 1) dtype=float64 kind=f finite=43/43
+        SNR: ndarray shape=(1, 1) dtype=float64 kind=f finite=1/1
+
+## elife-51101-fig6-data1-v2.mat
+S: cell/struct-array shape=(1, 20) n=20
+  distinct element layouts: 5
+  S[0]: struct fields=['sample', 'T']
+    sample: ndarray shape=(1,) dtype=<U21 kind=U value=['SpinalCord_20190108_1']
+    T: cell/struct-array shape=(1, 3) n=3
+      distinct element layouts: 2
+      T[0]: struct fields=['cond', 'exp', 'b', 'I', 'SNR']
+        cond: ndarray shape=(1,) dtype=<U3 kind=U value=['25C']
+        exp: ndarray shape=(1,) dtype=<U3 kind=U value=['106']
+        b: ndarray shape=(22, 1) dtype=float64 kind=f finite=22/22
+        I: ndarray shape=(22, 1) dtype=float64 kind=f finite=22/22
+        SNR: ndarray shape=(1, 1) dtype=float64 kind=f finite=1/1
+  [0] sample = ['SpinalCord_20190108_1']
+  [1] sample = ['SpinalCord_20190109_1']
+  [2] sample = ['SpinalCord_20190109_2']
+  [3] sample = ['SpinalCord_20190110_1']
+  [4] sample = ['SpinalCord_20190110_2']
+  [5] sample = ['SpinalCord_20190122']
+  [6] sample = ['SpinalCord_20190123']
+  [7] sample = ['SpinalCord_20190124_1']
+  [8] sample = ['SpinalCord_20190124_2']
+  [9] sample = ['SpinalCord_Fixed_20181207']
+  [10] sample = ['SpinalCord_Fixed_20181214']
+  [11] sample = ['SpinalCord_Fixed_20190104']
+  [12] sample = ['SpinalCord_Fixed_20190118']
+  [13] sample = ['SpinalCord_Fixed_20190125']
+  [14] sample = ['SpinalCord_Fixed_20190129']
+  [15] sample = ['SpinalCord_FixedTritonX10_20181217']
+  [16] sample = ['SpinalCord_FixedTritonX10_20181220']
+  [17] sample = ['SpinalCord_FixedTritonX10_20190111']
+  [18] sample = ['SpinalCord_FixedTritonX_20181212']
+  [19] sample = ['SpinalCord_FixedTritonX_20181213']
+
+## elife-51101-fig7-data1-v2.mat
+S: cell/struct-array shape=(1, 58) n=58
+  distinct element layouts: 1
+  S[0]: struct fields=['SEdec']
+    SEdec: cell/struct-array shape=(1, 1) n=1
+      distinct element layouts: 1
+      SEdec[0]: struct fields=['b', 'I', 'SNR']
+        b: ndarray shape=(43, 1) dtype=float64 kind=f finite=43/43
+        I: ndarray shape=(43, 1) dtype=float64 kind=f finite=43/43
+        SNR: ndarray shape=(1, 1) dtype=float64 kind=f finite=1/1

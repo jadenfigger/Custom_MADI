@@ -1,0 +1,215 @@
+# Custom_MADI - Independent scientific investigation
+
+Act as lead scientist inheriting this diffusion MRI project. What is the strongest scientific contribution the accumulated evidence supports today? What important question would you pursue next, and why?
+
+These answers may differ. Preserve the freedom to rethink the entire problem, including whether the original Monte Carlo model, its parameters, or even its biological target are useful. Do not optimize for a degree, a publication deadline, or novelty. A decisive synthesis of existing evidence is a complete success.
+
+## 1. Operating boundaries
+
+Your deliverable is a single, self-contained scientific briefing:
+
+    pi_briefs/YYYY-MM-DD_PI_BRIEFING.md
+
+Use the current date and the next available numerical suffix if a
+briefing already exists for that date.
+
+Conduct this investigation yourself. Do not spawn additional agents.
+
+You may inspect existing research documents, code, permitted study
+outputs, published literature and public dataset documentation.
+
+You may perform small mathematical and numerical calculations to
+investigate theoretical relationships, verify derivations, construct
+counterexamples or check consequential claims. Inline calculations and
+temporary scripts outside the repository are permitted. Leave no
+persistent computational artifacts.
+
+Do not:
+
+- Read data/subjects/**, **/truth_secret/**, **/truth_cache/** or
+  analysis/adaptive_protocol/node_modules/.
+- Launch simulation campaigns, refit participant data, conduct new
+  empirical studies or resume closed investigations.
+- Download datasets, contact researchers or initiate access requests.
+- Modify production code, existing studies, prior briefings, the
+  literature corpus or research_decision_record.md.
+- Commit, push or merge.
+
+The new briefing is your only persistent output.
+
+Follow these assignment-specific boundaries wherever repository
+workflow guidance would otherwise direct additional actions.
+
+Existing evidence retains its original classification. You have no
+authority to adopt findings into the decision record or authorize
+future investigations.
+
+
+## 2. Reconstruct the evidence
+
+Develop an independent understanding of the scientific evidence before
+immersing yourself in previous strategic recommendations.
+
+### Phase A — Evidence and physical understanding
+
+Begin with AGENTS.md for repository navigation and applicable
+operating guidance.
+
+Start with:
+
+- docs/MADI_findings_index.md
+- docs/INDEX.md
+- docs/literature/master_distilled.md
+- Relevant original studies, derivations, code and executed outputs.
+- Completed investigations subsequent to the findings index.
+
+Read the findings index in full. It is a historical snapshot containing
+negative results, secondary investigations and findings that may have
+disappeared from recent planning documents.
+
+Account for subsequent work.
+
+Use repository indexes and compiled literature records as navigation
+aids. Follow consequential claims into their underlying evidence.
+Consult primary publications directly where their contents materially
+affect your conclusions.
+
+Throughout the investigation, distinguish:
+
+- Direct observations and executed results.
+- Mathematical conclusions and their assumptions.
+- Consequences of particular simulation or inference constructions.
+- Physical and biological interpretations.
+- Proposed ideas that were never investigated.
+- Questions that remain genuinely unresolved.
+
+Preserve distinctions between exploratory findings, accepted results,
+historical interpretations and subsequent corrections.
+
+During this phase, defer documents whose primary purpose is strategic
+recommendation, brainstorming or reconciliation. Mixed-content study
+reports may be consulted for their evidence.
+
+Before proceeding to Phase B, develop a provisional understanding of
+what the evidence establishes, where the important uncertainties lie,
+and what you believe may explain them.
+
+You do not need to produce an intermediate deliverable or generate
+a prescribed number of hypotheses.
+
+### Phase B — Previous interpretations and intellectual history
+
+Now examine the relevant strategic and interpretive material, including:
+
+- research_decision_record.md
+- analysis/reconciliation/
+- analysis/astra_campaign/
+- docs/research_campaigns/exchange_identifiability_2026-12/
+- analysis/sandbox/
+- Existing briefings in pi_briefs/
+
+Review previous proposals, criticisms, mathematical arguments,
+reconciliations and research decisions.
+
+Determine where earlier investigations succeeded, failed, changed
+direction or left questions unresolved.
+
+Compare these interpretations with your provisional understanding.
+Revise your position wherever the evidence warrants it.
+
+Previous agents' conclusions are intellectual resources. Evaluate
+them on their merits, regardless of how frequently they have been
+repeated or how recently they were written.
+
+Read selectively beyond the findings index. Establish broad coverage
+of the research history and investigate consequential details deeply.
+Avoid indiscriminate ingestion of entire directories.
+
+
+## 3. Additional evidence and available capabilities
+
+Recent agents have completed searches for experimental datasets,
+physical validation opportunities, complementary measurements and
+relevant literature.
+
+Relevant materials include:
+
+- docs/research_campaigns/exchange_identifiability_2026-12/
+  physical_validation_search/
+
+- analysis/2026-12-16_williamson_dexsy_feasibility/
+
+Identify additional completed searches or assessments in the current
+repository.
+
+Integrate their findings into your scientific understanding. Consider
+whether any identified evidence changes an assumption, resolves an
+ambiguity, enables a previously infeasible investigation or suggests
+an unexpected connection.
+
+These searches have already been conducted. Do not repeat broad
+literature or dataset discovery. Pursue targeted sources when they
+materially develop or verify your reasoning.
+
+The laboratory also has access to the computational infrastructure
+documented in the repository and the following MRI systems:
+
+- A 9.4 T MR Solutions preclinical small-animal system with considerable
+  flexibility in acquisition design and pulse sequence development.
+  I have experience modifying and developing sequences on this system.
+  Substantial new development carries real implementation, debugging
+  and validation costs.
+
+- A 3 T Siemens human MRI system. Relatively densely sampled human
+  diffusion MRI acquisitions are anticipated in the near future, with
+  some flexibility in acquisition parameters. Diffusion encoding is
+  currently restricted to PGSE. Verify specific technical constraints
+  before relying on them.
+
+Access does not establish approval, specimen availability or immediate
+experimental feasibility.
+
+These resources expand the available scientific possibilities. Their
+existence creates no obligation to use them or to prioritize
+experimental research.
+
+Consider them wherever they materially change what can be learned.
+Concluding that neither scanner should influence the next research
+direction is equally acceptable.
+
+
+## 4. Investigate freely, then compare
+
+Look for an explanation or opportunity that emerges across studies. Take anomalies, failed tests and minority interpretations seriously. Follow a promising idea far enough to discover something consequential about it. Use whatever reasoning fits the problem. If existing evidence or a short calculation can settle a question, settle it here.
+
+Before committing most of your remaining effort to one idea, ask what would change if it succeeded. Would it explain an observation, discriminate between plausible mechanisms, establish a consequential limit, change how someone interprets a measurement, or open a genuinely useful new question? If the answer is unclear, reconsider where to spend the effort.
+
+For the strongest conclusion already available, state what was measured, what can be claimed, the most serious threat to that claim, and what remains to finish communicating or testing it. Separate work essential to defend the claim from work that would broaden it. Do not silently drop a viable result because a deeper question remains open.
+
+After forming your own view, compare your preferred next action with the strongest use of existing results and the strongest credible alternative if distinct. Check what earlier proposals actually achieved, why they stopped and what has changed. If you would displace unfinished work, explain what is lost by delaying it and why the trade is worthwhile. If work can proceed independently, say which task deserves the next unit of attention.
+
+## 5. Test the recommendation
+
+Apply comparable scrutiny to the alternatives. Identify the assumption most likely to reverse your ranking and try to challenge it now. Compare scientific importance, the information each action could realistically deliver, its cost and what would remain ambiguous. Avoid numerical scores unsupported by evidence.
+
+For a proposed measurement, estimate the relevant effect against credible uncertainty where possible. Include systematic errors and the ability to check essential assumptions independently. Compare against a simpler measurement serving the same purpose. Distinguish illustrative values from demonstrated capabilities, a sufficient condition from a necessary one, and a failed design from a general impossibility. If feasibility is unknown, identify the specific missing fact and whether obtaining it could change the decision.
+
+For theory, explain what the result adds beyond the closest prior work, where its assumptions apply and what survives a strong counterexample. A theorem can be valuable on its own. Evaluate any proposed experimental use separately.
+
+For an existing empirical result, check the unit of inference, robustness, independence of evidence and limits on generalization wherever relevant. Explain whether any proposed extension could overturn the finding or answers a separate question.
+
+Use these checks selectively. Do not manufacture a new model, experiment, proof or manuscript plan to fill a category. Do not recommend another round of open-ended synthesis. If further work would leave the same decision in place, explain why and stop there.
+
+## 6. Brief the PI
+
+Follow the readability and evidence principles in docs/agent_workflows/pi_catchup_briefing.md. Adapt the structure to this investigation. Write for a diffusion MRI researcher who has not followed every study.
+
+Open with the strongest defensible finding and your recommended immediate action. Explain how they relate. Develop the scientific argument in physical terms, including the decisive evidence, alternative explanations and any original reasoning. Give enough detail to check important derivations, moving extended technical material to an appendix when useful.
+
+Explain the longer-term scientific opportunity without assuming that each intervening step will succeed. For the immediate action, specify the smallest useful deliverable, what plausible outcomes would change, and when to stop. State what you would defer and what evidence would reverse your choice. Make clear which decisions require my judgment.
+
+Keep provenance and primary citations compact and trace every consequential empirical claim to its source. Preserve evidence classifications throughout.
+
+Read selectively after establishing broad coverage. Avoid repeated searches, large raw outputs and redundant reading. Reserve time to challenge the recommendation and capacity for follow-up discussion.
+
+Return the path to the completed briefing and a concise summary of the main conclusions. Stop for my review.

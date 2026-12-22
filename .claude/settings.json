@@ -2,8 +2,7 @@
   "permissions": {
     "deny": [
       "Read(./**/truth_secret/**)",
-      "Read(./**/truth_cache/**)",
-      "Read(data/subjects/connectome2_ds008771/**)"
+      "Read(./**/truth_cache/**)"
     ]
   }
 }
