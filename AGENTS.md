@@ -111,6 +111,20 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   diagnostic; all prior limits stand; subject-data permissions unchanged. Track 0 sprints may explore synthetically
   within their fences but cannot reopen closed studies, run held-out predictions, test the frozen refusal rules,
   or supply evidence for this entry.
+- - **PI ruling 2026-12-22 · Brain microarchitecture campaign.**
+  The seven public-data investigations C1, C2, C3, W1, W2, W3 and L1
+  are authorized under the latest accepted entry in
+  research_decision_record.md. Read that entry before execution.
+  Its named dataset permissions are explicit exceptions to the
+  data/subjects/** standing restriction, including ds008771 for C2
+  only after the required analysis-plan lock. Full eligible cohorts,
+  necessary public downloads, local computation and automatic
+  continuation after successful preparation are authorized. These
+  initial investigations are Class 2. Previous studies remain closed.
+  Future scanner and biological studies remain uncommissioned.
+  All truth-directory protections remain in force. Use the current
+  PI-selected campaign branch and separate study directories.
+  Do not switch branches, push, merge or edit the RDR independently.
 
 ## Historical archives — do not treat as active plans
 

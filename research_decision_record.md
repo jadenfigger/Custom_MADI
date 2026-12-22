@@ -398,3 +398,437 @@ The PI reviewed [PI briefing 3](pi_briefs/2026-12-15_PI_BRIEFING_3.md) and the [
 2. **Other decisions unchanged.** No tested processing change is pursued, the acquisition comparison stays withheld for these estimators, and V4 remains Class 2 and invalid as computed. Phase 1 and all prior limits stand.
 3. **No follow-up authorized.** This entry authorizes no follow-up, including the optional stored-array support diagnostic (dossier §6). Decision-rule testing, further Monte Carlo simulations, ds008771 image access or fitting, step 5 and human protocol advice stay unauthorized. No new research direction is adopted. Subject-data permissions are unchanged.
 4. **Track 0 unaffected.** The [exploratory sprint workflow](docs/agent_workflows/exploratory_sprint.md) stays as is. A separate sandbox trigger can authorize ordinary synthetic exploration within its fences. It cannot reopen closed studies, run the held-out predictions, test the frozen refusal rules, or supply evidence for this entry.
+
+
+## 2026-12-22 · Brain microarchitecture, physiology and plasticity
+
+status: accepted
+
+### Scientific direction
+
+The PI authorizes a new research campaign investigating how the
+microscopic architecture of neural tissue influences water diffusion
+and how this architecture relates to brain function, metabolic demand
+and structural plasticity.
+
+The primary objective is a biological, physiological or neuroscientific
+discovery supported by diffusion MRI.
+
+The development of acquisition protocols, mathematical models,
+simulation libraries and estimators remains available as supporting
+work when required to answer a scientific question. Standalone
+methodological optimization is deprioritized.
+
+There is no requirement that MADI, its original forward model, or
+quantitative transmembrane exchange estimation remain central to the
+eventual publication.
+
+The working overarching question is:
+
+How does the microscopic organization of neural tissue shape water
+transport, and what can that relationship reveal about the functional
+and energetic specialization of the brain?
+
+This question is deliberately non-exclusive. Independent biological
+questions, particularly those concerning learning and plasticity,
+remain eligible for advancement.
+
+### PI rulings · 2026-12-22
+
+1. **Previous evidence and decisions.**
+
+   Preserve every previously accepted experimental finding,
+   limitation, retraction and study closure.
+
+   The December 16 Hold remains in force for the previous estimator,
+   acquisition optimization, refusal-rule and simulation studies.
+
+   The new authorizations below supersede previous restrictions only
+   for the explicitly commissioned investigations.
+
+   No biological explanation of the CDMD ranking inversion is
+   accepted by this ruling.
+
+   The inversion and previous simulation findings may motivate
+   hypotheses, competing explanations and measurement controls.
+
+2. **New campaign classification.**
+
+   Commission seven independent, formal, exploratory human-data
+   investigations, identified as C1, C2, C3, W1, W2, W3 and L1.
+
+   These investigations are outside the synthetic Track 0 sandbox.
+
+   Each investigation shall use a dated directory under analysis/,
+   a STATUS.md, a written analysis plan, reproducible scripts,
+   explicit input and exclusion records, verification of reported
+   results and a standalone REPORT.md.
+
+   All scientific results from this initial campaign are Class 2,
+   hypothesis-generating evidence. Freezing an analysis plan does
+   not retroactively establish confirmatory status.
+
+   A major scientific claim, publication-level conclusion or change
+   to previously accepted evidence requires subsequent PI review
+   and appropriately independent validation.
+
+3. **C1 — Cortical organization of diffusion-time dependence.**
+
+   Authorize analysis of the existing CDMD cohort, prioritizing
+   real-valued diffusion measurements and available repeat scans.
+
+   Determine whether the diffusion signal exhibits reproducible,
+   anatomically organized differences in its dependence on diffusion
+   time across the cerebral cortex.
+
+   Investigate primary sensory, motor and association territories,
+   with particular attention to the relationship between primary
+   visual, somatosensory and motor cortex.
+
+   Explicitly address the coupling between b-value and diffusion
+   time in CDMD.
+
+   Authorize the complete available real-valued cohort, its repeat
+   acquisitions, and matched magnitude measurements as a secondary
+   sensitivity analysis.
+
+4. **C2 — Matched-b cortical diffusion-time dependence.**
+
+   Authorize independent analysis of OpenNeuro ds008771 using
+   matched diffusion weightings across diffusion times.
+
+   Lift the previous prohibition on ds008771 image-intensity reads
+   and signal extraction for this investigation only.
+
+   Before inspecting any image intensities, the executing agent must
+   freeze its primary hypotheses, anatomical definitions, signal
+   metrics, controls, exclusions and analysis decisions.
+
+   Authorize the complete seven-participant repeat cohort. The
+   additional higher-resolution participant is authorized separately
+   for descriptive spatial-resolution sensitivity analyses.
+
+   Prior exposure to published results must be acknowledged.
+
+   This investigation does not authorize the previously proposed
+   MADI, NEXI or SMEX held-out estimator benchmark, protocol
+   optimization, refusal-rule evaluation or the original §4.1 step 5.
+
+   Once C2 has inspected the data, ds008771 shall be recorded as
+   exposed for the relevant signal and anatomical outcomes. Future
+   analyses must describe this exposure accurately.
+
+5. **C3 — Anatomical and functional interpretation.**
+
+   Authorize comparison of the independently generated C1 and C2
+   cortical measurements with publicly available reference maps of:
+
+   - Cytoarchitecture and cortical laminar organization.
+   - Myelin-sensitive tissue properties.
+   - Sensory-to-association functional organization.
+   - Cortical thickness, curvature and other anatomical confounds.
+
+   Secondary exploratory analyses may investigate cellular gene
+   expression, receptor distributions and metabolic organization.
+
+   The primary reference maps and comparison strategy must be
+   selected before examining C1 or C2 regional outcomes.
+
+   Test competing anatomical explanations and incremental explanatory
+   information beyond conventional diffusion measurements.
+
+6. **W1 — Microstructure and neural oscillations.**
+
+   Authorize investigation of relationships between visual cortical
+   diffusion measurements and individual differences in visually
+   induced gamma oscillations in WAND.
+
+   The primary functional outcome is peak induced gamma frequency.
+
+   Secondary outcomes may include gamma amplitude and independently
+   measured occipital neurochemistry.
+
+   Assess the contribution of diffusion measurements beyond relevant
+   demographic, anatomical and myelin-sensitive measurements.
+
+7. **W2 — Microstructure and resting cerebral perfusion.**
+
+   Authorize investigation of whether cortical tissue microstructure
+   explains spatial and individual variation in resting cerebral
+   blood flow in WAND.
+
+   Distinguish associations across anatomical regions from differences
+   between individuals within corresponding regions.
+
+   Compare diffusion-derived explanatory information with structural
+   and myelin-sensitive measurements.
+
+   Cerebral blood flow shall be interpreted as a physiological
+   measurement distinct from oxygen consumption.
+
+8. **W3 — Microstructure and cerebral oxygen consumption.**
+
+   Authorize investigation of whether tissue microstructure predicts
+   resting oxygen consumption and the additional metabolic response
+   associated with visual stimulation in WAND.
+
+   Prioritize previously released, calibrated metabolic parameter
+   maps where their provenance and participant correspondence can be
+   established.
+
+   Authorize reconstruction from public WAND acquisitions using
+   established published calibration methods when necessary.
+
+   Investigate the anatomical and physiological specificity of any
+   association. Do not infer active transmembrane water transport or
+   sodium-pump activity directly from these measurements.
+
+9. **L1 — Motor learning and persistent microstructural change.**
+
+   Authorize investigation of the public longitudinal motor-learning
+   dataset associated with Griffa et al. (2026), Zenodo 20527091.
+
+   Determine whether the spatial distribution and temporal evolution
+   of diffusion changes contain information about motor-memory
+   retention beyond initial learning performance.
+
+   Distinguish previously published analyses from new hypotheses.
+   Investigate conventional diffusion measures, existing SANDI
+   estimates and, where scientifically useful, the underlying
+   multi-shell signal.
+
+   This study does not establish behavioral washout or relearning
+   savings unless those conditions are independently demonstrated
+   in the available data.
+
+10. **Data access authorization.**
+
+    For C1, authorize read-only access to:
+    data/subjects/cdmd/
+
+    For C2, authorize read-only access to:
+    data/subjects/connectome2_ds008771/
+
+    For W1–W3 and shared WAND preparation, authorize read-only access
+    to existing files under:
+    data/subjects/wand/
+
+    For C3 and L1, authorize the public reference datasets and
+    learning dataset specified above.
+
+    Authorize retrieval of missing public acquisitions, derivatives,
+    anatomical atlases, published analysis scripts and supporting
+    metadata required for these investigations.
+
+    New downloads may be organized in dedicated, untracked
+    subdirectories under data/external/ or the corresponding dataset's
+    existing data directory. Existing source files must not be
+    overwritten or deleted.
+
+    C3 may read the frozen derived outputs of C1 and C2.
+    W1–W3 may share frozen WAND preprocessing products.
+
+    No other subject-data access is authorized by this ruling.
+    Existing truth_secret and truth_cache restrictions remain absolute.
+
+11. **Execution authorization and caps.**
+
+    Authorize immediate local implementation, preprocessing,
+    quality control, statistical analysis, verification and reporting
+    for all seven named investigations.
+
+    Each experiment is capped at its specified public dataset and
+    complete available eligible cohort. WAND analyses may use all
+    eligible participants for each respective modality combination.
+
+    Authorize installation of necessary open-source research
+    dependencies into isolated environments.
+
+    Authorize use of available local CPU and GPU resources. No paid
+    computing, cloud uploads, cluster submission or scanner use is
+    authorized.
+
+    No additional PI approval is required between preparation,
+    smoke testing and full execution of the named analyses, provided
+    the frozen plan remains within this ruling.
+
+    This explicit authorization replaces the ordinary intermediate
+    approval gate for these seven exploratory investigations.
+
+    Technical failures may be corrected and documented. Scientific
+    changes after examining outcomes must be clearly separated as
+    exploratory amendments. Preserve original results and decisions.
+
+12. **Scientific standards.**
+
+    Each investigation must distinguish:
+
+    - Measured signal properties.
+    - Statistical associations.
+    - Model-dependent estimates.
+    - Mechanistic hypotheses.
+    - Independently supported biological interpretations.
+
+    Use participant-level inference wherever the scientific question
+    concerns individuals. Account for spatial autocorrelation where
+    the scientific question concerns cortical maps.
+
+    Prespecify primary outcomes, nuisance controls, exclusion rules,
+    relevant comparison models and statistical uncertainty estimates.
+
+    Report negative results and substantial contrary evidence with
+    the same prominence as favorable findings.
+
+    Do not tune exclusions, regions, preprocessing, model choices or
+    hypotheses to maximize a favorable biological association.
+
+    Previous Class 2 experiments may motivate hypotheses but cannot
+    serve as established biological ground truth.
+
+13. **Shared execution and repository boundaries.**
+
+    Conduct all seven investigations on the campaign branch selected
+    by the PI.
+
+    Agents may work concurrently in separate study directories.
+    They must not switch branches, modify another agent's work,
+    commit unrelated files or independently merge changes.
+
+    Create one shared WAND preparation directory. Its frozen outputs
+    are read-only inputs to W1–W3.
+
+    Do not edit sealed studies, the decision record, AGENTS.md,
+    existing project infrastructure or previously published results.
+
+    Do not commit subject data, downloaded datasets, private
+    participant-level outputs, large intermediate arrays or credentials.
+
+    No automatic follow-up experiments, additional public cohorts,
+    new Monte Carlo simulations or prospective acquisitions are
+    authorized.
+
+14. **Campaign completion.**
+
+    Each experiment shall conclude with an independent scientific
+    recommendation identifying:
+
+    - What was observed.
+    - Which competing explanations survived.
+    - Whether the observation warrants independent confirmation.
+    - What scientific knowledge a follow-up would add.
+    - Whether to advance, revise, defer or abandon the direction.
+
+    A subsequent independent campaign synthesis shall compare the
+    completed investigations on biological significance, novelty,
+    robustness, mechanistic interpretability and feasibility.
+
+    No direction advances automatically because it produced a
+    statistically significant result.
+
+### Future research prospects · Retained, not authorized
+
+These directions are recorded to preserve their scientific motivation
+and avoid repeatedly rediscovering or prematurely discarding them.
+Their inclusion does not authorize implementation or data access.
+
+#### F1. Experimental characterization of cellular architecture · 9.4 T
+
+Determine whether anatomically distinct regions with similar cellular
+organization exhibit similar diffusion-time responses.
+
+Particular opportunities include cerebellar granular and molecular
+layers, hippocampal cellular and dendritic layers, sensory and motor
+cortex, and deep gray matter.
+
+Combine high-resolution diffusion imaging with independent anatomical
+or quantitative histological characterization where available.
+
+Reconsider following C1–C3, or earlier if suitable specimens and
+independent anatomical measurements become available.
+
+#### F2. Persistent microstructural memory of learning · 3 T
+
+Investigate baseline, motor adaptation, behavioral washout, delayed
+retention and relearning.
+
+Determine whether persistent diffusion changes predict savings after
+behavior returns toward baseline.
+
+Reconsider following L1 and assessment of prospective human research
+availability.
+
+#### F3. Physiological redistribution of brain water · 3 T
+
+Investigate the temporal response of brain diffusion following
+postural changes, prolonged recumbency, wakefulness, sleep and other
+reversible physiological transitions.
+
+Separate scanner drift, motion, vascular effects, alertness and tissue
+water redistribution.
+
+A short feasibility study may precede a larger longitudinal study
+under appropriate approvals.
+
+#### F4. Reversible swelling, injury and recovery · 9.4 T
+
+Investigate whether tissues with similar conventional ADC exhibit
+different diffusion behavior during physiological disruption and
+recovery.
+
+The central hypothesis is hysteresis in the relationship between
+microstructure, tissue water mobility and functional recovery.
+
+Reconsider when suitable biological preparations and independent
+viability or histological measurements are available.
+
+#### F5. Neural tissue surrounding glioma and edema
+
+Investigate displacement, infiltration, preservation and destruction
+of neural architecture surrounding pathological tissue.
+
+Reconsider existing clinical data, public glioma cohorts and prospective
+multi-time imaging when diagnoses, acquisition metadata and independent
+pathological or longitudinal endpoints are sufficient.
+
+#### F6. Comparative tissue organization
+
+Investigate conserved and species-dependent relationships between
+water transport, neuronal density, cellular morphology and brain size.
+
+Potential resources include comparative primate MRI, BigMac,
+Digital Brain Bank, rodent imaging and human Connectome datasets.
+
+Explicitly address fixation, temperature, acquisition and species
+differences.
+
+#### F7. Brain-volume change and water redistribution
+
+Investigate longitudinal changes in brain volume and diffusion during
+pregnancy, physiological adaptation and naturally occurring tissue
+remodeling.
+
+OpenNeuro ds005299 is a potential intensive longitudinal case study.
+
+The contribution of intracellular water, extracellular water and
+tissue composition remains an open mechanistic question.
+
+#### F8. Additional retained biological directions
+
+- Gray–white matter interfaces as distinct anatomical environments.
+- Functional territories within the striatum.
+- Relationships between axonal microstructure, myelination and neural
+  response latency.
+- Hemispheric functional specialization and tissue architecture.
+- Hippocampal organization and memory performance.
+- Disease-associated disruption of metabolic–microstructural coupling.
+- Intracranial pulsatility and physiological motion in diffusion phase.
+- Extracranial tissue opportunities, including temporalis and skull marrow.
+- Existing preclinical Alzheimer's and plasticity datasets, contingent
+  on confirmation of experimental design and biological metadata.
+- Independent physical validation of water turnover and permeability.
+- Hibernation and metamorphosis as models of substantial reversible
+  tissue remodeling.
+
+These directions remain available for reconsideration when new evidence,
+resources or collaborations make their biological interpretation
+sufficiently compelling.
