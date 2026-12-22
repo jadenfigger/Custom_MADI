@@ -1,0 +1,65 @@
+== opposite (weaker>=0.1) fraction by v_i bin x V bin; families at k=60 ==
+rate_step
+  vi 0.40-0.55: V<=0.1: 0/14  V<=1: 17/44  V<=10: 4/41  V<=1000: 0/31
+  vi 0.55-0.70: V<=0.1: 0/8  V<=1: 11/33  V<=10: 8/31  V<=1000: 0/27
+  vi 0.70-0.85: V<=0.1: 0/3  V<=1: 6/26  V<=10: 7/25  V<=1000: 0/25
+  vi 0.85-1.00: V<=0.1: 0/1  V<=1: 3/21  V<=10: 4/19  V<=1000: 0/20
+   +- n=8  vi median 0.803  V median 3.93 pL
+   -+ n=52  vi median 0.591  V median 0.815 pL
+hiB_add+0.001
+  vi 0.40-0.55: V<=0.1: 0/14  V<=1: 17/44  V<=10: 6/41  V<=1000: 0/31
+  vi 0.55-0.70: V<=0.1: 0/8  V<=1: 12/33  V<=10: 10/31  V<=1000: 0/27
+  vi 0.70-0.85: V<=0.1: 0/3  V<=1: 6/26  V<=10: 12/25  V<=1000: 0/25
+  vi 0.85-1.00: V<=0.1: 0/1  V<=1: 7/21  V<=10: 12/19  V<=1000: 0/20
+   +- n=81  vi median 0.667  V median 0.956 pL
+   -+ n=1  vi median 0.979  V median 0.169 pL
+denom_rel+0.01
+  vi 0.40-0.55: V<=0.1: 0/14  V<=1: 0/44  V<=10: 0/41  V<=1000: 0/31
+  vi 0.55-0.70: V<=0.1: 2/8  V<=1: 2/33  V<=10: 0/31  V<=1000: 0/27
+  vi 0.70-0.85: V<=0.1: 2/3  V<=1: 7/26  V<=10: 0/25  V<=1000: 0/25
+  vi 0.85-1.00: V<=0.1: 0/1  V<=1: 7/21  V<=10: 4/19  V<=1000: 0/20
+   +- n=24  vi median 0.832  V median 0.413 pL
+pack_rho+1
+  vi 0.40-0.55: V<=0.1: 0/12  V<=1: 11/44  V<=10: 4/41  V<=1000: 3/31
+  vi 0.55-0.70: V<=0.1: 2/6  V<=1: 9/33  V<=10: 7/31  V<=1000: 7/27
+  vi 0.70-0.85: V<=0.1: 1/2  V<=1: 16/26  V<=10: 5/25  V<=1000: 0/25
+  vi 0.85-1.00: V<=0.1: 0/0  V<=1: 1/6  V<=10: 2/5  V<=1000: 0/5
+   +- n=33  vi median 0.544  V median 1.53 pL
+   -+ n=35  vi median 0.723  V median 0.318 pL
+trade_V+2_rho-3
+  vi 0.40-0.55: V<=0.1: 0/13  V<=1: 18/42  V<=10: 3/39  V<=1000: 0/24
+  vi 0.55-0.70: V<=0.1: 0/8  V<=1: 13/33  V<=10: 7/31  V<=1000: 0/23
+  vi 0.70-0.85: V<=0.1: 0/3  V<=1: 11/26  V<=10: 11/25  V<=1000: 0/21
+  vi 0.85-1.00: V<=0.1: 1/1  V<=1: 14/21  V<=10: 7/19  V<=1000: 0/17
+   +- n=19  vi median 0.865  V median 0.435 pL
+   -+ n=66  vi median 0.641  V median 0.815 pL
+== response per unit noise distance (|dK|/md at sigma_vol=1), median over geometries, k=60 ==
+  rate_step          A1   +28.1  A2   +27.6  (A1-A2)    -2.6  |A1-A2| q90   31.7
+  hiB_add+0.001      A1   -24.1  A2   -32.9  (A1-A2)   +11.2  |A1-A2| q90   78.4
+  denom_rel+0.01     A1   +25.4  A2   +12.4  (A1-A2)   +14.1  |A1-A2| q90   33.7
+  freewater_f0.01    A1   +25.5  A2   +12.8  (A1-A2)   +12.9  |A1-A2| q90   32.6
+  pack_rho+1         A1   -13.5  A2   -11.9  (A1-A2)    -4.4  |A1-A2| q90   43.3
+  trade_V+1_rho-1    A1   +17.1  A2   +11.6  (A1-A2)    +1.0  |A1-A2| q90   59.6
+  trade_V+2_rho-3    A1   +28.9  A2   +12.0  (A1-A2)    +6.2  |A1-A2| q90   35.5
+== packing/size residuals ==
+  pack_rho+1       dlogrho  median +0.1097 range [+0.1081, +0.1114]
+  pack_rho+1       dlogV    median -0.0001 range [-0.0025, +0.0021]
+  pack_rho+1       dvi      median +0.0687 range [+0.0464, +0.1025]
+  trade_V+1_rho-1  dlogrho  median -0.1097 range [-0.1114, -0.1081]
+  trade_V+1_rho-1  dlogV    median +0.1573 range [+0.1550, +0.1594]
+  trade_V+1_rho-1  dvi      median +0.0298 range [+0.0193, +0.0458]
+  trade_V+2_rho-3  dlogrho  median -0.3291 range [-0.3310, -0.3278]
+  trade_V+2_rho-3  dlogV    median +0.3147 range [+0.3125, +0.3175]
+  trade_V+2_rho-3  dvi      median -0.0091 range [-0.0144, -0.0055]
+== rate step 60->70 vs nuisance/geometry span (noise metric, per sigma_vol=1) ==
+  md_rate median 0.0941; residual after best span median 0.0000; ratio median 0.000 q10 0.000 q90 0.043 (n_nuis median 6)
+  cos(rate, hiB_add+0.001   ) median -0.843  |cos| q90 0.972  n=369
+  cos(rate, denom_rel+0.01  ) median +0.969  |cos| q90 0.987  n=369
+  cos(rate, freewater_f0.01 ) median +0.970  |cos| q90 0.990  n=369
+  cos(rate, pack_rho+1      ) median -0.964  |cos| q90 0.993  n=319
+  cos(rate, trade_V+1_rho-1 ) median +0.685  |cos| q90 0.942  n=344
+  cos(rate, trade_V+2_rho-3 ) median +0.972  |cos| q90 0.989  n=346
+  vi 0.40-0.55 n=130 resid/rate median 0.000  md_rate median 0.0829
+  vi 0.55-0.70 n=99 resid/rate median 0.000  md_rate median 0.0926
+  vi 0.70-0.85 n=79 resid/rate median 0.000  md_rate median 0.0956
+  vi 0.85-1.00 n=61 resid/rate median 0.033  md_rate median 0.1285

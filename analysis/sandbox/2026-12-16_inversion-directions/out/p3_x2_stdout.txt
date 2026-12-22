@@ -1,0 +1,102 @@
+{
+ "md_rate_median_per_sigvol": 0.09405156563812238,
+ "single_pack_rho+1": {
+  "n": 319,
+  "resid_over_rate_median": 0.26663934578510157,
+  "q90": 0.8658329621998715,
+  "resid_median_per_sigvol": 0.013290000115827217,
+  "coef_median": -0.8261241841006097
+ },
+ "single_freewater_f0.01": {
+  "n": 369,
+  "resid_over_rate_median": 0.24310277122525717,
+  "q90": 0.38059067210446385,
+  "resid_median_per_sigvol": 0.016757219824170548,
+  "coef_median": 15.616997965921394
+ },
+ "single_hiB_add+0.001": {
+  "n": 369,
+  "resid_over_rate_median": 0.537194348079761,
+  "q90": 0.7876709470851092,
+  "resid_median_per_sigvol": 0.04766665980704989,
+  "coef_median": -4.003759827531873
+ },
+ "single_denom_rel+0.01": {
+  "n": 369,
+  "resid_over_rate_median": 0.2480647664441164,
+  "q90": 0.3881631806668546,
+  "resid_median_per_sigvol": 0.017885254990142332,
+  "coef_median": 15.033347786994879
+ },
+ "pair_meas_best": {
+  "n": 369,
+  "resid_over_rate_median": 0.09443924729197341,
+  "q90": 0.20811090456655165,
+  "resid_median_per_sigvol": 0.00882160533838513,
+  "coef_median": -35.420472997432775
+ },
+ "pair_geo+meas_best": {
+  "n": 367,
+  "resid_over_rate_median": 0.09105976783092082,
+  "q90": 0.19798075850583757,
+  "resid_median_per_sigvol": 0.007666938271194594,
+  "coef_median": -0.11215388730055308
+ }
+}
+{
+ "60-70": {
+  "A1_pos": 301,
+  "A2_pos": 346,
+  "A1down_A2up_all": 54,
+  "same_pattern_in_base_reversals": 52,
+  "n_base_rev": 52
+ },
+ "60-65": {
+  "A1_pos": 301,
+  "A2_pos": 347,
+  "A1down_A2up_all": 57,
+  "same_pattern_in_base_reversals": 49,
+  "n_base_rev": 52
+ },
+ "65-70": {
+  "A1_pos": 301,
+  "A2_pos": 343,
+  "A1down_A2up_all": 52,
+  "same_pattern_in_base_reversals": 50,
+  "n_base_rev": 52
+ },
+ "50-60": {
+  "A1_pos": 308,
+  "A2_pos": 348,
+  "A1down_A2up_all": 53,
+  "same_pattern_in_base_reversals": 36,
+  "n_base_rev": 52
+ },
+ "70-80": {
+  "A1_pos": 295,
+  "A2_pos": 343,
+  "A1down_A2up_all": 56,
+  "same_pattern_in_base_reversals": 38,
+  "n_base_rev": 52
+ }
+}
+reversal_A1down_A2up
+  g925 vi 0.478 V   0.595 | A1 dK  -4.72 mass -14.18 within  +9.46 cond +10.60 pg 0.00 | A2 dK  +2.94 mass  -7.58 within +10.52 cond +11.83 pg 0.00 | clos 5.2e-14
+  g878 vi 0.616 V   0.955 | A1 dK  -1.23 mass -10.35 within  +9.12 cond +10.85 pg 0.00 | A2 dK  +3.25 mass  -6.86 within +10.12 cond +10.87 pg 0.00 | clos 6.2e-14
+  g1019 vi 0.868 V   0.697 | A1 dK  -0.83 mass  -9.85 within  +9.02 cond +10.12 pg 0.01 | A2 dK  +6.22 mass  -4.35 within +10.57 cond +10.11 pg 0.00 | clos 5.3e-15
+  g1000 vi 0.665 V   0.595 | A1 dK  -0.44 mass -10.08 within  +9.64 cond  +9.99 pg 0.00 | A2 dK  +6.66 mass  -3.81 within +10.47 cond +10.59 pg 0.00 | clos 1.1e-14
+  g742 vi 0.819 V    2.45 | A1 dK  -0.75 mass  -8.76 within  +8.01 cond +11.61 pg 0.00 | A2 dK  +0.60 mass  -9.74 within +10.35 cond +12.52 pg 0.00 | clos 2.3e-14
+  g861 vi 0.551 V   0.954 | A1 dK  -1.77 mass -10.90 within  +9.13 cond +11.20 pg 0.00 | A2 dK  +1.99 mass  -8.36 within +10.36 cond +12.09 pg 0.00 | clos 4.3e-14
+  g905 vi 0.428 V   0.595 | A1 dK  -5.56 mass -15.04 within  +9.47 cond +10.87 pg 0.00 | A2 dK  +1.79 mass  -9.00 within +10.79 cond +12.90 pg 0.00 | clos 3.2e-14
+  g788 vi 0.745 V    1.79 | A1 dK  -0.14 mass  -8.04 within  +7.89 cond +10.76 pg 0.00 | A2 dK  +1.47 mass  -8.49 within  +9.96 cond +10.98 pg 0.00 | clos 2.1e-14
+both_positive_strong
+  g418 vi 0.620 V    8.64 | A1 dK  +1.44 mass  -0.94 within  +2.39 cond  +2.51 pg 0.00 | A2 dK  +1.54 mass  -2.01 within  +3.54 cond  +3.66 pg 0.00 | clos 3.1e-15
+  g1062 vi 0.576 V   0.371 | A1 dK  +4.41 mass  -6.36 within +10.76 cond +10.14 pg 0.00 | A2 dK  +7.32 mass  -2.74 within +10.06 cond +10.62 pg 0.00 | clos 1.1e-14
+  g536 vi 0.918 V    7.38 | A1 dK  +2.45 mass  -3.46 within  +5.91 cond  +5.39 pg 0.00 | A2 dK  +1.13 mass  -9.33 within +10.46 cond +11.32 pg 0.00 | clos 3.6e-15
+  g445 vi 0.505 V    6.31 | A1 dK  +1.57 mass  -1.07 within  +2.64 cond  +2.78 pg 0.00 | A2 dK  +1.62 mass  -2.18 within  +3.81 cond  +3.91 pg 0.00 | clos 9.3e-15
+  g1430 vi 0.505 V  0.0563 | A1 dK  +8.00 mass  -0.84 within  +8.83 cond +10.07 pg 0.01 | A2 dK  +8.87 mass  +1.13 within  +7.73 cond +10.78 pg 0.00 | clos 5.3e-15
+  g1387 vi 0.761 V   0.106 | A1 dK  +7.18 mass  -1.33 within  +8.50 cond +10.03 pg 0.02 | A2 dK +10.04 mass  +2.60 within  +7.43 cond +10.05 pg 0.01 | clos 1.1e-14
+  g1225 vi 0.775 V   0.232 | A1 dK  +7.17 mass  -2.53 within  +9.70 cond +10.09 pg 0.01 | A2 dK  +9.78 mass  +0.82 within  +8.96 cond +10.13 pg 0.01 | clos 1.2e-14
+  g1431 vi 0.591 V  0.0659 | A1 dK  +7.43 mass  -0.88 within  +8.31 cond +10.05 pg 0.01 | A2 dK  +9.45 mass  +2.40 within  +7.05 cond +10.46 pg 0.01 | clos 5.3e-15
+weak_A1
+  g673 vi 0.807 V    3.36 | A1 dK  -0.01 mass  -8.32 within  +8.31 cond +10.26 pg 0.00 | A2 dK  -0.91 mass  -9.69 within  +8.77 cond +12.21 pg 0.00 | clos 8.9e-15

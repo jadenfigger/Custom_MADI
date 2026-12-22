@@ -1,0 +1,7 @@
+rate_step          opp  55  weaker/md median   6.4 q90  17.4 | weaker at sig_vol=0.03 per 1 noise SD: 0.19 s-1
+hiB_add+0.001      opp  84  weaker/md median  26.9 q90  45.2 | weaker at sig_vol=0.03 per 1 noise SD: 0.81 s-1
+denom_rel+0.01     opp  27  weaker/md median   8.8 q90  13.6 | weaker at sig_vol=0.03 per 1 noise SD: 0.26 s-1
+freewater_f0.01    opp  28  weaker/md median   8.2 q90  13.5 | weaker at sig_vol=0.03 per 1 noise SD: 0.25 s-1
+pack_rho+1         opp  65  weaker/md median   2.9 q90  23.9 | weaker at sig_vol=0.03 per 1 noise SD: 0.09 s-1
+trade_V+1_rho-1    opp  87  weaker/md median   8.7 q90  19.7 | weaker at sig_vol=0.03 per 1 noise SD: 0.26 s-1
+trade_V+2_rho-3    opp  86  weaker/md median   5.7 q90  12.4 | weaker at sig_vol=0.03 per 1 noise SD: 0.17 s-1
