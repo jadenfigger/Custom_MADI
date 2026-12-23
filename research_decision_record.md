@@ -832,3 +832,23 @@ tissue composition remains an open mechanistic question.
 These directions remain available for reconsideration when new evidence,
 resources or collaborations make their biological interpretation
 sufficiently compelling.
+
+### PI rulings · 2026-12-23 · after campaign synthesis
+
+Basis: pi_briefs/2026-12-23_PI_BRIEFING_FINAL.md, Section 7. All five recommendations are approved. All evidence remains Class 2.
+
+1. W4, WAND two-time test. Planning and gates are approved. Before any regional result is opened:
+   (a) a hard metadata check must explain the "cannot isolate" note in the W0 HANDOFF.md and confirm matched pulse duration (δ) and sequence parameters between the two runs;
+   (b) the noise simulation must be scaled to the 18→30 ms window;
+   (c) the plan must be frozen and returned to the PI.
+   Regional results may be opened only after the PI replies `approved, run`. Cap: one frozen analysis of the eligible existing WAND cohort, with at least 100 people retained. Read-only access: data/subjects/wand/, data/external/wand_w0_private/, and saved C1–C3 and W0 outputs.
+
+2. P1, no-learning head-position check. Approved, using the seven existing CDMD same-day rescans. The frozen plan and gate results return to the PI before outcomes are opened. Read-only access: data/subjects/cdmd/ and saved C1 and L1 outputs. The public repeat-scan fallback (MICRA) is not authorized by this ruling. Contacting the original authors is not authorized.
+
+3. The visual cortex question leads the next paper. Learning and head position remain a separate paper.
+
+4. Closed: the single-time measure H as a predictor of brain function; the touch-versus-motor question; further brain-map matching; retention prediction in the L1 dataset. The gamma measurements and the thickness–blood flow lead stay on file. W3 may reopen only if repeatable oxygen measurements become available.
+
+5. All new scanning is on hold. Desk enquiries about tissue specimens and scanner gradient limits are allowed.
+
+These rulings override the campaign's "no automatic follow-up" limit only for W4 and P1. Not authorized: new cohorts or downloads beyond missing WAND metadata, exchange-model fitting, Monte Carlo tissue simulations, claim promotion, or drafting for submission. All truth-directory protections remain.
