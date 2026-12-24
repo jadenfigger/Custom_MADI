@@ -1,0 +1,9 @@
+joint                  +0.0231 bootstrap [+0.0197, +0.0263] n 133
+start only             +0.0325 bootstrap [+0.0293, +0.0355] n 133
+myelin only            +0.0267 bootstrap [+0.0237, +0.0298] n 133
+cuneus                 +0.0098 bootstrap [+0.0063, +0.0134] n 133
+lateraloccipital       +0.0298 bootstrap [+0.0264, +0.0331] n 133
+lingual                +0.0236 bootstrap [+0.0196, +0.0275] n 133
+pericalcarine          +0.0290 bootstrap [+0.0237, +0.0344] n 133
+lingual - cuneus       +0.0137 bootstrap [+0.0091, +0.0181] n 133
+compact groups: 30; at least as high as visual: 6; largest [(np.float64(0.033), ['entorhinal', 'fusiform', 'inferiortemporal', 'parahippocampal']), (np.float64(0.031), ['lateralorbitofrontal', 'medialorbitofrontal', 'parsorbitalis', 'rostralanteriorcingulate']), (np.float64(0.026), ['entorhinal', 'fusiform', 'lingual', 'parahippocampal'])]

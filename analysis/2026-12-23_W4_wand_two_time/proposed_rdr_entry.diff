@@ -1,0 +1,18 @@
+--- a/research_decision_record.md
++++ b/research_decision_record.md
+@@ -852,3 +852,15 @@
+ 5. All new scanning is on hold. Desk enquiries about tissue specimens and scanner gradient limits are allowed.
+ 
+ These rulings override the campaign's "no automatic follow-up" limit only for W4 and P1. Not authorized: new cohorts or downloads beyond missing WAND metadata, exchange-model fitting, Monte Carlo tissue simulations, claim promotion, or drafting for submission. All truth-directory protections remain.
++
++### PI rulings · 2026-12-23 · after W4
++
++Basis: analysis/2026-12-23_W4_wand_two_time/REPORT.md. The frozen analysis ran once, after the PI replied `approved, run`. All evidence remains Class 2.
++
++1. W4 outcome: revise. The visual excess appeared in new people and the kill rule was not met. The result falls in decision row 4 (only lower visual regions depart; borderline), and the spatial null failed. The excess is not accepted as specific to visual cortex, and no biological explanation is accepted.
++
++2. The visual cortex paper is paused until location is resolved as an explanation. Location includes position in the scanner, gradient field error, and image distortion that differs between the two runs. Ruling 3 of the previous block otherwise stands: learning and head position remain a separate paper.
++
++3. The W4 cap is used. The frozen analysis is not to be rerun or re-tuned. Checks added after the results were seen stay exploratory.
++
++4. Not authorized by this ruling: requesting the Cardiff gradient coil field map, eddy-current reprocessing of the two WAND runs, repeating the upper–lower comparison in mapped visual areas, the layer study, new cohorts, or drafting for submission. Each needs a new ruling. P1 is unaffected.

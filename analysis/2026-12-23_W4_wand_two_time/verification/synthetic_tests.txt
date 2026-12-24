@@ -1,0 +1,87 @@
+== c2
+PRIMARY joint                              +0.0294 [+0.0281, +0.0306] n 133 sd 0.0071 positive 133
+start only                                 +0.0490 [+0.0476, +0.0504] n 133 sd 0.0083 positive 133
+myelin only                                +0.0283 [+0.0271, +0.0294] n 133 sd 0.0068 positive 133
+visual minus rest, no trend                +0.0467 [+0.0454, +0.0481] n 133 sd 0.0078 positive 133
+joint, own BPF (qMT QC)                    +0.0468 [+0.0452, +0.0484] n 121 sd 0.0088 positive 121
+joint, T1wT2w, same qMT people             +0.0294 [+0.0281, +0.0306] n 121 sd 0.0071 positive 121
+BPF only                                   +0.0460 [+0.0445, +0.0474] n 121 sd 0.0081 positive 121
+region pericalcarine                       +0.0382 [+0.0360, +0.0403] n 133 sd 0.0126 positive 133
+region cuneus                              +0.0258 [+0.0240, +0.0277] n 133 sd 0.0106 positive 133
+region lingual                             +0.0277 [+0.0259, +0.0295] n 133 sd 0.0104 positive 133
+region lateraloccipital                    +0.0258 [+0.0240, +0.0275] n 133 sd 0.0100 positive 133
+lingual minus cuneus                       +0.0019 [-0.0006, +0.0043] n 133 sd 0.0141 positive 74
+touch (postcentral), visual also left out  +0.0057 [+0.0040, +0.0073] n 133 sd 0.0097 positive 90
+motor (precentral), visual also left out   -0.0096 [-0.0111, -0.0081] n 133 sd 0.0088 positive 17
+auditory (transversetemporal), visual also left out -0.0031 [-0.0056, -0.0006] n 133 sd 0.0147 positive 51
+joint + white-matter fraction              +0.0249 [+0.0230, +0.0268] n 133 sd 0.0112 positive 131
+joint + isocentre distance                 +0.0286 [+0.0273, +0.0298] n 133 sd 0.0075 positive 133
+joint, 7 vulnerable regions out            +0.0284 [+0.0271, +0.0296] n 133 sd 0.0073 positive 133
+joint, start = CHARMED b2400 (independent) +0.0236 [+0.0222, +0.0251] n 133 sd 0.0086 positive 131
+joint, S not noise-corrected               +0.0222 [+0.0211, +0.0232] n 133 sd 0.0059 positive 133
+joint, strict_quality_no_flag              +0.0290 [+0.0277, +0.0303] n 105 sd 0.0069 positive 105
+joint, original_noise_rule                 +0.0293 [+0.0281, +0.0306] n 120 sd 0.0071 positive 120
+joint, four_runs                           +0.0293 [+0.0281, +0.0306] n 129 sd 0.0072 positive 129
+joint, no_unstable_visual                  +0.0295 [+0.0281, +0.0309] n 104 sd 0.0071 positive 104
+joint, still_and_same_fov                  +0.0293 [+0.0280, +0.0305] n 128 sd 0.0071 positive 128
+joint, without_two_pilot_people            +0.0295 [+0.0283, +0.0307] n 131 sd 0.0070 positive 131
+spatial null {'observed': np.float64(0.02936454212024236), 'p_one_sided': 0.009995002498750625, 'n_sets': 342, 'null_q': [-0.0147902634401525, -0.003010500284642237, 0.020316460873197797, 0.022457142933022887]}
+DECISION 1 above both trends | killed False
+== flat
+PRIMARY joint                              -0.0019 [-0.0029, -0.0009] n 133 sd 0.0058 positive 43
+start only                                 -0.0040 [-0.0048, -0.0032] n 133 sd 0.0047 positive 25
+myelin only                                -0.0019 [-0.0029, -0.0009] n 133 sd 0.0058 positive 44
+visual minus rest, no trend                -0.0040 [-0.0048, -0.0032] n 133 sd 0.0046 positive 24
+joint, own BPF (qMT QC)                    -0.0034 [-0.0043, -0.0025] n 121 sd 0.0051 positive 29
+joint, T1wT2w, same qMT people             -0.0020 [-0.0030, -0.0009] n 121 sd 0.0058 positive 37
+BPF only                                   -0.0033 [-0.0042, -0.0024] n 121 sd 0.0049 positive 28
+region pericalcarine                       -0.0023 [-0.0041, -0.0005] n 133 sd 0.0105 positive 47
+region cuneus                              -0.0009 [-0.0025, +0.0007] n 133 sd 0.0093 positive 61
+region lingual                             -0.0002 [-0.0014, +0.0010] n 133 sd 0.0070 positive 64
+region lateraloccipital                    -0.0043 [-0.0056, -0.0029] n 133 sd 0.0081 positive 34
+lingual minus cuneus                       +0.0007 [-0.0012, +0.0027] n 133 sd 0.0112 positive 77
+touch (postcentral), visual also left out  -0.0014 [-0.0022, -0.0005] n 133 sd 0.0047 positive 53
+motor (precentral), visual also left out   -0.0018 [-0.0025, -0.0011] n 133 sd 0.0039 positive 41
+auditory (transversetemporal), visual also left out +0.0036 [+0.0012, +0.0060] n 133 sd 0.0140 positive 75
+joint + white-matter fraction              -0.0009 [-0.0022, +0.0005] n 133 sd 0.0079 positive 60
+joint + isocentre distance                 -0.0010 [-0.0021, +0.0000] n 133 sd 0.0061 positive 55
+joint, 7 vulnerable regions out            -0.0019 [-0.0030, -0.0009] n 133 sd 0.0062 positive 46
+joint, start = CHARMED b2400 (independent) -0.0024 [-0.0035, -0.0014] n 133 sd 0.0063 positive 39
+joint, S not noise-corrected               -0.0046 [-0.0056, -0.0037] n 133 sd 0.0056 positive 29
+joint, strict_quality_no_flag              -0.0018 [-0.0029, -0.0007] n 105 sd 0.0057 positive 35
+joint, original_noise_rule                 -0.0018 [-0.0028, -0.0007] n 120 sd 0.0058 positive 40
+joint, four_runs                           -0.0019 [-0.0029, -0.0009] n 129 sd 0.0058 positive 42
+joint, no_unstable_visual                  -0.0020 [-0.0031, -0.0009] n 104 sd 0.0057 positive 34
+joint, still_and_same_fov                  -0.0021 [-0.0031, -0.0010] n 128 sd 0.0059 positive 40
+joint, without_two_pilot_people            -0.0018 [-0.0028, -0.0008] n 131 sd 0.0058 positive 43
+spatial null {'observed': np.float64(-0.0019230936108036972), 'p_one_sided': 0.9250374812593704, 'n_sets': 342, 'null_q': [-0.0023387681369175877, -0.00014701576657314845, 0.002687636173696476, 0.0029060569009867463]}
+DECISION 3 on both trends | killed True
+== null
+PRIMARY joint                              -0.0008 [-0.0019, +0.0002] n 133 sd 0.0060 positive 52
+start only                                 +0.0188 [+0.0176, +0.0200] n 133 sd 0.0071 positive 133
+myelin only                                -0.0019 [-0.0030, -0.0009] n 133 sd 0.0063 positive 51
+visual minus rest, no trend                +0.0165 [+0.0153, +0.0177] n 133 sd 0.0071 positive 132
+joint, own BPF (qMT QC)                    +0.0165 [+0.0151, +0.0179] n 121 sd 0.0079 positive 119
+joint, T1wT2w, same qMT people             -0.0009 [-0.0020, +0.0002] n 121 sd 0.0060 positive 46
+BPF only                                   +0.0157 [+0.0144, +0.0171] n 121 sd 0.0075 positive 118
+region pericalcarine                       -0.0010 [-0.0029, +0.0009] n 133 sd 0.0109 positive 56
+region cuneus                              -0.0002 [-0.0019, +0.0014] n 133 sd 0.0096 positive 63
+region lingual                             +0.0010 [-0.0002, +0.0023] n 133 sd 0.0073 positive 74
+region lateraloccipital                    -0.0032 [-0.0046, -0.0018] n 133 sd 0.0083 positive 42
+lingual minus cuneus                       +0.0012 [-0.0008, +0.0032] n 133 sd 0.0116 positive 78
+touch (postcentral), visual also left out  +0.0057 [+0.0040, +0.0073] n 133 sd 0.0097 positive 90
+motor (precentral), visual also left out   -0.0096 [-0.0111, -0.0081] n 133 sd 0.0088 positive 17
+auditory (transversetemporal), visual also left out -0.0031 [-0.0056, -0.0006] n 133 sd 0.0147 positive 51
+joint + white-matter fraction              -0.0053 [-0.0072, -0.0034] n 133 sd 0.0111 positive 42
+joint + isocentre distance                 -0.0017 [-0.0029, -0.0005] n 133 sd 0.0069 positive 53
+joint, 7 vulnerable regions out            -0.0018 [-0.0029, -0.0008] n 133 sd 0.0062 positive 48
+joint, start = CHARMED b2400 (independent) -0.0066 [-0.0080, -0.0052] n 133 sd 0.0080 positive 28
+joint, S not noise-corrected               -0.0037 [-0.0046, -0.0028] n 133 sd 0.0052 positive 31
+joint, strict_quality_no_flag              -0.0008 [-0.0020, +0.0003] n 105 sd 0.0059 positive 42
+joint, original_noise_rule                 -0.0007 [-0.0018, +0.0004] n 120 sd 0.0060 positive 49
+joint, four_runs                           -0.0008 [-0.0019, +0.0002] n 129 sd 0.0060 positive 50
+joint, no_unstable_visual                  -0.0009 [-0.0021, +0.0002] n 104 sd 0.0059 positive 40
+joint, still_and_same_fov                  -0.0010 [-0.0021, +0.0001] n 128 sd 0.0061 positive 48
+joint, without_two_pilot_people            -0.0007 [-0.0018, +0.0003] n 131 sd 0.0060 positive 52
+spatial null {'observed': np.float64(-0.0008475371742785803), 'p_one_sided': 0.504247876061969, 'n_sets': 342, 'null_q': [-0.011951548475049848, -0.0008475371742785803, 0.014494443144657441, 0.01693147028673818]}
+DECISION 2 above starting signal only | killed True

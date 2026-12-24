@@ -1,0 +1,50 @@
+repeated files per person/run:
+ participant_id  acq       
+sub-01945       AxCaliber1    2
+                AxCaliber2    2
+dtype: int64
+people with 4 passing runs 163 strict person flag 129 original rule 116
+all with runs 1+2 168 order by time: {'1234': 166, '123': 2} | by series: {'1234': 166, '123': 2}
+  run2-run1 start, min: {'count': 168.0, 'mean': 5.29, 'std': 0.12, 'min': 5.19, '25%': 5.23, '50%': 5.25, '75%': 5.32, 'max': 6.18}
+  pattern of layout identical (b0/low/high positions): 168
+  max direction mismatch deg, volume by volume: 7.696
+  AxCaliber1 start minus CHARMED start, min: {'min': 14.3, '50%': 17.2, 'max': 61.9}
+163 passing 163 order by time: {'1234': 163} | by series: {'1234': 163}
+  run2-run1 start, min: {'count': 163.0, 'mean': 5.29, 'std': 0.12, 'min': 5.19, '25%': 5.23, '50%': 5.25, '75%': 5.32, 'max': 6.18}
+  pattern of layout identical (b0/low/high positions): 163
+  max direction mismatch deg, volume by volume: 7.696
+  AxCaliber1 start minus CHARMED start, min: {'min': 14.3, '50%': 17.2, 'max': 61.9}
+primary 133 133 order by time: {'1234': 131, '123': 2} | by series: {'1234': 131, '123': 2}
+  run2-run1 start, min: {'count': 133.0, 'mean': 5.29, 'std': 0.13, 'min': 5.19, '25%': 5.23, '50%': 5.25, '75%': 5.32, 'max': 6.18}
+  pattern of layout identical (b0/low/high positions): 133
+  max direction mismatch deg, volume by volume: 7.696
+  AxCaliber1 start minus CHARMED start, min: {'min': 14.3, '50%': 17.2, 'max': 61.9}
+set                               163 passing  all with runs 1+2  primary 133
+field                                                                        
+CoilCombinationMethod                     163                168          133
+DerivedVendorReportedEchoSpacing          163                168          133
+DiffusionScheme                           163                168          133
+EchoTime                                  163                168          133
+EffectiveEchoSpacing                      163                168          133
+FlipAngle                                 163                168          133
+MatrixCoilMode                            163                168          133
+ParallelReductionFactorInPlane            163                168          133
+PartialFourier                            163                168          133
+PhaseEncodingDirection                    163                168          133
+PixelBandwidth                            163                168          133
+PulseSequenceDetails                      163                168          133
+ReceiveCoilActiveElements                 163                168          133
+ReceiveCoilName                           163                168          133
+RepetitionTime                            163                168          133
+SequenceName                              163                168          133
+ShimSetting                               163                168          133
+SoftwareVersions                          163                168          133
+TotalReadoutTime                          163                168          133
+TxRefAmp                                  163                168          133
+WipMemBlock                               163                168          133
+gseq                                        0                  0            0
+17.3 4400 [np.float64(310.1), np.float64(289.5), np.float64(271.8)] mT/m at delta 6.5/7/7.5
+18 4400 [np.float64(303.2), np.float64(283.0), np.float64(265.5)] mT/m at delta 6.5/7/7.5
+30 8000 [np.float64(308.3), np.float64(287.1), np.float64(268.8)] mT/m at delta 6.5/7/7.5
+42 11600 [np.float64(310.3), np.float64(288.8), np.float64(270.1)] mT/m at delta 6.5/7/7.5
+55 15500 [np.float64(311.5), np.float64(289.7), np.float64(270.8)] mT/m at delta 6.5/7/7.5

@@ -1,0 +1,2 @@
+table 167 {'runs12': 167, 'runs1234': 163, 'strict': 133, 'primary': 133} four runs & strict 129
+within primary: {'runs1234': 129, 'qmt': 121, 'no_flag': 105, 'original_rule': 120, 'stable_visual': 104, 'fov_moved': 2} motion>2mm 3 no_flag&stable 82 median motion 0.5511029933096224
