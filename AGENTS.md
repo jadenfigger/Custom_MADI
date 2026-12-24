@@ -12,7 +12,7 @@ Claude Code reads this via [`CLAUDE.md`](CLAUDE.md); Codex reads it directly.
 | Need | Go to |
 |---|---|
 | Decisions and current plan | [`research_decision_record.md`](research_decision_record.md) (root; append-only; agents add `status: proposed` only, the PI sets `accepted`) |
-| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-23_PI_BRIEFING_FINAL.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
+| Plain-English state for the PI | [`pi_briefs/`](pi_briefs/) (dated briefings; latest `2026-12-23_PI_BRIEFING_W4_P1_FINAL.md`; workflow [`pi_catchup_briefing.md`](docs/agent_workflows/pi_catchup_briefing.md)) |
 | How to run audits, sweeps, briefings, new studies | [`docs/agent_workflows/`](docs/agent_workflows/README.md) |
 | Phase 1 dictionary screen (classes 1/2/3) | [`analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md`](analysis/reconciliation/phase1_dictionary_screen/MANIFEST.md) |
 | Stage 1 blind audit of Phase 1 | [`analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md`](analysis/reconciliation/audits/phase1_blind_2026-12/phase1_blind_audit.md) (+ locked `independent_branches.json`) |
@@ -49,7 +49,7 @@ Before citing a number, re-derive it from the executed outputs and cite path + l
 `docs/papers/extracted/` is the primary ground truth for decisive claims → `docs/literature/distilled/` holds quote-verified
 per-paper records → `docs/literature/master_distilled*.md` is a compiled search index only, never sole authority for a pivot.
 
-## Current audited project state (as of 2026-12-23)
+## Current audited project state (as of 2026-12-24)
 
 - **Phase 1 is closed** as an internal, non-confirmatory simulation screen. The mixed practical triplet
   **P** (19 ms b2400/b6000, 49 ms b9850) is retained as the baseline. **SIX confirmation is withheld**
@@ -127,15 +127,7 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   Do not switch branches, push, merge or edit the RDR independently.
 - **PI rulings 2026-12-23 (after campaign synthesis; Mode A, no blind audit).** All campaign evidence stays
   Class 2. Read the RDR block "PI rulings · 2026-12-23 · after campaign synthesis" before any work on these:
-  - **W4, WAND two-time test:** planning and gates only (metadata check explaining the W0 "cannot isolate" note
-    and confirming matched δ and sequence parameters; noise simulation scaled to 18→30 ms; frozen plan returned
-    to the PI). Regional results stay closed until the PI replies `approved, run`. Cap: one frozen analysis of
-    the eligible existing WAND cohort, at least 100 people retained. Read-only: `data/subjects/wand/`,
-    `data/external/wand_w0_private/`, saved C1–C3 and W0 outputs.
-  - **P1, no-learning head-position check:** the seven existing CDMD same-day rescans; frozen plan and gate
-    results return to the PI before outcomes are opened. Read-only: `data/subjects/cdmd/`, saved C1 and L1
-    outputs. MICRA fallback and contacting the original authors are not authorized.
-  - The visual cortex question leads the next paper; learning and head position are a separate paper.
+  - W4, P1 and lead-paper rulings: complete or replaced; see the 2026-12-24 rulings below.
   - **Closed:** single-time `H` as a predictor of brain function; touch-versus-motor; further brain-map matching;
     L1 retention prediction. Gamma measurements and the thickness–blood flow lead stay on file. W3 may reopen
     only if repeatable oxygen measurements become available.
@@ -143,6 +135,17 @@ per-paper records → `docs/literature/master_distilled*.md` is a compiled searc
   - Not authorized: other follow-ups, new cohorts, downloads beyond missing WAND metadata, exchange-model
     fitting, Monte Carlo tissue simulations, claim promotion, drafting for submission. Truth-directory
     protections remain.
+- **PI rulings 2026-12-24 (after W4 and P1; Mode A, no blind audit).** All evidence stays Class 2. Read the RDR
+  block "PI rulings · 2026-12-24 · after W4 and P1" before any work on these:
+  - **W4: pause** (decision row 4; not killed; spatial null failed). Specificity to visual cortex is undecided.
+    **P1: inconclusive.** Both caps are used: no reruns or re-tuning.
+  - **W4 closing test:** planning, predictor-only and synthetic checks only, on saved WAND tables. One run, only
+    after the PI replies `approved, run`. If it does not pass, the visual cortex line closes.
+  - **Eddy-current reprocessing** is not authorized; it may be proposed only if the closing test passes.
+  - **Head-position and learning paper dropped:** no short note, author contact, MICRA or further CDMD rescan work.
+  - No paper leads. The hold on all new scanning stays.
+  - Not authorized: new cohorts, downloads, participant image reads, exchange-model fitting, Monte Carlo tissue
+    simulations, claim promotion, drafting for submission.
 
 ## Historical archives — do not treat as active plans
 

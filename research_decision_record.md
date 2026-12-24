@@ -852,3 +852,21 @@ Basis: pi_briefs/2026-12-23_PI_BRIEFING_FINAL.md, Section 7. All five recommenda
 5. All new scanning is on hold. Desk enquiries about tissue specimens and scanner gradient limits are allowed.
 
 These rulings override the campaign's "no automatic follow-up" limit only for W4 and P1. Not authorized: new cohorts or downloads beyond missing WAND metadata, exchange-model fitting, Monte Carlo tissue simulations, claim promotion, or drafting for submission. All truth-directory protections remain.
+
+### PI rulings · 2026-12-24 · after W4 and P1
+
+Basis: pi_briefs/2026-12-23_PI_BRIEFING_W4_P1_FINAL.md, Section 9, checklist returned by the PI on 2026-12-24. Recorded in Mode A; the PI confirmed that no blind audit is required. All evidence remains Class 2. This block replaces the unapplied draft in analysis/2026-12-23_W4_wand_two_time/proposed_rdr_entry.diff.
+
+1. Outcomes accepted as executed.
+   - W4: pause. The result falls in frozen decision row 4, the kill rule was not met, and the locked shuffle test (spatial null) failed. Whether the visual excess is specific to visual cortex is undecided: the answer depends on how the noise floor is handled, and cortical thickness was not tested. No biological explanation is accepted.
+   - P1: inconclusive. It neither confirms nor excludes a head-position effect, and it does not show that the published learning effect is false.
+
+2. W4 closing test. Planning is approved: a frozen plan, predictor-only checks and synthetic-data checks. The test adds cortical thickness and position in the head to the W4 analysis, under both noise treatments, using saved WAND tables only. It may run once, and only after the PI replies `approved, run`. If it does not pass, the visual cortex line closes. That closure would be a decision about effort, not evidence that the effect is absent.
+
+3. Eddy-current reprocessing of the two WAND runs is not authorized. It may be proposed to the PI only if the closing test passes, and would need its own ruling covering downloads and the software licence.
+
+4. The head-position and learning paper is dropped. No short note, author contact, MICRA analysis or further analysis of the seven CDMD rescans is authorized. The L1 and P1 results stay on file with their limits.
+
+5. No paper leads. The hold on all new scanning stays.
+
+Rulings 4 and 5 replace ruling 3 of the 2026-12-23 block. The other 2026-12-23 rulings stand, including the closed lines and the desk enquiries allowed in ruling 5. The W4 and P1 caps are used: neither frozen analysis may be rerun or re-tuned. Not authorized: new cohorts, downloads, participant image reads, exchange-model fitting, Monte Carlo tissue simulations, claim promotion, or drafting for submission. All truth-directory protections remain.
