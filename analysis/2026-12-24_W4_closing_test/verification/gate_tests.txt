@@ -1,0 +1,9 @@
+ok  no lock                              REFUSED: no lock
+ok  no approval                          REFUSED: PI approval of this lock not recorded
+ok  approval not tied to this lock       REFUSED: PI approval of this lock not recorded
+ok  wrong words                          REFUSED: PI approval of this lock not recorded
+ok  lock and approval complete           allowed
+ok  second run                           REFUSED: already run once
+ok  input table changed                  REFUSED: changed since lock: ['analysis/2026-12-22_C3_cortical_biology/deri
+closing_test.py real -> AssertionError: REFUSED: PI approval of this lock not recorded
+verify.py real -> AssertionError: REFUSED: run the approved analysis first

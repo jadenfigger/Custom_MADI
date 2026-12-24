@@ -1,0 +1,52 @@
+Planted-effect tests. All data invented; planted 0.031 in S_rc for 'bump'.
+== planted: none
+A|S_rc  -0.0023 [-0.0061, +0.0014] n 133 shuffle p 0.8376 FAIL
+B|S_rc  -0.0048 [-0.0092, -0.0004] n 133 shuffle p 0.9801 FAIL
+A|S     -0.0014 [-0.0043, +0.0014] n 133 shuffle p 0.7414 FAIL
+B|S     -0.0030 [-0.0067, +0.0007] n 133 shuffle p 0.9217 FAIL
+DECISION STOP, EXPLAINED
+kept rotations 3066 of 5000, 192 distinct groups
+-- separate code (own shuffle seed)
+A|S_rc  -0.0023 [-0.0061, +0.0014] n 133 shuffle p 0.8365
+B|S_rc  -0.0048 [-0.0092, -0.0004] n 133 shuffle p 0.9752
+A|S     -0.0014 [-0.0043, +0.0014] n 133 shuffle p 0.7287
+B|S     -0.0030 [-0.0067, +0.0007] n 133 shuffle p 0.9119
+== planted: bump
+A|S_rc  +0.0287 [+0.0249, +0.0324] n 133 shuffle p 0.0186 pass
+B|S_rc  +0.0262 [+0.0218, +0.0306] n 133 shuffle p 0.0186 pass
+A|S     +0.0227 [+0.0198, +0.0256] n 133 shuffle p 0.0186 pass
+B|S     +0.0212 [+0.0175, +0.0248] n 133 shuffle p 0.0186 pass
+DECISION PASS
+kept rotations 3066 of 5000, 192 distinct groups
+-- separate code (own shuffle seed)
+A|S_rc  +0.0287 [+0.0249, +0.0324] n 133 shuffle p 0.0143
+B|S_rc  +0.0262 [+0.0218, +0.0306] n 133 shuffle p 0.0143
+A|S     +0.0227 [+0.0198, +0.0256] n 133 shuffle p 0.0143
+B|S     +0.0212 [+0.0175, +0.0248] n 133 shuffle p 0.0143
+== planted: thickness
+A|S_rc  -0.0023 [-0.0061, +0.0014] n 133 shuffle p 0.8376 FAIL
+B|S_rc  +0.0166 [+0.0121, +0.0211] n 133 shuffle p 0.0333 pass
+A|S     -0.0014 [-0.0043, +0.0014] n 133 shuffle p 0.7414 FAIL
+B|S     +0.0132 [+0.0094, +0.0170] n 133 shuffle p 0.0333 pass
+DECISION STOP, EXPLAINED
+kept rotations 3066 of 5000, 192 distinct groups
+-- separate code (own shuffle seed)
+A|S_rc  -0.0023 [-0.0061, +0.0014] n 133 shuffle p 0.8365
+B|S_rc  +0.0166 [+0.0121, +0.0211] n 133 shuffle p 0.0254
+A|S     -0.0014 [-0.0043, +0.0014] n 133 shuffle p 0.7287
+B|S     +0.0132 [+0.0094, +0.0170] n 133 shuffle p 0.0254
+== planted: position
+A|S_rc  +0.0174 [+0.0135, +0.0214] n 133 shuffle p 0.0796 FAIL
+B|S_rc  -0.0048 [-0.0092, -0.0004] n 133 shuffle p 0.9801 FAIL
+A|S     +0.0136 [+0.0106, +0.0167] n 133 shuffle p 0.0871 FAIL
+B|S     -0.0030 [-0.0067, +0.0007] n 133 shuffle p 0.9217 FAIL
+DECISION STOP, EXPLAINED
+kept rotations 3066 of 5000, 192 distinct groups
+-- separate code (own shuffle seed)
+A|S_rc  +0.0174 [+0.0135, +0.0214] n 133 shuffle p 0.0760
+B|S_rc  -0.0048 [-0.0092, -0.0004] n 133 shuffle p 0.9752
+A|S     +0.0136 [+0.0106, +0.0167] n 133 shuffle p 0.0846
+B|S     -0.0030 [-0.0067, +0.0007] n 133 shuffle p 0.9119
+== second method for pass_chance section 4 (scatter 0.013, 25 mm; formula method gives 0.61)
+no real effect, maps matching W4: 603 of 60000
+of those, W4 shuffle passes 503 ; closing test PASS among them 0.539
