@@ -1,0 +1,14 @@
+# Prospective cortical figures · 2026-12-23
+- **Status:** `complete`, awaiting PI review
+- **Track:** `exploratory`. Planning figures with synthetic data. No experiment shown has been performed.
+- **Scientific question:** What could a higher-resolution anatomy study (Figure 4) and a multi-time study (Figure 5) actually tell us about weak diffusion-time dependence in visual cortex?
+- **Key inputs / code / dependencies:** Saved C1 and C2 tables (2026-12-22), `final_reconciliation.md`, and the read-only loaders in `../2026-12-23_cortical_timing_figures/scripts/common.py`. Rebuild with `PYTHONDONTWRITEBYTECODE=1 python -B scripts/make_all.py` (about 20 s). Captions: `FIGURES.md`. Models, sources and limits: `ASSUMPTIONS.md`. Checks: `outputs/verify.txt` (27 of 27 pass).
+- **Current outcome / takeaway:** Preregistered: none. Exploratory, from models and saved summaries:
+  - With measured geometry, partial volume alone predicts a visual-to-sensorimotor loss ratio of 0.85, against 0.32 measured. Extreme settings reach 0.64.
+  - No single simple mechanism tested matches the saved data at every b-value.
+  - The premise of a shared time course is not secure. At b = 2,500 the visual early share falls from 0.78 to 0.54 when b = 0 images are pooled. At b = 5,000 it already differs from S1 and M1, in the opposite direction.
+  - Three diffusion times cannot separate a slower response from a different mixture of populations.
+  - The cerebellar layer pair cannot separate fibre content from cell packing. The dentate pair can, but needs about 50 µm resolution across the layer.
+- **Folded into `research_decision_record.md`?** `no`
+- **Safe to archive?** `no`: awaiting PI review
+- **Owner / last updated:** Claude Code (Opus 5.6) · 2026-12-23

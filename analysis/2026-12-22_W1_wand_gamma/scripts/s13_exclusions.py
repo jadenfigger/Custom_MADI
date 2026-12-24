@@ -1,0 +1,7 @@
+"""Exclusion flow (aggregate, tracked) and per-person record (private)."""
+import pandas as pd, numpy as np
+from w1 import *
+from s04_meg_gate import load
+D = load(); M = D[D.status == 'eligible']; c = M['class']; m = pd.read_csv(PRIV / 'mrs_fits.csv').set_index('sub'); D[['status', 'qmt_qc_pass', 'class', 'coreg_corr', 'coreg_inside', 'coreg_stretch', 'n_good', 'n_long', 'p_detect', 'conc', 'other', 'second']].to_csv(PRIV / 'exclusions_per_person.csv')
+F = [('WAND people on the W0 main list for W1', len(M), ''), ('co-registration outside limits', -(c == 'coreg_fail').sum(), 'official MEG-MRI file does not match the person\'s own T1w (cause unknown)'), ('fewer than 30 usable trials', -(c == 'insufficient_trials').sum(), ''), ('no detectable gamma peak', -(c == 'absent').sum(), 'not imputed'), ('several peaks', -(c == 'multiple').sum(), 'not forced; included in a sensitivity analysis'), ('ambiguous peak', -(c == 'ambiguous').sum(), ''), ('edge peak', -(c == 'edge').sum(), ''), ('one clear peak', (c == 'clear').sum(), 'reliability sample'), ('myelin scan failed or missing', -((c == 'clear') & ~M.qmt_qc_pass.astype(bool)).sum(), ''), ('PRIMARY ANALYSIS', ((c == 'clear') & M.qmt_qc_pass.astype(bool)).sum(), 'all nested models'), ('with usable occipital GABA+', M.index[(c == 'clear')].isin(m.index[(m.gaba_fiterr <= 15) & (m.cr_lw_hz <= 15)]).sum(), 'of the clear-peak people')]
+F = pd.DataFrame(F, columns=['step', 'people', 'note']); F.to_csv(STUDY / 'tables/exclusion_flow.csv', index=False); print(F.to_string())

@@ -1,0 +1,27 @@
+PASS  determinant vanishes for any shared f with regional offset and scale  
+PASS  a common additive drift (d1, d2) breaks it: W = (c1 - c2)[(f1-f2) d2 - (f2-f3) d1]  
+PASS  same-visit bias depends only on time-ASYMMETRIC cross-region error covariance  general bias = k12 - k13 - k21 + k23 + k31 - k32
+PASS  section 3 table reproduced to its printed precision  
+PASS  model A determinant is zero, B and C are not  
+PASS  B and C agree at 12, 27, 45 ms  
+PASS  exchange model: no-exchange limit  
+PASS  exchange model: fast-exchange limit  
+PASS  exchange model: matches textbook Kaerger as pulses shrink  
+PASS  sphere: large radius gives free diffusion  
+PASS  sphere: long-time displacement limit R^2/5t (instantaneous pulses, where it applies)  
+PASS  sphere: roots of j1'(x)  
+PASS  PSF weights are a proper average  
+PASS  with no signal outside gray matter, scenario A is identical everywhere  
+PASS  blurring a derived map would have been wrong  signal-first 6.21% vs map-first 5.39% loss
+PASS  every model signal lies between 0 and 1  range 0.145 to 0.251
+PASS  noise model within 20% of C2 dispersion  {'sd_u': (0.00098, 0.00106), 'sd_v': (0.00096, 0.00085), 'people_u': (0.0013, 0.00148), 'people_v': (0.00096, 0.00097)}
+PASS  outcome 1: drawn sample is unexceptional among 400 seeds  percentiles at 19/27/70 ms [0.77, 0.8, 0.25]
+PASS  outcome 2: drawn sample is unexceptional among 400 seeds  percentiles at 19/27/70 ms [0.47, 0.44, 0.98]
+PASS  palette separation, regions (limit 8; normal vision 15)  {'normal': 24.9, 'deutan': 20.0, 'protan': 19.9}
+PASS  palette separation, mechanisms (limit 8; normal vision 15)  {'normal': 16.0, 'deutan': 14.5, 'protan': 13.9}
+PASS  Figure4_anatomical_origin: label in PDF, PNG and SVG  4320 x 5250 px, raster images in SVG: 0
+PASS  Figure5_amplitude_versus_dynamics: label in PDF, PNG and SVG  4320 x 4980 px, raster images in SVG: 0
+PASS  FigureS1_preclinical_layers: label in PDF, PNG and SVG  4320 x 4020 px, raster images in SVG: 0
+PASS  FigureS2_determinant_test: label in PDF, PNG and SVG  4320 x 3180 px, raster images in SVG: 0
+PASS  FigureS3_gradient_feasibility: label in PDF, PNG and SVG  4320 x 1770 px, raster images in SVG: 0
+PASS  FigureS4_existing_constraints: label in PDF, PNG and SVG  4320 x 4140 px, raster images in SVG: 0

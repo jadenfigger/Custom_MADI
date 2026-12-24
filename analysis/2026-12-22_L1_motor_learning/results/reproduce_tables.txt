@@ -1,0 +1,45 @@
+fig_2c/diff_values_ANOVA.csv 28
+  FEXTRA   hippocampus          base 0.41872 d30 -0.01282 d24 +0.004976 pF 0.0002 p30b 0.0137 p24b 0.9685
+  FEXTRA   m1                   base 0.31628 d30 -0.006399 d24 -0.0004179 pF 0.0916 p30b 0.0541 p24b 1.0000
+  FEXTRA   parietal             base 0.38471 d30 -0.01597 d24 -0.01033 pF 0.0001 p30b 0.0000 p24b 0.0290
+  FEXTRA   precuneus            base 0.39601 d30 -0.01416 d24 -0.007831 pF 0.0006 p30b 0.0000 p24b 0.1759
+  FEXTRA   supp-motor-cortex    base 0.25847 d30 -0.0002287 d24 -0.003966 pF 0.5992 p30b 1.0000 p24b 1.0000
+  FNEURITE hippocampus          base 0.17125 d30 +0.0005169 d24 +0.0006211 pF 0.9208 p30b 1.0000 p24b 1.0000
+  FNEURITE m1                   base 0.28995 d30 -0.001624 d24 +0.004191 pF 0.3269 p30b 1.0000 p24b 0.8495
+  FNEURITE parietal             base 0.21857 d30 +0.007691 d24 +0.008209 pF 0.0097 p30b 0.0018 p24b 0.0632
+  FNEURITE precuneus            base 0.17553 d30 +0.00844 d24 +0.007254 pF 0.0103 p30b 0.0133 p24b 0.0774
+  FNEURITE supp-motor-cortex    base 0.37823 d30 -0.006053 d24 +0.008405 pF 0.2921 p30b 1.0000 p24b 0.8583
+  FSOMA    hippocampus          base 0.41132 d30 +0.01222 d24 -0.005897 pF 0.0012 p30b 0.0827 p24b 0.8074
+  FSOMA    m1                   base 0.38868 d30 +0.008713 d24 -0.003711 pF 0.0006 p30b 0.0259 p24b 0.6142
+  FSOMA    parietal             base 0.38914 d30 +0.007931 d24 +0.001962 pF 0.0336 p30b 0.0415 p24b 1.0000
+  FSOMA    precuneus            base 0.41778 d30 +0.006408 d24 +0.001048 pF 0.0477 p30b 0.0798 p24b 1.0000
+  FSOMA    supp-motor-cortex    base 0.36298 d30 +0.006222 d24 -0.004982 pF 0.1750 p30b 1.0000 p24b 1.0000
+  MD       hippocampus          base 0.00085561 d30 -1.595e-05 d24 +8.09e-06 pF 0.0000 p30b 0.0093 p24b 0.4969
+  MD       m1                   base 0.00070529 d30 -3.107e-05 d24 -7.463e-06 pF 0.0001 p30b 0.0002 p24b 0.9074
+  MD       parietal             base 0.00080332 d30 -3.856e-05 d24 -2.42e-05 pF 0.0000 p30b 0.0001 p24b 0.0047
+  MD       precuneus            base 0.00081874 d30 -3.459e-05 d24 -1.724e-05 pF 0.0001 p30b 0.0001 p24b 0.0771
+  MD       supp-motor-cortex    base 0.00063723 d30 -3.082e-05 d24 -1.025e-05 pF 0.0000 p30b 0.0001 p24b 0.4108
+fig_3a/diff_values_SHORT_TERM.csv 28
+  FEXTRA   hippocampus          base 0.43488 d30 -0.01348 d24 +0.004241 pF 0.0016 p30b 0.0095 p24b 1.0000
+  FEXTRA   m1                   base 0.3414 d30 -0.0101 d24 -0.0008635 pF 0.0157 p30b 0.0053 p24b 1.0000
+  FNEURITE hippocampus          base 0.19136 d30 +0.0001886 d24 -0.001258 pF 0.7880 p30b 1.0000 p24b 1.0000
+  FNEURITE m1                   base 0.26297 d30 +0.001593 d24 +0.006077 pF 0.2465 p30b 1.0000 p24b 0.3005
+  FSOMA    hippocampus          base 0.36633 d30 +0.01396 d24 -0.00318 pF 0.0083 p30b 0.0650 p24b 1.0000
+  FSOMA    m1                   base 0.38409 d30 +0.009137 d24 -0.005776 pF 0.0000 p30b 0.0200 p24b 0.1779
+  MD       hippocampus          base 0.00088106 d30 -1.667e-05 d24 +7.814e-06 pF 0.0002 p30b 0.0088 p24b 0.8051
+  MD       m1                   base 0.00074323 d30 -3.256e-05 d24 -7.285e-06 pF 0.0001 p30b 0.0003 p24b 0.9761
+fig_3b/diff_values_LONG_TERM.csv 28
+  DE       parietal             base 1.5717 d30 -0.06813 d24 -0.03734 pF 0.0188 p30b 0.0719 p24b 0.1217
+  DE       precuneus            base 1.6228 d30 -0.0831 d24 -0.03509 pF 0.0039 p30b 0.0226 p24b 0.2156
+  DIN      parietal             base 1.8808 d30 -0.01582 d24 -0.005625 pF 0.1973 p30b 0.3332 p24b 1.0000
+  DIN      precuneus            base 1.8881 d30 -0.007567 d24 -0.002958 pF 0.3716 p30b 0.6624 p24b 1.0000
+  FEXTRA   parietal             base 0.39252 d30 -0.01597 d24 -0.01186 pF 0.0003 p30b 0.0001 p24b 0.0288
+  FEXTRA   precuneus            base 0.40754 d30 -0.01501 d24 -0.01099 pF 0.0013 p30b 0.0000 p24b 0.0557
+  FNEURITE parietal             base 0.21349 d30 +0.008522 d24 +0.009765 pF 0.0035 p30b 0.0031 p24b 0.0299
+  FNEURITE precuneus            base 0.17845 d30 +0.008968 d24 +0.006945 pF 0.0129 p30b 0.0052 p24b 0.1578
+  FSOMA    parietal             base 0.38572 d30 +0.007717 d24 +0.001673 pF 0.0439 p30b 0.0566 p24b 1.0000
+  FSOMA    precuneus            base 0.40055 d30 +0.007161 d24 +0.002724 pF 0.0445 p30b 0.0262 p24b 1.0000
+  MD       parietal             base 0.00081586 d30 -3.646e-05 d24 -2.466e-05 pF 0.0001 p30b 0.0001 p24b 0.0121
+  MD       precuneus            base 0.00083769 d30 -3.681e-05 d24 -2.361e-05 pF 0.0001 p30b 0.0001 p24b 0.0144
+  RSOMA    parietal             base 9.6322 d30 -0.0812 d24 -0.07712 pF 0.0013 p30b 0.0098 p24b 0.0034
+  RSOMA    precuneus            base 9.6404 d30 -0.05086 d24 -0.05374 pF 0.0751 p30b 0.1325 p24b 0.1338

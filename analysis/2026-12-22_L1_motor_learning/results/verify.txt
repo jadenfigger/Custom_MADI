@@ -1,0 +1,14 @@
+PASS plan hash
+PASS primary test code hash
+PASS offline gain vs authors, max abs diff 4.871655079341508e-09 0
+PASS LOO dR2 -0.04341248175441592 -0.04341254594824573
+PASS beta per SD -0.021755189561407474 -0.021755180212174617
+PASS p (t) 0.32775473415836875 0.32775493858862115
+PASS contrast mean 0.0001419703533620017 0.00014197030864197789
+largest Cook's distances [('sub-007', np.float64(1.57)), ('sub-031', np.float64(0.16)), ('sub-026', np.float64(0.15))]
+  influence: drop sub-007 dR2 0.027 p_t 0.174 beta/SD -0.0277
+  influence: drop sub-031 dR2 -0.053 p_t 0.675 beta/SD -0.0089
+  influence: drop sub-026 dR2 -0.106 p_t 0.515 beta/SD -0.0151
+  influence: drop top 2 dR2 -0.0 p_t 0.415 beta/SD -0.0159
+max Cook's distance 1.57
+ALL PASS 7
